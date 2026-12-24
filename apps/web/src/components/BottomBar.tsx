@@ -1,0 +1,119 @@
+import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import { useReaderStore } from '../store/useReaderStore.ts';
+
+export function BottomBar() {
+  const manifest = useReaderStore((s) => s.manifest);
+  const isBookOpen = useReaderStore((s) => s.isBookOpen);
+  const currentSpreadIndex = useReaderStore((s) => s.currentSpreadIndex);
+  const turnState = useReaderStore((s) => s.turnState);
+  const readingMode = useReaderStore((s) => s.readingMode);
+  const selectedWordIndex = useReaderStore((s) => s.selectedWordIndex);
+  const setSelectedWordIndex = useReaderStore((s) => s.setSelectedWordIndex);
+  const startPrevTurn = useReaderStore((s) => s.startPrevTurn);
+  const startNextTurn = useReaderStore((s) => s.startNextTurn);
+  const jumpToSpread = useReaderStore((s) => s.jumpToSpread);
+
+  const spread = manifest.spreads[currentSpreadIndex];
+  const sentence = spread?.sentences[0];
+  const totalSpreads = manifest.spreads.length;
+  const canGoPrev = isBookOpen && !turnState.active && currentSpreadIndex > 0;
+  const canGoNext = isBookOpen && !turnState.active && currentSpreadIndex < totalSpreads - 1;
+
+  return (
+    <footer className="flex items-center justify-between gap-3 rounded-2xl bg-[#FFFAF0]/92 px-4 py-3 shadow-sm border border-[#E7D7BC] backdrop-blur-sm">
+      {/* Previous Page Button (child-friendly >= 52px touch target) */}
+      <button
+        type="button"
+        onClick={startPrevTurn}
+        disabled={!canGoPrev}
+        aria-label="Previous spread"
+        data-testid="prev-spread-button"
+        className="flex h-[52px] min-w-[52px] shrink-0 items-center justify-center gap-1 rounded-xl bg-[#F4E8D3] px-3 text-sm font-bold text-[#4A382B] transition hover:bg-[#EBD9BA] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+      >
+        <ChevronLeft className="h-6 w-6" />
+        <span className="hidden sm:inline">Prev</span>
+      </button>
+
+      {/* Center: English Sentence with tappable word pills & spread indicator dots */}
+      <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1.5">
+        {isBookOpen && sentence ? (
+          <>
+            {readingMode === 'interactive-task' && spread?.interactiveTask ? (
+              <div className="flex items-center gap-1.5 rounded-full bg-[#E8F0E5] px-3 py-0.5 text-xs font-bold text-[#4D6E4F]">
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>{spread.interactiveTask.promptText}</span>
+              </div>
+            ) : null}
+
+            <div
+              className="flex flex-wrap items-center justify-center gap-1.5"
+              data-testid="sentence-words"
+            >
+              {sentence.words.map((w, idx) => {
+                const isSelected = selectedWordIndex === idx;
+                return (
+                  <button
+                    key={`${sentence.id}-${idx}`}
+                    type="button"
+                    onClick={() => setSelectedWordIndex(isSelected ? null : idx)}
+                    className={`rounded-xl px-2.5 py-1 text-base font-bold transition md:text-lg cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#E5954E] text-white shadow-xs scale-105'
+                        : w.isTargetVocabulary
+                          ? 'bg-[#F8E9CF] text-[#4A382B] hover:bg-[#F2DCBA]'
+                          : 'text-[#4A382B] hover:bg-[#F4E9D6]'
+                    }`}
+                  >
+                    {w.word}
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        ) : (
+          <p className="text-sm font-semibold text-[#7C6655] md:text-base">
+            Tap <strong className="text-[#B86A28]">Open Book</strong> to start reading with Pip!
+          </p>
+        )}
+
+        {/* Spread Progress Dots */}
+        <div className="flex items-center gap-2 pt-0.5" role="tablist" aria-label="Book spreads">
+          {manifest.spreads.map((sp, i) => {
+            const active = isBookOpen && i === currentSpreadIndex;
+            return (
+              <button
+                key={sp.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-label={`Spread ${i + 1}: ${sp.title}`}
+                onClick={() => jumpToSpread(i)}
+                className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                  active
+                    ? 'w-7 bg-[#E5954E]'
+                    : 'w-2.5 bg-[#DECBA9] hover:bg-[#CFAF7E]'
+                }`}
+              />
+            );
+          })}
+          <span className="ml-1.5 text-xs font-bold text-[#8A7360]">
+            {isBookOpen ? `${currentSpreadIndex + 1} / ${totalSpreads}` : 'Cover'}
+          </span>
+        </div>
+      </div>
+
+      {/* Next Page Button */}
+      <button
+        type="button"
+        onClick={startNextTurn}
+        disabled={!canGoNext}
+        aria-label="Next spread"
+        data-testid="next-spread-button"
+        className="flex h-[52px] min-w-[52px] shrink-0 items-center justify-center gap-1 rounded-xl bg-[#E5954E] px-3 text-sm font-bold text-[#FFFDF9] shadow-xs transition hover:bg-[#D4823B] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+      >
+        <span className="hidden sm:inline">Next</span>
+        <ChevronRight className="h-6 w-6" />
+      </button>
+    </footer>
+  );
+}
