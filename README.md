@@ -7,13 +7,30 @@ PaperStage is a 3D interactive pop-up picture book web application designed for 
 ```text
 PaperStage/
 ├── packages/
-│   └── schema/       # @paperstage/schema — Strict Zod BookManifest contract & types
+│   ├── schema/       # @paperstage/schema — Strict Zod BookManifest contract & types
+│   └── pipeline/     # @paperstage/pipeline — 5-Stage AI Book Production Pipeline & Local CLI
+├── skills/           # 5 Standardized Agent Skills (SKILL.md) for each pipeline stage
 ├── apps/
 │   └── web/          # @paperstage/web — Vite + React 19 + R3F 3D pop-up book player
 └── .github/
     └── workflows/
         └── ci.yml    # Typecheck, Vitest unit tests, and production Vite build
 ```
+
+## AI Book Production Pipeline (Local CLI)
+
+Generate a complete 9-spread pop-up picture book locally (writing `apps/web/public/books/<slug>/book.json` and updating `apps/web/public/books/index.json`):
+
+```bash
+# Deterministic offline mode (zero API keys required)
+npm run generate:book -- --theme "Pip's Honey Picnic" --level "ort-stage-1-plus" --spreads 9 --slug "pips-honey-picnic-ai" --offline
+
+# Online mode with OpenAI Speech, SFX & Music models (copy .env.example to .env.local first)
+cp .env.example .env.local
+npm run generate:book -- --theme "Lumi's Lantern Walk" --level "ort-stage-2" --spreads 9
+```
+
+> **Note:** Book generation is strictly a local CLI workflow (no GitHub Actions generation workflow). Never commit `.env.local` or real API keys.
 
 ## Key Features (PR-1)
 

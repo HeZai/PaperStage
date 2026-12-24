@@ -3,6 +3,10 @@ import { useReaderStore } from '../store/useReaderStore.ts';
 
 export function CoverOverlay() {
   const manifest = useReaderStore((s) => s.manifest);
+  const availableBooks = useReaderStore((s) => s.availableBooks);
+  const activeBookSlug = useReaderStore((s) => s.activeBookSlug);
+  const isLoadingBook = useReaderStore((s) => s.isLoadingBook);
+  const selectBook = useReaderStore((s) => s.selectBook);
   const isBookOpen = useReaderStore((s) => s.isBookOpen);
   const openBook = useReaderStore((s) => s.openBook);
 
@@ -35,14 +39,41 @@ export function CoverOverlay() {
           By {manifest.author} · {manifest.spreads.length} Pop-Up Spreads
         </p>
 
+        {availableBooks.length > 1 && (
+          <div
+            className="mt-4 flex flex-wrap items-center justify-center gap-1.5"
+            data-testid="bookshelf-selector"
+          >
+            {availableBooks.map((book) => {
+              const selected = book.slug === activeBookSlug;
+              return (
+                <button
+                  key={book.slug}
+                  type="button"
+                  disabled={isLoadingBook}
+                  onClick={() => void selectBook(book.slug)}
+                  className={`rounded-full px-3 py-1 text-xs font-bold transition cursor-pointer ${
+                    selected
+                      ? 'bg-[#6F9272] text-[#FFFDF9] shadow-xs'
+                      : 'bg-[#F3E7D3] text-[#6E5643] hover:bg-[#EAD8BA]'
+                  }`}
+                >
+                  {book.source === 'generated' ? `AI: ${book.title}` : `Demo: ${book.title}`}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         <button
           type="button"
           onClick={() => void openBook()}
-          className="mt-6 flex min-h-[56px] items-center justify-center gap-2.5 rounded-2xl bg-[#E5954E] px-8 py-3.5 text-lg font-extrabold text-[#FFFDF9] shadow-md transition hover:bg-[#D4823B] active:scale-95 focus:outline-none focus:ring-4 focus:ring-[#E5954E]/40 cursor-pointer"
+          disabled={isLoadingBook}
+          className="mt-6 flex min-h-[56px] items-center justify-center gap-2.5 rounded-2xl bg-[#E5954E] px-8 py-3.5 text-lg font-extrabold text-[#FFFDF9] shadow-md transition hover:bg-[#D4823B] active:scale-95 focus:outline-none focus:ring-4 focus:ring-[#E5954E]/40 cursor-pointer disabled:opacity-60"
           data-testid="open-book-button"
         >
           <BookOpen className="h-5 w-5" />
-          <span>{manifest.cover.ctaLabel}</span>
+          <span>{isLoadingBook ? 'Loading Book...' : manifest.cover.ctaLabel}</span>
         </button>
       </div>
     </div>

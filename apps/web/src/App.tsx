@@ -10,8 +10,13 @@ import { useReaderStore } from './store/useReaderStore.ts';
 export function App() {
   const isBookOpen = useReaderStore((s) => s.isBookOpen);
   const openBook = useReaderStore((s) => s.openBook);
+  const loadBookshelf = useReaderStore((s) => s.loadBookshelf);
   const startNextTurn = useReaderStore((s) => s.startNextTurn);
   const startPrevTurn = useReaderStore((s) => s.startPrevTurn);
+
+  useEffect(() => {
+    void loadBookshelf();
+  }, [loadBookshelf]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

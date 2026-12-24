@@ -4,6 +4,13 @@ import type {
   CharacterStateName,
   ReadingMode,
 } from '@paperstage/schema';
+import {
+  BUNDLED_BOOK_ITEM,
+  BUNDLED_BOOK_SLUG,
+  fetchBookshelfCatalog,
+  loadBookManifestBySlug,
+  type BookshelfBookItem,
+} from '../data/bookLoader.ts';
 import { pipsHoneyPicnicManifest } from '../data/pipsHoneyPicnic.ts';
 import { getAudioMixer } from '../engine/audio/index.ts';
 import type { CameraFocusRequest } from '../engine/camera/cameraRig.ts';
@@ -52,6 +59,9 @@ export interface CharacterStateCue {
 
 interface ReaderStore {
   manifest: BookManifest;
+  availableBooks: BookshelfBookItem[];
+  activeBookSlug: string;
+  isLoadingBook: boolean;
   isBookOpen: boolean;
   coverOpenProgress: number;
   currentSpreadIndex: number;
@@ -94,6 +104,8 @@ interface ReaderStore {
 
   openBook: () => Promise<void>;
   closeBook: () => void;
+  loadBookshelf: () => Promise<void>;
+  selectBook: (slug: string) => Promise<void>;
   setCoverOpenProgress: (progress: number) => void;
   setReadingMode: (mode: ReadingMode) => void;
   setSelectedWordIndex: (index: number | null) => void;
@@ -151,6 +163,9 @@ const initialWindowManager = new SlidingWindowManager(
 
 export const useReaderStore = create<ReaderStore>((set, get) => ({
   manifest: pipsHoneyPicnicManifest,
+  availableBooks: [BUNDLED_BOOK_ITEM],
+  activeBookSlug: BUNDLED_BOOK_SLUG,
+  isLoadingBook: false,
   isBookOpen: false,
   coverOpenProgress: 0,
   currentSpreadIndex: 0,
@@ -219,6 +234,49 @@ export const useReaderStore = create<ReaderStore>((set, get) => ({
       evictionCount: state.evictionCount + evictions.length,
       lastEviction: evictions.at(-1) ?? state.lastEviction,
     }));
+  },
+
+  loadBookshelf: async () => {
+    const books = await fetchBookshelfCatalog();
+    set({ availableBooks: books });
+  },
+
+  selectBook: async (slug) => {
+    if (get().activeBookSlug === slug) return;
+    set({ isLoadingBook: true });
+    try {
+      const nextManifest = await loadBookManifestBySlug(slug);
+      const mixer = getAudioMixer();
+      mixer.cancelSpeech();
+      mixer.stopBgm();
+      const nextWindowManager = new SlidingWindowManager(
+        nextManifest.spreads.length,
+        -1,
+      );
+      set({
+        manifest: nextManifest,
+        activeBookSlug: slug,
+        isLoadingBook: false,
+        isBookOpen: false,
+        coverOpenProgress: 0,
+        currentSpreadIndex: 0,
+        turnState: IDLE_TURN,
+        selectedWordIndex: null,
+        activeSentenceId: null,
+        activeWordIndex: null,
+        timelineStatus: 'idle',
+        autoReadPaused: false,
+        activeFloatingBadge: null,
+        taskStateBySpread: {},
+        mechanismProgress: {},
+        activeMechanismDragId: null,
+        cameraFocus: null,
+        windowManager: nextWindowManager,
+        activeWindow: nextWindowManager.getActiveWindow(),
+      });
+    } catch {
+      set({ isLoadingBook: false });
+    }
   },
 
   setCoverOpenProgress: (progress) => {
