@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
-  "slug": "pips-honey-picnic-ai",
-  "bookId": "pips-honey-picnic-ai",
-  "verifiedAt": "2026-12-24T07:24:11.764Z",
+  "slug": "pips-honey-picnic",
+  "bookId": "pips-honey-picnic",
+  "verifiedAt": "2026-12-24T07:33:12.215Z",
   "passed": true,
   "ipadLandscapeCheck": {
     "viewport": {
@@ -15,7 +15,7 @@
     "coverInteractiveReady": true,
     "spreadCountVerified": 9,
     "slidingWindowMaxSpreads": 3,
-    "maxSlidingWindowGpuMb": 182.5,
+    "maxSlidingWindowGpuMb": 193.5,
     "allAssetsVerifiedOrFallback": true,
     "missingAssets": [],
     "schemaValid": true
@@ -28,8 +28,8 @@
       "warnings": [],
       "metrics": {
         "spreadCount": 9,
-        "totalSentences": 18,
-        "patternRepetitions": 9,
+        "totalSentences": 17,
+        "patternRepetitions": 7,
         "arcPhaseCount": 4,
         "generationMode": "offline"
       }
@@ -55,7 +55,7 @@
       "metrics": {
         "spreadCount": 9,
         "distinctMechanismTypes": 6,
-        "maxSlidingWindowGpuMb": 182.5,
+        "maxSlidingWindowGpuMb": 193.5,
         "gpuBudgetMb": 250
       }
     },
@@ -67,8 +67,8 @@
       "metrics": {
         "provider": "offline-fallback",
         "spreadCount": 9,
-        "totalTracks": 54,
-        "totalWords": 91
+        "totalTracks": 53,
+        "totalWords": 66
       }
     },
     "book-assembler-verifier": {

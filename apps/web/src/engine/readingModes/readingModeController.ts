@@ -176,9 +176,14 @@ export function getCharacterDialogue(
 
   if (lower.includes('momo') || lower.includes('cat')) {
     const lines: Record<number, string> = {
-      1: 'Hee-hee! Sweet golden honey!',
-      2: 'Look at the happy smiles on the wheel!',
-      4: 'Hooray! Let us share our honey picnic!',
+      1: 'Meow! Look at the shiny red apple!',
+      2: 'Hee-hee! Where did all the honey go?',
+      3: 'Look! Let us follow the little bee!',
+      4: 'Hop, hop! Watch me leap across the brook!',
+      5: 'Peek-a-boo! Is Buzzy in the yellow flower?',
+      6: 'Climb on my shoulders, Pip! Up we go!',
+      7: 'Hooray! Let us share our sweet honey picnic!',
+      8: 'Hee-hee! Pip, you have honey on your nose!',
     };
     return {
       line: lines[spread.index] ?? 'Meow! Hello, my friend!',
@@ -188,9 +193,11 @@ export function getCharacterDialogue(
 
   if (lower.includes('buzzy') || lower.includes('bee')) {
     const lines: Record<number, string> = {
-      0: 'Buzz, buzz! Good morning, sunshine!',
-      3: 'Buzz! Follow the pretty garden flowers!',
-      4: 'Buzz, buzz! Time for sweet honey!',
+      0: 'Buzz, buzz! Good morning, Pip! Look at the sun!',
+      3: 'Buzz! Follow me through the blooming garden gate!',
+      5: 'Peek-a-boo! You found me in the yellow flower!',
+      6: 'Buzz, buzz! Sweet golden honey is up in the tree!',
+      7: 'Buzz, buzz! Happy to share my sweet honey!',
     };
     return {
       line: lines[spread.index] ?? 'Buzz, buzz! What a sunny day!',
@@ -200,14 +207,18 @@ export function getCharacterDialogue(
 
   // Pip the Bear
   const pipLines: Record<number, string> = {
-    0: 'Good morning! What a sunny day for a picnic!',
-    1: 'Yum! I found the sweet honey jar!',
-    2: 'Spin the wheel! Look at my big smile!',
-    3: 'Step, step! Let us walk down the garden path!',
-    4: 'Cheers! Best honey picnic ever!',
+    0: 'Good morning! Look at the bright morning sun!',
+    1: 'I have an apple and some warm bread!',
+    2: 'Oh no! The honey jar is empty!',
+    3: 'Look! A little bee! Let us follow the bee!',
+    4: 'Jump, jump! Over the babbling brook!',
+    5: 'Where is the bee? Let us check the flowers!',
+    6: 'Uh-oh, too high! Thank you for helping, Momo!',
+    7: 'Thank you, bee! Yum, yum! Sweet honey!',
+    8: 'Yum, yum! Good night, warm golden sun!',
   };
   return {
     line: pipLines[spread.index] ?? 'Hello! Let us read together!',
-    sfx: spread.index === 1 ? 'munch' : 'hop',
+    sfx: spread.index === 1 || spread.index === 7 ? 'munch' : 'hop',
   };
 }

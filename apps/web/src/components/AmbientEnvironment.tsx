@@ -43,14 +43,19 @@ interface MoteSeed {
 interface AmbientEnvironmentProps {
   /** 0 when cover closed, 1 when book open */
   visibilityFactor: number;
+  /** True on Spread 9 (Sweet Good Night) for warm amber twilight fireflies */
+  sunsetMode?: boolean;
 }
 
 /**
  * Lightweight ambient environment life:
  * 1) Breathing window sunbeams (additive soft gradient ShaderMaterial)
- * 2) Floating golden pollen/dust motes rendered in a single InstancedMesh
+ * 2) Floating golden pollen/dust motes (or glowing twilight fireflies on Spread 9) in a single InstancedMesh
  */
-export function AmbientEnvironment({ visibilityFactor }: AmbientEnvironmentProps) {
+export function AmbientEnvironment({
+  visibilityFactor,
+  sunsetMode = false,
+}: AmbientEnvironmentProps) {
   const instancedRef = useRef<THREE.InstancedMesh>(null);
   const dummy = useMemo(() => new THREE.Object3D(), []);
 
@@ -122,9 +127,15 @@ export function AmbientEnvironment({ visibilityFactor }: AmbientEnvironmentProps
       sunbeamMat.uniforms.uTime.value = t;
     }
     if (sunbeamMat.uniforms.uIntensity) {
-      sunbeamMat.uniforms.uIntensity.value = 0.13 * vis;
+      sunbeamMat.uniforms.uIntensity.value = (sunsetMode ? 0.17 : 0.13) * vis;
     }
-    moteMat.opacity = 0.58 * vis;
+    if (sunbeamMat.uniforms.uColor) {
+      (sunbeamMat.uniforms.uColor.value as THREE.Color).set(
+        sunsetMode ? '#FFB86B' : '#FFF0C2',
+      );
+    }
+    moteMat.color.set(sunsetMode ? '#FFD866' : '#FFE6A0');
+    moteMat.opacity = (sunsetMode ? 0.88 : 0.58) * vis;
 
     const mesh = instancedRef.current;
     if (mesh) {
@@ -136,7 +147,12 @@ export function AmbientEnvironment({ visibilityFactor }: AmbientEnvironmentProps
           Math.sin(t * seed.speed * 0.7 + seed.phase * 1.3) * 0.18 +
           ((t * 0.06 * seed.speed) % 0.6);
         const z = seed.baseZ + Math.cos(t * seed.speed * 0.8 + seed.phase) * seed.radius;
-        const pulse = (0.7 + 0.3 * Math.sin(t * 2.2 + seed.phase)) * seed.scale * vis;
+        const fireflyBoost = sunsetMode ? 1.45 : 1.0;
+        const pulse =
+          (0.62 + 0.38 * Math.sin(t * (sunsetMode ? 3.2 : 2.2) + seed.phase)) *
+          seed.scale *
+          fireflyBoost *
+          vis;
 
         dummy.position.set(x, y, z);
         dummy.scale.setScalar(Math.max(0.001, pulse));

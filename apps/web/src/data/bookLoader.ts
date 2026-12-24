@@ -47,7 +47,12 @@ export async function fetchBookshelfCatalog(
     };
     const generated: BookshelfBookItem[] = Array.isArray(json.books)
       ? json.books
-          .filter((b) => Boolean(b?.slug && b?.title && b?.manifestPath))
+          .filter(
+            (b) =>
+              Boolean(b?.slug && b?.title && b?.manifestPath) &&
+              b.id !== BUNDLED_BOOK_ITEM.id &&
+              b.slug !== BUNDLED_BOOK_ITEM.id,
+          )
           .map((b) => ({
             ...b,
             source: 'generated' as const,

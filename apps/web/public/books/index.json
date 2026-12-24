@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-24T07:24:11.763Z",
+  "updatedAt": "2026-12-24T07:33:12.213Z",
   "books": [
     {
-      "slug": "pips-honey-picnic-ai",
-      "id": "pips-honey-picnic-ai",
+      "slug": "pips-honey-picnic",
+      "id": "pips-honey-picnic",
       "title": "Pip's Honey Picnic",
       "subtitle": "A Warm Pop-Up English Adventure",
       "author": "PaperStage AI Studio",
@@ -16,8 +16,8 @@
       },
       "spreadCount": 9,
       "coverColor": "#E5AA68",
-      "manifestPath": "/books/pips-honey-picnic-ai/book.json",
-      "generatedAt": "2026-12-24T07:24:11.762Z",
+      "manifestPath": "/books/pips-honey-picnic/book.json",
+      "generatedAt": "2026-12-24T07:33:12.213Z",
       "offlineFallback": true
     }
   ]

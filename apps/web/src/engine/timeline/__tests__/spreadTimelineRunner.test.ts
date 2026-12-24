@@ -10,10 +10,13 @@ describe('SpreadTimelineRunner & Word-Level Karaoke Sync', () => {
   const sentence1 = spread1.sentences[0]!;
 
   it('highlights each word in real time based on startMs/endMs timestamps', () => {
-    expect(resolveActiveWordIndex(sentence1, 50)).toBe(0); // "Pip" (0..320)
-    expect(resolveActiveWordIndex(sentence1, 400)).toBe(1); // "wakes" (340..700)
-    expect(resolveActiveWordIndex(sentence1, 3300)).toBe(sentence1.words.length - 1); // "window."
-    expect(resolveActiveWordIndex(sentence1, 4200)).toBeNull();
+    const lastWord = sentence1.words[sentence1.words.length - 1]!;
+    expect(resolveActiveWordIndex(sentence1, 50)).toBe(0); // "Good" (0..360)
+    expect(resolveActiveWordIndex(sentence1, 500)).toBe(1); // "morning," (400..880)
+    expect(
+      resolveActiveWordIndex(sentence1, Math.round((lastWord.startMs + lastWord.endMs) / 2)),
+    ).toBe(sentence1.words.length - 1); // "sun."
+    expect(resolveActiveWordIndex(sentence1, lastWord.endMs + 500)).toBeNull();
   });
 
   it('fires timeline cues, advances karaoke words, pauses/resumes, and triggers auto-advance after ~1.5s repeat pause', () => {
@@ -72,8 +75,8 @@ describe('SpreadTimelineRunner & Word-Level Karaoke Sync', () => {
     expect(runner.getSnapshot().status).toBe('playing');
     expect(runner.getSnapshot().activeWordIndex).toBe(0);
 
-    runner.step(1300);
-    expect(runner.getSnapshot().activeWordIndex).toBe(5); // "warm" (1260..1640)
+    runner.step(1450);
+    expect(runner.getSnapshot().activeWordIndex).toBe(3); // "Look" (1340..1700)
 
     runner.replay();
     expect(runner.getSnapshot().elapsedMs).toBe(0);

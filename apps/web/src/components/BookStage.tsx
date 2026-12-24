@@ -215,8 +215,11 @@ function PopUpBookAssembly() {
             />
           );
         })}
-        {/* Ambient morning window sunbeams & single-InstancedMesh golden pollen motes */}
-        <AmbientEnvironment visibilityFactor={coverOpenProgress} />
+        {/* Ambient morning window sunbeams & single-InstancedMesh golden pollen/firefly motes */}
+        <AmbientEnvironment
+          visibilityFactor={coverOpenProgress}
+          sunsetMode={currentSpreadIndex === manifest.spreads.length - 1}
+        />
       </group>
     );
   }
