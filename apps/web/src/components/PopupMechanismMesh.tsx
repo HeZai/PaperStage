@@ -9,12 +9,19 @@ import {
   createCardstockMaterialPair,
   createCardstockPanelGeometry,
   createMechanismController,
+  createPbrCardstockMaterialPair,
   FlapController,
   ParallelBoxController,
   PullTabController,
   VFoldController,
   WheelController,
 } from '../engine/mechanisms/index.ts';
+import {
+  acquirePbrTextureSet,
+  inferMechanismMaterialPreset,
+  releasePbrTextureSet,
+} from '../engine/renderer/proceduralPbrTextures.ts';
+import type { SlidingWindowManager } from '../engine/slidingWindow.ts';
 import { useReaderStore } from '../store/useReaderStore.ts';
 
 interface PopupMechanismMeshProps {
@@ -22,6 +29,7 @@ interface PopupMechanismMeshProps {
   spreadOpenProgress: number;
   spreadIndex: number;
   paperGrainTexture: THREE.Texture | null;
+  windowManager?: SlidingWindowManager;
   onRegisterResource: (
     spreadIndex: number,
     kind: 'geometry' | 'material',
@@ -50,6 +58,7 @@ export function PopupMechanismMesh({
   spreadOpenProgress,
   spreadIndex,
   paperGrainTexture,
+  windowManager,
   onRegisterResource,
 }: PopupMechanismMeshProps) {
   const targetInteract = useReaderStore((s) => s.mechanismProgress[mechanism.id] ?? 0);
@@ -68,15 +77,35 @@ export function PopupMechanismMesh({
   const wheelSmoothRef = useRef(targetInteract);
   const pullHintRef = useRef<THREE.Mesh>(null);
 
-  // Build paper-grain cardstock materials & beveled geometries once per mechanism
+  // Build procedural PBR cardstock/wood/bark/petal/grass/water materials & beveled geometries once per mechanism
   const { mainMats, accentMats, creamMats, geometries } = useMemo(() => {
-    const mPair = createCardstockMaterialPair(mechanism.color, paperGrainTexture, '#F6ECD8');
-    const aPair = createCardstockMaterialPair(
+    const mainPreset =
+      mechanism.materialPreset ??
+      inferMechanismMaterialPreset(mechanism.label, mechanism.type);
+    const mainPbr = acquirePbrTextureSet(mainPreset, 128);
+    const cardstockPbr = acquirePbrTextureSet('cardstock', 128);
+
+    if (windowManager) {
+      windowManager.registerDisposeCallback(spreadIndex, () => {
+        releasePbrTextureSet(mainPreset, 128);
+        releasePbrTextureSet('cardstock', 128);
+      });
+    }
+
+    const mPair = createPbrCardstockMaterialPair(mechanism.color, mainPbr, '#F6ECD8');
+    const aPair = createPbrCardstockMaterialPair(
       mechanism.accentColor ?? '#D88D4C',
-      paperGrainTexture,
+      mainPreset === 'bark' ? acquirePbrTextureSet('grass', 128) : cardstockPbr,
       '#F8EFE0',
     );
-    const cPair = createCardstockMaterialPair('#FCF5E6', paperGrainTexture, '#EFE2C9');
+    if (mainPreset === 'bark' && windowManager) {
+      windowManager.registerDisposeCallback(spreadIndex, () => {
+        releasePbrTextureSet('grass', 128);
+      });
+    }
+    const cPair = paperGrainTexture
+      ? createPbrCardstockMaterialPair('#FCF5E6', cardstockPbr, '#EFE2C9')
+      : createCardstockMaterialPair('#FCF5E6', paperGrainTexture, '#EFE2C9');
 
     for (const mat of [...mPair, ...aPair, ...cPair]) {
       onRegisterResource(spreadIndex, 'material', mat);
@@ -144,7 +173,7 @@ export function PopupMechanismMesh({
     }
 
     return { mainMats: mPair, accentMats: aPair, creamMats: cPair, geometries: geos };
-  }, [mechanism, paperGrainTexture, spreadIndex, onRegisterResource]);
+  }, [mechanism, paperGrainTexture, spreadIndex, windowManager, onRegisterResource]);
 
   // Track window pointer listeners for smooth drag without losing capture
   const cleanupDragRef = useRef<(() => void) | null>(null);

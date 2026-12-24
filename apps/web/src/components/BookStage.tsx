@@ -8,6 +8,10 @@ import {
   computeSpreadOpenProgress,
 } from '../engine/pageCurve.ts';
 import { createPageCanvasTexture } from '../engine/pageTexture.ts';
+import {
+  acquirePbrTextureSet,
+  releasePbrTextureSet,
+} from '../engine/renderer/proceduralPbrTextures.ts';
 import { useReaderStore } from '../store/useReaderStore.ts';
 import { AmbientEnvironment } from './AmbientEnvironment.tsx';
 import { CameraRig } from './CameraRig.tsx';
@@ -17,6 +21,30 @@ import { SpreadScene3D } from './SpreadScene3D.tsx';
 interface SpreadTexturePair {
   left: THREE.CanvasTexture;
   right: THREE.CanvasTexture;
+}
+
+function StudioTabletop() {
+  const woodPbr = useMemo(() => acquirePbrTextureSet('wood', 128), []);
+  const normalScale = useMemo(() => new THREE.Vector2(0.14, 0.14), []);
+
+  useEffect(() => {
+    return () => {
+      releasePbrTextureSet('wood', 128);
+    };
+  }, []);
+
+  return (
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.32, 0]} receiveShadow>
+      <planeGeometry args={[30, 30]} />
+      <meshStandardMaterial
+        color="#F8F0E0"
+        normalMap={woodPbr.normal}
+        normalScale={normalScale}
+        roughnessMap={woodPbr.roughness}
+        roughness={0.92}
+      />
+    </mesh>
+  );
 }
 
 function PopUpBookAssembly() {
@@ -62,9 +90,13 @@ function PopUpBookAssembly() {
     return cache;
   }, [activeWindow, manifest.spreads, windowManager]);
 
+  // Shared embossed cardstock PBR normal + roughness maps for book pages
+  const cardstockPbr = useMemo(() => acquirePbrTextureSet('cardstock', 128), []);
+
   useEffect(() => {
     return () => {
       windowManager.disposeAll();
+      releasePbrTextureSet('cardstock', 128);
     };
   }, [windowManager]);
 
@@ -152,7 +184,10 @@ function PopUpBookAssembly() {
           <meshStandardMaterial
             color={leftBaseTex ? '#FFFFFF' : '#FCF5E5'}
             map={leftBaseTex}
-            roughness={0.88}
+            normalMap={cardstockPbr.normal}
+            normalScale={new THREE.Vector2(0.16, 0.16)}
+            roughnessMap={cardstockPbr.roughness}
+            roughness={0.9}
           />
         </mesh>
       )}
@@ -167,7 +202,10 @@ function PopUpBookAssembly() {
         <meshStandardMaterial
           color={rightBaseTex ? '#FFFFFF' : '#FAF2DF'}
           map={rightBaseTex}
-          roughness={0.88}
+          normalMap={cardstockPbr.normal}
+          normalScale={new THREE.Vector2(0.16, 0.16)}
+          roughnessMap={cardstockPbr.roughness}
+          roughness={0.9}
         />
       </mesh>
 
@@ -342,47 +380,61 @@ export function BookStage() {
         shadows="percentage"
         dpr={[1, 2]}
         camera={{ position: [0, 5.15, 5.3], fov: 36, near: 0.1, far: 50 }}
-        gl={{ antialias: true, powerPreference: 'high-performance' }}
+        gl={{
+          antialias: true,
+          powerPreference: 'high-performance',
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.08,
+          outputColorSpace: THREE.SRGBColorSpace,
+        }}
       >
         {/* Warm healing cream studio backdrop */}
         <color attach="background" args={['#FAF5EB']} />
         <fog attach="fog" args={['#FAF5EB', 13, 25]} />
 
-        {/* Pixar-warm cream studio lighting: hemisphere + golden key + peach rim */}
-        <ambientLight intensity={0.42} color="#FFF9EE" />
-        <hemisphereLight args={['#FFFDF8', '#EEDCC2', 1.12]} />
+        {/* Cinematic storybook PBR lighting: hemisphere ambient fill + warm cream key + backlit silhouette rim */}
+        <ambientLight intensity={0.28} color="#FFF8EC" />
+        <hemisphereLight args={['#FFFDF7', '#E7D1B0', 0.96]} />
         <directionalLight
-          position={[4.6, 8.6, 4.4]}
-          intensity={1.42}
-          color="#FFF4DC"
+          position={[4.8, 8.8, 4.6]}
+          intensity={1.58}
+          color="#FFF2D6"
           castShadow
-          shadow-mapSize-width={1024}
-          shadow-mapSize-height={1024}
+          shadow-mapSize-width={2048}
+          shadow-mapSize-height={2048}
           shadow-camera-near={1}
           shadow-camera-far={22}
           shadow-camera-left={-5.5}
           shadow-camera-right={5.5}
           shadow-camera-top={5.5}
           shadow-camera-bottom={-5.5}
-          shadow-bias={-0.0005}
+          shadow-bias={-0.0004}
+          shadow-normalBias={0.024}
         />
-        {/* Warm honey rim light highlighting beveled cardstock edges */}
-        <directionalLight position={[-4.8, 4.6, -3.6]} intensity={0.68} color="#FFE4BD" />
-        <pointLight position={[0, 2.8, 2.2]} intensity={0.32} distance={9} color="#FFF3D4" />
+        {/* Backlit warm honey rim light sculpting 3D character plush silhouettes & pop-up edges */}
+        <directionalLight
+          position={[-3.8, 5.2, -5.8]}
+          intensity={1.15}
+          color="#FFE0B0"
+        />
+        {/* Secondary cool-cream bounce fill on left to separate foreground depth */}
+        <directionalLight
+          position={[-5.2, 3.2, 3.4]}
+          intensity={0.34}
+          color="#F5EFE6"
+        />
+        <pointLight position={[0, 2.8, 2.4]} intensity={0.36} distance={10} color="#FFF1CF" />
 
-        {/* Warm cream studio tabletop */}
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.32, 0]} receiveShadow>
-          <planeGeometry args={[30, 30]} />
-          <meshStandardMaterial color="#FAF4E8" roughness={0.96} />
-        </mesh>
+        {/* Warm cream storybook studio tabletop with subtle wood grain */}
+        <StudioTabletop />
 
         <ContactShadows
           position={[0, -0.29, 0.1]}
-          opacity={0.34}
-          scale={11.5}
-          blur={2.4}
-          far={3.8}
-          color="#8C6E4F"
+          opacity={0.38}
+          scale={11.8}
+          blur={2.3}
+          far={4.0}
+          color="#7E5F42"
         />
 
         <CameraRig pointerOffsetRef={pointerOffsetRef} />

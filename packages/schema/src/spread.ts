@@ -1,6 +1,13 @@
 import { z } from 'zod';
 import { CharacterSpecSchema } from './character.ts';
-import { AssetRefSchema, ColorHexSchema, PageSideSchema, Vec2Schema, Vec3Schema } from './common.ts';
+import {
+  AssetRefSchema,
+  ColorHexSchema,
+  PageSideSchema,
+  PbrMaterialPresetSchema,
+  Vec2Schema,
+  Vec3Schema,
+} from './common.ts';
 import { MechanismSpecSchema } from './mechanism.ts';
 import {
   AudioTrackSpecSchema,
@@ -34,12 +41,22 @@ export const HotspotSpecSchema = z.object({
 });
 export type HotspotSpec = z.infer<typeof HotspotSpecSchema>;
 
+export const SpreadLightingMoodSchema = z.enum([
+  'morning',
+  'daylight',
+  'forest',
+  'sunset',
+]);
+export type SpreadLightingMood = z.infer<typeof SpreadLightingMoodSchema>;
+
 export const SpreadSpecSchema = z.object({
   index: z.number().int().nonnegative(),
   id: z.string().min(1),
   title: z.string().min(1),
   leftPageColor: ColorHexSchema.default('#FAF3E3'),
   rightPageColor: ColorHexSchema.default('#FAF3E3'),
+  groundMaterialPreset: PbrMaterialPresetSchema.optional(),
+  lightingMood: SpreadLightingMoodSchema.optional(),
   sceneLayers: z.array(SceneLayerSpecSchema),
   mechanisms: z.array(MechanismSpecSchema),
   characters: z.array(CharacterSpecSchema),

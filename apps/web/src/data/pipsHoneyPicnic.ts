@@ -84,6 +84,7 @@ const rawPipsHoneyPicnic = {
           anchor: [-0.2, -0.35] as [number, number],
           color: '#E7B076',
           accentColor: '#88B49B',
+          materialPreset: 'wood' as const,
         },
         {
           id: 's1-flap-window',
@@ -387,6 +388,12 @@ const rawPipsHoneyPicnic = {
           position: [-1.1, 0, 0.72] as [number, number, number],
           scale: 1.0,
           initialState: 'idle' as const,
+          rig: {
+            template: 'pip' as const,
+            renderMode: 'procedural-3d' as const,
+            prop: 'honey-jar' as const,
+            actionClip: 'wave' as const,
+          },
           states: {
             idle: charClip('/assets/characters/pip-idle-stacked.mp4', 2200, true),
             action: charClip('/assets/characters/pip-surprised-stacked.mp4', 1800, false),
@@ -959,6 +966,7 @@ const rawPipsHoneyPicnic = {
           depth: 0.92,
           color: '#7EA573',
           accentColor: '#E8B858',
+          materialPreset: 'bark' as const,
         },
         {
           id: 's7-pull-climb',
@@ -1136,6 +1144,12 @@ const rawPipsHoneyPicnic = {
           position: [-1.28, 0, 0.78] as [number, number, number],
           scale: 1.0,
           initialState: 'story-sequence' as const,
+          rig: {
+            template: 'pip' as const,
+            renderMode: 'procedural-3d' as const,
+            prop: 'honey-jar' as const,
+            actionClip: 'eat-honey' as const,
+          },
           states: {
             idle: charClip('/assets/characters/pip-idle-stacked.mp4', 2200, true),
             action: charClip('/assets/characters/pip-eat-honey-stacked.mp4', 1800, false),
@@ -1149,6 +1163,12 @@ const rawPipsHoneyPicnic = {
           position: [1.28, 0, 0.78] as [number, number, number],
           scale: 0.94,
           initialState: 'story-sequence' as const,
+          rig: {
+            template: 'momo' as const,
+            renderMode: 'procedural-3d' as const,
+            prop: 'spoon' as const,
+            actionClip: 'eat-honey' as const,
+          },
           states: {
             idle: charClip('/assets/characters/momo-idle-stacked.mp4', 2200, true),
             action: charClip('/assets/characters/momo-giggle-stacked.mp4', 1700, false),

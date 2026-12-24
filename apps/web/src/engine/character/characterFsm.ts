@@ -1,6 +1,13 @@
 import type { CharacterStateName } from '@paperstage/schema';
 
-export type StoryBeatKind = 'surprised' | 'giggle' | 'cheer';
+export type StoryBeatKind =
+  | 'surprised'
+  | 'giggle'
+  | 'cheer'
+  | 'freeze'
+  | 'stack-base'
+  | 'stack-top'
+  | 'share-honey';
 
 export interface CharacterMotionPose {
   state: CharacterStateName;

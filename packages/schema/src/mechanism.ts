@@ -1,5 +1,12 @@
 import { z } from 'zod';
-import { AssetRefSchema, ColorHexSchema, PageSideSchema, Vec2Schema, Vec3Schema } from './common.ts';
+import {
+  AssetRefSchema,
+  ColorHexSchema,
+  PageSideSchema,
+  PbrMaterialPresetSchema,
+  Vec2Schema,
+  Vec3Schema,
+} from './common.ts';
 
 const BaseMechanismSchema = z.object({
   id: z.string().min(1),
@@ -9,6 +16,7 @@ const BaseMechanismSchema = z.object({
   rotationYDeg: z.number().finite().default(0),
   color: ColorHexSchema.default('#E8C08B'),
   accentColor: ColorHexSchema.optional(),
+  materialPreset: PbrMaterialPresetSchema.optional(),
   asset: AssetRefSchema.optional(),
   /** Threshold of spread openProgress at which this mechanism starts unfolding (0..1) */
   unfoldStart: z.number().min(0).max(1).default(0),
