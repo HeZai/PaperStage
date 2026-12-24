@@ -1,7 +1,19 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
+import { useFrame } from '@react-three/fiber';
 import type * as THREE from 'three';
 import type { SpreadSpec } from '@paperstage/schema';
+import {
+  StorySequenceCoordinator,
+  type CoordinatedStoryCue,
+} from '../engine/character/characterFsm.ts';
+import {
+  createPaperGrainTexture,
+  PullTabController,
+} from '../engine/mechanisms/index.ts';
 import type { SlidingWindowManager } from '../engine/slidingWindow.ts';
+import { useReaderStore } from '../store/useReaderStore.ts';
+import { AmbientFoliageCluster } from './AmbientEnvironment.tsx';
+import { CharacterStandee } from './CharacterStandee.tsx';
 import { PopupMechanismMesh } from './PopupMechanismMesh.tsx';
 
 interface SpreadScene3DProps {
@@ -11,14 +23,19 @@ interface SpreadScene3DProps {
 }
 
 /**
- * Renders the 3D pop-up mechanisms and character standees for a single spread
- * while registering all created GPU resources with the 3-spread SlidingWindowManager.
+ * Renders the 3D pop-up mechanisms, living animated characters (AlphaStackedVideoMaterial + FSM),
+ * pull-tab linkages, and gentle wind-swaying cardstock foliage for a single spread,
+ * registering all GPU resources with the 3-spread SlidingWindowManager.
  */
 export function SpreadScene3D({
   spread,
   openProgress,
   windowManager,
 }: SpreadScene3DProps) {
+  const mechanismProgress = useReaderStore((s) => s.mechanismProgress);
+  const storySequenceCue = useReaderStore((s) => s.storySequenceCue);
+  const triggerStorySequence = useReaderStore((s) => s.triggerStorySequence);
+
   const handleRegisterResource = useCallback(
     (
       spreadIndex: number,
@@ -34,6 +51,59 @@ export function SpreadScene3D({
     [windowManager],
   );
 
+  // Per-spread subtle paper grain bump texture registered for clean eviction
+  const paperGrainTexture = useMemo(() => {
+    const tex = createPaperGrainTexture(128);
+    windowManager.registerTexture(spread.index, tex);
+    return tex;
+  }, [spread.index, windowManager]);
+
+  // Multi-character StorySequenceCoordinator for this spread
+  const coordinator = useMemo(() => new StorySequenceCoordinator(), []);
+
+  const launchCoordinatedSequence = useCallback(() => {
+    const cues: CoordinatedStoryCue[] = spread.characters.map((char, idx) => {
+      const lower = `${char.id} ${char.name}`.toLowerCase();
+      const beat = lower.includes('momo')
+        ? 'giggle'
+        : idx === 0 && spread.characters.length > 1
+          ? 'surprised'
+          : 'cheer';
+      return {
+        characterId: char.id,
+        beat,
+        delayMs: idx * 240,
+        durationMs: 2600,
+      };
+    });
+    coordinator.scheduleSequence(cues);
+  }, [coordinator, spread.characters]);
+
+  // Listen for spread-wide story sequence triggers (e.g., from opening a fridge flap or spinning wheel)
+  useEffect(() => {
+    if (storySequenceCue && storySequenceCue.spreadIndex === spread.index) {
+      launchCoordinatedSequence();
+    }
+  }, [launchCoordinatedSequence, spread.index, storySequenceCue]);
+
+  useFrame((_, delta) => {
+    coordinator.step(Math.min(delta, 0.05));
+  });
+
+  // Compute linked pull-tab displacement offsets for any attached characters
+  const linkedOffsetsById = useMemo(() => {
+    const map = new Map<string, [number, number, number]>();
+    for (const mech of spread.mechanisms) {
+      if (mech.type === 'pull-tab') {
+        const ctrl = new PullTabController(mech);
+        const interact = mechanismProgress[mech.id] ?? 0;
+        const pose = ctrl.update(openProgress, interact);
+        map.set(mech.id, pose.linkedDelta);
+      }
+    }
+    return map;
+  }, [mechanismProgress, openProgress, spread.mechanisms]);
+
   if (openProgress <= 0.01) {
     return null;
   }
@@ -46,41 +116,31 @@ export function SpreadScene3D({
           mechanism={mech}
           spreadOpenProgress={openProgress}
           spreadIndex={spread.index}
+          paperGrainTexture={paperGrainTexture}
           onRegisterResource={handleRegisterResource}
         />
       ))}
 
-      {/* Paper-cut character standees synced to spread openProgress */}
       {spread.characters.map((char) => {
-        const standAngle = (Math.PI / 2) * openProgress;
+        const linkedOffset = char.attachedMechanismId
+          ? linkedOffsetsById.get(char.attachedMechanismId)
+          : undefined;
         return (
-          <group
+          <CharacterStandee
             key={char.id}
-            position={[char.position[0], 0.04, char.position[2]]}
-            rotation={[-(Math.PI / 2 - standAngle), 0, 0]}
-            scale={char.scale}
-          >
-            {/* Warm bear/character cardstock silhouette placeholder */}
-            <mesh position={[0, 0.36, 0]} castShadow receiveShadow>
-              <cylinderGeometry args={[0.24, 0.28, 0.65, 18]} />
-              <meshStandardMaterial color="#B97A4B" roughness={0.82} />
-            </mesh>
-            <mesh position={[0, 0.78, 0]} castShadow>
-              <sphereGeometry args={[0.22, 18, 18]} />
-              <meshStandardMaterial color="#C88B59" roughness={0.8} />
-            </mesh>
-            {/* Little ears */}
-            <mesh position={[-0.16, 0.96, 0]} castShadow>
-              <sphereGeometry args={[0.07, 12, 12]} />
-              <meshStandardMaterial color="#A86A3E" roughness={0.85} />
-            </mesh>
-            <mesh position={[0.16, 0.96, 0]} castShadow>
-              <sphereGeometry args={[0.07, 12, 12]} />
-              <meshStandardMaterial color="#A86A3E" roughness={0.85} />
-            </mesh>
-          </group>
+            character={char}
+            spreadIndex={spread.index}
+            openProgress={openProgress}
+            linkedOffset={linkedOffset}
+            coordinator={coordinator}
+            windowManager={windowManager}
+            onTriggerStorySequence={() => triggerStorySequence(spread.index)}
+          />
         );
       })}
+
+      {/* Gentle sine-wave wind-swaying cardstock foliage & blossoms */}
+      <AmbientFoliageCluster openProgress={openProgress} spreadIndex={spread.index} />
     </group>
   );
 }

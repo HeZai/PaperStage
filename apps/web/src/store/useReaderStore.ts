@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import type { BookManifest, ReadingMode } from '@paperstage/schema';
 import { pipsHoneyPicnicManifest } from '../data/pipsHoneyPicnic.ts';
 import { unlockWebAudio } from '../engine/audioUnlock.ts';
+import type { CameraFocusRequest } from '../engine/camera/cameraRig.ts';
 import { clamp01 } from '../engine/pageCurve.ts';
 import { SlidingWindowManager, type EvictionEvent } from '../engine/slidingWindow.ts';
 
@@ -30,11 +31,27 @@ interface ReaderStore {
   evictionCount: number;
   lastEviction: EvictionEvent | null;
 
+  /** Target interactProgress [0..1] per mechanism ID */
+  mechanismProgress: Record<string, number>;
+  /** When non-null, user is dragging an interactive mechanism and page-turn drag is locked out */
+  activeMechanismDragId: string | null;
+  /** Active camera push-in request, or null for default full-spread framing */
+  cameraFocus: CameraFocusRequest | null;
+  /** Incremented token to cue multi-character story choreography on a spread */
+  storySequenceCue: { spreadIndex: number; token: number } | null;
+
   openBook: () => Promise<void>;
   closeBook: () => void;
   setCoverOpenProgress: (progress: number) => void;
   setReadingMode: (mode: ReadingMode) => void;
   setSelectedWordIndex: (index: number | null) => void;
+
+  setMechanismProgress: (mechanismId: string, progress: number) => void;
+  toggleMechanismProgress: (mechanismId: string) => number;
+  setActiveMechanismDrag: (mechanismId: string | null) => void;
+  focusCameraOn: (request: CameraFocusRequest) => void;
+  resetCameraFocus: () => void;
+  triggerStorySequence: (spreadIndex: number) => void;
 
   startNextTurn: () => void;
   startPrevTurn: () => void;
@@ -74,6 +91,10 @@ export const useReaderStore = create<ReaderStore>((set, get) => ({
   activeWindow: initialWindowManager.getActiveWindow(),
   evictionCount: 0,
   lastEviction: null,
+  mechanismProgress: {},
+  activeMechanismDragId: null,
+  cameraFocus: null,
+  storySequenceCue: null,
 
   openBook: async () => {
     const unlocked = await unlockWebAudio();
@@ -95,6 +116,8 @@ export const useReaderStore = create<ReaderStore>((set, get) => ({
       isBookOpen: false,
       turnState: IDLE_TURN,
       selectedWordIndex: null,
+      activeMechanismDragId: null,
+      cameraFocus: null,
       activeWindow: windowManager.getActiveWindow(),
       evictionCount: state.evictionCount + evictions.length,
       lastEviction: evictions.at(-1) ?? state.lastEviction,
@@ -113,6 +136,48 @@ export const useReaderStore = create<ReaderStore>((set, get) => ({
     set({ selectedWordIndex: index });
   },
 
+  setMechanismProgress: (mechanismId, progress) => {
+    set((state) => ({
+      mechanismProgress: {
+        ...state.mechanismProgress,
+        [mechanismId]: clamp01(progress),
+      },
+    }));
+  },
+
+  toggleMechanismProgress: (mechanismId) => {
+    const current = get().mechanismProgress[mechanismId] ?? 0;
+    const next = current > 0.5 ? 0 : 1;
+    set((state) => ({
+      mechanismProgress: {
+        ...state.mechanismProgress,
+        [mechanismId]: next,
+      },
+    }));
+    return next;
+  },
+
+  setActiveMechanismDrag: (mechanismId) => {
+    set({ activeMechanismDragId: mechanismId });
+  },
+
+  focusCameraOn: (request) => {
+    set({ cameraFocus: request });
+  },
+
+  resetCameraFocus: () => {
+    set({ cameraFocus: null });
+  },
+
+  triggerStorySequence: (spreadIndex) => {
+    set((state) => ({
+      storySequenceCue: {
+        spreadIndex,
+        token: (state.storySequenceCue?.token ?? 0) + 1,
+      },
+    }));
+  },
+
   startNextTurn: () => {
     const { isBookOpen, currentSpreadIndex, manifest, turnState } = get();
     if (!isBookOpen || turnState.active) return;
@@ -120,6 +185,8 @@ export const useReaderStore = create<ReaderStore>((set, get) => ({
 
     set({
       selectedWordIndex: null,
+      cameraFocus: null,
+      activeMechanismDragId: null,
       turnState: {
         active: true,
         direction: 'forward',
@@ -139,6 +206,8 @@ export const useReaderStore = create<ReaderStore>((set, get) => ({
 
     set({
       selectedWordIndex: null,
+      cameraFocus: null,
+      activeMechanismDragId: null,
       turnState: {
         active: true,
         direction: 'backward',
@@ -161,6 +230,8 @@ export const useReaderStore = create<ReaderStore>((set, get) => ({
       currentSpreadIndex: clamped,
       turnState: IDLE_TURN,
       selectedWordIndex: null,
+      cameraFocus: null,
+      activeMechanismDragId: null,
       activeWindow: windowManager.getActiveWindow(),
       evictionCount: state.evictionCount + evictions.length,
       lastEviction: evictions.at(-1) ?? state.lastEviction,
@@ -168,8 +239,8 @@ export const useReaderStore = create<ReaderStore>((set, get) => ({
   },
 
   beginDragTurn: (direction) => {
-    const { isBookOpen, currentSpreadIndex, manifest, turnState } = get();
-    if (!isBookOpen || turnState.active) return false;
+    const { isBookOpen, currentSpreadIndex, manifest, turnState, activeMechanismDragId } = get();
+    if (!isBookOpen || turnState.active || activeMechanismDragId !== null) return false;
 
     if (direction === 'forward') {
       if (currentSpreadIndex >= manifest.spreads.length - 1) return false;
