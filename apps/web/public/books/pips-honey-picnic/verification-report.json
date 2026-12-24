@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "pips-honey-picnic",
+  "bookId": "pips-honey-picnic",
+  "verifiedAt": "2026-12-24T07:33:12.215Z",
+  "passed": true,
+  "ipadLandscapeCheck": {
+    "viewport": {
+      "width": 1180,
+      "height": 820,
+      "deviceName": "iPad Air / Pro 11\" Landscape (16:10)"
+    },
+    "safeAreaCompliant": true,
+    "minTouchTargetPx": 44,
+    "coverInteractiveReady": true,
+    "spreadCountVerified": 9,
+    "slidingWindowMaxSpreads": 3,
+    "maxSlidingWindowGpuMb": 193.5,
+    "allAssetsVerifiedOrFallback": true,
+    "missingAssets": [],
+    "schemaValid": true
+  },
+  "stageQaSummary": {
+    "story-pedagogy-author": {
+      "passed": true,
+      "stage": "story-pedagogy-author",
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "spreadCount": 9,
+        "totalSentences": 17,
+        "patternRepetitions": 7,
+        "arcPhaseCount": 4,
+        "generationMode": "offline"
+      }
+    },
+    "visual-asset-forge": {
+      "passed": true,
+      "stage": "visual-asset-forge",
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "spreadCount": 9,
+        "characterArtCount": 3,
+        "totalVlmAttempts": 9,
+        "minConsistencyScore": 0.95,
+        "maxRetries": 3
+      }
+    },
+    "popup-motion-director": {
+      "passed": true,
+      "stage": "popup-motion-director",
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "spreadCount": 9,
+        "distinctMechanismTypes": 6,
+        "maxSlidingWindowGpuMb": 193.5,
+        "gpuBudgetMb": 250
+      }
+    },
+    "audio-timeline-studio": {
+      "passed": true,
+      "stage": "audio-timeline-studio",
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "provider": "offline-fallback",
+        "spreadCount": 9,
+        "totalTracks": 53,
+        "totalWords": 66
+      }
+    },
+    "book-assembler-verifier": {
+      "passed": true,
+      "stage": "book-assembler-verifier",
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "schemaValid": true,
+        "spreadCount": 9,
+        "missingAssetCount": 0,
+        "dryRun": false
+      }
+    }
+  }
+}

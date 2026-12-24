@@ -9,6 +9,8 @@ import {
 } from '../engine/pageCurve.ts';
 import { createPageCanvasTexture } from '../engine/pageTexture.ts';
 import { useReaderStore } from '../store/useReaderStore.ts';
+import { AmbientEnvironment } from './AmbientEnvironment.tsx';
+import { CameraRig } from './CameraRig.tsx';
 import { CurvedPageMesh } from './CurvedPageMesh.tsx';
 import { SpreadScene3D } from './SpreadScene3D.tsx';
 
@@ -213,15 +215,22 @@ function PopUpBookAssembly() {
             />
           );
         })}
-    </group>
-  );
-}
+        {/* Ambient morning window sunbeams & single-InstancedMesh golden pollen/firefly motes */}
+        <AmbientEnvironment
+          visibilityFactor={coverOpenProgress}
+          sunsetMode={currentSpreadIndex === manifest.spreads.length - 1}
+        />
+      </group>
+    );
+  }
 
 export function BookStage() {
   const isBookOpen = useReaderStore((s) => s.isBookOpen);
   const beginDragTurn = useReaderStore((s) => s.beginDragTurn);
   const updateDragTurn = useReaderStore((s) => s.updateDragTurn);
   const endDragTurn = useReaderStore((s) => s.endDragTurn);
+
+  const pointerOffsetRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
 
   const dragRef = useRef<{
     pointerId: number | null;
@@ -241,6 +250,8 @@ export function BookStage() {
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!isBookOpen) return;
+    // Lock out page-turn drag when the user is interacting with a 3D mechanism
+    if (useReaderStore.getState().activeMechanismDragId !== null) return;
     dragRef.current = {
       pointerId: e.pointerId,
       startX: e.clientX,
@@ -253,6 +264,20 @@ export function BookStage() {
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    // Update normalized pointer offset [-1, 1] for damped cinematography parallax
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      pointerOffsetRef.current.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerOffsetRef.current.y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    }
+
+    // Never turn pages while an interactive mechanism owns the pointer gesture
+    if (useReaderStore.getState().activeMechanismDragId !== null) {
+      dragRef.current.pointerId = null;
+      dragRef.current.started = false;
+      return;
+    }
+
     const drag = dragRef.current;
     if (drag.pointerId !== e.pointerId) return;
 
@@ -280,6 +305,11 @@ export function BookStage() {
     }
   };
 
+  const handlePointerLeave = () => {
+    pointerOffsetRef.current.x = 0;
+    pointerOffsetRef.current.y = 0;
+  };
+
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
     const drag = dragRef.current;
     if (drag.pointerId !== e.pointerId) return;
@@ -305,25 +335,26 @@ export function BookStage() {
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
+      onPointerLeave={handlePointerLeave}
       data-testid="book-stage"
     >
       <Canvas
         shadows="percentage"
         dpr={[1, 2]}
-        camera={{ position: [0, 5.2, 5.35], fov: 36, near: 0.1, far: 50 }}
+        camera={{ position: [0, 5.15, 5.3], fov: 36, near: 0.1, far: 50 }}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
       >
         {/* Warm healing cream studio backdrop */}
         <color attach="background" args={['#FAF5EB']} />
-        <fog attach="fog" args={['#FAF5EB', 12, 24]} />
+        <fog attach="fog" args={['#FAF5EB', 13, 25]} />
 
-        {/* Soft cream studio three-point lighting */}
-        <ambientLight intensity={0.45} color="#FFFBF4" />
-        <hemisphereLight args={['#FFFDF8', '#F2E5CF', 1.05]} />
+        {/* Pixar-warm cream studio lighting: hemisphere + golden key + peach rim */}
+        <ambientLight intensity={0.42} color="#FFF9EE" />
+        <hemisphereLight args={['#FFFDF8', '#EEDCC2', 1.12]} />
         <directionalLight
-          position={[4.5, 8.5, 4.2]}
-          intensity={1.35}
-          color="#FFF6E5"
+          position={[4.6, 8.6, 4.4]}
+          intensity={1.42}
+          color="#FFF4DC"
           castShadow
           shadow-mapSize-width={1024}
           shadow-mapSize-height={1024}
@@ -335,7 +366,9 @@ export function BookStage() {
           shadow-camera-bottom={-5.5}
           shadow-bias={-0.0005}
         />
-        <directionalLight position={[-4.5, 4.0, -3.0]} intensity={0.48} color="#FFF0D6" />
+        {/* Warm honey rim light highlighting beveled cardstock edges */}
+        <directionalLight position={[-4.8, 4.6, -3.6]} intensity={0.68} color="#FFE4BD" />
+        <pointLight position={[0, 2.8, 2.2]} intensity={0.32} distance={9} color="#FFF3D4" />
 
         {/* Warm cream studio tabletop */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.32, 0]} receiveShadow>
@@ -345,20 +378,21 @@ export function BookStage() {
 
         <ContactShadows
           position={[0, -0.29, 0.1]}
-          opacity={0.32}
-          scale={11}
-          blur={2.2}
-          far={3.5}
+          opacity={0.34}
+          scale={11.5}
+          blur={2.4}
+          far={3.8}
           color="#8C6E4F"
         />
 
+        <CameraRig pointerOffsetRef={pointerOffsetRef} />
         <PopUpBookAssembly />
       </Canvas>
 
-      {/* Subtle drag hint pill when book is open */}
+      {/* Subtle interaction hint pill when book is open */}
       {isBookOpen && (
-        <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-[#FFFBF2]/80 px-3.5 py-1 text-xs font-medium text-[#7C6655] shadow-sm backdrop-blur-xs border border-[#E7D7BC]/70">
-          Drag page across to turn · or use arrows
+        <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-[#FFFBF2]/85 px-3.5 py-1 text-xs font-medium text-[#7C6655] shadow-sm backdrop-blur-xs border border-[#E7D7BC]/70">
+          Tap characters, lift flaps, pull tabs &amp; spin wheels · Drag page to turn
         </div>
       )}
     </div>

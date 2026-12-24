@@ -12,7 +12,8 @@
     "build": "npm run build --workspace=@paperstage/web",
     "preview": "npm run preview --workspace=@paperstage/web",
     "typecheck": "npm run typecheck --workspaces",
-    "test": "npm run test --workspaces"
+    "test": "npm run test --workspaces",
+    "generate:book": "npm run generate:book --workspace=@paperstage/pipeline --"
   },
   "engines": {
     "node": ">=20.0.0"

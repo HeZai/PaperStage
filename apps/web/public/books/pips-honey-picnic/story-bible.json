@@ -1,0 +1,751 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "pips-honey-picnic",
+  "title": "Pip's Honey Picnic",
+  "subtitle": "A Warm Pop-Up English Adventure",
+  "author": "PaperStage AI Studio",
+  "illustrator": "Cream Paper Atelier",
+  "theme": "Pip's Honey Picnic",
+  "englishLevel": {
+    "ortStage": 1,
+    "cefr": "Pre-A1",
+    "lexileRange": "BR-120L"
+  },
+  "targetAge": {
+    "min": 5,
+    "max": 7
+  },
+  "corePattern": "the",
+  "styleBible": {
+    "aesthetic": "warm-healing-cream",
+    "palette": {
+      "aesthetic": "warm-healing-cream",
+      "backgroundHex": "#FAF5EB",
+      "paperHex": "#FBF5E8",
+      "primaryAccentHex": "#E5954E",
+      "secondaryAccentHex": "#6F9272",
+      "inkHex": "#4A382B"
+    },
+    "paperGrain": "300gsm warm cotton cardstock with soft deckled crease shadows",
+    "lightingDirection": "soft golden morning sunlight from upper-right (45deg)",
+    "lineStyle": "gentle sepia colored-pencil contours with gouache paper-cut fills",
+    "cameraFraming": "iPad landscape 16:10 tabletop diorama, zero edge clipping"
+  },
+  "characters": [
+    {
+      "id": "char-pip",
+      "name": "Pip the Bear",
+      "species": "bear cub",
+      "visualTraits": [
+        "soft honey-caramel fur",
+        "sage green knitted scarf",
+        "round friendly ears"
+      ],
+      "signatureColors": [
+        "#D99A5B",
+        "#6F9272",
+        "#4A382B"
+      ],
+      "voicePersona": "warm cheerful child narrator",
+      "defaultScale": 1
+    },
+    {
+      "id": "char-momo",
+      "name": "Momo the Cat",
+      "species": "cream kitten",
+      "visualTraits": [
+        "soft cream-and-peach fur",
+        "playful swishing tail",
+        "rosy cheeks"
+      ],
+      "signatureColors": [
+        "#F4E4CE",
+        "#E5954E",
+        "#D97B66"
+      ],
+      "voicePersona": "bright playful friend",
+      "defaultScale": 0.94
+    },
+    {
+      "id": "char-buzzy",
+      "name": "Buzzy Bee",
+      "species": "bumblebee",
+      "visualTraits": [
+        "plump golden-yellow stripes",
+        "translucent cream wings",
+        "tiny happy smile"
+      ],
+      "signatureColors": [
+        "#F2C55C",
+        "#4A382B",
+        "#FFF9EC"
+      ],
+      "voicePersona": "playful humming helper",
+      "defaultScale": 0.68
+    }
+  ],
+  "spreads": [
+    {
+      "index": 0,
+      "id": "spread-1-wake-up",
+      "title": "1. Wake Up",
+      "arcPhase": "opening",
+      "settingDescription": "Warm bear bedroom with a V-fold wooden bed and sunny window flap.",
+      "corePatternUsed": "the",
+      "sentences": [
+        {
+          "id": "s1-sent-1",
+          "text": "Good morning, Pip!",
+          "targetVocabulary": [
+            "good",
+            "morning"
+          ]
+        },
+        {
+          "id": "s1-sent-2",
+          "text": "Look at the sun.",
+          "targetVocabulary": [
+            "look",
+            "sun"
+          ]
+        }
+      ],
+      "characterIds": [
+        "char-pip",
+        "char-buzzy"
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s1-window",
+          "label": "Sunny Window",
+          "spokenWord": "window",
+          "side": "right",
+          "position": [
+            1.55,
+            0.35,
+            0.35
+          ],
+          "linkedMechanismHint": "flap"
+        },
+        {
+          "id": "hs-s1-sun",
+          "label": "Morning Sun",
+          "spokenWord": "sun",
+          "side": "right",
+          "position": [
+            1.85,
+            0.95,
+            -0.65
+          ]
+        }
+      ],
+      "interactiveTask": {
+        "id": "task-s1",
+        "kind": "tap-hotspot",
+        "promptText": "Open the window!",
+        "targetIds": [
+          "hs-s1-window"
+        ],
+        "successMessage": "Good morning! Warm sunshine pours in!",
+        "hintText": "Lift the sunny window flap on the right page."
+      },
+      "suggestedMechanismTypes": [
+        "flap",
+        "v-fold"
+      ],
+      "soundscapeMood": "gentle morning birds and cozy chimes",
+      "foleyCueDescriptions": [
+        "soft wooden window flap opening"
+      ]
+    },
+    {
+      "index": 1,
+      "id": "spread-2-pack-the-basket",
+      "title": "2. Pack the Basket",
+      "arcPhase": "opening",
+      "settingDescription": "Cream wood kitchen with parallel-box cabinets and peek-a-boo fridge flap.",
+      "corePatternUsed": "the",
+      "sentences": [
+        {
+          "id": "s2-sent-1",
+          "text": "I have an apple.",
+          "targetVocabulary": [
+            "have",
+            "apple"
+          ]
+        },
+        {
+          "id": "s2-sent-2",
+          "text": "I have some bread.",
+          "targetVocabulary": [
+            "have",
+            "bread"
+          ]
+        }
+      ],
+      "characterIds": [
+        "char-pip",
+        "char-momo"
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s2-apple",
+          "label": "Red Apple",
+          "spokenWord": "apple",
+          "side": "right",
+          "position": [
+            1.55,
+            0.3,
+            0.25
+          ],
+          "linkedMechanismHint": "flap"
+        },
+        {
+          "id": "hs-s2-bread",
+          "label": "Warm Bread",
+          "spokenWord": "bread",
+          "side": "left",
+          "position": [
+            -0.62,
+            0.55,
+            0.35
+          ]
+        }
+      ],
+      "interactiveTask": {
+        "id": "task-s2",
+        "kind": "tap-hotspot",
+        "promptText": "Find the red apple!",
+        "targetIds": [
+          "hs-s2-apple"
+        ],
+        "successMessage": "Crunchy red apple! Into the picnic basket!",
+        "hintText": "Open the peek-a-boo fridge door on the right."
+      },
+      "suggestedMechanismTypes": [
+        "parallel-box",
+        "flap"
+      ],
+      "soundscapeMood": "cozy kitchen teapot hum and soft marimba",
+      "foleyCueDescriptions": [
+        "fridge door pop",
+        "apple bounce"
+      ]
+    },
+    {
+      "index": 2,
+      "id": "spread-3-empty-jar",
+      "title": "3. Uh-Oh! Empty Jar",
+      "arcPhase": "rising-action",
+      "settingDescription": "Warm snack pantry with an expression dial wheel and tilted wooden shelf.",
+      "corePatternUsed": "the",
+      "sentences": [
+        {
+          "id": "s3-sent-1",
+          "text": "Oh no! Where is the honey?",
+          "targetVocabulary": [
+            "where",
+            "honey"
+          ]
+        }
+      ],
+      "characterIds": [
+        "char-pip",
+        "char-momo"
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s3-honey-jar",
+          "label": "Empty Honey Jar",
+          "spokenWord": "honey",
+          "side": "left",
+          "position": [
+            -0.95,
+            0.55,
+            0.15
+          ]
+        },
+        {
+          "id": "hs-s3-wheel",
+          "label": "Expression Wheel",
+          "spokenWord": "surprised",
+          "side": "right",
+          "position": [
+            1.22,
+            0.65,
+            -0.25
+          ],
+          "linkedMechanismHint": "wheel"
+        }
+      ],
+      "interactiveTask": {
+        "id": "task-s3",
+        "kind": "tap-hotspot",
+        "promptText": "Tap the honey jar!",
+        "targetIds": [
+          "hs-s3-honey-jar"
+        ],
+        "successMessage": "Uh-oh! The jar is empty! Let us find honey!",
+        "hintText": "Tap the empty honey jar on the pantry shelf."
+      },
+      "suggestedMechanismTypes": [
+        "wheel",
+        "v-fold"
+      ],
+      "soundscapeMood": "playful plucked pizzicato and soft dust-mote chimes",
+      "foleyCueDescriptions": [
+        "empty glass jar clink",
+        "expression wheel click"
+      ]
+    },
+    {
+      "index": 3,
+      "id": "spread-4-follow-the-bee",
+      "title": "4. Follow the Bee",
+      "arcPhase": "rising-action",
+      "settingDescription": "Flower garden gate with a garden path pull-tab and floral arch.",
+      "corePatternUsed": "the",
+      "sentences": [
+        {
+          "id": "s4-sent-1",
+          "text": "Look! A little bee.",
+          "targetVocabulary": [
+            "look",
+            "little",
+            "bee"
+          ]
+        },
+        {
+          "id": "s4-sent-2",
+          "text": "Follow the bee!",
+          "targetVocabulary": [
+            "follow",
+            "bee"
+          ]
+        }
+      ],
+      "characterIds": [
+        "char-pip",
+        "char-momo",
+        "char-buzzy"
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s4-pull",
+          "label": "Garden Pull-Tab",
+          "spokenWord": "garden",
+          "side": "right",
+          "position": [
+            1.45,
+            0.25,
+            0.65
+          ],
+          "linkedMechanismHint": "pull-tab"
+        },
+        {
+          "id": "hs-s4-bee",
+          "label": "Little Bee",
+          "spokenWord": "bee",
+          "side": "right",
+          "position": [
+            1.15,
+            0.65,
+            -0.2
+          ],
+          "linkedCharacterId": "char-buzzy-s4"
+        }
+      ],
+      "interactiveTask": {
+        "id": "task-s4",
+        "kind": "pull-mechanism",
+        "promptText": "Pull the tab to go out!",
+        "targetIds": [
+          "s4-mech-primary"
+        ],
+        "successMessage": "Out through the blooming garden gate!",
+        "hintText": "Slide the golden pull-tab on the right page."
+      },
+      "suggestedMechanismTypes": [
+        "pull-tab",
+        "parallel-box"
+      ],
+      "soundscapeMood": "breezy meadow flute and cheerful bee hum",
+      "foleyCueDescriptions": [
+        "cardstock pull-tab slide",
+        "gentle bee hum"
+      ]
+    },
+    {
+      "index": 4,
+      "id": "spread-5-across-the-stream",
+      "title": "5. Across the Stream",
+      "arcPhase": "rising-action",
+      "settingDescription": "Babbling brook spanned by an accordion bridge and parallax stream banks.",
+      "corePatternUsed": "the",
+      "sentences": [
+        {
+          "id": "s5-sent-1",
+          "text": "Jump, Pip, jump!",
+          "targetVocabulary": [
+            "jump"
+          ]
+        },
+        {
+          "id": "s5-sent-2",
+          "text": "Hop, Momo, hop!",
+          "targetVocabulary": [
+            "hop"
+          ]
+        }
+      ],
+      "characterIds": [
+        "char-pip",
+        "char-momo"
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s5-stone",
+          "label": "Big Stone",
+          "spokenWord": "stone",
+          "side": "center",
+          "position": [
+            0.05,
+            0.3,
+            0.8
+          ]
+        },
+        {
+          "id": "hs-s5-bridge",
+          "label": "Accordion Bridge",
+          "spokenWord": "bridge",
+          "side": "center",
+          "position": [
+            0,
+            0.5,
+            0.15
+          ],
+          "linkedMechanismHint": "accordion-bridge"
+        }
+      ],
+      "interactiveTask": {
+        "id": "task-s5",
+        "kind": "tap-hotspot",
+        "promptText": "Tap the big stone!",
+        "targetIds": [
+          "hs-s5-stone"
+        ],
+        "successMessage": "Splash, hop! Safe across the sparkling stream!",
+        "hintText": "Tap the big stepping stone in the center."
+      },
+      "suggestedMechanismTypes": [
+        "accordion-bridge",
+        "parallel-box"
+      ],
+      "soundscapeMood": "babbling brook water and gentle harp",
+      "foleyCueDescriptions": [
+        "accordion paper unfold",
+        "soft water splash"
+      ]
+    },
+    {
+      "index": 5,
+      "id": "spread-6-hide-and-seek",
+      "title": "6. Hide & Seek",
+      "arcPhase": "climax",
+      "settingDescription": "Giant cream flower field with blooming flower petal flaps and V-fold meadow blooms.",
+      "corePatternUsed": "the",
+      "sentences": [
+        {
+          "id": "s6-sent-1",
+          "text": "Where is the bee?",
+          "targetVocabulary": [
+            "where",
+            "bee"
+          ]
+        },
+        {
+          "id": "s6-sent-2",
+          "text": "Is it in the flower?",
+          "targetVocabulary": [
+            "flower"
+          ]
+        }
+      ],
+      "characterIds": [
+        "char-pip",
+        "char-momo",
+        "char-buzzy"
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s6-yellow-flower",
+          "label": "Yellow Flower",
+          "spokenWord": "flower",
+          "side": "right",
+          "position": [
+            1.4,
+            0.35,
+            0.35
+          ],
+          "linkedMechanismHint": "flap"
+        },
+        {
+          "id": "hs-s6-pink-flower",
+          "label": "Pink Petal",
+          "spokenWord": "petal",
+          "side": "left",
+          "position": [
+            -1.35,
+            0.35,
+            0.35
+          ]
+        }
+      ],
+      "interactiveTask": {
+        "id": "task-s6",
+        "kind": "tap-hotspot",
+        "promptText": "Find the yellow flower!",
+        "targetIds": [
+          "hs-s6-yellow-flower"
+        ],
+        "successMessage": "Peek-a-boo! You found shy Buzzy Bee!",
+        "hintText": "Lift the yellow flower petal on the right."
+      },
+      "suggestedMechanismTypes": [
+        "flap",
+        "v-fold"
+      ],
+      "soundscapeMood": "gentle meadow breeze and playful woodwind trills",
+      "foleyCueDescriptions": [
+        "soft petal flap lift",
+        "happy bee buzz"
+      ]
+    },
+    {
+      "index": 6,
+      "id": "spread-7-too-high",
+      "title": "7. Too High!",
+      "arcPhase": "climax",
+      "settingDescription": "Towering honey tree V-fold with vertical climb pull-tab and golden honey glow.",
+      "corePatternUsed": "the",
+      "sentences": [
+        {
+          "id": "s7-sent-1",
+          "text": "Look up! Honey in the tree!",
+          "targetVocabulary": [
+            "look",
+            "honey",
+            "tree"
+          ]
+        },
+        {
+          "id": "s7-sent-2",
+          "text": "Uh-oh, too high!",
+          "targetVocabulary": [
+            "high"
+          ]
+        }
+      ],
+      "characterIds": [
+        "char-pip",
+        "char-momo",
+        "char-buzzy"
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s7-momo",
+          "label": "Helper Momo",
+          "spokenWord": "help",
+          "side": "left",
+          "position": [
+            -0.25,
+            0.5,
+            0.65
+          ],
+          "linkedCharacterId": "char-momo-s7"
+        },
+        {
+          "id": "hs-s7-tree",
+          "label": "Honey Tree",
+          "spokenWord": "tree",
+          "side": "center",
+          "position": [
+            0,
+            0.85,
+            -0.25
+          ],
+          "linkedMechanismHint": "v-fold"
+        }
+      ],
+      "interactiveTask": {
+        "id": "task-s7",
+        "kind": "tap-hotspot",
+        "promptText": "Tap Momo to help Pip!",
+        "targetIds": [
+          "hs-s7-momo"
+        ],
+        "successMessage": "Wobble, wobble! Teamwork reaches the golden honey!",
+        "hintText": "Tap Momo to give Pip a piggyback boost."
+      },
+      "suggestedMechanismTypes": [
+        "v-fold",
+        "pull-tab"
+      ],
+      "soundscapeMood": "rustling oak leaves and warm acoustic guitar",
+      "foleyCueDescriptions": [
+        "leafy canopy rustle",
+        "playful wobble boing"
+      ]
+    },
+    {
+      "index": 7,
+      "id": "spread-8-picnic-feast",
+      "title": "8. Picnic Feast",
+      "arcPhase": "resolution",
+      "settingDescription": "Sunny picnic meadow with unfolding parallel-box feast table and festive bunting arch.",
+      "corePatternUsed": "the",
+      "sentences": [
+        {
+          "id": "s8-sent-1",
+          "text": "Thank you, bee!",
+          "targetVocabulary": [
+            "thank",
+            "bee"
+          ]
+        },
+        {
+          "id": "s8-sent-2",
+          "text": "Let's share the honey!",
+          "targetVocabulary": [
+            "share",
+            "honey"
+          ]
+        }
+      ],
+      "characterIds": [
+        "char-pip",
+        "char-momo",
+        "char-buzzy"
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s8-honey",
+          "label": "Sweet Honey",
+          "spokenWord": "honey",
+          "side": "center",
+          "position": [
+            0,
+            0.45,
+            0.15
+          ],
+          "linkedMechanismHint": "parallel-box"
+        },
+        {
+          "id": "hs-s8-basket",
+          "label": "Picnic Feast",
+          "spokenWord": "share",
+          "side": "right",
+          "position": [
+            1.25,
+            0.35,
+            0.25
+          ]
+        }
+      ],
+      "interactiveTask": {
+        "id": "task-s8",
+        "kind": "tap-hotspot",
+        "promptText": "Give the honey to Pip!",
+        "targetIds": [
+          "hs-s8-honey"
+        ],
+        "successMessage": "Munch, munch! Sharing sweet honey is the best!",
+        "hintText": "Tap the sweet honey on the picnic feast table."
+      },
+      "suggestedMechanismTypes": [
+        "parallel-box",
+        "v-fold"
+      ],
+      "soundscapeMood": "joyful music box and warm celebration laughter",
+      "foleyCueDescriptions": [
+        "honey jar clink",
+        "sparkle celebration chime"
+      ]
+    },
+    {
+      "index": 8,
+      "id": "spread-9-sweet-good-night",
+      "title": "9. Sweet Good Night",
+      "arcPhase": "resolution",
+      "settingDescription": "Golden sunset hillside with sunset wheel dial, layered hills, and glowing fireflies.",
+      "corePatternUsed": "the",
+      "sentences": [
+        {
+          "id": "s9-sent-1",
+          "text": "Yum, yum! Happy Pip!",
+          "targetVocabulary": [
+            "yum",
+            "happy"
+          ]
+        },
+        {
+          "id": "s9-sent-2",
+          "text": "Good night, sun.",
+          "targetVocabulary": [
+            "night",
+            "sun"
+          ]
+        }
+      ],
+      "characterIds": [
+        "char-pip",
+        "char-momo"
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s9-sunset",
+          "label": "Sunset Dial",
+          "spokenWord": "sun",
+          "side": "right",
+          "position": [
+            1.25,
+            0.55,
+            -0.1
+          ],
+          "linkedMechanismHint": "wheel"
+        },
+        {
+          "id": "hs-s9-firefly",
+          "label": "Glowing Firefly",
+          "spokenWord": "night",
+          "side": "left",
+          "position": [
+            -1.25,
+            0.45,
+            0.25
+          ]
+        }
+      ],
+      "interactiveTask": {
+        "id": "task-s9",
+        "kind": "spin-wheel",
+        "promptText": "Turn the sun to say good night!",
+        "targetIds": [
+          "s9-mech-primary"
+        ],
+        "successMessage": "Sweet dreams, Pip! Good night, golden sun!",
+        "hintText": "Turn the sunset wheel on the right page."
+      },
+      "suggestedMechanismTypes": [
+        "wheel",
+        "parallel-box"
+      ],
+      "soundscapeMood": "lullaby kalimba and soft twilight firefly chimes",
+      "foleyCueDescriptions": [
+        "gentle sunset wheel turn",
+        "twinkling firefly bell"
+      ]
+    }
+  ],
+  "generationMode": "offline"
+}

@@ -1,0 +1,3992 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "pips-honey-picnic",
+  "title": "Pip's Honey Picnic",
+  "subtitle": "A Warm Pop-Up English Adventure",
+  "author": "PaperStage AI Studio",
+  "illustrator": "Cream Paper Atelier",
+  "locale": "en-US",
+  "englishLevel": {
+    "ortStage": 1,
+    "cefr": "Pre-A1",
+    "lexileRange": "BR-120L"
+  },
+  "targetAge": {
+    "min": 5,
+    "max": 7
+  },
+  "theme": {
+    "aesthetic": "warm-healing-cream",
+    "backgroundHex": "#FAF5EB",
+    "paperHex": "#FBF5E8",
+    "primaryAccentHex": "#E5954E",
+    "secondaryAccentHex": "#6F9272",
+    "inkHex": "#4A382B"
+  },
+  "supportedModes": [
+    "auto-read",
+    "point-and-read",
+    "interactive-task"
+  ],
+  "cover": {
+    "title": "Pip's Honey Picnic",
+    "subtitle": "Tap Open Book to begin co-reading",
+    "coverColor": "#E5AA68",
+    "spineColor": "#C57F3F",
+    "foilColor": "#FFF9ED",
+    "coverArt": {
+      "id": "pips-honey-picnic-cover",
+      "src": "/books/pips-honey-picnic/assets/visuals/cover.svg",
+      "mimeType": "image/svg+xml",
+      "width": 1180,
+      "height": 820,
+      "alt": "Pip's Honey Picnic cover illustration"
+    },
+    "ctaLabel": "Open Book"
+  },
+  "spreads": [
+    {
+      "index": 0,
+      "id": "spread-1-wake-up",
+      "title": "1. Wake Up",
+      "leftPageColor": "#FCF5E5",
+      "rightPageColor": "#FAF2DF",
+      "sceneLayers": [
+        {
+          "id": "spread-1-wake-up-bg",
+          "name": "1. Wake Up — Background Backdrop",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "asset": {
+            "id": "spread-1-wake-up-bg-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-1-wake-up-bg.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Warm bear bedroom with a V-fold wooden bed and sunny window flap. background layer"
+          },
+          "fallbackColor": "#F4E5C8"
+        },
+        {
+          "id": "spread-1-wake-up-mid",
+          "name": "1. Wake Up — Midground Scenery",
+          "side": "center",
+          "depthOrder": 1,
+          "zOffset": -0.35,
+          "asset": {
+            "id": "spread-1-wake-up-mid-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-1-wake-up-mid.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Warm bear bedroom with a V-fold wooden bed and sunny window flap. midground layer"
+          },
+          "fallbackColor": "#DCE6D5"
+        },
+        {
+          "id": "spread-1-wake-up-fg",
+          "name": "1. Wake Up — Foreground Paper Cutouts",
+          "side": "center",
+          "depthOrder": 2,
+          "zOffset": 0.25,
+          "asset": {
+            "id": "spread-1-wake-up-fg-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-1-wake-up-fg.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Warm bear bedroom with a V-fold wooden bed and sunny window flap. foreground layer"
+          },
+          "fallbackColor": "#E7B882"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s1-mech-primary",
+          "label": "Sunny Window Pop-Up",
+          "side": "right",
+          "position": [
+            1.5,
+            0,
+            0.28
+          ],
+          "rotationYDeg": 0,
+          "color": "#B8D4C8",
+          "accentColor": "#6F9272",
+          "unfoldStart": 0.15,
+          "unfoldEnd": 0.95,
+          "type": "flap",
+          "hingeEdge": "left",
+          "width": 0.9,
+          "height": 0.85,
+          "maxOpenAngleDeg": 140,
+          "revealText": "Peek inside Sunny Window Pop-Up!"
+        },
+        {
+          "id": "s1-mech-secondary",
+          "label": "1. Wake Up Accent Mechanism",
+          "side": "center",
+          "position": [
+            -0.35,
+            0,
+            -0.32
+          ],
+          "rotationYDeg": 0,
+          "color": "#E7B076",
+          "accentColor": "#E5954E",
+          "unfoldStart": 0.05,
+          "unfoldEnd": 0.95,
+          "type": "v-fold",
+          "foldAngleDeg": 88,
+          "creaseOffset": 0,
+          "width": 1.55,
+          "height": 1.25,
+          "depth": 0.9,
+          "anchor": [
+            -0.35,
+            -0.32
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-pip-s1",
+          "name": "Pip the Bear",
+          "side": "left",
+          "position": [
+            -1.18,
+            0,
+            0.5
+          ],
+          "scale": 1,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        },
+        {
+          "id": "char-buzzy-s1",
+          "name": "Buzzy Bee",
+          "side": "right",
+          "position": [
+            1.15,
+            0.15,
+            0.42
+          ],
+          "scale": 0.68,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-buzzy-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-buzzy-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-buzzy-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-buzzy-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-buzzy-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-buzzy-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s1-window",
+          "label": "Sunny Window",
+          "spokenWord": "window",
+          "side": "right",
+          "position": [
+            1.55,
+            0.35,
+            0.35
+          ],
+          "hitRadius": 0.38,
+          "audioTrackId": "audio-s1-word-1",
+          "linkedMechanismId": "s1-mech-primary"
+        },
+        {
+          "id": "hs-s1-sun",
+          "label": "Morning Sun",
+          "spokenWord": "sun",
+          "side": "right",
+          "position": [
+            1.85,
+            0.95,
+            -0.65
+          ],
+          "hitRadius": 0.38,
+          "audioTrackId": "audio-s1-word-2"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s1-sent-1",
+          "text": "Good morning, Pip!",
+          "audioTrackId": "audio-s1-sent-1",
+          "words": [
+            {
+              "word": "Good",
+              "startMs": 0,
+              "endMs": 446,
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "morning,",
+              "startMs": 486,
+              "endMs": 1034,
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "Pip!",
+              "startMs": 1074,
+              "endMs": 1426,
+              "isTargetVocabulary": false
+            }
+          ]
+        },
+        {
+          "id": "s1-sent-2",
+          "text": "Look at the sun.",
+          "audioTrackId": "audio-s1-sent-2",
+          "words": [
+            {
+              "word": "Look",
+              "startMs": 0,
+              "endMs": 446,
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "at",
+              "startMs": 486,
+              "endMs": 804,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "the",
+              "startMs": 844,
+              "endMs": 1196,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "sun.",
+              "startMs": 1236,
+              "endMs": 1648,
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "audio-s1-sent-1",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s1-sent-1.wav",
+          "durationMs": 1546,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s1-sent-2",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s1-sent-2.wav",
+          "durationMs": 1768,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s1-sfx",
+          "role": "sfx",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s1-sfx.wav",
+          "durationMs": 650,
+          "volume": 0.78,
+          "loop": false
+        },
+        {
+          "id": "audio-s1-word-1",
+          "role": "word-pronunciation",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s1-word-1.wav",
+          "durationMs": 550,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s1-word-2",
+          "role": "word-pronunciation",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s1-word-2.wav",
+          "durationMs": 550,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s1-prompt",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s1-prompt.wav",
+          "durationMs": 1200,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3974,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s1-cue-hl-1",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s1-sent-1"
+          },
+          {
+            "id": "s1-cue-audio-1",
+            "atMs": 60,
+            "action": "play-audio",
+            "audioTrackId": "audio-s1-sent-1"
+          },
+          {
+            "id": "s1-cue-char-action",
+            "atMs": 280,
+            "action": "set-character-state",
+            "characterId": "char-pip-s1",
+            "state": "action"
+          },
+          {
+            "id": "s1-cue-mech",
+            "atMs": 1653,
+            "action": "trigger-mechanism",
+            "mechanismId": "s1-mech-primary",
+            "targetProgress": 0.85,
+            "durationMs": 650
+          },
+          {
+            "id": "s1-cue-hl-2",
+            "atMs": 1726,
+            "action": "highlight-sentence",
+            "sentenceId": "s1-sent-2"
+          },
+          {
+            "id": "s1-cue-audio-2",
+            "atMs": 1786,
+            "action": "play-audio",
+            "audioTrackId": "audio-s1-sent-2"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s1",
+        "mode": "interactive-task",
+        "kind": "tap-hotspot",
+        "promptText": "Open the window!",
+        "promptAudioTrackId": "audio-s1-prompt",
+        "targetIds": [
+          "hs-s1-window"
+        ],
+        "successMessage": "Good morning! Warm sunshine pours in!",
+        "hintText": "Lift the sunny window flap on the right page.",
+        "maxAttempts": 3
+      }
+    },
+    {
+      "index": 1,
+      "id": "spread-2-pack-the-basket",
+      "title": "2. Pack the Basket",
+      "leftPageColor": "#FAF3E3",
+      "rightPageColor": "#F8F0DC",
+      "sceneLayers": [
+        {
+          "id": "spread-2-pack-the-basket-bg",
+          "name": "2. Pack the Basket — Background Backdrop",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "asset": {
+            "id": "spread-2-pack-the-basket-bg-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-2-pack-the-basket-bg.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Cream wood kitchen with parallel-box cabinets and peek-a-boo fridge flap. background layer"
+          },
+          "fallbackColor": "#EBD9BE"
+        },
+        {
+          "id": "spread-2-pack-the-basket-mid",
+          "name": "2. Pack the Basket — Midground Scenery",
+          "side": "center",
+          "depthOrder": 1,
+          "zOffset": -0.35,
+          "asset": {
+            "id": "spread-2-pack-the-basket-mid-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-2-pack-the-basket-mid.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Cream wood kitchen with parallel-box cabinets and peek-a-boo fridge flap. midground layer"
+          },
+          "fallbackColor": "#E5D3B3"
+        },
+        {
+          "id": "spread-2-pack-the-basket-fg",
+          "name": "2. Pack the Basket — Foreground Paper Cutouts",
+          "side": "center",
+          "depthOrder": 2,
+          "zOffset": 0.25,
+          "asset": {
+            "id": "spread-2-pack-the-basket-fg-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-2-pack-the-basket-fg.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Cream wood kitchen with parallel-box cabinets and peek-a-boo fridge flap. foreground layer"
+          },
+          "fallbackColor": "#95B498"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s2-mech-primary",
+          "label": "Red Apple Pop-Up",
+          "side": "center",
+          "position": [
+            -0.1,
+            0,
+            -0.32
+          ],
+          "rotationYDeg": 0,
+          "color": "#E8B67D",
+          "accentColor": "#6F9272",
+          "unfoldStart": 0.1,
+          "unfoldEnd": 0.95,
+          "type": "parallel-box",
+          "width": 1.65,
+          "height": 1.05,
+          "depth": 0.85,
+          "strutLength": 0.85,
+          "offsetX": 0,
+          "offsetZ": 0
+        },
+        {
+          "id": "s2-mech-secondary",
+          "label": "2. Pack the Basket Accent Mechanism",
+          "side": "right",
+          "position": [
+            1.5,
+            0,
+            0.28
+          ],
+          "rotationYDeg": 0,
+          "color": "#B8D4C8",
+          "accentColor": "#E5954E",
+          "unfoldStart": 0.15,
+          "unfoldEnd": 0.95,
+          "type": "flap",
+          "hingeEdge": "left",
+          "width": 0.9,
+          "height": 0.85,
+          "maxOpenAngleDeg": 140,
+          "revealText": "Peek inside 2. Pack the Basket Accent Mechanism!"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-pip-s2",
+          "name": "Pip the Bear",
+          "side": "left",
+          "position": [
+            -1.18,
+            0,
+            0.5
+          ],
+          "scale": 1,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        },
+        {
+          "id": "char-momo-s2",
+          "name": "Momo the Cat",
+          "side": "right",
+          "position": [
+            1.15,
+            0.15,
+            0.42
+          ],
+          "scale": 0.94,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s2-apple",
+          "label": "Red Apple",
+          "spokenWord": "apple",
+          "side": "right",
+          "position": [
+            1.55,
+            0.3,
+            0.25
+          ],
+          "hitRadius": 0.38,
+          "audioTrackId": "audio-s2-word-1",
+          "linkedMechanismId": "s2-mech-secondary"
+        },
+        {
+          "id": "hs-s2-bread",
+          "label": "Warm Bread",
+          "spokenWord": "bread",
+          "side": "left",
+          "position": [
+            -0.62,
+            0.55,
+            0.35
+          ],
+          "hitRadius": 0.38,
+          "audioTrackId": "audio-s2-word-2"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s2-sent-1",
+          "text": "I have an apple.",
+          "audioTrackId": "audio-s2-sent-1",
+          "words": [
+            {
+              "word": "I",
+              "startMs": 0,
+              "endMs": 284,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "have",
+              "startMs": 324,
+              "endMs": 770,
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "an",
+              "startMs": 810,
+              "endMs": 1128,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "apple.",
+              "startMs": 1168,
+              "endMs": 1648,
+              "isTargetVocabulary": true
+            }
+          ]
+        },
+        {
+          "id": "s2-sent-2",
+          "text": "I have some bread.",
+          "audioTrackId": "audio-s2-sent-2",
+          "words": [
+            {
+              "word": "I",
+              "startMs": 0,
+              "endMs": 284,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "have",
+              "startMs": 324,
+              "endMs": 770,
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "some",
+              "startMs": 810,
+              "endMs": 1196,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "bread.",
+              "startMs": 1236,
+              "endMs": 1716,
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "audio-s2-sent-1",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s2-sent-1.wav",
+          "durationMs": 1768,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s2-sent-2",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s2-sent-2.wav",
+          "durationMs": 1836,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s2-sfx",
+          "role": "sfx",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s2-sfx.wav",
+          "durationMs": 650,
+          "volume": 0.78,
+          "loop": false
+        },
+        {
+          "id": "audio-s2-word-1",
+          "role": "word-pronunciation",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s2-word-1.wav",
+          "durationMs": 550,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s2-word-2",
+          "role": "word-pronunciation",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s2-word-2.wav",
+          "durationMs": 550,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s2-prompt",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s2-prompt.wav",
+          "durationMs": 1200,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4264,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s2-cue-hl-1",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s2-sent-1"
+          },
+          {
+            "id": "s2-cue-audio-1",
+            "atMs": 60,
+            "action": "play-audio",
+            "audioTrackId": "audio-s2-sent-1"
+          },
+          {
+            "id": "s2-cue-char-action",
+            "atMs": 280,
+            "action": "set-character-state",
+            "characterId": "char-pip-s2",
+            "state": "action"
+          },
+          {
+            "id": "s2-cue-mech",
+            "atMs": 1784,
+            "action": "trigger-mechanism",
+            "mechanismId": "s2-mech-primary",
+            "targetProgress": 0.85,
+            "durationMs": 650
+          },
+          {
+            "id": "s2-cue-hl-2",
+            "atMs": 1948,
+            "action": "highlight-sentence",
+            "sentenceId": "s2-sent-2"
+          },
+          {
+            "id": "s2-cue-audio-2",
+            "atMs": 2008,
+            "action": "play-audio",
+            "audioTrackId": "audio-s2-sent-2"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s2",
+        "mode": "interactive-task",
+        "kind": "tap-hotspot",
+        "promptText": "Find the red apple!",
+        "promptAudioTrackId": "audio-s2-prompt",
+        "targetIds": [
+          "hs-s2-apple"
+        ],
+        "successMessage": "Crunchy red apple! Into the picnic basket!",
+        "hintText": "Open the peek-a-boo fridge door on the right.",
+        "maxAttempts": 3
+      }
+    },
+    {
+      "index": 2,
+      "id": "spread-3-empty-jar",
+      "title": "3. Uh-Oh! Empty Jar",
+      "leftPageColor": "#FBF4E4",
+      "rightPageColor": "#F9F1DF",
+      "sceneLayers": [
+        {
+          "id": "spread-3-empty-jar-bg",
+          "name": "3. Uh-Oh! Empty Jar — Background Backdrop",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "asset": {
+            "id": "spread-3-empty-jar-bg-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-3-empty-jar-bg.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Warm snack pantry with an expression dial wheel and tilted wooden shelf. background layer"
+          },
+          "fallbackColor": "#EFE0C6"
+        },
+        {
+          "id": "spread-3-empty-jar-mid",
+          "name": "3. Uh-Oh! Empty Jar — Midground Scenery",
+          "side": "center",
+          "depthOrder": 1,
+          "zOffset": -0.35,
+          "asset": {
+            "id": "spread-3-empty-jar-mid-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-3-empty-jar-mid.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Warm snack pantry with an expression dial wheel and tilted wooden shelf. midground layer"
+          },
+          "fallbackColor": "#D6E2D0"
+        },
+        {
+          "id": "spread-3-empty-jar-fg",
+          "name": "3. Uh-Oh! Empty Jar — Foreground Paper Cutouts",
+          "side": "center",
+          "depthOrder": 2,
+          "zOffset": 0.25,
+          "asset": {
+            "id": "spread-3-empty-jar-fg-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-3-empty-jar-fg.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Warm snack pantry with an expression dial wheel and tilted wooden shelf. foreground layer"
+          },
+          "fallbackColor": "#E5A86E"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s3-mech-primary",
+          "label": "Empty Honey Jar Pop-Up",
+          "side": "right",
+          "position": [
+            1.28,
+            0.05,
+            0.12
+          ],
+          "rotationYDeg": 0,
+          "color": "#F2C55C",
+          "accentColor": "#6F9272",
+          "unfoldStart": 0.1,
+          "unfoldEnd": 0.95,
+          "type": "wheel",
+          "radius": 0.62,
+          "segments": 6,
+          "initialAngleDeg": 0,
+          "stepAngleDeg": 60,
+          "pivot": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "s3-mech-secondary",
+          "label": "3. Uh-Oh! Empty Jar Accent Mechanism",
+          "side": "center",
+          "position": [
+            -0.35,
+            0,
+            -0.32
+          ],
+          "rotationYDeg": 0,
+          "color": "#E7B076",
+          "accentColor": "#E5954E",
+          "unfoldStart": 0.05,
+          "unfoldEnd": 0.95,
+          "type": "v-fold",
+          "foldAngleDeg": 88,
+          "creaseOffset": 0,
+          "width": 1.55,
+          "height": 1.25,
+          "depth": 0.9,
+          "anchor": [
+            -0.35,
+            -0.32
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-pip-s3",
+          "name": "Pip the Bear",
+          "side": "left",
+          "position": [
+            -1.18,
+            0,
+            0.5
+          ],
+          "scale": 1,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        },
+        {
+          "id": "char-momo-s3",
+          "name": "Momo the Cat",
+          "side": "right",
+          "position": [
+            1.15,
+            0.15,
+            0.42
+          ],
+          "scale": 0.94,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s3-honey-jar",
+          "label": "Empty Honey Jar",
+          "spokenWord": "honey",
+          "side": "left",
+          "position": [
+            -0.95,
+            0.55,
+            0.15
+          ],
+          "hitRadius": 0.38,
+          "audioTrackId": "audio-s3-word-1"
+        },
+        {
+          "id": "hs-s3-wheel",
+          "label": "Expression Wheel",
+          "spokenWord": "surprised",
+          "side": "right",
+          "position": [
+            1.22,
+            0.65,
+            -0.25
+          ],
+          "hitRadius": 0.38,
+          "audioTrackId": "audio-s3-word-2",
+          "linkedMechanismId": "s3-mech-primary"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s3-sent-1",
+          "text": "Oh no! Where is the honey?",
+          "audioTrackId": "audio-s3-sent-1",
+          "words": [
+            {
+              "word": "Oh",
+              "startMs": 0,
+              "endMs": 318,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "no!",
+              "startMs": 358,
+              "endMs": 676,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "Where",
+              "startMs": 716,
+              "endMs": 1196,
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "is",
+              "startMs": 1236,
+              "endMs": 1554,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "the",
+              "startMs": 1594,
+              "endMs": 1946,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "honey?",
+              "startMs": 1986,
+              "endMs": 2466,
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "audio-s3-sent-1",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s3-sent-1.wav",
+          "durationMs": 2586,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s3-sfx",
+          "role": "sfx",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s3-sfx.wav",
+          "durationMs": 650,
+          "volume": 0.78,
+          "loop": false
+        },
+        {
+          "id": "audio-s3-word-1",
+          "role": "word-pronunciation",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s3-word-1.wav",
+          "durationMs": 550,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s3-word-2",
+          "role": "word-pronunciation",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s3-word-2.wav",
+          "durationMs": 550,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s3-prompt",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s3-prompt.wav",
+          "durationMs": 1200,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3066,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s3-cue-hl-1",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s3-sent-1"
+          },
+          {
+            "id": "s3-cue-audio-1",
+            "atMs": 60,
+            "action": "play-audio",
+            "audioTrackId": "audio-s3-sent-1"
+          },
+          {
+            "id": "s3-cue-char-action",
+            "atMs": 280,
+            "action": "set-character-state",
+            "characterId": "char-pip-s3",
+            "state": "action"
+          },
+          {
+            "id": "s3-cue-mech",
+            "atMs": 1245,
+            "action": "trigger-mechanism",
+            "mechanismId": "s3-mech-primary",
+            "targetProgress": 0.85,
+            "durationMs": 650
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s3",
+        "mode": "interactive-task",
+        "kind": "tap-hotspot",
+        "promptText": "Tap the honey jar!",
+        "promptAudioTrackId": "audio-s3-prompt",
+        "targetIds": [
+          "hs-s3-honey-jar"
+        ],
+        "successMessage": "Uh-oh! The jar is empty! Let us find honey!",
+        "hintText": "Tap the empty honey jar on the pantry shelf.",
+        "maxAttempts": 3
+      }
+    },
+    {
+      "index": 3,
+      "id": "spread-4-follow-the-bee",
+      "title": "4. Follow the Bee",
+      "leftPageColor": "#F9F2E1",
+      "rightPageColor": "#F7EFDB",
+      "sceneLayers": [
+        {
+          "id": "spread-4-follow-the-bee-bg",
+          "name": "4. Follow the Bee — Background Backdrop",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "asset": {
+            "id": "spread-4-follow-the-bee-bg-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-4-follow-the-bee-bg.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Flower garden gate with a garden path pull-tab and floral arch. background layer"
+          },
+          "fallbackColor": "#E8D9C0"
+        },
+        {
+          "id": "spread-4-follow-the-bee-mid",
+          "name": "4. Follow the Bee — Midground Scenery",
+          "side": "center",
+          "depthOrder": 1,
+          "zOffset": -0.35,
+          "asset": {
+            "id": "spread-4-follow-the-bee-mid-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-4-follow-the-bee-mid.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Flower garden gate with a garden path pull-tab and floral arch. midground layer"
+          },
+          "fallbackColor": "#E8CFA8"
+        },
+        {
+          "id": "spread-4-follow-the-bee-fg",
+          "name": "4. Follow the Bee — Foreground Paper Cutouts",
+          "side": "center",
+          "depthOrder": 2,
+          "zOffset": 0.25,
+          "asset": {
+            "id": "spread-4-follow-the-bee-fg-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-4-follow-the-bee-fg.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Flower garden gate with a garden path pull-tab and floral arch. foreground layer"
+          },
+          "fallbackColor": "#C99B6B"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s4-mech-primary",
+          "label": "Garden Pull-Tab Pop-Up",
+          "side": "right",
+          "position": [
+            1.45,
+            0,
+            0.35
+          ],
+          "rotationYDeg": 0,
+          "color": "#E5954E",
+          "accentColor": "#6F9272",
+          "unfoldStart": 0.15,
+          "unfoldEnd": 0.95,
+          "type": "pull-tab",
+          "direction": "right",
+          "travelDistance": 0.65,
+          "tabWidth": 0.65,
+          "tabHeight": 0.42
+        },
+        {
+          "id": "s4-mech-secondary",
+          "label": "4. Follow the Bee Accent Mechanism",
+          "side": "center",
+          "position": [
+            -0.35,
+            0,
+            -0.32
+          ],
+          "rotationYDeg": 0,
+          "color": "#E8B67D",
+          "accentColor": "#E5954E",
+          "unfoldStart": 0.1,
+          "unfoldEnd": 0.95,
+          "type": "parallel-box",
+          "width": 1.65,
+          "height": 1.05,
+          "depth": 0.85,
+          "strutLength": 0.85,
+          "offsetX": 0,
+          "offsetZ": 0
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-pip-s4",
+          "name": "Pip the Bear",
+          "side": "left",
+          "position": [
+            -1.18,
+            0,
+            0.5
+          ],
+          "scale": 1,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        },
+        {
+          "id": "char-momo-s4",
+          "name": "Momo the Cat",
+          "side": "right",
+          "position": [
+            1.15,
+            0.15,
+            0.42
+          ],
+          "scale": 0.94,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        },
+        {
+          "id": "char-buzzy-s4",
+          "name": "Buzzy Bee",
+          "side": "center",
+          "position": [
+            0.05,
+            0.45,
+            -0.35
+          ],
+          "scale": 0.68,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-buzzy-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-buzzy-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-buzzy-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-buzzy-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-buzzy-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-buzzy-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s4-pull",
+          "label": "Garden Pull-Tab",
+          "spokenWord": "garden",
+          "side": "right",
+          "position": [
+            1.45,
+            0.25,
+            0.65
+          ],
+          "hitRadius": 0.38,
+          "audioTrackId": "audio-s4-word-1",
+          "linkedMechanismId": "s4-mech-primary"
+        },
+        {
+          "id": "hs-s4-bee",
+          "label": "Little Bee",
+          "spokenWord": "bee",
+          "side": "right",
+          "position": [
+            1.15,
+            0.65,
+            -0.2
+          ],
+          "hitRadius": 0.38,
+          "audioTrackId": "audio-s4-word-2",
+          "linkedCharacterId": "char-buzzy-s4"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s4-sent-1",
+          "text": "Look! A little bee.",
+          "audioTrackId": "audio-s4-sent-1",
+          "words": [
+            {
+              "word": "Look!",
+              "startMs": 0,
+              "endMs": 446,
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "A",
+              "startMs": 486,
+              "endMs": 770,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "little",
+              "startMs": 810,
+              "endMs": 1324,
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "bee.",
+              "startMs": 1364,
+              "endMs": 1776,
+              "isTargetVocabulary": true
+            }
+          ]
+        },
+        {
+          "id": "s4-sent-2",
+          "text": "Follow the bee!",
+          "audioTrackId": "audio-s4-sent-2",
+          "words": [
+            {
+              "word": "Follow",
+              "startMs": 0,
+              "endMs": 514,
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "the",
+              "startMs": 554,
+              "endMs": 906,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "bee!",
+              "startMs": 946,
+              "endMs": 1358,
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "audio-s4-sent-1",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s4-sent-1.wav",
+          "durationMs": 1896,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s4-sent-2",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s4-sent-2.wav",
+          "durationMs": 1478,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s4-sfx",
+          "role": "sfx",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s4-sfx.wav",
+          "durationMs": 650,
+          "volume": 0.78,
+          "loop": false
+        },
+        {
+          "id": "audio-s4-word-1",
+          "role": "word-pronunciation",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s4-word-1.wav",
+          "durationMs": 550,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s4-word-2",
+          "role": "word-pronunciation",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s4-word-2.wav",
+          "durationMs": 550,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s4-prompt",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s4-prompt.wav",
+          "durationMs": 1200,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4034,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s4-cue-hl-1",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s4-sent-1"
+          },
+          {
+            "id": "s4-cue-audio-1",
+            "atMs": 60,
+            "action": "play-audio",
+            "audioTrackId": "audio-s4-sent-1"
+          },
+          {
+            "id": "s4-cue-char-action",
+            "atMs": 280,
+            "action": "set-character-state",
+            "characterId": "char-pip-s4",
+            "state": "action"
+          },
+          {
+            "id": "s4-cue-mech",
+            "atMs": 1680,
+            "action": "trigger-mechanism",
+            "mechanismId": "s4-mech-primary",
+            "targetProgress": 0.85,
+            "durationMs": 650
+          },
+          {
+            "id": "s4-cue-hl-2",
+            "atMs": 2076,
+            "action": "highlight-sentence",
+            "sentenceId": "s4-sent-2"
+          },
+          {
+            "id": "s4-cue-audio-2",
+            "atMs": 2136,
+            "action": "play-audio",
+            "audioTrackId": "audio-s4-sent-2"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s4",
+        "mode": "interactive-task",
+        "kind": "pull-mechanism",
+        "promptText": "Pull the tab to go out!",
+        "promptAudioTrackId": "audio-s4-prompt",
+        "targetIds": [
+          "s4-mech-primary"
+        ],
+        "successMessage": "Out through the blooming garden gate!",
+        "hintText": "Slide the golden pull-tab on the right page.",
+        "maxAttempts": 3
+      }
+    },
+    {
+      "index": 4,
+      "id": "spread-5-across-the-stream",
+      "title": "5. Across the Stream",
+      "leftPageColor": "#FAF5E8",
+      "rightPageColor": "#F9F2E2",
+      "sceneLayers": [
+        {
+          "id": "spread-5-across-the-stream-bg",
+          "name": "5. Across the Stream — Background Backdrop",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "asset": {
+            "id": "spread-5-across-the-stream-bg-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-5-across-the-stream-bg.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Babbling brook spanned by an accordion bridge and parallax stream banks. background layer"
+          },
+          "fallbackColor": "#F4E5C8"
+        },
+        {
+          "id": "spread-5-across-the-stream-mid",
+          "name": "5. Across the Stream — Midground Scenery",
+          "side": "center",
+          "depthOrder": 1,
+          "zOffset": -0.35,
+          "asset": {
+            "id": "spread-5-across-the-stream-mid-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-5-across-the-stream-mid.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Babbling brook spanned by an accordion bridge and parallax stream banks. midground layer"
+          },
+          "fallbackColor": "#DCE6D5"
+        },
+        {
+          "id": "spread-5-across-the-stream-fg",
+          "name": "5. Across the Stream — Foreground Paper Cutouts",
+          "side": "center",
+          "depthOrder": 2,
+          "zOffset": 0.25,
+          "asset": {
+            "id": "spread-5-across-the-stream-fg-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-5-across-the-stream-fg.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Babbling brook spanned by an accordion bridge and parallax stream banks. foreground layer"
+          },
+          "fallbackColor": "#E7B882"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s5-mech-primary",
+          "label": "Big Stone Pop-Up",
+          "side": "center",
+          "position": [
+            0,
+            0,
+            -0.15
+          ],
+          "rotationYDeg": 0,
+          "color": "#D8A46F",
+          "accentColor": "#6F9272",
+          "unfoldStart": 0.08,
+          "unfoldEnd": 0.96,
+          "type": "accordion-bridge",
+          "folds": 6,
+          "spanWidth": 2.35,
+          "bridgeDepth": 0.62,
+          "archHeight": 0.58,
+          "leftAnchor": [
+            -1.15,
+            -0.15
+          ],
+          "rightAnchor": [
+            1.15,
+            -0.15
+          ]
+        },
+        {
+          "id": "s5-mech-secondary",
+          "label": "5. Across the Stream Accent Mechanism",
+          "side": "center",
+          "position": [
+            -0.35,
+            0,
+            -0.32
+          ],
+          "rotationYDeg": 0,
+          "color": "#E8B67D",
+          "accentColor": "#E5954E",
+          "unfoldStart": 0.1,
+          "unfoldEnd": 0.95,
+          "type": "parallel-box",
+          "width": 1.65,
+          "height": 1.05,
+          "depth": 0.85,
+          "strutLength": 0.85,
+          "offsetX": 0,
+          "offsetZ": 0
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-pip-s5",
+          "name": "Pip the Bear",
+          "side": "left",
+          "position": [
+            -1.18,
+            0,
+            0.5
+          ],
+          "scale": 1,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        },
+        {
+          "id": "char-momo-s5",
+          "name": "Momo the Cat",
+          "side": "right",
+          "position": [
+            1.15,
+            0.15,
+            0.42
+          ],
+          "scale": 0.94,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s5-stone",
+          "label": "Big Stone",
+          "spokenWord": "stone",
+          "side": "center",
+          "position": [
+            0.05,
+            0.3,
+            0.8
+          ],
+          "hitRadius": 0.38,
+          "audioTrackId": "audio-s5-word-1"
+        },
+        {
+          "id": "hs-s5-bridge",
+          "label": "Accordion Bridge",
+          "spokenWord": "bridge",
+          "side": "center",
+          "position": [
+            0,
+            0.5,
+            0.15
+          ],
+          "hitRadius": 0.38,
+          "audioTrackId": "audio-s5-word-2",
+          "linkedMechanismId": "s5-mech-primary"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s5-sent-1",
+          "text": "Jump, Pip, jump!",
+          "audioTrackId": "audio-s5-sent-1",
+          "words": [
+            {
+              "word": "Jump,",
+              "startMs": 0,
+              "endMs": 446,
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "Pip,",
+              "startMs": 486,
+              "endMs": 838,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "jump!",
+              "startMs": 878,
+              "endMs": 1324,
+              "isTargetVocabulary": true
+            }
+          ]
+        },
+        {
+          "id": "s5-sent-2",
+          "text": "Hop, Momo, hop!",
+          "audioTrackId": "audio-s5-sent-2",
+          "words": [
+            {
+              "word": "Hop,",
+              "startMs": 0,
+              "endMs": 412,
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "Momo,",
+              "startMs": 452,
+              "endMs": 838,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "hop!",
+              "startMs": 878,
+              "endMs": 1290,
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "audio-s5-sent-1",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s5-sent-1.wav",
+          "durationMs": 1444,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s5-sent-2",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s5-sent-2.wav",
+          "durationMs": 1410,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s5-sfx",
+          "role": "sfx",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s5-sfx.wav",
+          "durationMs": 650,
+          "volume": 0.78,
+          "loop": false
+        },
+        {
+          "id": "audio-s5-word-1",
+          "role": "word-pronunciation",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s5-word-1.wav",
+          "durationMs": 550,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s5-word-2",
+          "role": "word-pronunciation",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s5-word-2.wav",
+          "durationMs": 550,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s5-prompt",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s5-prompt.wav",
+          "durationMs": 1200,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3514,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s5-cue-hl-1",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s5-sent-1"
+          },
+          {
+            "id": "s5-cue-audio-1",
+            "atMs": 60,
+            "action": "play-audio",
+            "audioTrackId": "audio-s5-sent-1"
+          },
+          {
+            "id": "s5-cue-char-action",
+            "atMs": 280,
+            "action": "set-character-state",
+            "characterId": "char-pip-s5",
+            "state": "action"
+          },
+          {
+            "id": "s5-cue-mech",
+            "atMs": 1446,
+            "action": "trigger-mechanism",
+            "mechanismId": "s5-mech-primary",
+            "targetProgress": 0.85,
+            "durationMs": 650
+          },
+          {
+            "id": "s5-cue-hl-2",
+            "atMs": 1624,
+            "action": "highlight-sentence",
+            "sentenceId": "s5-sent-2"
+          },
+          {
+            "id": "s5-cue-audio-2",
+            "atMs": 1684,
+            "action": "play-audio",
+            "audioTrackId": "audio-s5-sent-2"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s5",
+        "mode": "interactive-task",
+        "kind": "tap-hotspot",
+        "promptText": "Tap the big stone!",
+        "promptAudioTrackId": "audio-s5-prompt",
+        "targetIds": [
+          "hs-s5-stone"
+        ],
+        "successMessage": "Splash, hop! Safe across the sparkling stream!",
+        "hintText": "Tap the big stepping stone in the center.",
+        "maxAttempts": 3
+      }
+    },
+    {
+      "index": 5,
+      "id": "spread-6-hide-and-seek",
+      "title": "6. Hide & Seek",
+      "leftPageColor": "#FCF5E5",
+      "rightPageColor": "#FAF2DF",
+      "sceneLayers": [
+        {
+          "id": "spread-6-hide-and-seek-bg",
+          "name": "6. Hide & Seek — Background Backdrop",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "asset": {
+            "id": "spread-6-hide-and-seek-bg-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-6-hide-and-seek-bg.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Giant cream flower field with blooming flower petal flaps and V-fold meadow blooms. background layer"
+          },
+          "fallbackColor": "#EBD9BE"
+        },
+        {
+          "id": "spread-6-hide-and-seek-mid",
+          "name": "6. Hide & Seek — Midground Scenery",
+          "side": "center",
+          "depthOrder": 1,
+          "zOffset": -0.35,
+          "asset": {
+            "id": "spread-6-hide-and-seek-mid-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-6-hide-and-seek-mid.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Giant cream flower field with blooming flower petal flaps and V-fold meadow blooms. midground layer"
+          },
+          "fallbackColor": "#E5D3B3"
+        },
+        {
+          "id": "spread-6-hide-and-seek-fg",
+          "name": "6. Hide & Seek — Foreground Paper Cutouts",
+          "side": "center",
+          "depthOrder": 2,
+          "zOffset": 0.25,
+          "asset": {
+            "id": "spread-6-hide-and-seek-fg-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-6-hide-and-seek-fg.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Giant cream flower field with blooming flower petal flaps and V-fold meadow blooms. foreground layer"
+          },
+          "fallbackColor": "#95B498"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s6-mech-primary",
+          "label": "Yellow Flower Pop-Up",
+          "side": "right",
+          "position": [
+            1.5,
+            0,
+            0.28
+          ],
+          "rotationYDeg": 0,
+          "color": "#B8D4C8",
+          "accentColor": "#6F9272",
+          "unfoldStart": 0.15,
+          "unfoldEnd": 0.95,
+          "type": "flap",
+          "hingeEdge": "left",
+          "width": 0.9,
+          "height": 0.85,
+          "maxOpenAngleDeg": 140,
+          "revealText": "Peek inside Yellow Flower Pop-Up!"
+        },
+        {
+          "id": "s6-mech-secondary",
+          "label": "6. Hide & Seek Accent Mechanism",
+          "side": "center",
+          "position": [
+            -0.35,
+            0,
+            -0.32
+          ],
+          "rotationYDeg": 0,
+          "color": "#E7B076",
+          "accentColor": "#E5954E",
+          "unfoldStart": 0.05,
+          "unfoldEnd": 0.95,
+          "type": "v-fold",
+          "foldAngleDeg": 88,
+          "creaseOffset": 0,
+          "width": 1.55,
+          "height": 1.25,
+          "depth": 0.9,
+          "anchor": [
+            -0.35,
+            -0.32
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-pip-s6",
+          "name": "Pip the Bear",
+          "side": "left",
+          "position": [
+            -1.18,
+            0,
+            0.5
+          ],
+          "scale": 1,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        },
+        {
+          "id": "char-momo-s6",
+          "name": "Momo the Cat",
+          "side": "right",
+          "position": [
+            1.15,
+            0.15,
+            0.42
+          ],
+          "scale": 0.94,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        },
+        {
+          "id": "char-buzzy-s6",
+          "name": "Buzzy Bee",
+          "side": "center",
+          "position": [
+            0.05,
+            0.45,
+            -0.35
+          ],
+          "scale": 0.68,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-buzzy-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-buzzy-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-buzzy-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-buzzy-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-buzzy-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-buzzy-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s6-yellow-flower",
+          "label": "Yellow Flower",
+          "spokenWord": "flower",
+          "side": "right",
+          "position": [
+            1.4,
+            0.35,
+            0.35
+          ],
+          "hitRadius": 0.38,
+          "audioTrackId": "audio-s6-word-1",
+          "linkedMechanismId": "s6-mech-primary"
+        },
+        {
+          "id": "hs-s6-pink-flower",
+          "label": "Pink Petal",
+          "spokenWord": "petal",
+          "side": "left",
+          "position": [
+            -1.35,
+            0.35,
+            0.35
+          ],
+          "hitRadius": 0.38,
+          "audioTrackId": "audio-s6-word-2"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s6-sent-1",
+          "text": "Where is the bee?",
+          "audioTrackId": "audio-s6-sent-1",
+          "words": [
+            {
+              "word": "Where",
+              "startMs": 0,
+              "endMs": 480,
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "is",
+              "startMs": 520,
+              "endMs": 838,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "the",
+              "startMs": 878,
+              "endMs": 1230,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "bee?",
+              "startMs": 1270,
+              "endMs": 1682,
+              "isTargetVocabulary": true
+            }
+          ]
+        },
+        {
+          "id": "s6-sent-2",
+          "text": "Is it in the flower?",
+          "audioTrackId": "audio-s6-sent-2",
+          "words": [
+            {
+              "word": "Is",
+              "startMs": 0,
+              "endMs": 318,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "it",
+              "startMs": 358,
+              "endMs": 676,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "in",
+              "startMs": 716,
+              "endMs": 1034,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "the",
+              "startMs": 1074,
+              "endMs": 1426,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "flower?",
+              "startMs": 1466,
+              "endMs": 1980,
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "audio-s6-sent-1",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s6-sent-1.wav",
+          "durationMs": 1802,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s6-sent-2",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s6-sent-2.wav",
+          "durationMs": 2100,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s6-sfx",
+          "role": "sfx",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s6-sfx.wav",
+          "durationMs": 650,
+          "volume": 0.78,
+          "loop": false
+        },
+        {
+          "id": "audio-s6-word-1",
+          "role": "word-pronunciation",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s6-word-1.wav",
+          "durationMs": 550,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s6-word-2",
+          "role": "word-pronunciation",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s6-word-2.wav",
+          "durationMs": 550,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s6-prompt",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s6-prompt.wav",
+          "durationMs": 1200,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4562,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s6-cue-hl-1",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s6-sent-1"
+          },
+          {
+            "id": "s6-cue-audio-1",
+            "atMs": 60,
+            "action": "play-audio",
+            "audioTrackId": "audio-s6-sent-1"
+          },
+          {
+            "id": "s6-cue-char-action",
+            "atMs": 280,
+            "action": "set-character-state",
+            "characterId": "char-pip-s6",
+            "state": "action"
+          },
+          {
+            "id": "s6-cue-mech",
+            "atMs": 1918,
+            "action": "trigger-mechanism",
+            "mechanismId": "s6-mech-primary",
+            "targetProgress": 0.85,
+            "durationMs": 650
+          },
+          {
+            "id": "s6-cue-hl-2",
+            "atMs": 1982,
+            "action": "highlight-sentence",
+            "sentenceId": "s6-sent-2"
+          },
+          {
+            "id": "s6-cue-audio-2",
+            "atMs": 2042,
+            "action": "play-audio",
+            "audioTrackId": "audio-s6-sent-2"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s6",
+        "mode": "interactive-task",
+        "kind": "tap-hotspot",
+        "promptText": "Find the yellow flower!",
+        "promptAudioTrackId": "audio-s6-prompt",
+        "targetIds": [
+          "hs-s6-yellow-flower"
+        ],
+        "successMessage": "Peek-a-boo! You found shy Buzzy Bee!",
+        "hintText": "Lift the yellow flower petal on the right.",
+        "maxAttempts": 3
+      }
+    },
+    {
+      "index": 6,
+      "id": "spread-7-too-high",
+      "title": "7. Too High!",
+      "leftPageColor": "#FAF3E3",
+      "rightPageColor": "#F8F0DC",
+      "sceneLayers": [
+        {
+          "id": "spread-7-too-high-bg",
+          "name": "7. Too High! — Background Backdrop",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "asset": {
+            "id": "spread-7-too-high-bg-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-7-too-high-bg.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Towering honey tree V-fold with vertical climb pull-tab and golden honey glow. background layer"
+          },
+          "fallbackColor": "#EFE0C6"
+        },
+        {
+          "id": "spread-7-too-high-mid",
+          "name": "7. Too High! — Midground Scenery",
+          "side": "center",
+          "depthOrder": 1,
+          "zOffset": -0.35,
+          "asset": {
+            "id": "spread-7-too-high-mid-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-7-too-high-mid.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Towering honey tree V-fold with vertical climb pull-tab and golden honey glow. midground layer"
+          },
+          "fallbackColor": "#D6E2D0"
+        },
+        {
+          "id": "spread-7-too-high-fg",
+          "name": "7. Too High! — Foreground Paper Cutouts",
+          "side": "center",
+          "depthOrder": 2,
+          "zOffset": 0.25,
+          "asset": {
+            "id": "spread-7-too-high-fg-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-7-too-high-fg.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Towering honey tree V-fold with vertical climb pull-tab and golden honey glow. foreground layer"
+          },
+          "fallbackColor": "#E5A86E"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s7-mech-primary",
+          "label": "Helper Momo Pop-Up",
+          "side": "center",
+          "position": [
+            -0.1,
+            0,
+            -0.32
+          ],
+          "rotationYDeg": 0,
+          "color": "#E7B076",
+          "accentColor": "#6F9272",
+          "unfoldStart": 0.05,
+          "unfoldEnd": 0.95,
+          "type": "v-fold",
+          "foldAngleDeg": 88,
+          "creaseOffset": 0,
+          "width": 1.55,
+          "height": 1.25,
+          "depth": 0.9,
+          "anchor": [
+            -0.1,
+            -0.32
+          ]
+        },
+        {
+          "id": "s7-mech-secondary",
+          "label": "7. Too High! Accent Mechanism",
+          "side": "right",
+          "position": [
+            1.45,
+            0,
+            0.35
+          ],
+          "rotationYDeg": 0,
+          "color": "#E5954E",
+          "accentColor": "#E5954E",
+          "unfoldStart": 0.15,
+          "unfoldEnd": 0.95,
+          "type": "pull-tab",
+          "direction": "right",
+          "travelDistance": 0.65,
+          "tabWidth": 0.65,
+          "tabHeight": 0.42
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-pip-s7",
+          "name": "Pip the Bear",
+          "side": "left",
+          "position": [
+            -1.18,
+            0,
+            0.5
+          ],
+          "scale": 1,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        },
+        {
+          "id": "char-momo-s7",
+          "name": "Momo the Cat",
+          "side": "right",
+          "position": [
+            1.15,
+            0.15,
+            0.42
+          ],
+          "scale": 0.94,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        },
+        {
+          "id": "char-buzzy-s7",
+          "name": "Buzzy Bee",
+          "side": "center",
+          "position": [
+            0.05,
+            0.45,
+            -0.35
+          ],
+          "scale": 0.68,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-buzzy-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-buzzy-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-buzzy-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-buzzy-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-buzzy-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-buzzy-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s7-momo",
+          "label": "Helper Momo",
+          "spokenWord": "help",
+          "side": "left",
+          "position": [
+            -0.25,
+            0.5,
+            0.65
+          ],
+          "hitRadius": 0.38,
+          "audioTrackId": "audio-s7-word-1",
+          "linkedCharacterId": "char-momo-s7"
+        },
+        {
+          "id": "hs-s7-tree",
+          "label": "Honey Tree",
+          "spokenWord": "tree",
+          "side": "center",
+          "position": [
+            0,
+            0.85,
+            -0.25
+          ],
+          "hitRadius": 0.38,
+          "audioTrackId": "audio-s7-word-2",
+          "linkedMechanismId": "s7-mech-primary"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s7-sent-1",
+          "text": "Look up! Honey in the tree!",
+          "audioTrackId": "audio-s7-sent-1",
+          "words": [
+            {
+              "word": "Look",
+              "startMs": 0,
+              "endMs": 446,
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "up!",
+              "startMs": 486,
+              "endMs": 804,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "Honey",
+              "startMs": 844,
+              "endMs": 1324,
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "in",
+              "startMs": 1364,
+              "endMs": 1682,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "the",
+              "startMs": 1722,
+              "endMs": 2074,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "tree!",
+              "startMs": 2114,
+              "endMs": 2560,
+              "isTargetVocabulary": true
+            }
+          ]
+        },
+        {
+          "id": "s7-sent-2",
+          "text": "Uh-oh, too high!",
+          "audioTrackId": "audio-s7-sent-2",
+          "words": [
+            {
+              "word": "Uh-oh,",
+              "startMs": 0,
+              "endMs": 386,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "too",
+              "startMs": 426,
+              "endMs": 778,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "high!",
+              "startMs": 818,
+              "endMs": 1264,
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "audio-s7-sent-1",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s7-sent-1.wav",
+          "durationMs": 2680,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s7-sent-2",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s7-sent-2.wav",
+          "durationMs": 1384,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s7-sfx",
+          "role": "sfx",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s7-sfx.wav",
+          "durationMs": 650,
+          "volume": 0.78,
+          "loop": false
+        },
+        {
+          "id": "audio-s7-word-1",
+          "role": "word-pronunciation",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s7-word-1.wav",
+          "durationMs": 550,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s7-word-2",
+          "role": "word-pronunciation",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s7-word-2.wav",
+          "durationMs": 550,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s7-prompt",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s7-prompt.wav",
+          "durationMs": 1200,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4724,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s7-cue-hl-1",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s7-sent-1"
+          },
+          {
+            "id": "s7-cue-audio-1",
+            "atMs": 60,
+            "action": "play-audio",
+            "audioTrackId": "audio-s7-sent-1"
+          },
+          {
+            "id": "s7-cue-char-action",
+            "atMs": 280,
+            "action": "set-character-state",
+            "characterId": "char-pip-s7",
+            "state": "action"
+          },
+          {
+            "id": "s7-cue-mech",
+            "atMs": 1991,
+            "action": "trigger-mechanism",
+            "mechanismId": "s7-mech-primary",
+            "targetProgress": 0.85,
+            "durationMs": 650
+          },
+          {
+            "id": "s7-cue-hl-2",
+            "atMs": 2860,
+            "action": "highlight-sentence",
+            "sentenceId": "s7-sent-2"
+          },
+          {
+            "id": "s7-cue-audio-2",
+            "atMs": 2920,
+            "action": "play-audio",
+            "audioTrackId": "audio-s7-sent-2"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s7",
+        "mode": "interactive-task",
+        "kind": "tap-hotspot",
+        "promptText": "Tap Momo to help Pip!",
+        "promptAudioTrackId": "audio-s7-prompt",
+        "targetIds": [
+          "hs-s7-momo"
+        ],
+        "successMessage": "Wobble, wobble! Teamwork reaches the golden honey!",
+        "hintText": "Tap Momo to give Pip a piggyback boost.",
+        "maxAttempts": 3
+      }
+    },
+    {
+      "index": 7,
+      "id": "spread-8-picnic-feast",
+      "title": "8. Picnic Feast",
+      "leftPageColor": "#FBF4E4",
+      "rightPageColor": "#F9F1DF",
+      "sceneLayers": [
+        {
+          "id": "spread-8-picnic-feast-bg",
+          "name": "8. Picnic Feast — Background Backdrop",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "asset": {
+            "id": "spread-8-picnic-feast-bg-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-8-picnic-feast-bg.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Sunny picnic meadow with unfolding parallel-box feast table and festive bunting arch. background layer"
+          },
+          "fallbackColor": "#E8D9C0"
+        },
+        {
+          "id": "spread-8-picnic-feast-mid",
+          "name": "8. Picnic Feast — Midground Scenery",
+          "side": "center",
+          "depthOrder": 1,
+          "zOffset": -0.35,
+          "asset": {
+            "id": "spread-8-picnic-feast-mid-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-8-picnic-feast-mid.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Sunny picnic meadow with unfolding parallel-box feast table and festive bunting arch. midground layer"
+          },
+          "fallbackColor": "#E8CFA8"
+        },
+        {
+          "id": "spread-8-picnic-feast-fg",
+          "name": "8. Picnic Feast — Foreground Paper Cutouts",
+          "side": "center",
+          "depthOrder": 2,
+          "zOffset": 0.25,
+          "asset": {
+            "id": "spread-8-picnic-feast-fg-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-8-picnic-feast-fg.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Sunny picnic meadow with unfolding parallel-box feast table and festive bunting arch. foreground layer"
+          },
+          "fallbackColor": "#C99B6B"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s8-mech-primary",
+          "label": "Sweet Honey Pop-Up",
+          "side": "center",
+          "position": [
+            -0.1,
+            0,
+            -0.32
+          ],
+          "rotationYDeg": 0,
+          "color": "#E8B67D",
+          "accentColor": "#6F9272",
+          "unfoldStart": 0.1,
+          "unfoldEnd": 0.95,
+          "type": "parallel-box",
+          "width": 1.65,
+          "height": 1.05,
+          "depth": 0.85,
+          "strutLength": 0.85,
+          "offsetX": 0,
+          "offsetZ": 0
+        },
+        {
+          "id": "s8-mech-secondary",
+          "label": "8. Picnic Feast Accent Mechanism",
+          "side": "center",
+          "position": [
+            -0.35,
+            0,
+            -0.32
+          ],
+          "rotationYDeg": 0,
+          "color": "#E7B076",
+          "accentColor": "#E5954E",
+          "unfoldStart": 0.05,
+          "unfoldEnd": 0.95,
+          "type": "v-fold",
+          "foldAngleDeg": 88,
+          "creaseOffset": 0,
+          "width": 1.55,
+          "height": 1.25,
+          "depth": 0.9,
+          "anchor": [
+            -0.35,
+            -0.32
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-pip-s8",
+          "name": "Pip the Bear",
+          "side": "left",
+          "position": [
+            -1.18,
+            0,
+            0.5
+          ],
+          "scale": 1,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        },
+        {
+          "id": "char-momo-s8",
+          "name": "Momo the Cat",
+          "side": "right",
+          "position": [
+            1.15,
+            0.15,
+            0.42
+          ],
+          "scale": 0.94,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        },
+        {
+          "id": "char-buzzy-s8",
+          "name": "Buzzy Bee",
+          "side": "center",
+          "position": [
+            0.05,
+            0.45,
+            -0.35
+          ],
+          "scale": 0.68,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-buzzy-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-buzzy-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-buzzy-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-buzzy-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-buzzy-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-buzzy-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s8-honey",
+          "label": "Sweet Honey",
+          "spokenWord": "honey",
+          "side": "center",
+          "position": [
+            0,
+            0.45,
+            0.15
+          ],
+          "hitRadius": 0.38,
+          "audioTrackId": "audio-s8-word-1",
+          "linkedMechanismId": "s8-mech-primary"
+        },
+        {
+          "id": "hs-s8-basket",
+          "label": "Picnic Feast",
+          "spokenWord": "share",
+          "side": "right",
+          "position": [
+            1.25,
+            0.35,
+            0.25
+          ],
+          "hitRadius": 0.38,
+          "audioTrackId": "audio-s8-word-2"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s8-sent-1",
+          "text": "Thank you, bee!",
+          "audioTrackId": "audio-s8-sent-1",
+          "words": [
+            {
+              "word": "Thank",
+              "startMs": 0,
+              "endMs": 480,
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "you,",
+              "startMs": 520,
+              "endMs": 872,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "bee!",
+              "startMs": 912,
+              "endMs": 1324,
+              "isTargetVocabulary": true
+            }
+          ]
+        },
+        {
+          "id": "s8-sent-2",
+          "text": "Let's share the honey!",
+          "audioTrackId": "audio-s8-sent-2",
+          "words": [
+            {
+              "word": "Let's",
+              "startMs": 0,
+              "endMs": 420,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "share",
+              "startMs": 460,
+              "endMs": 940,
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "the",
+              "startMs": 980,
+              "endMs": 1332,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "honey!",
+              "startMs": 1372,
+              "endMs": 1852,
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "audio-s8-sent-1",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s8-sent-1.wav",
+          "durationMs": 1444,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s8-sent-2",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s8-sent-2.wav",
+          "durationMs": 1972,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s8-sfx",
+          "role": "sfx",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s8-sfx.wav",
+          "durationMs": 650,
+          "volume": 0.78,
+          "loop": false
+        },
+        {
+          "id": "audio-s8-word-1",
+          "role": "word-pronunciation",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s8-word-1.wav",
+          "durationMs": 550,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s8-word-2",
+          "role": "word-pronunciation",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s8-word-2.wav",
+          "durationMs": 550,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s8-prompt",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s8-prompt.wav",
+          "durationMs": 1200,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4076,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s8-cue-hl-1",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s8-sent-1"
+          },
+          {
+            "id": "s8-cue-audio-1",
+            "atMs": 60,
+            "action": "play-audio",
+            "audioTrackId": "audio-s8-sent-1"
+          },
+          {
+            "id": "s8-cue-char-action",
+            "atMs": 280,
+            "action": "set-character-state",
+            "characterId": "char-pip-s8",
+            "state": "action"
+          },
+          {
+            "id": "s8-cue-hl-2",
+            "atMs": 1624,
+            "action": "highlight-sentence",
+            "sentenceId": "s8-sent-2"
+          },
+          {
+            "id": "s8-cue-audio-2",
+            "atMs": 1684,
+            "action": "play-audio",
+            "audioTrackId": "audio-s8-sent-2"
+          },
+          {
+            "id": "s8-cue-mech",
+            "atMs": 1699,
+            "action": "trigger-mechanism",
+            "mechanismId": "s8-mech-primary",
+            "targetProgress": 0.85,
+            "durationMs": 650
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s8",
+        "mode": "interactive-task",
+        "kind": "tap-hotspot",
+        "promptText": "Give the honey to Pip!",
+        "promptAudioTrackId": "audio-s8-prompt",
+        "targetIds": [
+          "hs-s8-honey"
+        ],
+        "successMessage": "Munch, munch! Sharing sweet honey is the best!",
+        "hintText": "Tap the sweet honey on the picnic feast table.",
+        "maxAttempts": 3
+      }
+    },
+    {
+      "index": 8,
+      "id": "spread-9-sweet-good-night",
+      "title": "9. Sweet Good Night",
+      "leftPageColor": "#F9F2E1",
+      "rightPageColor": "#F7EFDB",
+      "sceneLayers": [
+        {
+          "id": "spread-9-sweet-good-night-bg",
+          "name": "9. Sweet Good Night — Background Backdrop",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "asset": {
+            "id": "spread-9-sweet-good-night-bg-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-9-sweet-good-night-bg.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Golden sunset hillside with sunset wheel dial, layered hills, and glowing fireflies. background layer"
+          },
+          "fallbackColor": "#F4E5C8"
+        },
+        {
+          "id": "spread-9-sweet-good-night-mid",
+          "name": "9. Sweet Good Night — Midground Scenery",
+          "side": "center",
+          "depthOrder": 1,
+          "zOffset": -0.35,
+          "asset": {
+            "id": "spread-9-sweet-good-night-mid-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-9-sweet-good-night-mid.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Golden sunset hillside with sunset wheel dial, layered hills, and glowing fireflies. midground layer"
+          },
+          "fallbackColor": "#DCE6D5"
+        },
+        {
+          "id": "spread-9-sweet-good-night-fg",
+          "name": "9. Sweet Good Night — Foreground Paper Cutouts",
+          "side": "center",
+          "depthOrder": 2,
+          "zOffset": 0.25,
+          "asset": {
+            "id": "spread-9-sweet-good-night-fg-art",
+            "src": "/books/pips-honey-picnic/assets/visuals/spread-9-sweet-good-night-fg.svg",
+            "mimeType": "image/svg+xml",
+            "width": 1180,
+            "height": 820,
+            "alt": "Golden sunset hillside with sunset wheel dial, layered hills, and glowing fireflies. foreground layer"
+          },
+          "fallbackColor": "#E7B882"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s9-mech-primary",
+          "label": "Sunset Dial Pop-Up",
+          "side": "right",
+          "position": [
+            1.28,
+            0.05,
+            0.12
+          ],
+          "rotationYDeg": 0,
+          "color": "#F2C55C",
+          "accentColor": "#6F9272",
+          "unfoldStart": 0.1,
+          "unfoldEnd": 0.95,
+          "type": "wheel",
+          "radius": 0.62,
+          "segments": 6,
+          "initialAngleDeg": 0,
+          "stepAngleDeg": 60,
+          "pivot": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "s9-mech-secondary",
+          "label": "9. Sweet Good Night Accent Mechanism",
+          "side": "center",
+          "position": [
+            -0.35,
+            0,
+            -0.32
+          ],
+          "rotationYDeg": 0,
+          "color": "#E8B67D",
+          "accentColor": "#E5954E",
+          "unfoldStart": 0.1,
+          "unfoldEnd": 0.95,
+          "type": "parallel-box",
+          "width": 1.65,
+          "height": 1.05,
+          "depth": 0.85,
+          "strutLength": 0.85,
+          "offsetX": 0,
+          "offsetZ": 0
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-pip-s9",
+          "name": "Pip the Bear",
+          "side": "left",
+          "position": [
+            -1.18,
+            0,
+            0.5
+          ],
+          "scale": 1,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-pip-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-pip-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        },
+        {
+          "id": "char-momo-s9",
+          "name": "Momo the Cat",
+          "side": "right",
+          "position": [
+            1.15,
+            0.15,
+            0.42
+          ],
+          "scale": 0.94,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-idle-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-action-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/books/pips-honey-picnic/assets/characters/char-momo-story-stacked.mp4",
+              "posterSrc": "/books/pips-honey-picnic/assets/characters/char-momo-sheet.svg",
+              "fps": 24,
+              "durationMs": 2600,
+              "loop": false,
+              "resolution": [
+                512,
+                1024
+              ]
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s9-sunset",
+          "label": "Sunset Dial",
+          "spokenWord": "sun",
+          "side": "right",
+          "position": [
+            1.25,
+            0.55,
+            -0.1
+          ],
+          "hitRadius": 0.38,
+          "audioTrackId": "audio-s9-word-1",
+          "linkedMechanismId": "s9-mech-primary"
+        },
+        {
+          "id": "hs-s9-firefly",
+          "label": "Glowing Firefly",
+          "spokenWord": "night",
+          "side": "left",
+          "position": [
+            -1.25,
+            0.45,
+            0.25
+          ],
+          "hitRadius": 0.38,
+          "audioTrackId": "audio-s9-word-2"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s9-sent-1",
+          "text": "Yum, yum! Happy Pip!",
+          "audioTrackId": "audio-s9-sent-1",
+          "words": [
+            {
+              "word": "Yum,",
+              "startMs": 0,
+              "endMs": 412,
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "yum!",
+              "startMs": 452,
+              "endMs": 864,
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "Happy",
+              "startMs": 904,
+              "endMs": 1384,
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "Pip!",
+              "startMs": 1424,
+              "endMs": 1776,
+              "isTargetVocabulary": false
+            }
+          ]
+        },
+        {
+          "id": "s9-sent-2",
+          "text": "Good night, sun.",
+          "audioTrackId": "audio-s9-sent-2",
+          "words": [
+            {
+              "word": "Good",
+              "startMs": 0,
+              "endMs": 386,
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "night,",
+              "startMs": 426,
+              "endMs": 906,
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "sun.",
+              "startMs": 946,
+              "endMs": 1358,
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "audio-s9-sent-1",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s9-sent-1.wav",
+          "durationMs": 1896,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s9-sent-2",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s9-sent-2.wav",
+          "durationMs": 1478,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s9-sfx",
+          "role": "sfx",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s9-sfx.wav",
+          "durationMs": 650,
+          "volume": 0.78,
+          "loop": false
+        },
+        {
+          "id": "audio-s9-word-1",
+          "role": "word-pronunciation",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s9-word-1.wav",
+          "durationMs": 550,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s9-word-2",
+          "role": "word-pronunciation",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s9-word-2.wav",
+          "durationMs": 550,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "audio-s9-prompt",
+          "role": "narration",
+          "src": "/books/pips-honey-picnic/assets/audio/audio-s9-prompt.wav",
+          "durationMs": 1200,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4034,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s9-cue-hl-1",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s9-sent-1"
+          },
+          {
+            "id": "s9-cue-audio-1",
+            "atMs": 60,
+            "action": "play-audio",
+            "audioTrackId": "audio-s9-sent-1"
+          },
+          {
+            "id": "s9-cue-char-action",
+            "atMs": 280,
+            "action": "set-character-state",
+            "characterId": "char-pip-s9",
+            "state": "action"
+          },
+          {
+            "id": "s9-cue-mech",
+            "atMs": 1680,
+            "action": "trigger-mechanism",
+            "mechanismId": "s9-mech-primary",
+            "targetProgress": 0.85,
+            "durationMs": 650
+          },
+          {
+            "id": "s9-cue-hl-2",
+            "atMs": 2076,
+            "action": "highlight-sentence",
+            "sentenceId": "s9-sent-2"
+          },
+          {
+            "id": "s9-cue-audio-2",
+            "atMs": 2136,
+            "action": "play-audio",
+            "audioTrackId": "audio-s9-sent-2"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s9",
+        "mode": "interactive-task",
+        "kind": "spin-wheel",
+        "promptText": "Turn the sun to say good night!",
+        "promptAudioTrackId": "audio-s9-prompt",
+        "targetIds": [
+          "s9-mech-primary"
+        ],
+        "successMessage": "Sweet dreams, Pip! Good night, golden sun!",
+        "hintText": "Turn the sunset wheel on the right page.",
+        "maxAttempts": 3
+      }
+    }
+  ]
+}

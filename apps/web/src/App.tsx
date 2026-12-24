@@ -2,14 +2,21 @@ import { useEffect } from 'react';
 import { BookStage } from './components/BookStage.tsx';
 import { BottomBar } from './components/BottomBar.tsx';
 import { CoverOverlay } from './components/CoverOverlay.tsx';
+import { InteractiveTaskBanner } from './components/InteractiveTaskBanner.tsx';
+import { ReadingOrchestrator } from './components/ReadingOrchestrator.tsx';
 import { TopBar } from './components/TopBar.tsx';
 import { useReaderStore } from './store/useReaderStore.ts';
 
 export function App() {
   const isBookOpen = useReaderStore((s) => s.isBookOpen);
   const openBook = useReaderStore((s) => s.openBook);
+  const loadBookshelf = useReaderStore((s) => s.loadBookshelf);
   const startNextTurn = useReaderStore((s) => s.startNextTurn);
   const startPrevTurn = useReaderStore((s) => s.startPrevTurn);
+
+  useEffect(() => {
+    void loadBookshelf();
+  }, [loadBookshelf]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -37,10 +44,12 @@ export function App() {
 
   return (
     <div className="safe-area-frame flex h-[100dvh] w-full flex-col gap-2.5 overflow-hidden bg-[#FAF5EB]">
+      <ReadingOrchestrator />
       <TopBar />
 
       <main className="relative min-h-0 flex-1 overflow-hidden rounded-3xl border border-[#E7D7BC] bg-[#FAF5EB] shadow-inner">
         <BookStage />
+        <InteractiveTaskBanner />
         <CoverOverlay />
       </main>
 
