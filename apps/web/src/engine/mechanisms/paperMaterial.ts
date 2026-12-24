@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { PbrTextureSet } from '../renderer/proceduralPbrTextures.ts';
 
 /**
  * Generates a subtle procedural cream cardstock fiber bump/grain texture.
@@ -170,5 +171,41 @@ export function createCardstockMaterialPair(
     bumpMap: grainTexture,
     bumpScale: 0.005,
   });
+  return [faceMat, edgeMat];
+}
+
+/**
+ * Creates a PBR cardstock/material pair backed by procedural Albedo + Normal + Roughness
+ * maps so pop-up mechanisms (wood, bark, grass, petal, water, cardstock) catch warm key
+ * and rim lighting with realistic tactile depth.
+ */
+export function createPbrCardstockMaterialPair(
+  faceColor: string,
+  pbrSet: PbrTextureSet | null,
+  coreColor = '#F7EEDB',
+): [THREE.MeshStandardMaterial, THREE.MeshStandardMaterial] {
+  const isWater = pbrSet?.preset === 'water';
+  const isPetal = pbrSet?.preset === 'petal';
+  const isWood = pbrSet?.preset === 'wood';
+
+  const faceMat = new THREE.MeshStandardMaterial({
+    color: faceColor,
+    map: pbrSet?.albedo ?? null,
+    normalMap: pbrSet?.normal ?? null,
+    normalScale: new THREE.Vector2(isWater ? 0.55 : isWood ? 0.45 : 0.35, isWater ? 0.55 : isWood ? 0.45 : 0.35),
+    roughnessMap: pbrSet?.roughness ?? null,
+    roughness: isWater ? 0.35 : isPetal ? 0.72 : 0.92,
+    metalness: isWater ? 0.08 : 0.01,
+    side: THREE.DoubleSide,
+  });
+
+  const edgeMat = new THREE.MeshStandardMaterial({
+    color: coreColor,
+    roughness: 0.9,
+    metalness: 0.0,
+    normalMap: pbrSet?.normal ?? null,
+    normalScale: new THREE.Vector2(0.18, 0.18),
+  });
+
   return [faceMat, edgeMat];
 }

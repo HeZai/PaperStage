@@ -65,20 +65,41 @@ export function SpreadScene3D({
   const launchCoordinatedSequence = useCallback(() => {
     const cues: CoordinatedStoryCue[] = spread.characters.map((char, idx) => {
       const lower = `${char.id} ${char.name}`.toLowerCase();
-      const beat = lower.includes('momo')
-        ? 'giggle'
-        : idx === 0 && spread.characters.length > 1
-          ? 'surprised'
-          : 'cheer';
+      const isMomo = lower.includes('momo') || lower.includes('cat');
+      const isPip = lower.includes('pip') || lower.includes('bear');
+
+      // Bespoke multi-character sequential choreography for key story beats
+      let beat: CoordinatedStoryCue['beat'] = 'cheer';
+      let delayMs = idx * 240;
+      if (spread.index === 2) {
+        // Spread 3 (Uh-Oh! Empty Jar): Pip freezes in shock, Momo giggles 260ms later
+        beat = isPip ? 'freeze' : isMomo ? 'giggle' : 'surprised';
+        delayMs = isPip ? 0 : 260;
+      } else if (spread.index === 6) {
+        // Spread 7 (Too High!): Momo braces as base, Pip stacks & reaches high
+        beat = isMomo ? 'stack-base' : isPip ? 'stack-top' : 'cheer';
+        delayMs = isMomo ? 0 : isPip ? 220 : 420;
+      } else if (spread.index === 7) {
+        // Spread 8 (Picnic Feast): Friends share honey together
+        beat = 'share-honey';
+        delayMs = idx * 180;
+      } else {
+        beat = isMomo
+          ? 'giggle'
+          : idx === 0 && spread.characters.length > 1
+            ? 'surprised'
+            : 'cheer';
+      }
+
       return {
         characterId: char.id,
         beat,
-        delayMs: idx * 240,
+        delayMs,
         durationMs: 2600,
       };
     });
     coordinator.scheduleSequence(cues);
-  }, [coordinator, spread.characters]);
+  }, [coordinator, spread.characters, spread.index]);
 
   // Listen for spread-wide story sequence triggers (e.g., from opening a fridge flap or spinning wheel)
   useEffect(() => {
@@ -118,6 +139,7 @@ export function SpreadScene3D({
           spreadOpenProgress={openProgress}
           spreadIndex={spread.index}
           paperGrainTexture={paperGrainTexture}
+          windowManager={windowManager}
           onRegisterResource={handleRegisterResource}
         />
       ))}

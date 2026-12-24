@@ -82,12 +82,34 @@ export function assembleBookManifest(
       const motion = popupMotion.spreads[i]!;
       const audio = audioTimeline.spreads[i]!;
 
+      const lowerSetting = `${draft.title} ${draft.settingDescription}`.toLowerCase();
+      const groundMaterialPreset =
+        lowerSetting.includes('stream') || lowerSetting.includes('water') || lowerSetting.includes('pond')
+          ? ('water' as const)
+          : lowerSetting.includes('forest') || lowerSetting.includes('tree')
+            ? ('bark' as const)
+            : lowerSetting.includes('meadow') || lowerSetting.includes('garden') || lowerSetting.includes('field')
+              ? ('grass' as const)
+              : lowerSetting.includes('kitchen') || lowerSetting.includes('bedroom') || lowerSetting.includes('wood')
+                ? ('wood' as const)
+                : ('cardstock' as const);
+      const lightingMood =
+        i === storyBible.spreads.length - 1 || lowerSetting.includes('sunset') || lowerSetting.includes('lantern') || lowerSetting.includes('night')
+          ? ('sunset' as const)
+          : i === 0 || lowerSetting.includes('morning')
+            ? ('morning' as const)
+            : lowerSetting.includes('forest') || lowerSetting.includes('tree')
+              ? ('forest' as const)
+              : ('daylight' as const);
+
       return {
         index: i,
         id: draft.id,
         title: draft.title,
         leftPageColor: visual.leftPageColor,
         rightPageColor: visual.rightPageColor,
+        groundMaterialPreset,
+        lightingMood,
         sceneLayers: visual.sceneLayers,
         mechanisms: motion.mechanisms,
         characters: motion.characters,

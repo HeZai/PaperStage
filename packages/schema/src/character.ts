@@ -1,5 +1,13 @@
 import { z } from 'zod';
-import { PageSideSchema, Vec2Schema, Vec3Schema } from './common.ts';
+import {
+  CharacterActionClipSchema,
+  CharacterPropKindSchema,
+  CharacterRigTemplateSchema,
+  ColorHexSchema,
+  PageSideSchema,
+  Vec2Schema,
+  Vec3Schema,
+} from './common.ts';
 
 export const CharacterStateNameSchema = z.enum([
   'idle',
@@ -32,6 +40,23 @@ export const CharacterStatesMapSchema = z.object({
 });
 export type CharacterStatesMap = z.infer<typeof CharacterStatesMapSchema>;
 
+export const CharacterRenderModeSchema = z.enum([
+  'procedural-3d',
+  'stacked-video',
+]);
+export type CharacterRenderMode = z.infer<typeof CharacterRenderModeSchema>;
+
+export const CharacterRigSpecSchema = z.object({
+  template: CharacterRigTemplateSchema.optional(),
+  renderMode: CharacterRenderModeSchema.default('procedural-3d'),
+  primaryColor: ColorHexSchema.optional(),
+  secondaryColor: ColorHexSchema.optional(),
+  accentColor: ColorHexSchema.optional(),
+  prop: CharacterPropKindSchema.optional(),
+  actionClip: CharacterActionClipSchema.optional(),
+});
+export type CharacterRigSpec = z.infer<typeof CharacterRigSpecSchema>;
+
 export const CharacterSpecSchema = z
   .object({
     id: z.string().min(1),
@@ -42,6 +67,7 @@ export const CharacterSpecSchema = z
     initialState: CharacterStateNameSchema.default('idle'),
     states: CharacterStatesMapSchema,
     attachedMechanismId: z.string().min(1).optional(),
+    rig: CharacterRigSpecSchema.optional(),
   })
   .superRefine((char, ctx) => {
     if (!char.states[char.initialState]) {

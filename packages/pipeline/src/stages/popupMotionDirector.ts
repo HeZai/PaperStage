@@ -1,7 +1,11 @@
 import type {
+  CharacterActionClip,
+  CharacterPropKind,
+  CharacterRigTemplate,
   CharacterSpec,
   HotspotSpec,
   MechanismSpec,
+  PbrMaterialPreset,
   Vec3,
 } from '@paperstage/schema';
 import type {
@@ -33,6 +37,76 @@ const ALL_MECHANISM_TYPES: MechanismSpec['type'][] = [
   'accordion-bridge',
 ];
 
+/**
+ * Maps a story character's name/species to a procedural 3D character rig template.
+ */
+export function resolvePipelineRigTemplate(
+  name: string,
+  species: string,
+): CharacterRigTemplate {
+  const lower = `${name} ${species}`.toLowerCase();
+  if (lower.includes('pip')) return 'pip';
+  if (lower.includes('momo')) return 'momo';
+  if (lower.includes('buzzy')) return 'buzzy';
+  if (lower.includes('bear') || lower.includes('cub') || lower.includes('panda')) return 'bear';
+  if (lower.includes('cat') || lower.includes('kitten') || lower.includes('tabby')) return 'cat';
+  if (lower.includes('bee') || lower.includes('bumble')) return 'bee';
+  if (lower.includes('bunny') || lower.includes('rabbit') || lower.includes('hare')) return 'bunny';
+  if (lower.includes('fox') || lower.includes('lumi') || lower.includes('wolf') || lower.includes('pup')) return 'fox';
+  return 'critter';
+}
+
+/**
+ * Infers a PBR material preset from the spread setting, label, and mechanism type.
+ */
+export function resolvePipelineMaterialPreset(
+  settingAndLabel: string,
+  type: MechanismSpec['type'],
+): PbrMaterialPreset {
+  const lower = settingAndLabel.toLowerCase();
+  if (
+    type === 'accordion-bridge' ||
+    lower.includes('wood') ||
+    lower.includes('bed') ||
+    lower.includes('kitchen') ||
+    lower.includes('table') ||
+    lower.includes('bridge') ||
+    lower.includes('pantry') ||
+    lower.includes('cabin')
+  ) {
+    return 'wood';
+  }
+  if (lower.includes('tree') || lower.includes('forest') || lower.includes('trunk') || lower.includes('bark')) {
+    return 'bark';
+  }
+  if (lower.includes('flower') || lower.includes('petal') || lower.includes('garden') || lower.includes('blossom')) {
+    return 'petal';
+  }
+  if (lower.includes('stream') || lower.includes('brook') || lower.includes('water') || lower.includes('pond') || lower.includes('river')) {
+    return 'water';
+  }
+  if (lower.includes('meadow') || lower.includes('grass') || lower.includes('hill') || lower.includes('field')) {
+    return 'grass';
+  }
+  return 'cardstock';
+}
+
+function resolvePipelineProp(theme: string, cIdx: number): CharacterPropKind {
+  if (cIdx > 0) return 'none';
+  const lower = theme.toLowerCase();
+  if (lower.includes('lantern')) return 'lantern';
+  if (lower.includes('honey')) return 'honey-jar';
+  if (lower.includes('picnic') || lower.includes('basket')) return 'basket';
+  return 'none';
+}
+
+function resolvePipelineActionClip(template: CharacterRigTemplate): CharacterActionClip {
+  if (template === 'buzzy' || template === 'bee') return 'buzz-loop';
+  if (template === 'momo' || template === 'cat') return 'spin';
+  if (template === 'pip' || template === 'bear' || template === 'bunny') return 'hop';
+  return 'wave';
+}
+
 function createParametricMechanism(
   type: MechanismSpec['type'],
   id: string,
@@ -40,6 +114,7 @@ function createParametricMechanism(
   side: 'left' | 'right' | 'center',
   position: Vec3,
   accentColor: string,
+  materialPreset: PbrMaterialPreset,
 ): MechanismSpec {
   switch (type) {
     case 'v-fold':
@@ -58,6 +133,7 @@ function createParametricMechanism(
         anchor: [position[0], position[2]],
         color: '#E7B076',
         accentColor,
+        materialPreset,
         unfoldStart: 0.05,
         unfoldEnd: 0.95,
       };
@@ -77,6 +153,7 @@ function createParametricMechanism(
         offsetZ: 0,
         color: '#E8B67D',
         accentColor,
+        materialPreset,
         unfoldStart: 0.1,
         unfoldEnd: 0.95,
       };
@@ -94,6 +171,7 @@ function createParametricMechanism(
         maxOpenAngleDeg: 140,
         color: '#B8D4C8',
         accentColor,
+        materialPreset,
         revealText: `Peek inside ${label}!`,
         unfoldStart: 0.15,
         unfoldEnd: 0.95,
@@ -112,6 +190,7 @@ function createParametricMechanism(
         tabHeight: 0.42,
         color: '#E5954E',
         accentColor,
+        materialPreset,
         unfoldStart: 0.15,
         unfoldEnd: 0.95,
       };
@@ -130,6 +209,7 @@ function createParametricMechanism(
         pivot: [0, 0],
         color: '#F2C55C',
         accentColor,
+        materialPreset,
         unfoldStart: 0.1,
         unfoldEnd: 0.95,
       };
@@ -149,6 +229,7 @@ function createParametricMechanism(
         rightAnchor: [1.15, -0.15],
         color: '#D8A46F',
         accentColor,
+        materialPreset,
         unfoldStart: 0.08,
         unfoldEnd: 0.96,
       };
@@ -313,27 +394,31 @@ export function runPopupMotionDirector(
 
     const mechanisms: MechanismSpec[] = [];
     const primaryPlacement = defaultPositionForType(primaryType, true);
+    const primaryLabel = `${draft.hotspots[0]?.label ?? draft.title} Pop-Up`;
     mechanisms.push(
       createParametricMechanism(
         primaryType,
         `s${num}-mech-primary`,
-        `${draft.hotspots[0]?.label ?? draft.title} Pop-Up`,
+        primaryLabel,
         primaryPlacement.side,
         primaryPlacement.position,
         storyBible.styleBible.palette.secondaryAccentHex,
+        resolvePipelineMaterialPreset(`${draft.settingDescription} ${primaryLabel}`, primaryType),
       ),
     );
 
     if (secondaryType && secondaryType !== primaryType) {
       const secondaryPlacement = defaultPositionForType(secondaryType, false);
+      const secondaryLabel = `${draft.title} Accent Mechanism`;
       mechanisms.push(
         createParametricMechanism(
           secondaryType,
           `s${num}-mech-secondary`,
-          `${draft.title} Accent Mechanism`,
+          secondaryLabel,
           secondaryPlacement.side,
           secondaryPlacement.position,
           storyBible.styleBible.palette.primaryAccentHex,
+          resolvePipelineMaterialPreset(`${draft.settingDescription} ${secondaryLabel}`, secondaryType),
         ),
       );
     }
@@ -351,6 +436,10 @@ export function runPopupMotionDirector(
             : [0.05, 0.45, -0.35];
 
       const assetBase = `/books/${storyBible.slug}/assets/characters/${anchor.id}`;
+      const rigTemplate = resolvePipelineRigTemplate(anchor.name, anchor.species);
+      const primaryColor = anchor.signatureColors[0];
+      const accentColor = anchor.signatureColors[1];
+
       return {
         id: spreadCharId,
         name: anchor.name,
@@ -358,6 +447,14 @@ export function runPopupMotionDirector(
         position,
         scale: anchor.defaultScale,
         initialState: 'idle',
+        rig: {
+          template: rigTemplate,
+          renderMode: 'procedural-3d',
+          primaryColor: primaryColor && /^#[0-9A-Fa-f]{6}$/.test(primaryColor) ? primaryColor : undefined,
+          accentColor: accentColor && /^#[0-9A-Fa-f]{6}$/.test(accentColor) ? accentColor : undefined,
+          prop: resolvePipelineProp(storyBible.theme, cIdx),
+          actionClip: resolvePipelineActionClip(rigTemplate),
+        },
         states: {
           idle: {
             format: 'rgb-alpha-stacked-mp4',

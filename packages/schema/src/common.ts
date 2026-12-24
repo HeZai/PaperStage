@@ -34,3 +34,46 @@ export const AssetRefSchema = z.object({
   alt: z.string().optional(),
 });
 export type AssetRef = z.infer<typeof AssetRefSchema>;
+
+export const PbrMaterialPresetSchema = z.enum([
+  'cardstock',
+  'wood',
+  'grass',
+  'bark',
+  'petal',
+  'water',
+  'plush',
+]);
+export type PbrMaterialPreset = z.infer<typeof PbrMaterialPresetSchema>;
+
+export const CharacterRigTemplateSchema = z.enum([
+  'pip',
+  'momo',
+  'buzzy',
+  'bear',
+  'cat',
+  'bee',
+  'bunny',
+  'fox',
+  'critter',
+]);
+export type CharacterRigTemplate = z.infer<typeof CharacterRigTemplateSchema>;
+
+export const CharacterPropKindSchema = z.enum([
+  'none',
+  'honey-jar',
+  'spoon',
+  'lantern',
+  'basket',
+]);
+export type CharacterPropKind = z.infer<typeof CharacterPropKindSchema>;
+
+export const CharacterActionClipSchema = z.enum([
+  'hop',
+  'wave',
+  'walk',
+  'eat-honey',
+  'spin',
+  'buzz-loop',
+]);
+export type CharacterActionClip = z.infer<typeof CharacterActionClipSchema>;
