@@ -1,4 +1,4 @@
-import { BookOpen, Hand, Sparkles, Volume2, Layers } from 'lucide-react';
+import { Award, BookOpen, Hand, Sparkles, Volume2, VolumeX, Layers } from 'lucide-react';
 import type { ReadingMode } from '@paperstage/schema';
 import { useReaderStore } from '../store/useReaderStore.ts';
 
@@ -20,6 +20,11 @@ export function TopBar() {
   const closeBook = useReaderStore((s) => s.closeBook);
   const activeWindow = useReaderStore((s) => s.activeWindow);
   const audioUnlocked = useReaderStore((s) => s.audioUnlocked);
+  const isMuted = useReaderStore((s) => s.isMuted);
+  const toggleMuted = useReaderStore((s) => s.toggleMuted);
+  const taskStateBySpread = useReaderStore((s) => s.taskStateBySpread);
+
+  const completedStars = Object.values(taskStateBySpread).filter((t) => t.completed).length;
 
   return (
     <header className="flex items-center justify-between gap-2 rounded-2xl bg-[#FFFAF0]/90 px-3.5 py-2 shadow-sm border border-[#E7D7BC] backdrop-blur-sm">
@@ -65,6 +70,7 @@ export function TopBar() {
               type="button"
               onClick={() => setReadingMode(opt.id)}
               aria-pressed={active}
+              data-testid={`mode-${opt.id}`}
               className={`flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-bold transition xl:px-3 xl:text-sm cursor-pointer ${
                 active
                   ? 'bg-[#FFFAF0] text-[#4A382B] shadow-xs ring-1 ring-[#E5954E]/40'
@@ -78,10 +84,22 @@ export function TopBar() {
         })}
       </nav>
 
-      {/* Right: 3-Spread Memory Window & Audio Status */}
-      <div className="hidden shrink-0 items-center gap-2 lg:flex">
+      {/* Right: Stars, 3-Spread Memory Window & Mute/Unmute Toggle */}
+      <div className="flex shrink-0 items-center gap-2">
+        {completedStars > 0 && (
+          <div
+            className="hidden sm:flex items-center gap-1 whitespace-nowrap rounded-xl bg-[#FFF3D1] px-2.5 py-1.5 text-xs font-extrabold text-[#9A5D16] border border-[#F0D28B]"
+            title="Completed Interactive Task Stars"
+          >
+            <Award className="h-3.5 w-3.5 text-[#D98824]" />
+            <span>
+              {completedStars}/{manifest.spreads.length}
+            </span>
+          </div>
+        )}
+
         <div
-          className="flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#F5EDE0] px-2.5 py-1.5 text-xs font-semibold text-[#7C6655] border border-[#E7D7BC]"
+          className="hidden xl:flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#F5EDE0] px-2.5 py-1.5 text-xs font-semibold text-[#7C6655] border border-[#E7D7BC]"
           title="Active 3-spread GPU sliding window"
         >
           <Layers className="h-3.5 w-3.5 shrink-0 text-[#6F9272]" />
@@ -90,16 +108,29 @@ export function TopBar() {
           </span>
         </div>
 
-        <div
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
-            audioUnlocked
-              ? 'bg-[#E8F0E5] border-[#C7DCC2] text-[#4D6E4F]'
-              : 'bg-[#F5EDE0] border-[#E7D7BC] text-[#9A8573]'
+        <button
+          type="button"
+          onClick={toggleMuted}
+          aria-label={isMuted ? 'Unmute audio' : 'Mute audio'}
+          aria-pressed={isMuted}
+          data-testid="mute-toggle-button"
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition active:scale-95 cursor-pointer ${
+            isMuted
+              ? 'bg-[#F8E2DC] border-[#E7B6A8] text-[#A84A32]'
+              : audioUnlocked
+                ? 'bg-[#E8F0E5] border-[#C7DCC2] text-[#4D6E4F] hover:bg-[#DCE9D7]'
+                : 'bg-[#F5EDE0] border-[#E7D7BC] text-[#7C6655] hover:bg-[#ECE0CC]'
           }`}
-          title={audioUnlocked ? 'Web Audio Unlocked' : 'Tap Open Book to unlock audio'}
+          title={
+            isMuted
+              ? 'Audio Muted (Tap to Unmute)'
+              : audioUnlocked
+                ? 'Web Audio Active (Tap to Mute)'
+                : 'Tap to Mute / Unmute'
+          }
         >
-          <Volume2 className="h-4 w-4" />
-        </div>
+          {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+        </button>
       </div>
     </header>
   );

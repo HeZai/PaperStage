@@ -157,6 +157,13 @@ const rawPipsHoneyPicnic = {
           position: [1.55, 0.35, 0.35] as [number, number, number],
           linkedMechanismId: 's1-flap-window',
         },
+        {
+          id: 'hs-s1-sun',
+          label: 'Morning Sun',
+          spokenWord: 'sun',
+          side: 'right' as const,
+          position: [1.95, 1.05, -0.82] as [number, number, number],
+        },
       ],
       sentences: [
         {
@@ -190,10 +197,11 @@ const rawPipsHoneyPicnic = {
       ],
       autoPlayTimeline: {
         totalDurationMs: 4000,
-        autoAdvanceOnComplete: false,
+        autoAdvanceOnComplete: true,
         cues: [
           { id: 's1-cue-1', atMs: 0, action: 'highlight-sentence' as const, sentenceId: 's1-sent-1' },
           { id: 's1-cue-2', atMs: 120, action: 'play-audio' as const, audioTrackId: 'audio-s1-narration' },
+          { id: 's1-cue-3', atMs: 450, action: 'set-character-state' as const, characterId: 'char-pip-s1', state: 'action' as const },
         ],
       },
       interactiveTask: {
@@ -336,6 +344,13 @@ const rawPipsHoneyPicnic = {
           position: [1.58, 0.35, 0.25] as [number, number, number],
           linkedMechanismId: 's2-flap-fridge',
         },
+        {
+          id: 'hs-s2-honey-jar',
+          label: 'Honey Jar',
+          spokenWord: 'honey jar',
+          side: 'left' as const,
+          position: [-0.65, 0.72, 0.42] as [number, number, number],
+        },
       ],
       sentences: [
         {
@@ -359,8 +374,11 @@ const rawPipsHoneyPicnic = {
       audioTracks: [],
       autoPlayTimeline: {
         totalDurationMs: 4000,
-        autoAdvanceOnComplete: false,
-        cues: [{ id: 's2-cue-1', atMs: 0, action: 'highlight-sentence' as const, sentenceId: 's2-sent-1' }],
+        autoAdvanceOnComplete: true,
+        cues: [
+          { id: 's2-cue-1', atMs: 0, action: 'highlight-sentence' as const, sentenceId: 's2-sent-1' },
+          { id: 's2-cue-2', atMs: 600, action: 'set-character-state' as const, characterId: 'char-momo-s2', state: 'story-sequence' as const },
+        ],
       },
       interactiveTask: {
         id: 'task-s2',
@@ -484,6 +502,13 @@ const rawPipsHoneyPicnic = {
           position: [0.05, 0.85, -0.35] as [number, number, number],
           linkedMechanismId: 's3-wheel-expression',
         },
+        {
+          id: 'hs-s3-apple',
+          label: 'Red Apple',
+          spokenWord: 'apple',
+          side: 'left' as const,
+          position: [-1.72, 0.68, 0.28] as [number, number, number],
+        },
       ],
       sentences: [
         {
@@ -508,8 +533,11 @@ const rawPipsHoneyPicnic = {
       audioTracks: [],
       autoPlayTimeline: {
         totalDurationMs: 4000,
-        autoAdvanceOnComplete: false,
-        cues: [{ id: 's3-cue-1', atMs: 0, action: 'highlight-sentence' as const, sentenceId: 's3-sent-1' }],
+        autoAdvanceOnComplete: true,
+        cues: [
+          { id: 's3-cue-1', atMs: 0, action: 'highlight-sentence' as const, sentenceId: 's3-sent-1' },
+          { id: 's3-cue-2', atMs: 700, action: 'set-character-state' as const, characterId: 'char-pip-s3', state: 'action' as const },
+        ],
       },
       interactiveTask: {
         id: 'task-s3',
@@ -624,6 +652,13 @@ const rawPipsHoneyPicnic = {
           position: [1.45, 0.25, 0.75] as [number, number, number],
           linkedMechanismId: 's4-pull-garden',
         },
+        {
+          id: 'hs-s4-flower',
+          label: 'Blooming Flower',
+          spokenWord: 'flower',
+          side: 'left' as const,
+          position: [-1.78, 0.42, -0.32] as [number, number, number],
+        },
       ],
       sentences: [
         {
@@ -649,8 +684,11 @@ const rawPipsHoneyPicnic = {
       audioTracks: [],
       autoPlayTimeline: {
         totalDurationMs: 4200,
-        autoAdvanceOnComplete: false,
-        cues: [{ id: 's4-cue-1', atMs: 0, action: 'highlight-sentence' as const, sentenceId: 's4-sent-1' }],
+        autoAdvanceOnComplete: true,
+        cues: [
+          { id: 's4-cue-1', atMs: 0, action: 'highlight-sentence' as const, sentenceId: 's4-sent-1' },
+          { id: 's4-cue-2', atMs: 800, action: 'set-character-state' as const, characterId: 'char-pip-s4', state: 'action' as const },
+        ],
       },
       interactiveTask: {
         id: 'task-s4',
@@ -793,6 +831,13 @@ const rawPipsHoneyPicnic = {
           side: 'center' as const,
           position: [0, 0.65, 0.25] as [number, number, number],
           linkedMechanismId: 's5-accordion-bridge',
+        },
+        {
+          id: 'hs-s5-stone',
+          label: 'Big Stone',
+          spokenWord: 'big stone',
+          side: 'left' as const,
+          position: [-1.82, 0.28, 0.42] as [number, number, number],
         },
       ],
       sentences: [

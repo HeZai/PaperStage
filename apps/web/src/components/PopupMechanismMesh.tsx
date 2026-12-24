@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { MechanismSpec } from '@paperstage/schema';
+import { getAudioMixer } from '../engine/audio/index.ts';
 import {
   AccordionBridgeController,
   createArchCardstockGeometry,
@@ -57,6 +58,7 @@ export function PopupMechanismMesh({
   const setActiveMechanismDrag = useReaderStore((s) => s.setActiveMechanismDrag);
   const focusCameraOn = useReaderStore((s) => s.focusCameraOn);
   const triggerStorySequence = useReaderStore((s) => s.triggerStorySequence);
+  const submitTaskInteraction = useReaderStore((s) => s.submitTaskInteraction);
 
   const controller = useMemo(() => createMechanismController(mechanism), [mechanism]);
 
@@ -223,6 +225,13 @@ export function PopupMechanismMesh({
 
       if (!moved) {
         const next = toggleMechanismProgress(mechanism.id);
+        getAudioMixer().playSfx('unfold');
+        submitTaskInteraction(spreadIndex, {
+          kind: 'mechanism-progress',
+          mechanismId: mechanism.id,
+          mechanismType: mechanism.type,
+          progress: next,
+        });
         if (next > 0.5) {
           focusCameraOn({
             target: [mechanism.position[0], 0.35, mechanism.position[2]],
@@ -233,7 +242,15 @@ export function PopupMechanismMesh({
         }
       } else {
         const cur = useReaderStore.getState().mechanismProgress[mechanism.id] ?? 0;
-        setMechanismProgress(mechanism.id, cur > 0.4 ? 1 : 0);
+        const snapped = cur > 0.4 ? 1 : 0;
+        setMechanismProgress(mechanism.id, snapped);
+        getAudioMixer().playSfx('unfold');
+        submitTaskInteraction(spreadIndex, {
+          kind: 'mechanism-progress',
+          mechanismId: mechanism.id,
+          mechanismType: mechanism.type,
+          progress: snapped,
+        });
       }
     };
 
@@ -282,6 +299,13 @@ export function PopupMechanismMesh({
 
       if (!moved) {
         const next = toggleMechanismProgress(mechanism.id);
+        getAudioMixer().playSfx('tap-pop');
+        submitTaskInteraction(spreadIndex, {
+          kind: 'mechanism-progress',
+          mechanismId: mechanism.id,
+          mechanismType: mechanism.type,
+          progress: next,
+        });
         if (next > 0.5) {
           focusCameraOn({
             target: [mechanism.position[0] * 0.5, 0.35, mechanism.position[2]],
@@ -289,6 +313,14 @@ export function PopupMechanismMesh({
             holdSeconds: 2.4,
           });
         }
+      } else {
+        const cur = useReaderStore.getState().mechanismProgress[mechanism.id] ?? 0;
+        submitTaskInteraction(spreadIndex, {
+          kind: 'mechanism-progress',
+          mechanismId: mechanism.id,
+          mechanismType: mechanism.type,
+          progress: cur,
+        });
       }
     };
 
@@ -333,6 +365,13 @@ export function PopupMechanismMesh({
       if (!moved) {
         const next = controller.nextDetentProgress(startVal);
         setMechanismProgress(mechanism.id, next);
+        getAudioMixer().playSfx('tap-pop');
+        submitTaskInteraction(spreadIndex, {
+          kind: 'mechanism-progress',
+          mechanismId: mechanism.id,
+          mechanismType: mechanism.type,
+          progress: Math.max(next, 0.16),
+        });
         focusCameraOn({
           target: [mechanism.position[0], 0.75, mechanism.position[2]],
           zoomFactor: 0.68,
@@ -343,6 +382,13 @@ export function PopupMechanismMesh({
         const cur = useReaderStore.getState().mechanismProgress[mechanism.id] ?? 0;
         const snapped = controller.snapProgressToDetent(cur);
         setMechanismProgress(mechanism.id, snapped);
+        getAudioMixer().playSfx('tap-pop');
+        submitTaskInteraction(spreadIndex, {
+          kind: 'mechanism-progress',
+          mechanismId: mechanism.id,
+          mechanismType: mechanism.type,
+          progress: Math.max(snapped, Math.abs(cur - startVal)),
+        });
       }
     };
 

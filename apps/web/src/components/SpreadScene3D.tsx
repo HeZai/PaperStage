@@ -14,6 +14,7 @@ import type { SlidingWindowManager } from '../engine/slidingWindow.ts';
 import { useReaderStore } from '../store/useReaderStore.ts';
 import { AmbientFoliageCluster } from './AmbientEnvironment.tsx';
 import { CharacterStandee } from './CharacterStandee.tsx';
+import { HotspotMarker3D } from './HotspotMarker3D.tsx';
 import { PopupMechanismMesh } from './PopupMechanismMesh.tsx';
 
 interface SpreadScene3DProps {
@@ -138,6 +139,16 @@ export function SpreadScene3D({
           />
         );
       })}
+
+      {spread.hotspots.map((hs) => (
+        <HotspotMarker3D
+          key={hs.id}
+          hotspot={hs}
+          spreadIndex={spread.index}
+          openProgress={openProgress}
+          windowManager={windowManager}
+        />
+      ))}
 
       {/* Gentle sine-wave wind-swaying cardstock foliage & blossoms */}
       <AmbientFoliageCluster openProgress={openProgress} spreadIndex={spread.index} />

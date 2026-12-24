@@ -2,10 +2,13 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { CharacterSpec } from '@paperstage/schema';
+import { getAudioMixer } from '../engine/audio/index.ts';
 import {
   CharacterFSM,
   type StorySequenceCoordinator,
 } from '../engine/character/characterFsm.ts';
+import { testCanvasAlphaHit } from '../engine/interaction/index.ts';
+import { getCharacterDialogue } from '../engine/readingModes/index.ts';
 import {
   AlphaStackedVideoMaterial,
   createStackedVideoTexture,
@@ -46,6 +49,11 @@ export function CharacterStandee({
   const rootRef = useRef<THREE.Group>(null);
   const bodyRef = useRef<THREE.Group>(null);
   const focusCameraOn = useReaderStore((s) => s.focusCameraOn);
+  const readingMode = useReaderStore((s) => s.readingMode);
+  const spread = useReaderStore((s) => s.manifest.spreads[spreadIndex]);
+  const characterCue = useReaderStore((s) => s.characterCue);
+  const showFloatingBadge = useReaderStore((s) => s.showFloatingBadge);
+  const submitTaskInteraction = useReaderStore((s) => s.submitTaskInteraction);
 
   const archetype = useMemo(
     () => resolveCharacterArchetype(`${character.id} ${character.name}`),
@@ -71,6 +79,23 @@ export function CharacterStandee({
       coordinator.unregister(character.id);
     };
   }, [character.id, coordinator, fsm]);
+
+  // Respond to SpreadTimelineRunner set-character-state cues
+  useEffect(() => {
+    if (
+      characterCue &&
+      characterCue.spreadIndex === spreadIndex &&
+      characterCue.characterId === character.id
+    ) {
+      if (characterCue.state === 'action') {
+        fsm.triggerAction();
+      } else if (characterCue.state === 'story-sequence') {
+        fsm.startStorySequence('cheer');
+      } else {
+        fsm.resetToIdle();
+      }
+    }
+  }, [character.id, characterCue, fsm, spreadIndex]);
 
   // Create stacked RGB+Alpha material, procedural fallback surface, and plane geometry
   const resources = useMemo(() => {
@@ -201,13 +226,27 @@ export function CharacterStandee({
   });
 
   const handlePointerDown = (e: ThreeEvent<PointerEvent>) => {
+    // Alpha-pixel hit-test with child-friendly 18px hitSlop prevents accidental taps on transparent margins
+    if (e.uv && resources.surface?.canvas) {
+      const alphaHit = testCanvasAlphaHit(resources.surface.canvas, e.uv.x, e.uv.y, {
+        hitSlopPx: 18,
+        alphaThreshold: 24,
+        stackedBottomHalf: true,
+      });
+      if (!alphaHit.hit) {
+        return;
+      }
+    }
+
     e.stopPropagation();
+
     // Trigger either coordinated multi-character story-sequence (when available) or tap action
     if (character.states['story-sequence'] && Math.random() < 0.55) {
       onTriggerStorySequence();
     } else {
       fsm.triggerAction();
     }
+
     focusCameraOn({
       target: [
         character.position[0] + linkedOffset[0],
@@ -217,6 +256,33 @@ export function CharacterStandee({
       zoomFactor: 0.66,
       holdSeconds: 2.8,
     });
+
+    if (readingMode === 'interactive-task') {
+      const outcome = submitTaskInteraction(spreadIndex, {
+        kind: 'tap-character',
+        characterId: character.id,
+      });
+      if (outcome !== 'ignored') {
+        return;
+      }
+    }
+
+    // Point-and-read (or exploratory tap): play character SFX + English dialogue + floating speech pill
+    if (spread) {
+      const dialogue = getCharacterDialogue(character, spread);
+      const mixer = getAudioMixer();
+      mixer.playSfx(dialogue.sfx);
+      showFloatingBadge({
+        id: character.id,
+        title: dialogue.line,
+        subtitle: character.name,
+        kind: 'dialogue',
+      });
+      void mixer.playSpeech({
+        text: dialogue.line,
+        rate: 0.94,
+      });
+    }
   };
 
   return (
