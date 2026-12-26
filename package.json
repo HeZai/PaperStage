@@ -23,7 +23,7 @@
     "test:landscape": "node scripts/landscape-regression.mjs",
     "test:sound": "node scripts/sound-regression.mjs",
     "test:pwa": "node scripts/pwa-regression.mjs",
-    "test:pwa:worker": "node --test --test-isolation=none scripts/pwa-worker.test.mjs",
+    "test:pwa:worker": "node scripts/pwa-worker.test.mjs",
     "test:pwa:updates": "node scripts/pwa-updates.mjs",
     "test:three": "node scripts/three-regression.mjs",
     "test:three:library": "node scripts/three-library.mjs",
