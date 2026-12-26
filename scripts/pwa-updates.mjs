@@ -259,9 +259,12 @@ async function testResumption(context, page, tab, origin) {
   const download = once(server, 'file:' + missingVoice, { signal: AbortSignal.timeout(25000) });
   await open(page);
   await download;
+  // The server observes the request before the worker has validated and
+  // written it. The button can still reflect the previous ready state.
+  await page.waitForFunction(async ([name, key]) => !!await (await caches.open(name)).match(key),
+    [cacheName, cacheKey(missingVoice)], { timeout, polling: 100 });
   await states(page, 'ready');
-  assert.ok(await page.evaluate(async ([name, key]) => !!await (await caches.open(name)).match(key),
-    [cacheName, cacheKey(missingVoice)]));
+  assert.equal(await count(page), 50);
   assert.equal(await keyCount(page), files.size - 1);
   assert.deepEqual(log.slice(start).filter(({ key }) => key.startsWith('/books/')).map(({ key }) => key), [missingVoice]);
   report.repaired = missingVoice;
