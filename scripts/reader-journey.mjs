@@ -19,6 +19,9 @@ async function swipe(page, dx, dy) {
 /** Also exercise uninterrupted reading with the real audio clock and no manual page turns. */
 export async function checkJourney(page, book, tablet) {
   await page.locator('nav a[href="#library"]').click();
+  // Favorites has the same grid. Wait for the hash change to mount the
+  // library before scrolling, or the last card can disappear mid-scroll.
+  await page.locator('nav a[aria-current="page"][href="#library"]').waitFor();
   await page.locator('.books-grid').waitFor();
   const last = page.locator('.volume-open').last();
   await last.scrollIntoViewIfNeeded();
@@ -60,8 +63,10 @@ export async function checkJourney(page, book, tablet) {
   await page.locator('.play-book').click();
   const expected = [];
   for (const [idx, spread] of book.spreads.entries()) {
-    const active = spread.audioTracks[0];
-    await page.waitForFunction((n) => window.measure.calls.length >= n, idx + 1, { timeout: 60_000 });
+    await waitForPage(page, idx + 1);
+    const active = spread.audioTracks.find((track) => track.role === 'narration');
+    if (!active) continue; // Timed shared reading still has to visit every page.
+    await page.waitForFunction((n) => window.measure.calls.length >= n, expected.length + 1, { timeout: 60_000 });
     assert.equal(await page.locator('.spread').getAttribute('data-page'), String(idx + 1));
     expected.push([active.startMs, active.durationMs]);
   }
