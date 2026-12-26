@@ -163,10 +163,18 @@ export async function checkRecovery(browser, base, book) {
     await page.locator('.next-page').click();
     await page.locator('.picture-retry button').click();
     await page.locator('.page-art img').evaluate((img) => img.decode());
-    await once(book.spreads[1].audioTracks[0].src);
-    await page.locator('.play-book').click();
+    // Shared-reading pages have a silent timer. Interrupt a real word
+    // recording on those pages, then retry it with the same control.
+    const spread = book.spreads[1];
+    const line = spread.sentences[0];
+    const trackId = line.audioTrackId ?? line.words.find((word) => word.audioTrackId)?.audioTrackId;
+    const track = spread.audioTracks.find((item) => item.id === trackId);
+    assert.ok(track, 'Expected a playable clip for the recovery check');
+    const play = line.audioTrackId ? page.locator('.play-book') : page.locator('.english .read-word').first();
+    await once(track.src);
+    await play.click();
     await page.locator('.audio-error').waitFor();
-    await page.locator('.play-book').click();
+    await play.click();
     await page.locator('.english .read-word[aria-pressed=true], .english .plain-word[data-active=true]').first().waitFor();
     assert.equal(await page.locator('.audio-error').count(), 0);
     await waitForPage(page, 2);

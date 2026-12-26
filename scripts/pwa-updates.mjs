@@ -32,6 +32,7 @@ let version = 'original';
 let corrupt = false;
 let slow = false;
 let blockedChunk;
+let pendingOpen;
 const interrupted = [];
 const server = createServer((req, res) => {
   const path = new URL(req.url, 'http://127.0.0.1').pathname;
@@ -55,7 +56,10 @@ const server = createServer((req, res) => {
     ...(compressed ? { 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' } : {}),
   };
   const send = () => { if (!res.destroyed) res.writeHead(200, headers).end(body) };
-  if (slow && /\/books\/.*\.(?:mp3|webp)$/.test(key)) setTimeout(send, 45);
+  if (pendingOpen?.key === key) {
+    pendingOpen.request.resolve();
+    pendingOpen.release.promise.then(send);
+  } else if (slow && /\/books\/.*\.(?:mp3|webp)$/.test(key)) setTimeout(send, 45);
   else send();
 });
 const errors = [];
@@ -410,42 +414,42 @@ async function testIntegrity(origin) {
 }
 
 async function testSlowOpen(origin) {
-  const context = await browser.newContext({ serviceWorkers: 'block' });
-  const page = watch(await context.newPage());
   const slug = 'bear-borrows-the-moon';
-  await page.goto(origin);
-  for (const path of [origin + '/books/' + slug + '/book.json', '**/assets/PictureReader-*.js']) {
-    const held = Promise.withResolvers();
-    const release = Promise.withResolvers();
-    const done = Promise.withResolvers();
-    await page.route(path, async (route) => {
-      held.resolve();
-      await release.promise;
-      await route.continue();
-      done.resolve();
-    }, { times: 1 });
-    let timer;
-    const timeout = new Promise((_, reject) => {
-      timer = setTimeout(() => reject(Error('Missing held request: ' + path)), 20000);
-    });
+  const reader = [...files.keys()].find((key) => /^\/assets\/PictureReader-.*\.js$/.test(key));
+  assert.ok(reader, 'Missing reader chunk');
+  // Give each case a cold module cache. Hold all requests for the asset at
+  // the origin, including any speculative modulepreload before import().
+  for (const key of ['/books/' + slug + '/book.json', reader]) {
+    const context = await browser.newContext({ serviceWorkers: 'block' });
     try {
+      const page = watch(await context.newPage());
+      pendingOpen = { key, request: Promise.withResolvers(), release: Promise.withResolvers() };
+      await page.goto(origin);
       await page.locator('#book-' + slug).click();
-      await Promise.race([held.promise, timeout]);
-      await page.locator('.library-state[role="status"]').getByRole('button', { name: '返回书架' }).click();
-      await page.locator('.books-grid').waitFor();
+      let timer;
+      try {
+        await Promise.race([pendingOpen.request.promise, new Promise((_, reject) => {
+          timer = setTimeout(() => reject(Error('Missing held request: ' + key)), 20000);
+        })]);
+        await page.locator('.library-state[role="status"]').getByRole('button', { name: '返回书架' }).click();
+        await page.locator('.books-grid').waitFor();
+      } finally {
+        clearTimeout(timer);
+        pendingOpen.release.resolve();
+        pendingOpen = undefined;
+      }
+      await page.waitForLoadState('networkidle');
+      assert.ok(await page.locator('.books-grid').isVisible());
+      await page.locator('#book-' + slug).click();
+      await page.locator('.reader .page-art img').first().evaluate((img) => img.decode());
     } finally {
-      release.resolve();
+      pendingOpen?.release.resolve();
+      pendingOpen = undefined;
+      await context.close();
     }
-    try {
-      await Promise.race([done.promise, timeout]);
-    } finally { clearTimeout(timer) }
-    assert.ok(await page.locator('.books-grid').isVisible());
   }
-  await page.locator('#book-' + slug).click();
-  await page.locator('.reader .page-art img').first().evaluate((img) => img.decode());
   report.slowOpen = ['manifest', 'reader'];
   console.log('PASS · return to shelf while book or reader is pending and reopen');
-  await context.close();
 }
 
 // A reader can start the ZIP launcher with Wi-Fi already disabled.
