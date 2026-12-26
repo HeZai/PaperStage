@@ -1,3 +1,4 @@
+import { fetchResource } from '../../data/resources.ts';
 import { getSharedAudioContext, unlockWebAudio } from '../audioUnlock.ts';
 
 export type AudioBusName = 'bgm' | 'speech' | 'sfx';
@@ -336,8 +337,7 @@ export class AudioMixer {
       return null;
     }
 
-    const fetchFn = this.fetcher ?? (typeof fetch !== 'undefined' ? fetch : undefined);
-    if (!fetchFn) return null;
+    const fetchFn = this.fetcher ?? fetchResource;
 
     try {
       const response = await fetchFn(url);

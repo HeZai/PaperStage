@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "whale-takes-a-breath",
+  "bookId": "whale-takes-a-breath",
+  "verifiedAt": "2026-12-26T11:05:10.342Z",
+  "passed": true,
+  "browser": "Chromium 156.0.8078.79",
+  "bookSha256": "2b8901fdc7de541c0ea884d2f67e9bb9acbcbba868a755286964c525391898f3",
+  "ipadLandscapeCheck": {
+    "viewport": {
+      "width": 1180,
+      "height": 820,
+      "deviceName": "iPad landscape viewport (emulated)"
+    },
+    "spreadCountVerified": 6,
+    "wordGamesVerified": 6,
+    "quizVerified": true,
+    "pictureGamesVerified": 6,
+    "minPictureTargetPx": 68.73,
+    "narrationPlaysVerified": 6,
+    "sharedReadingVerified": 0,
+    "coverInteractiveReady": true,
+    "minTouchTargetPx": 44,
+    "maxDocumentHeightPx": 820,
+    "safeAreaCompliant": true,
+    "clipsVerified": 32,
+    "durationMs": 29568,
+    "minRms": 0.06654,
+    "slidingWindowMaxSpreads": 3,
+    "maxSlidingWindowGpuMb": 36,
+    "allAssetsVerifiedOrFallback": true,
+    "missingAssets": [],
+    "schemaValid": true
+  },
+  "mobileCheck": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "spreadCountVerified": 6,
+    "wordGamesVerified": 6,
+    "quizVerified": true,
+    "pictureGamesVerified": 6,
+    "minPictureTargetPx": 44,
+    "narrationPlaysVerified": 6,
+    "sharedReadingVerified": 0,
+    "coverInteractiveReady": true,
+    "minTouchTargetPx": 44,
+    "maxDocumentHeightPx": 844,
+    "safeAreaCompliant": true,
+    "clipsVerified": 32,
+    "durationMs": 29568,
+    "minRms": 0.06654
+  },
+  "stageQaSummary": {
+    "story-pedagogy-author": {
+      "passed": true,
+      "stage": "story-pedagogy-author",
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "level": 1,
+        "spreadCount": 6,
+        "bilingualPassages": 6,
+        "pinyinSyllables": 56,
+        "wordButtons": 37,
+        "textOnlyWords": 0,
+        "englishNarrationPages": 6,
+        "sharedReadingPages": 0,
+        "wordGames": 6,
+        "pictureGames": 6,
+        "quizChoices": 3
+      }
+    },
+    "visual-asset-forge": {
+      "passed": true,
+      "stage": "visual-asset-forge",
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "decodedCovers": 1,
+        "decodedIllustrations": 6
+      }
+    },
+    "popup-motion-director": {
+      "passed": true,
+      "stage": "popup-motion-director",
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "spreadCount": 6,
+        "distinctMechanismTypes": 6,
+        "maxSlidingWindowGpuMb": 36,
+        "gpuBudgetMb": 250
+      }
+    },
+    "audio-timeline-studio": {
+      "passed": true,
+      "stage": "audio-timeline-studio",
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "provider": "local-narration",
+        "spreadCount": 6,
+        "totalTracks": 39,
+        "totalWords": 37,
+        "clipsDecoded": 32,
+        "minRms": 0.06654,
+        "audioDurationMs": 29568
+      }
+    },
+    "book-assembler-verifier": {
+      "passed": true,
+      "stage": "book-assembler-verifier",
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "spreadCount": 6,
+        "browserViewports": 2,
+        "verifiedAssets": 14
+      }
+    }
+  }
+}

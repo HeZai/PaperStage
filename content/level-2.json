@@ -1,0 +1,172 @@
+[
+  {
+    "slug": "grandmas-long-scarf",
+    "title": "外婆的长围巾",
+    "en": "Grandma's Long Scarf",
+    "topic": "友情与爱",
+    "blurb": "小羊的围巾一直拖到雪地上。外婆量错了尺寸吗？",
+    "art": "A small creamy lamb in a mustard coat and her woolly sheep grandma with round spectacles and a teal coat. One extra-long strawberry-red knitted scarf, snowy cottage garden, soft wintry light.",
+    "pages": [
+      ["下雪的早晨，外婆织好了一条长长的红围巾。", "One snowy morning, Grandma finished knitting a long red scarf.", "scarf", "围巾", "Grandma holds up her long red scarf by a frosty cottage window as Lamb watches."],
+      ["小羊围了一圈，围巾的另一头还拖在雪地上。", "Lamb put it on. One end trailed in the snow.", "snow", "雪", "Outside the cottage, the red scarf around Lamb's neck trails across the snow."],
+      ["“这么长！外婆，你量错尺寸了吗？”", "“It's so long! Grandma, did you get the size wrong?”", "size", "尺寸", "A puzzled Lamb lifts the long loose end of the scarf, looking up at Grandma."],
+      ["咦，外婆的脖子光着呢。瞧，她还在打哆嗦！", "Then Lamb saw Grandma shivering, her neck bare.", "shivering", "打哆嗦", "Grandma shivers in the snow and cups her hooves near her bare neck."],
+      ["小羊踮起脚，把围巾的另一头围在了外婆脖子上。", "Lamb reached up and wrapped the other end around Grandma's neck.", "neck", "脖子", "Lamb stands on tiptoe to tuck the free end of the red scarf around Grandma, who bends low."],
+      ["“我量过，”外婆笑了，“正好一个拥抱那么长。”", "“I measured it,” Grandma said, smiling. “It's exactly one hug long.”", "hug", "拥抱", "Grandma and Lamb share a warm hug, wrapped together in the one long red scarf."]
+    ],
+    "quiz": ["外婆的围巾为什么刚刚好？", ["可以铺在雪地上", "可以把小羊包起来", "一头围小羊，一头围外婆"], 2, "小羊和外婆一人围一头，抱在一起，围巾就不长也不短啦。"]
+  },
+  {
+    "slug": "silvery-snail-trail",
+    "title": "蜗牛的银丝带",
+    "en": "The Snail's Silver Ribbon",
+    "topic": "自然科学",
+    "blurb": "菜叶上的银丝带爬过石头，还在一点点变长。",
+    "art": "Mia, a Chinese girl with a dark bob, mint overalls and a yellow hair clip, in a dewy garden with lettuce, smooth stones and terracotta pots. A small brown garden snail with a gleaming silver trail.",
+    "pages": [
+      ["清早，苗苗在一片生菜叶上发现了一条银丝带。", "Early one morning, Mia found a silver ribbon on a lettuce leaf.", "ribbon", "丝带", "Mia studies a narrow silvery streak glistening across a ruffled green lettuce leaf."],
+      ["“昨晚有星星来过吗？”苗苗想。", "“Did a star visit last night?” she wondered.", "star", "星星", "A close view of Mia's wondering face beside star-like glints of dew in the garden."],
+      ["银丝带爬过石头，一直伸到花盆底下。", "The ribbon ran over a stone and under a flowerpot.", "stone", "石头", "A shining winding trail runs over a smooth stone and beneath the rim of a clay pot."],
+      ["一只蜗牛慢慢爬了出来。咦，丝带变长了！", "A snail slid out, and the ribbon grew longer!", "snail", "蜗牛", "The brown snail glides out from under the pot, leaving a glistening line behind it."],
+      ["蜗牛爬过的地方留下了黏液。黏液滑滑的，能帮它往前爬。", "The snail left a trail of slippery slime that helped it glide.", "slippery", "滑溜溜的", "Macro side view of the snail's soft foot gliding over a thin, shiny film of mucus."],
+      ["苗苗蹲下来：“原来你走到哪儿，就把丝带铺到哪儿！”", "Mia crouched down. “You roll out a ribbon wherever you go!”", "go", "走", "Mia crouches to watch the snail's long silver trail curl across the garden path."]
+    ],
+    "quiz": ["苗苗发现的“银丝带”是什么？", ["蜗牛留下的黏液", "星星的尾巴", "花盆上的花纹"], 0, "蜗牛爬行时会分泌黏液，有时这条痕迹在阳光下看起来银光闪闪。"]
+  },
+  {
+    "slug": "pocket-for-the-wind",
+    "title": "给风缝口袋",
+    "en": "A Pocket for the Wind",
+    "topic": "奇幻想象",
+    "blurb": "风来找狐狸裁缝，要一个能装下一点点自己的口袋。",
+    "art": "An orange fox tailor in a moss-green waistcoat with a little blue pocket at his woodland sewing shop. Wind is a playful pale turquoise swirl carrying loose leaves. Golden late summer.",
+    "pages": [
+      ["风来找狐狸裁缝：“能给我缝个口袋吗？”", "“Could you sew me a pocket?” Wind asked Fox, the tailor.", "pocket", "口袋", "Wind swirls in through the open workshop window, ruffling the fur of Fox at his sewing table."],
+      ["“你想往里装什么？”“一点点我自己！”", "“What will you put inside?” “A little bit of me!”", "inside", "在里面", "Fox tilts his head as a small playful curl of wind dances above his open palm."],
+      ["狐狸拿出一块蓝布，缝了个小小的口袋。", "Fox stitched a tiny pocket from bright blue cloth.", "cloth", "布", "Fox carefully sews a bright blue patch pocket onto his green waistcoat."],
+      ["风呼地钻了进去，小口袋鼓得像一颗蓝莓。", "Wind whooshed inside. The pocket puffed up like a blueberry.", "blueberry", "蓝莓", "A tiny swirl slips under the pocket flap, making the closed blue pocket bulge into a round ball."],
+      ["第二天，热得连树叶都不想动了。", "The next day was so hot, even the leaves stood still.", "hot", "炎热的", "Fox in his waistcoat wilts in the sunshine beside still, drooping leaves."],
+      ["狐狸一打开口袋，一阵凉风就挠起了他的胡子！", "Fox opened the pocket. A cool breeze tickled his whiskers!", "breeze", "微风", "A turquoise ribbon of wind escapes from the open pocket and tickles Fox's whiskers as he laughs."]
+    ],
+    "quiz": ["风在小口袋里藏了什么？", ["一颗蓝莓", "一点点风", "一根胡子"], 1, "风把一点点自己装了进去。天热时，狐狸打开口袋，就有凉风吹啦！"]
+  },
+  {
+    "slug": "tiny-song",
+    "title": "我的声音好小",
+    "en": "My Tiny Voice",
+    "topic": "情绪成长",
+    "blurb": "小黄鸟的歌声轻得像一根绒毛。谁能听得见呢？",
+    "art": "A tiny bright yellow songbird with a russet crest in a cherry tree. A much larger blue mother bird and her fuzzy blue chick in a moss-lined nest. A forest chorus in soft spring light.",
+    "pages": [
+      ["森林大合唱开始了。蓝鸟啾啾，乌鸦哇哇。", "The forest chorus began. Bluebirds chirped and crows cawed.", "chorus", "合唱", "Songbirds and crows sing on flowering branches around the tiny yellow bird."],
+      ["小黄鸟张大嘴巴，唱出来的却只有轻轻一声“啾”。", "Little Bird opened her beak wide. Out came a tiny peep.", "beak", "鸟嘴", "Close-up of the tiny yellow bird singing with her beak wide open."],
+      ["“谁听得见我呀？”她躲到了一片叶子后面。", "“Who can hear me?” She hid behind a leaf.", "leaf", "叶子", "Little Bird hides behind a broad green leaf, her head bowed."],
+      ["树叶底下有个鸟窝，一只鸟宝宝正哭个不停。", "Below her, a baby bird was crying in a nest.", "nest", "鸟窝", "Little Bird peers down at a crying blue chick in a mossy nest below the leaf."],
+      ["小黄鸟轻轻哼起一支歌。鸟宝宝闭上了眼睛。", "Little Bird hummed a quiet song. The baby closed its eyes.", "quiet", "轻柔的", "Little Bird sings gently beside the nest as the blue chick falls asleep."],
+      ["“再唱一遍吧，”鸟妈妈轻声说，“我也想听。”", "“Sing it again,” Mother Bird whispered. “I want to hear it, too.”", "again", "再一次", "A blue mother bird leans in to listen to Little Bird over the sleeping chick."]
+    ],
+    "quiz": ["听了小黄鸟轻轻的歌，鸟宝宝怎么了？", ["飞到了树上", "大声合唱起来", "闭上了眼睛"], 2, "轻轻的歌声把鸟宝宝哄睡着了，连鸟妈妈也想再听一遍。"]
+  },
+  {
+    "slug": "first-cup-of-soy",
+    "title": "豆浆店醒了",
+    "en": "The Soy Milk Shop Wakes Up",
+    "topic": "生活认知",
+    "blurb": "天刚亮，豆浆煮好啦。第一杯要留给谁？",
+    "art": "A little Chinese boy in a teal apron and his father with round glasses in a white apron at a cozy street-side soy milk shop. Steel pots, pale soybeans, bamboo baskets, dawn light and a blue bicycle. Dad handles all hot equipment.",
+    "pages": [
+      ["太阳还没出来，我和爸爸就到了豆浆店。", "Dad and I reached the soy milk shop before sunrise.", "sunrise", "日出", "Dad opens the little breakfast shop with his son beside him in a blue predawn lane."],
+      ["泡了一夜的小黄豆，个个都喝得圆鼓鼓的。", "The soybeans had soaked all night. They were round and plump!", "soybeans", "黄豆", "Close-up of the boy looking down into a bowl of plump pale yellow soybeans in water."],
+      ["我舀豆子，爸爸加水。豆浆机嗡嗡响。", "I scooped up beans. Dad added water. The grinder hummed.", "water", "水", "The boy scoops beans into a bowl while Dad pours water into a covered electric grinder."],
+      ["细布兜住了豆渣。滴答，滴答，白白的豆浆滴进锅里。", "A cloth caught the pulp. Milky drops fell into the pot.", "pot", "锅", "Dad squeezes a white filter cloth over a steel pot, catching the smooth milky liquid."],
+      ["爸爸把豆浆彻底煮熟了。门外响起了自行车铃。", "Dad cooked the soy milk thoroughly. A bicycle bell rang outside.", "bell", "铃铛", "Dad stirs a steaming pot as a blue bicycle comes into view through the open shop door."],
+      ["妈妈下夜班回来啦！第一杯豆浆，是她的。", "Mom was back from her night shift. The first cup was hers!", "cup", "杯子", "Mom in a blue jacket smiles at the boy across the counter, holding a warm cup of soy milk."]
+    ],
+    "quiz": ["细布把什么留在了里面？", ["豆渣", "自行车铃", "第一杯豆浆"], 0, "细布把豆渣兜住，豆浆从布上的小孔里滴进了锅里。"]
+  },
+  {
+    "slug": "tracks-in-the-snow",
+    "title": "雪地里的脚印",
+    "en": "Tracks in the Snow",
+    "topic": "探索冒险",
+    "blurb": "一串脚印到了坡顶就不见了。小企鹅决定趴下来看看。",
+    "art": "A fluffy silver-gray emperor penguin chick with a black hood and white face. Her friend Puff is a slightly bigger, rounder chick with a tuft. A snowy Antarctic slope, pale blue ice, peach-colored light.",
+    "pages": [
+      ["雪停了。小企鹅发现了一串新脚印。", "The snow stopped. Little Penguin spotted a trail of fresh footprints.", "footprints", "脚印", "Little Penguin discovers a winding trail of penguin footprints in fresh snow."],
+      ["她跟着脚印爬上雪坡。咦，脚印怎么不见了？", "She followed them up a snowy hill. Then they stopped!", "hill", "小山坡", "The chick waddles up to the last webbed footprints on the crest of a snowy hill."],
+      ["坡下只有一道宽宽的印子。谁的脚这么大呀？", "A wide track stretched downhill. Who had feet that big?", "wide", "宽的", "From the top, Little Penguin looks down at a broad smooth slide mark running down the snow."],
+      ["她趴下来，想瞧个仔细。哧溜——", "She flopped onto her belly for a closer look. Wheee!", "belly", "肚皮", "Little Penguin slips into a fast belly slide down the slope, spraying soft snow."],
+      ["坡底下，好朋友胖胖正趴着冲她挥翅膀呢！", "At the bottom, her friend Puff lay flat, waving a flipper!", "friend", "朋友", "At the bottom, round Puff lies belly down, raising a flipper to greet Little Penguin."],
+      ["回头一看，原来那道大大的脚印，是肚皮印！", "That giant footprint was a belly print all along!", "giant", "巨大的", "The two chicks look back up the hill at long, smooth belly trails in the sparkling snow."]
+    ],
+    "quiz": ["雪坡上那道宽宽的印子是怎么来的？", ["胖胖用肚皮滑下来了", "大象走过去了", "雪被风吹走了"], 0, "小企鹅自己也哧溜滑了一回，这才发现，肚皮能在雪地里留下宽宽的一道印子。"]
+  },
+  {
+    "slug": "tiger-cubs-lion-dance",
+    "title": "小虎舞狮",
+    "en": "Two Tigers and a Dancing Lion",
+    "topic": "人文艺术",
+    "blurb": "哥哥舞狮头，我舞狮尾。谁说尾巴没戏唱？",
+    "art": "Two orange tiger cub siblings in red festival tunics perform a traditional Chinese southern lion dance together under one red and gold lion costume. Big round blinking eyes, curly white trim, drums and red lanterns in a courtyard.",
+    "pages": [
+      ["过年喽！哥哥舞狮头，我舞狮尾。", "It's New Year! My brother took the lion's head. I took the tail.", "tail", "尾巴", "The older tiger cub holds up the ornate lion head while the younger one takes the red cloth tail."],
+      ["我也想眨眼睛，想吼一声。尾巴能干什么呀？", "I wanted to blink and roar. What could a tail do?", "roar", "吼叫", "The younger tiger peeks wistfully from under the tail at the lion's expressive face."],
+      ["咚！哥哥蹲了下去，我还站得直直的。", "Boom! My brother crouched down, but I stood up straight.", "crouched", "蹲下了", "A drum sounds as the lion's head dips to the ground and the back stays upright."],
+      ["狮子撅起了屁股！台下的小朋友咯咯直笑。", "Our lion stuck its bottom up! The children giggled.", "giggled", "咯咯笑了", "Children in the front row laugh at the lion's comically raised fluffy rear."],
+      ["咚咚锵！这回，我和哥哥一起蹲，一起跳。", "Boom, clang! This time, we crouched and jumped together.", "together", "一起", "The whole lion springs gracefully into the air with both pairs of tiger paws jumping in unison."],
+      ["谢幕时，我又扭了一扭。尾巴也会逗人笑呢！", "I gave one last wiggle. Tails can make people laugh, too!", "wiggle", "扭一扭", "The lion bows to a laughing audience, its fluffy red tail giving a playful wiggle."]
+    ],
+    "quiz": ["第二次听到鼓声时，兄弟俩怎么做的？", ["哥哥蹲，弟弟站", "一起蹲，一起跳", "一起坐下了"], 1, "他们听着同一个鼓点，一起蹲下又一起跳起，整只狮子都跳了起来。"]
+  },
+  {
+    "slug": "bus-ride-with-dad",
+    "title": "爸爸，咱们坐公交",
+    "en": "A Bus Ride with Dad",
+    "topic": "生活认知",
+    "blurb": "“我先！”车门内外，两个小朋友说出了同一句话。",
+    "art": "A little Chinese boy with a bright red backpack and his dad in a navy jacket. A green neighborhood bus with one wide low door, a safe sidewalk bus stop and a tree-lined street. Children always beside an adult.",
+    "pages": [
+      ["公交车来了！我拉着爸爸的手：“我先上！”", "The bus arrived. I took Dad's hand. “Me first!”", "first", "先", "The boy holds Dad's hand excitedly on the sidewalk as a friendly green bus arrives."],
+      ["爸爸指了指车门：“先让车里的人下来吧。”", "Dad pointed to the door. “People need to get off first.”", "door", "门", "Dad points toward the parked bus's open door, where a parent with a stroller waits."],
+      ["我们往旁边一让。一位阿姨推着婴儿车下来了。", "We stepped aside. A woman wheeled a stroller off the bus.", "stroller", "婴儿车", "Dad and son stand aside on the sidewalk as a woman pushes a stroller off the low bus."],
+      ["上车坐好，我把小背包抱在腿上。", "We sat down. I held my backpack on my lap.", "backpack", "背包", "Inside the bus, the boy holds his red backpack on his lap beside Dad on a bench seat."],
+      ["到站了。车门外，一个小姑娘喊道：“我先上！”", "At our stop, a girl outside called, “Me first!”", "stop", "车站", "From inside the stopped bus, the boy sees a girl in a yellow jacket holding her mother's hand outside."],
+      ["她看见了我，往旁边一站：“你先！”", "Then she saw me and stepped aside. “You first!”", "aside", "向旁边", "The girl smiles beside her mother, leaving room as the boy and Dad step off together."]
+    ],
+    "quiz": ["上车前，爸爸和“我”为什么要往旁边让？", ["去买背包", "找个地方坐", "让车上的人先下来"], 2, "先下后上，大家都有地方走。下车时，小姑娘也给他们让出了路。"]
+  },
+  {
+    "slug": "blue-paint-splash",
+    "title": "哎呀，一大滴蓝！",
+    "en": "Oops! A Big Blue Drop!",
+    "topic": "情绪成长",
+    "blurb": "画了三天的森林，被一滴蓝颜料弄花了。歪过头再看看呢？",
+    "art": "A little white mouse painter in a pink smock, with a long pink tail and round ears. A watercolor painting of green trees on a large sheet of cream paper, cobalt blue paint, a bright attic studio.",
+    "pages": [
+      ["画了整整三天，小白鼠终于画好了他的森林。", "After three days of painting, Mouse finished his forest.", "forest", "森林", "Mouse beams at a finished watercolor of a lush forest around a clearing on his worktable."],
+      ["啪嗒！一大滴蓝颜料，偏偏落在画正中。", "Splat! A big blue drop landed right in the middle.", "drop", "一滴", "A big cobalt blue drop falls from a brush onto the exact center of the painted clearing."],
+      ["他赶紧拿纸去擦。糟了，蓝色越擦越大。", "He tried to wipe it away. The blue patch spread.", "wipe", "擦", "Mouse dabs the paper with a tissue, spreading the blue into a large irregular oval among the trees."],
+      ["小白鼠难过地转过身，连尾巴都耷拉了下来。", "Mouse turned away, upset. Even his tail drooped.", "upset", "难过的", "Mouse sits with his back to the blue-stained picture, ears down and tail drooping."],
+      ["他歪着脑袋偷看了一眼。咦，树林里多了一个湖！", "He tilted his head and peeked. A lake among the trees!", "lake", "湖", "Mouse tilts his head sideways at the blue oval, which now looks like a lake nestled among painted trees."],
+      ["他蘸了一点白颜料，给湖里添了一只天鹅。", "With a dab of white, he gave the lake a swan.", "swan", "天鹅", "A delighted Mouse paints a small white swan on the blue lake in the finished forest picture."]
+    ],
+    "quiz": ["小白鼠歪着头一看，觉得那片蓝色像什么？", ["一片天空", "一个湖", "一座山"], 1, "蓝色被绿树围在中间，像个小湖。他还画了一只白天鹅，让它在湖里游。"]
+  },
+  {
+    "slug": "home-of-a-butterfly",
+    "title": "蝴蝶住过的小房子",
+    "en": "The Butterfly's Little House",
+    "topic": "自然科学",
+    "blurb": "叶子底下的小绿房子慢慢变透明了，谁住在里面？",
+    "art": "A monarch butterfly's life cycle on a milkweed plant in a sunny meadow. Natural-history close-ups of living insects, accurate stages, black, cream and yellow striped caterpillar, jade hanging chrysalis, orange and black monarch.",
+    "pages": [
+      ["马利筋的叶子上，一颗小小的卵裂开了。", "A tiny egg cracked open on a milkweed leaf.", "egg", "卵", "An ivory butterfly egg just beginning to hatch on the underside of a green milkweed leaf."],
+      ["一条毛毛虫钻了出来。它吃呀吃，一天天长大。", "Out came a caterpillar. It ate and ate and grew.", "caterpillar", "毛毛虫", "A plump black, yellow and white striped monarch caterpillar munches the edge of a leaf."],
+      ["有一天，它倒挂在叶子下，弯成了一把小钩子。", "One day, it hung upside down like a little hook.", "hook", "钩子", "The striped caterpillar hangs in a curled hook shape by its tail beneath the leaf."],
+      ["它蜕下外皮，变成了一个绿莹莹的蛹。", "It shed its skin and became a bright green chrysalis.", "chrysalis", "蛹", "A smooth jade-green monarch chrysalis with tiny golden dots hangs from the underside of the leaf."],
+      ["蛹壳渐渐透明了。瞧，里面有橙黑相间的翅膀！", "The shell turned clear. Orange and black wings showed through!", "wings", "翅膀", "Orange and black wing patterns show through the thin, now translucent hanging chrysalis."],
+      ["蝴蝶钻出来，等翅膀展开、晾干，才飞离了小房子。", "The butterfly emerged, spread its wings and let them dry before flying away.", "butterfly", "蝴蝶", "An adult orange and black monarch flies into sunshine beside the empty translucent chrysalis shell."]
+    ],
+    "quiz": ["蝴蝶的“小房子”变得透明时，能看到什么？", ["橙黑相间的翅膀", "一条银丝带", "一只小鸟"], 0, "这只蝴蝶快要出来时，透过薄薄的蛹壳，已经能看见它的翅膀了。"]
+  }
+]

@@ -14,7 +14,7 @@ interface CameraRigProps {
  * - Executes smooth Camera Push-In toward focal points and eases back to full-spread framing
  */
 export function CameraRig({ pointerOffsetRef }: CameraRigProps) {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const cameraFocus = useReaderStore((s) => s.cameraFocus);
   const resetCameraFocus = useReaderStore((s) => s.resetCameraFocus);
 
@@ -32,6 +32,12 @@ export function CameraRig({ pointerOffsetRef }: CameraRigProps) {
 
   const lookAtVec = useRef(new THREE.Vector3(0, 0.12, 0.05));
   const wasFocusedRef = useRef(false);
+
+  // Keep the full two-page footprint in frame on tall screens.
+  useEffect(() => {
+    camera.zoom = Math.min(1, size.width / Math.max(1, size.height) / 1.8);
+    camera.updateProjectionMatrix();
+  }, [camera, size.width, size.height]);
 
   // Sync store focus requests into the pure controller
   useEffect(() => {

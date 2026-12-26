@@ -35,7 +35,7 @@ export function BottomBar() {
   const canGoNext = isBookOpen && !turnState.active && currentSpreadIndex < totalSpreads - 1;
 
   return (
-    <footer className="flex items-center justify-between gap-3 rounded-2xl bg-[#FFFAF0]/92 px-4 py-2.5 shadow-sm border border-[#E7D7BC] backdrop-blur-sm">
+    <footer className="flex items-center justify-between gap-1 sm:gap-3 rounded-2xl bg-[#FFFAF0]/92 px-1 sm:px-4 py-2.5 shadow-sm border border-[#E7D7BC] backdrop-blur-sm">
       {/* Previous Page Button (child-friendly >= 52px touch target) */}
       <button
         type="button"
@@ -151,7 +151,7 @@ export function BottomBar() {
         )}
 
         {/* Spread Progress Dots */}
-        <div className="flex items-center gap-2 pt-0.5" role="tablist" aria-label="Book spreads">
+        <div className="flex flex-wrap justify-center items-center gap-1 sm:gap-2 pt-0.5" role="tablist" aria-label="Book spreads">
           {manifest.spreads.map((sp, i) => {
             const active = isBookOpen && i === currentSpreadIndex;
             return (

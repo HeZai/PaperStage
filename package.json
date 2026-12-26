@@ -2,7 +2,7 @@
   "name": "paperstage",
   "version": "0.1.0",
   "private": true,
-  "description": "PaperStage — 3D interactive pop-up picture book player for 5–7 year-old English learners",
+  "description": "小狐绘本 · PaperStage bilingual picture books for children aged 2–12",
   "workspaces": [
     "packages/*",
     "apps/*"
@@ -13,9 +13,27 @@
     "preview": "npm run preview --workspace=@paperstage/web",
     "typecheck": "npm run typecheck --workspaces",
     "test": "npm run test --workspaces",
-    "generate:book": "npm run generate:book --workspace=@paperstage/pipeline --"
+    "generate:book": "npm run generate:book --workspace=@paperstage/pipeline --",
+    "library:publish": "node packages/pipeline/src/library.ts",
+    "test:books": "node scripts/book-regression.mjs",
+    "test:shelf": "node scripts/shelf-regression.mjs",
+    "test:words": "node scripts/word-regression.mjs",
+    "test:autoplay": "node scripts/autoplay-regression.mjs",
+    "test:keyboard": "node scripts/keyboard-regression.mjs",
+    "test:landscape": "node scripts/landscape-regression.mjs",
+    "test:sound": "node scripts/sound-regression.mjs",
+    "test:pwa": "node scripts/pwa-regression.mjs",
+    "test:pwa:worker": "node scripts/pwa-worker.test.mjs",
+    "test:pwa:updates": "node scripts/pwa-updates.mjs",
+    "test:three": "node scripts/three-regression.mjs",
+    "test:three:library": "node scripts/three-library.mjs",
+    "test:size": "node scripts/size-report.mjs",
+    "build:offline": "node scripts/build-offline.mjs"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": "^22.18.0 || >=24.0.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1"
   }
 }

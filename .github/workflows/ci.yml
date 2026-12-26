@@ -32,7 +32,50 @@ jobs:
         run: npm run typecheck
 
       - name: Run unit tests
-        run: npm test
+        run: npm test && npm run test:pwa:worker
 
       - name: Production build
-        run: npm run build
+        run: npm run build && npm run test:size
+
+  browser:
+    name: Browser / ${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [pwa, web, offline, interactions]
+    env:
+      CHROMIUM_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Ensure Chinese text renders in Chrome
+        run: |
+          if [ -z "$(fc-list :lang=zh)" ]; then
+            sudo apt-get update
+            sudo apt-get install --no-install-recommends -y fonts-noto-cjk
+          fi
+      - name: Build the web edition
+        run: npm ci && npm run build
+      - name: Verify 3D page turns, offline cold starts and interrupted updates
+        if: matrix.suite == 'pwa'
+        run: |
+          npm run test:three
+          npm run test:pwa
+          npm run test:pwa:updates
+          npm run test:three:library
+      - name: Check the shelf and every book on tablet and phone
+        if: matrix.suite == 'web'
+        run: npm run test:shelf && npm run test:books
+      - name: Verify all 50 books without network access
+        if: matrix.suite == 'offline'
+        run: |
+          npm run build:offline
+          npm run test:three -- --offline=dist/offline/index.html
+          npm run test:books -- --offline=dist/offline/index.html
+      - name: Check every word, sound controls and landscape reading
+        if: matrix.suite == 'interactions'
+        run: npm run test:words && npm run test:sound && npm run test:landscape

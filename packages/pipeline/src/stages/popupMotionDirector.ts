@@ -107,7 +107,7 @@ function resolvePipelineActionClip(template: CharacterRigTemplate): CharacterAct
   return 'wave';
 }
 
-function createParametricMechanism(
+export function createParametricMechanism(
   type: MechanismSpec['type'],
   id: string,
   label: string,
@@ -236,7 +236,7 @@ function createParametricMechanism(
   }
 }
 
-function defaultPositionForType(
+export function defaultPositionForType(
   type: MechanismSpec['type'],
   isPrimary: boolean,
 ): { side: 'left' | 'right' | 'center'; position: Vec3 } {
@@ -258,7 +258,7 @@ function defaultPositionForType(
   return { side: 'right', position: [1.5, 0, 0.28] };
 }
 
-function estimateSpreadGpuMemoryMb(
+export function estimateSpreadGpuMemoryMb(
   sceneLayerCount: number,
   mechanisms: MechanismSpec[],
   characters: CharacterSpec[],
@@ -284,7 +284,9 @@ function isCoordInBounds(pos: Vec3): boolean {
 /**
  * Automated QA gate for Stage 3 (Popup & Motion Director).
  */
-export function validatePopupMotion(pkg: PopupMotionPackage): QACheckResult {
+export function validatePopupMotion(pkg: {
+  spreads: Pick<SpreadPopupMotion, 'spreadId' | 'mechanisms' | 'characters' | 'estimatedGpuMemoryMb'>[];
+}): QACheckResult {
   const errors: string[] = [];
   const warnings: string[] = [];
   const seenTypes = new Set<MechanismSpec['type']>();

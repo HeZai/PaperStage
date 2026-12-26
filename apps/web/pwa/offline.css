@@ -1,0 +1,86 @@
+/* The shelf stays the same height while the local library fills. */
+.shelf-header nav:has(.offline-button) { gap: clamp(19px, 2.25vw, 38px); }
+.shelf-header nav .offline-button[aria-expanded=true],
+.shelf-header nav .offline-button[data-state=ready] svg { color: #147764; }
+.saving-meter { position: absolute; bottom: 4px; left: 10%; height: 3px; width: 80%; background: #e6eee6; border-radius: 5px; }
+.saving-meter i { display: block; background: #16a083; height: 100%; border-radius: inherit; }
+.offline-button:is([data-state=error],[data-state=quota]) .saving-meter { background: #efb560; }
+.saved-only { padding: 12px 17px; margin-top: 16px; background: #edf6ed; color: #145c50; font-size: 14px; border-radius: 14px; }
+@media(max-width:1080px) {
+  .shelf-header nav:has(.offline-button) { gap: 15px; }
+}
+@media(max-width:940px) {
+  .shelf-header nav:has(.offline-button) { gap: 12px; }
+}
+@media(max-width:780px) {
+  .shelf-header nav:has(.offline-button) { gap: 2px; }
+}
+@media(max-width:468px) {
+  .shelf-header nav:has(.offline-button) > :is(a,button) svg:not(.ink-line) { display: none; }
+  .shelf-header nav:has(.offline-button) button.offline-button > svg:not(.ink-line) { display: block; width: 16px; }
+}
+@media(max-width:336px) {
+  .shelf-header nav:has(.offline-button) button.offline-button > svg:not(.ink-line) { display: none; }
+}
+body:has(.offline-dialog[open]) { overflow: hidden; }
+.offline-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(416px, 93vw);
+  max-height: 92vh;
+  max-height: 92dvh;
+  border: 1px solid #eee9de;
+  border-radius: 24px;
+  line-height: 1.55;
+  color: #263e3c;
+  font-family: var(--library-text);
+  box-shadow: 0 14px 65px #0d2a2545;
+  background: #fffdf7;
+  overscroll-behavior: contain;
+}
+.offline-dialog::backdrop { background: #112c2d80; }
+.offline-content { padding: 20px clamp(16px, 5vw, 26px) 23px; }
+.offline-content :is(button,summary) { min-height: 44px; cursor: pointer; touch-action: manipulation; }
+.offline-content :is(button,summary):focus-visible { outline: 3px solid #117cbe; outline-offset: 1px; }
+.offline-content button, .offline-heading, .saving-title, .edition-check, .install-box h3 {
+  display: flex; align-items: center; gap: 8px;
+}
+.offline-content button { justify-content: center; }
+.offline-content svg { flex-shrink: 0; }
+.offline-heading, .edition-check { justify-content: space-between; }
+.offline-heading { margin-bottom: 13px; }
+.offline-close { width: 44px; border-radius: 50%; margin-right: -9px; }
+.offline-heading h2 { font-size: 22px; font-weight: 750; }
+.saving-box { background: #edf6ed; border-radius: 17px; padding: 19px; color: #145c50; }
+.saving-title { gap: 14px; }
+.saving-title img { width: clamp(40px, 12vw, 54px); }
+.offline-content h3 { font-size: 17px; line-height: 1.5; font-weight: 750; }
+.offline-content p { font-size: 14px; color: #45675e; margin: 6px 0 0; }
+.saving-title p { font-size: 13px; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.saving-box progress {
+  display: block; width: 100%; height: 8px; margin: 16px 0 12px;
+  border-radius: 10px; background: #d2e6d9; border: 0; overflow: hidden; appearance: none;
+}
+.saving-box progress::-webkit-progress-bar { background: #d2e6d9; }
+.saving-box progress::-webkit-progress-value { background: #1c8b71; border-radius: 10px; }
+.saving-box progress::-moz-progress-bar { background: #1c8b71; border-radius: 10px; }
+.edition-check { font-size: 13px; border-top: 1px solid #d3e9db; margin: 14px 0 -10px; min-height: 44px; }
+.edition-check button { color: #106953; font-weight: 650; }
+.saving-box .offline-control { border: 1px solid #b3d5c5; background: #fffef8; }
+.saved-books { margin-top: 10px; color: #145c50; font-size: 14px; }
+.saved-books summary { padding: 12px 0; font-weight: 650; }
+.saved-books div { max-height: 205px; overflow-y: auto; }
+.saved-books button { justify-content: flex-start; width: 100%; padding: 0 8px; }
+.install-box { padding: 17px 0 16px; }
+.install-box svg { color: #187865; }
+.offline-control, .install-action { width: 100%; margin-top: 14px; border-radius: 13px; font-size: 15px; font-weight: 700; }
+.install-action { background: #187865; color: white; }
+.install-action svg { color: white; }
+.offline-content .offline-note { margin-top: 0; border-top: 1px solid #ebe8de; padding-top: 14px; font-size: 12px; color: #626f68; }
+@media(max-width:373px) {
+  .saving-title { gap: 9px; }
+  .saving-box { padding: 14px; }
+  .saving-title p { font-size: 11px; }
+}

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "last-tomato",
+  "bookId": "last-tomato",
+  "verifiedAt": "2026-12-26T11:05:10.342Z",
+  "passed": true,
+  "browser": "Chromium 156.0.8078.79",
+  "bookSha256": "135bc60f1cb0fabe9a801ec538a6679d04381fe0dc896d889b80e4bd58c9c7ab",
+  "ipadLandscapeCheck": {
+    "viewport": {
+      "width": 1180,
+      "height": 820,
+      "deviceName": "iPad landscape viewport (emulated)"
+    },
+    "spreadCountVerified": 9,
+    "wordGamesVerified": 9,
+    "quizVerified": true,
+    "pictureGamesVerified": 9,
+    "minPictureTargetPx": 76.11,
+    "narrationPlaysVerified": 9,
+    "sharedReadingVerified": 0,
+    "coverInteractiveReady": true,
+    "minTouchTargetPx": 44,
+    "maxDocumentHeightPx": 820,
+    "safeAreaCompliant": true,
+    "clipsVerified": 149,
+    "durationMs": 147144,
+    "minRms": 0.06623,
+    "slidingWindowMaxSpreads": 3,
+    "maxSlidingWindowGpuMb": 36,
+    "allAssetsVerifiedOrFallback": true,
+    "missingAssets": [],
+    "schemaValid": true
+  },
+  "mobileCheck": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "spreadCountVerified": 9,
+    "wordGamesVerified": 9,
+    "quizVerified": true,
+    "pictureGamesVerified": 9,
+    "minPictureTargetPx": 45.22,
+    "narrationPlaysVerified": 9,
+    "sharedReadingVerified": 0,
+    "coverInteractiveReady": true,
+    "minTouchTargetPx": 44,
+    "maxDocumentHeightPx": 971,
+    "safeAreaCompliant": true,
+    "clipsVerified": 149,
+    "durationMs": 147144,
+    "minRms": 0.06623
+  },
+  "stageQaSummary": {
+    "story-pedagogy-author": {
+      "passed": true,
+      "stage": "story-pedagogy-author",
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "level": 4,
+        "spreadCount": 9,
+        "bilingualPassages": 9,
+        "pinyinSyllables": 326,
+        "wordButtons": 211,
+        "textOnlyWords": 9,
+        "englishNarrationPages": 9,
+        "sharedReadingPages": 0,
+        "wordGames": 9,
+        "pictureGames": 9,
+        "quizChoices": 3
+      }
+    },
+    "visual-asset-forge": {
+      "passed": true,
+      "stage": "visual-asset-forge",
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "decodedCovers": 1,
+        "decodedIllustrations": 9
+      }
+    },
+    "popup-motion-director": {
+      "passed": true,
+      "stage": "popup-motion-director",
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "spreadCount": 9,
+        "distinctMechanismTypes": 6,
+        "maxSlidingWindowGpuMb": 36,
+        "gpuBudgetMb": 250
+      }
+    },
+    "audio-timeline-studio": {
+      "passed": true,
+      "stage": "audio-timeline-studio",
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "provider": "local-narration",
+        "spreadCount": 9,
+        "totalTracks": 197,
+        "totalWords": 220,
+        "clipsDecoded": 149,
+        "minRms": 0.06623,
+        "audioDurationMs": 147144
+      }
+    },
+    "book-assembler-verifier": {
+      "passed": true,
+      "stage": "book-assembler-verifier",
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "spreadCount": 9,
+        "browserViewports": 2,
+        "verifiedAssets": 23
+      }
+    }
+  }
+}

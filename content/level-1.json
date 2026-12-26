@@ -1,0 +1,172 @@
+[
+  {
+    "slug": "bear-borrows-the-moon",
+    "title": "小熊借月亮",
+    "en": "Bear Borrows the Moon",
+    "topic": "友情与爱",
+    "blurb": "小兔怕黑，小熊能用一只碗把月亮借来吗？",
+    "art": "Round brown bear cub in a bright red scarf and a small white bunny. A golden full moon shines over an ink-blue woodland pond beside Bunny's open-air moss bed. A wide ivory bowl.",
+    "pages": [
+      ["小兔睡不着。好黑呀！", "Bunny can't sleep. It's too dark!", "dark", "黑的", "Wide-eyed white bunny hugs a quilt in a dark moss bed as Bear peeks in."],
+      ["小熊问：“月亮，借你用一用，好吗？”", "“Moon, may I borrow you?” asks Bear.", "moon", "月亮", "Bear looks up from the pond bank and reaches toward the huge golden full moon."],
+      ["哗啦！小熊舀了一碗水。", "Splish! Bear scoops up some water.", "water", "水", "Bear kneels on the bank, dipping an ivory bowl into the pond with a little splash."],
+      ["“瞧，月亮跳进碗里啦！”", "“Look! Moon jumped into the bowl!”", "bowl", "碗", "Close-up of a full moon reflected in the water inside the bowl held by Bear's paws."],
+      ["小熊轻轻走，月亮摇呀摇。", "Bear tiptoes. Moon wobbles.", "wobbles", "摇摇晃晃", "Bear tiptoes along a moonlit path carrying the bowl of shimmering water."],
+      ["晚安，小兔。晚安，月亮。", "Good night, Bunny. Good night, Moon.", "night", "夜晚", "Bunny sleeps outdoors under a quilt, the bowl glowing beside the bed, Bear smiling nearby."]
+    ],
+    "quiz": ["小熊用什么把月亮借来了？", ["一顶帽子", "一碗水", "一片树叶"], 1, "小熊舀起一碗水，亮亮的月亮就映在水里啦。"]
+  },
+  {
+    "slug": "whale-takes-a-breath",
+    "title": "小鲸鱼，换口气",
+    "en": "Little Whale Takes a Breath",
+    "topic": "自然科学",
+    "blurb": "小鱼留在水里，小鲸鱼为什么要往上游？",
+    "art": "A turquoise humpback whale calf with a cream pleated belly, long flippers and a gentle smile. Tiny coral-orange fish, beams of sun in a deep blue sea. Natural marine anatomy.",
+    "pages": [
+      ["小鲸鱼往下潜，潜呀潜。", "Little Whale dives down, down, down.", "dives", "下潜", "Little Whale dives headfirst from the sunlit surface into deep blue water."],
+      ["一群小鱼游过来。", "A school of fish swims by.", "fish", "鱼", "A lively school of tiny orange fish swirls past Little Whale's nose."],
+      ["小鱼用鳃呼吸。", "Fish breathe through their gills.", "gills", "鳃", "Close-up of an orange fish in profile, delicate gill cover visible just behind its eye."],
+      ["小鲸鱼呢？往上游，游呀游！", "Little Whale swims up, up, up!", "up", "向上", "Little Whale swims nose up toward the rippled sunlit surface, fish far below."],
+      ["呼——气从头顶的呼吸孔里喷出来！", "Whoosh! Air rushes out through his blowholes!", "air", "空气", "Little Whale breaks the ocean surface with a soft misty spout above the top of his head."],
+      ["深深吸一口气。又潜下去啦！", "A big breath in. Down he goes!", "breath", "一口气", "Little Whale arches into a dive, his broad notched tail lifting above sparkling waves."]
+    ],
+    "quiz": ["小鲸鱼游到海面上做什么？", ["换口气", "摘星星", "找贝壳"], 0, "鲸鱼和我们一样用肺呼吸，要到水面上来换气。"]
+  },
+  {
+    "slug": "cloud-bakery",
+    "title": "云朵面包店",
+    "en": "The Cloud Bakery",
+    "topic": "奇幻想象",
+    "blurb": "云朵揉成的面包，一出炉就飞跑啦！",
+    "art": "A rosy pink rabbit baker in a tall white chef hat and butter-yellow apron. A tiny bakery on a hilltop, open arched window, sky-blue morning, fluffy white clouds and little bluebirds.",
+    "pages": [
+      ["小兔的面包店开门啦！", "Bunny opens her little bakery.", "bakery", "面包店", "Bunny opens the shutters of her hilltop bakery to a sky full of clouds."],
+      ["抓一团云，揉一揉。", "She kneads a little cloud.", "cloud", "云朵", "Bunny kneads a puff of white cloud on a wooden counter."],
+      ["小面团，长呀长！", "The dough grows and grows!", "grows", "长大", "A huge fluffy mound of dough rises from a mixing bowl taller than Bunny's ears."],
+      ["叮！云朵面包烤好啦。", "Ding! The cloud bread is ready!", "bread", "面包", "Bunny in oven mitts holds a tray of golden cloud-shaped buns."],
+      ["哎呀，面包飞走啦！", "Oh! The buns float away!", "float", "飘起来", "Cloud buns float off the tray and sail through the open window as Bunny looks up."],
+      ["“小鸟们，早饭来啦！”", "“Breakfast is here, little birds!”", "breakfast", "早饭", "Tiny bluebirds perch happily on flying cloud buns outside as Bunny waves from the window."]
+    ],
+    "quiz": ["小兔用什么揉成面团？", ["一朵花", "一团雪", "一团云"], 2, "这家神奇的面包店把云朵揉进了面包里，难怪面包会飞呢！"]
+  },
+  {
+    "slug": "hedgehog-peeks-out",
+    "title": "慢慢探出头",
+    "en": "Hedgehog Peeks Out",
+    "topic": "情绪成长",
+    "blurb": "雷声好响！小刺猬和蜗牛一起听起了小小的声音。",
+    "art": "A tiny cinnamon hedgehog with a cream muzzle and a little snail with a sunny yellow shell. A broad green leaf under a sheltered porch, soft summer rain, silver droplets.",
+    "pages": [
+      ["轰隆隆！雷声好响呀！", "Boom! The thunder is loud!", "thunder", "雷声", "Hedgehog and Snail flinch beneath a large leaf as a dark thundercloud rolls over the garden."],
+      ["小刺猬缩成一团。", "Hedgehog curls into a ball.", "ball", "球", "Hedgehog curls into a small round ball of cinnamon prickles beside Snail."],
+      ["“我也怕。”蜗牛小声说。", "“I'm scared, too,” whispers Snail.", "scared", "害怕的", "Snail peeks shyly from the yellow shell beside the curled-up hedgehog."],
+      ["“听，嗒，嗒，嗒……”", "“Listen. Drip, drip, drop…”", "listen", "听", "A shining raindrop rolls down the broad leaf toward the tip above the friends."],
+      ["小刺猬慢慢探出头。", "Slowly, Hedgehog peeks out.", "slowly", "慢慢地", "Hedgehog uncurls and lifts his nose toward the droplet while Snail watches."],
+      ["嗒！一滴落在了小鼻尖上！", "Plop! A drop lands on his nose!", "nose", "鼻子", "A silver drop balances on Hedgehog's nose as both friends giggle in the soft rain."]
+    ],
+    "quiz": ["那一滴雨落在了哪里？", ["小刺猬的鼻尖上", "蜗牛的壳里", "小刺猬的脚底下"], 0, "嗒！小刺猬刚探出头，鼻尖就接住了一颗小雨滴。"]
+  },
+  {
+    "slug": "spoon-in-the-bath",
+    "title": "小勺去洗澡",
+    "en": "A Bath for Little Spoon",
+    "topic": "生活认知",
+    "blurb": "小勺洗干净了，亮亮的勺子里藏着谁？",
+    "art": "A shiny silver spoon with a cheerful little face on its orange handle. A toddler with a black bowl cut and a yellow bib in a mint-green kitchen. Cozy close-ups of food and dishes.",
+    "pages": [
+      ["小勺，你好呀！", "Hello, little spoon!", "spoon", "勺子", "The toddler greets the smiling orange-handled silver spoon on a placemat."],
+      ["舀一勺南瓜汤，啊呜！", "A scoop of pumpkin soup. Yum!", "soup", "汤", "The spoon lifts a thick golden scoop of pumpkin soup from a blue bowl."],
+      ["舀一勺酸奶，啊呜！", "A scoop of yogurt. Yum!", "yogurt", "酸奶", "The spoon lifts a dollop of creamy yogurt from a little strawberry-patterned cup."],
+      ["小勺花了脸。洗澡喽！", "What a mess! Bath time!", "bath", "洗澡", "The messy spoon dives into a deep sink of fluffy soap bubbles."],
+      ["搓一搓，冲一冲。", "Scrub, scrub. Rinse, rinse.", "rinse", "冲洗", "A soft sponge washes the spoon under a clear stream of water."],
+      ["小勺亮晶晶。咦，里面是我呀！", "So shiny! I see my face!", "face", "脸", "Close-up of the toddler's delighted face reflected in the polished curved back of the spoon."]
+    ],
+    "quiz": ["洗干净的小勺里，照出了什么？", ["一颗南瓜", "一只水杯", "我的脸"], 2, "亮晶晶的小勺就像一面小镜子，能照出你的笑脸。"]
+  },
+  {
+    "slug": "leaf-boat-ahoy",
+    "title": "叶子小船，出发！",
+    "en": "All Aboard the Leaf Boat!",
+    "topic": "探索冒险",
+    "blurb": "风停了，叶子小船怎么才能划到荷花旁？",
+    "art": "A tiny charcoal-black ant in a cherry-red cap rides a lime-green leaf boat. A calm jade pond, floating twig, and a tall pink lotus. Show the pond from the ant's tiny viewpoint.",
+    "pages": [
+      ["小蚂蚁跳上叶子小船。", "Ant hops onto a leaf.", "leaf", "树叶", "Ant hops from a mossy pebble onto a green leaf floating at the edge of a pond."],
+      ["“出发！去看荷花！”", "“Let's go see the lotus!”", "lotus", "荷花", "Ant sails over rippling water toward a distant pink lotus bud."],
+      ["风停了，小船也停了。", "The wind stops. So does the boat.", "wind", "风", "The leaf boat rests on mirror-still water beside a short floating twig."],
+      ["“小树枝，来当桨！”", "“A twig makes a fine paddle!”", "twig", "小树枝", "Ant lifts the short twig from the water like a paddle."],
+      ["往左划，往右划。", "Paddle left. Paddle right.", "paddle", "划船", "Ant paddles energetically with the twig, leaving a curling wake in the pond."],
+      ["到啦！花儿正好开啦！", "We're here! The flower opens!", "flower", "花", "The tiny boat comes to rest under an enormous newly opened pink lotus as Ant looks up."]
+    ],
+    "quiz": ["风停了，小蚂蚁用什么划船？", ["小帽子", "小树枝", "小石头"], 1, "小树枝变成了小船桨。来，一起往左划，往右划！"]
+  },
+  {
+    "slug": "rabbit-on-the-wall",
+    "title": "墙上的小兔",
+    "en": "Rabbit on the Wall",
+    "topic": "人文艺术",
+    "blurb": "一盏灯，一只手，今晚的小戏开演喽！",
+    "art": "A Chinese girl with black pigtails and sunny yellow pajamas performs hand shadows using a bedside lamp. A plain cream wall, teal quilt and amber light. The rabbit is always a simple dark shadow, never a real animal.",
+    "pages": [
+      ["啪，台灯亮啦！", "Click! On goes the lamp!", "lamp", "台灯", "The girl switches on a little bedside lamp, casting a warm circle of light on the wall."],
+      ["墙上跳出一只小兔。", "A rabbit hops onto the wall.", "rabbit", "兔子", "The girl makes a long-eared rabbit hand shadow on the wall, seen from behind."],
+      ["小手靠近灯。好大的兔子！", "Closer to the lamp. Big rabbit!", "big", "大的", "The girl's hand is near the lamp, casting a huge rabbit shadow across the warm wall."],
+      ["小手靠近墙。好小的兔子！", "Closer to the wall. Tiny rabbit!", "tiny", "小小的", "Her hand is close to the wall now, making a small rabbit shadow beside it."],
+      ["啪，灯关了。小兔呢？", "Click! Where did Rabbit go?", "where", "在哪里", "The girl turns off the lamp and looks at the empty wall in blue moonlight."],
+      ["小兔也钻进被窝啦！", "Rabbit snuggles under the quilt, too!", "quilt", "被子", "The sleepy girl tucks her rabbit-shaped hand beneath the teal quilt and smiles."]
+    ],
+    "quiz": ["小手往哪儿挪，小兔的影子会变大？", ["靠近墙", "钻进被窝", "靠近灯"], 2, "小手在灯和墙之间，越靠近灯，墙上的兔子影就越大。"]
+  },
+  {
+    "slug": "elephant-boots",
+    "title": "小象穿雨靴",
+    "en": "Elephant's Rain Boots",
+    "topic": "生活认知",
+    "blurb": "穿好雨靴，一只脚却痒痒的。呱，谁在叫？",
+    "art": "A round sky-blue elephant toddler who stands upright on two feet, bright yellow rain boots, a tiny green frog, a sheltered doorstep and puddles on a rainy spring day.",
+    "pages": [
+      ["下雨啦！我穿好雨靴啦！", "Rain! My boots are on!", "boots", "靴子", "Elephant sits on a doorstep with bright yellow rain boots, watching rain splash in puddles."],
+      ["右脚，刚刚好！", "My right boot fits!", "right", "右边的", "Elephant sits with the right boot on the ground and gives the other boot a tug."],
+      ["咦，左脚好痒呀！", "Hey! Something tickles my left foot!", "left", "左边的", "Elephant pauses, puzzled, the bare left foot hovering over the other yellow boot."],
+      ["“呱！”我的靴子会叫？", "“Ribbit!” Did my boot just croak?", "croak", "呱呱叫", "Elephant holds a quivering yellow boot near one big ear."],
+      ["一只小青蛙蹦了出来！", "Out hops a little frog!", "frog", "青蛙", "A bright green frog springs out of the open boot past Elephant's surprised trunk."],
+      ["啪嗒，扑通！一起跳水坑！", "Splish, splash! Let's jump together!", "jump", "跳", "Elephant wearing both yellow boots jumps into a puddle alongside the happy green frog."]
+    ],
+    "quiz": ["是谁躲在雨靴里呱呱叫？", ["小青蛙", "小鸭子", "小猫咪"], 0, "呱！小青蛙跳出了雨靴，和小象一起玩水去啦。"]
+  },
+  {
+    "slug": "grumpy-little-train",
+    "title": "生气的小火车",
+    "en": "The Grumpy Little Train",
+    "topic": "情绪成长",
+    "blurb": "红灯还亮着，小火车有一肚子气，怎么办？",
+    "art": "An expressive teal steam locomotive with a friendly round face, yellow trim, black chimney and puffs of white steam. A red railway signal beside tracks in rolling green hills. The train stays still while the signal is red.",
+    "pages": [
+      ["红灯亮了。小火车停下。", "Red light. Little Train stops.", "red", "红色的", "Little Train comes to a stop before a bright red railway signal."],
+      ["“可我还想跑！”", "“But I want to go!”", "go", "往前走", "Little Train looks longingly at the empty curving track beyond the signal."],
+      ["“我好生气呀！”", "“I'm so angry!”", "angry", "生气的", "Close-up of Little Train's scrunched brows, pink cheeks and little spurts of steam."],
+      ["慢慢吸一口气。", "A slow breath in.", "slow", "慢慢的", "Little Train closes both eyes and takes a slow breath, cheeks gently puffing up."],
+      ["呼——长长地吐出来。", "A long breath out. Whooo!", "long", "长长的", "A long white ribbon of steam unfurls from Little Train's chimney into the sky."],
+      ["“还是红灯。我能等啦。”", "“Still red. I can wait now.”", "wait", "等待", "Little Train waits peacefully beside the same red signal, watching a butterfly on a flower."]
+    ],
+    "quiz": ["红灯还亮着，小火车做了什么？", ["冲了过去", "慢慢呼吸，停下来等", "掉头跑了"], 1, "小火车吸了一口气，又长长地呼出来。你也想试试吗？"]
+  },
+  {
+    "slug": "seed-stretches",
+    "title": "种子伸懒腰",
+    "en": "A Seed Stretches",
+    "topic": "自然科学",
+    "blurb": "小种子醒了，先往上长，还是先往下长？",
+    "art": "Close-up cutaway of a striped sunflower seed just below the soil surface. Warm crumbly earth with pebbles, spring rain and sunshine above ground. Show realistic germination, root down and shoot up, ending with a seedling.",
+    "pages": [
+      ["一粒种子睡在土里。", "A seed sleeps in the soil.", "seed", "种子", "A single plump striped sunflower seed nestles just under the garden soil."],
+      ["滴答，滴答，雨水渗进土里。", "Rain soaks into the soil.", "rain", "雨水", "Gentle rain falls on the soil above the seed, dark moisture seeping down."],
+      ["啪，种子的外衣裂开啦！", "Pop! The seed coat splits!", "coat", "外衣", "Extreme close-up of the damp striped shell cracking open at its narrow tip."],
+      ["小小的根往下钻。", "A little root grows down.", "root", "根", "A slender ivory root emerges from the seed and curls downward between pebbles."],
+      ["嫩嫩的芽往上顶。", "A little shoot grows up.", "shoot", "嫩芽", "A hooked pale green shoot from the rooted seed pushes upward to the soil surface."],
+      ["伸个懒腰。太阳，你好！", "A big stretch. Hello, sun!", "sun", "太阳", "A tiny green sunflower seedling unfolds its first pair of oval leaves in golden sunshine."]
+    ],
+    "quiz": ["种子的外衣裂开后，最先往下钻的是什么？", ["小花", "小叶子", "小根"], 2, "这粒向日葵种子先伸出小根，往下钻进土里，嫩芽才往上长。"]
+  }
+]

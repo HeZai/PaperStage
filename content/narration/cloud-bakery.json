@@ -1,0 +1,151 @@
+{
+  "textHash": "ed372417a879c3e4ac65dea43c2aeccd540ed60d52358a5ff2ad1d93f00a7418",
+  "wordStarts": {
+    "en1": [
+      0,
+      1200,
+      1975,
+      2271,
+      2695
+    ],
+    "en2": [
+      0,
+      888,
+      1825,
+      2031,
+      2638
+    ],
+    "en3": [
+      0,
+      668,
+      1265,
+      2285,
+      2728
+    ],
+    "en4": [
+      0,
+      1140,
+      1400,
+      2105,
+      2745,
+      2976
+    ],
+    "en5": [
+      0,
+      1075,
+      1305,
+      2105,
+      2721
+    ],
+    "en6": [
+      0,
+      985,
+      1285,
+      1955,
+      2485
+    ]
+  },
+  "clips": {
+    "en1": [
+      0,
+      3440
+    ],
+    "en2": [
+      3605,
+      3830
+    ],
+    "en3": [
+      7600,
+      3785
+    ],
+    "en4": [
+      11550,
+      3745
+    ],
+    "en5": [
+      15460,
+      3265
+    ],
+    "en6": [
+      18890,
+      3330
+    ],
+    "word-bunny": [
+      29531,
+      970,
+      "10"
+    ],
+    "word-opens": [
+      15638,
+      950,
+      "03"
+    ],
+    "word-her": [
+      10114,
+      790,
+      "01"
+    ],
+    "word-little": [
+      5025,
+      1088,
+      "01"
+    ],
+    "word-bakery": [
+      39934,
+      870,
+      "10"
+    ],
+    "word-she": [
+      11073,
+      845,
+      "01"
+    ],
+    "word-kneads": [
+      22384,
+      1100
+    ],
+    "word-a": [
+      61,
+      815,
+      "01"
+    ],
+    "word-the": [
+      1033,
+      820,
+      "01"
+    ]
+  },
+  "silentWords": [
+    "word-cloud",
+    "word-dough",
+    "word-grows",
+    "word-and",
+    "word-ding",
+    "word-bread",
+    "word-is",
+    "word-ready",
+    "word-oh",
+    "word-buns",
+    "word-float",
+    "word-away",
+    "word-breakfast",
+    "word-here",
+    "word-birds"
+  ],
+  "audioHash": "1d2380d89bf7c4682e61b308c8bae08fa86fcce09f7e40568395a9eb5ebf63f2",
+  "durationMs": 23520,
+  "banks": {
+    "01": {
+      "audioHash": "b12dd0a4ff927e8bd19df930dbe204fdee1740671ad08775192349e52aaedbe9",
+      "durationMs": 42168
+    },
+    "03": {
+      "audioHash": "ad5bffff93254daebf25ab814729593dccacb8b62fc136100c261a8706100163",
+      "durationMs": 41472
+    },
+    "10": {
+      "audioHash": "8ae8e0eb9bec0c46e41b703b1f38d83d397e5c50f2a34961d0ad6c7314f7b29c",
+      "durationMs": 41832
+    }
+  }
+}
