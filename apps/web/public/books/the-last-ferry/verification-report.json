@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "the-last-ferry",
+  "bookId": "the-last-ferry",
+  "verifiedAt": "2026-12-26T11:05:10.342Z",
+  "passed": true,
+  "browser": "Chromium 156.0.8078.79",
+  "bookSha256": "0dc875c9d8fc7f20f05a8012cfa711a8148e5ec8c94bf0f9eb50e3982085a446",
+  "ipadLandscapeCheck": {
+    "viewport": {
+      "width": 1180,
+      "height": 820,
+      "deviceName": "iPad landscape viewport (emulated)"
+    },
+    "spreadCountVerified": 9,
+    "wordGamesVerified": 9,
+    "quizVerified": true,
+    "pictureGamesVerified": 9,
+    "minPictureTargetPx": 44,
+    "narrationPlaysVerified": 9,
+    "sharedReadingVerified": 0,
+    "coverInteractiveReady": true,
+    "minTouchTargetPx": 44,
+    "maxDocumentHeightPx": 820,
+    "safeAreaCompliant": true,
+    "clipsVerified": 160,
+    "durationMs": 150816,
+    "minRms": 0.06654,
+    "slidingWindowMaxSpreads": 3,
+    "maxSlidingWindowGpuMb": 36,
+    "allAssetsVerifiedOrFallback": true,
+    "missingAssets": [],
+    "schemaValid": true
+  },
+  "mobileCheck": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "spreadCountVerified": 9,
+    "wordGamesVerified": 9,
+    "quizVerified": true,
+    "pictureGamesVerified": 9,
+    "minPictureTargetPx": 44,
+    "narrationPlaysVerified": 9,
+    "sharedReadingVerified": 0,
+    "coverInteractiveReady": true,
+    "minTouchTargetPx": 44,
+    "maxDocumentHeightPx": 1059,
+    "safeAreaCompliant": true,
+    "clipsVerified": 160,
+    "durationMs": 150816,
+    "minRms": 0.06654
+  },
+  "stageQaSummary": {
+    "story-pedagogy-author": {
+      "passed": true,
+      "stage": "story-pedagogy-author",
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "level": 5,
+        "spreadCount": 9,
+        "bilingualPassages": 9,
+        "pinyinSyllables": 381,
+        "wordButtons": 283,
+        "textOnlyWords": 8,
+        "englishNarrationPages": 9,
+        "sharedReadingPages": 0,
+        "wordGames": 9,
+        "pictureGames": 9,
+        "quizChoices": 3
+      }
+    },
+    "visual-asset-forge": {
+      "passed": true,
+      "stage": "visual-asset-forge",
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "decodedCovers": 1,
+        "decodedIllustrations": 9
+      }
+    },
+    "popup-motion-director": {
+      "passed": true,
+      "stage": "popup-motion-director",
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "spreadCount": 9,
+        "distinctMechanismTypes": 6,
+        "maxSlidingWindowGpuMb": 36,
+        "gpuBudgetMb": 250
+      }
+    },
+    "audio-timeline-studio": {
+      "passed": true,
+      "stage": "audio-timeline-studio",
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "provider": "local-narration",
+        "spreadCount": 9,
+        "totalTracks": 258,
+        "totalWords": 291,
+        "clipsDecoded": 160,
+        "minRms": 0.06654,
+        "audioDurationMs": 150816
+      }
+    },
+    "book-assembler-verifier": {
+      "passed": true,
+      "stage": "book-assembler-verifier",
+      "errors": [],
+      "warnings": [],
+      "metrics": {
+        "spreadCount": 9,
+        "browserViewports": 2,
+        "verifiedAssets": 27
+      }
+    }
+  }
+}

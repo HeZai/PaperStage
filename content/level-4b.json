@@ -1,0 +1,102 @@
+[
+  {
+    "slug": "cloud-laundry",
+    "title": "云朵洗衣铺",
+    "en": "The Cloud Laundry",
+    "topic": "奇幻想象",
+    "blurb": "小云想洗掉一身泥点，却想保住胸口那一小片晚霞。",
+    "art": "Tao, a little girl with a black bob and a tomato-red apron, runs a rooftop laundry above a pastel town. Fluffy white clouds have tiny expressive faces.",
+    "pages": [
+      ["桃桃在屋顶上开了一家洗衣铺。每天早上，她都要晾上满满一绳子的白云。", "Tao ran a laundry on a rooftop. Every morning she hung a whole row of white clouds out to dry.", "row", "一排", "Tao pegs puffy white clouds to a long clothesline above sunny tiled roofs."],
+      ["傍晚，一朵小云滚进门来。它浑身是泥点，胸口还藏着一块桃红色的斑。", "One evening, a little cloud rolled in. It was covered in mud, with a patch of peach pink on its chest.", "patch", "小块色斑", "A small muddy cloud with a peach-pink patch on its chest tumbles up to Tao."],
+      ["“泥点洗掉，粉红色要留下呀！那是我在海边过的第一个傍晚。”", "“Please wash off the mud, but leave the pink! That was my very first evening by the sea.”", "leave", "留下", "The little cloud hugs its pink patch, dreaming of a peach sunset over the sea."],
+      ["桃桃用一把软刷子，小心地绕开那块粉红。偏偏这时候，小云打了个大喷嚏！", "With a soft brush, Tao worked carefully around the pink patch. Just then, the little cloud gave a mighty sneeze!", "brush", "刷子", "Tao holds a tiny brush as a sneeze sends soapsuds flying out of a wooden tub."],
+      ["泡沫散了。小云从头白到脚。咦，怎么有个粉红泡泡正往天上跑？", "The soap bubbles cleared. The cloud was white all over. But what was that pink bubble racing up into the sky?", "bubble", "泡泡", "A single luminous pink bubble floats above the startled all-white cloud and Tao."],
+      ["“我来追！”桃桃抄起长柄网兜。还差那么一点点！小云钻到网兜底下，用力一顶。", "“I'll catch it!” Tao's long net was just a little too short. The little cloud slipped under the net and pushed.", "net", "网兜", "The little cloud lifts Tao’s long-handled butterfly net toward the pink bubble."],
+      ["啪！泡泡在晾衣绳上破了。粉红色从一朵云的耳尖，淌到了下一朵云的脚丫。", "Pop! The bubble burst on the line. Pink ran from the tip of one cloud's ear to the toes of the next.", "burst", "破裂", "A burst of rosy light runs along a clothesline of fluffy clouds."],
+      ["小云也挤了进去。这下，它有了一件粉红外套，整座小城有了一场海边的晚霞。", "The little cloud squeezed in too. Now it had a pink coat, and the whole town had a seaside sunset.", "squeezed", "挤了进去", "The happy little cloud nestles among glowing peach clouds over a rosy town."],
+      ["第二天，门口排起了长队。打头那朵云轻轻问：“今天，能洗出草莓色吗？”", "Next morning, a long line formed at the door. The first cloud asked softly, “Could we have strawberry pink today?”", "strawberry", "草莓", "Tao smiles at a queue of fluffy clouds, the first one holding a red strawberry."]
+    ],
+    "quiz": ["小云为什么舍不得那块粉红色？", ["它怕刷子碰到胸口", "那里藏着它第一次看海边晚霞的回忆", "它想把粉红色送给草莓"], 1, "那块粉红是小云珍藏的第一个海边傍晚，后来整座小城都看到了这份回忆。"]
+  },
+  {
+    "slug": "the-longest-picture",
+    "title": "最长的画",
+    "en": "The Longest Picture",
+    "topic": "友情与爱",
+    "blurb": "两个好朋友，一卷长纸，一条蓝色小路。路走到纸边怎么办？",
+    "art": "Yu, a city boy with round green glasses, and Qiao, a girl with twin braids in a seaside home. A folded white paper panorama, blue crayon road and yellow parcel connect them.",
+    "pages": [
+      ["桥桥搬去海边那天，问小宇：“以后，你知道怎么来我家吗？”小宇摇摇头。", "The day Qiao moved to the coast, she asked Yu, “Will you know the way to my house?” Yu shook his head.", "coast", "海边", "Qiao waves from a train window to Yu with round green glasses on a city platform."],
+      ["“那就画一条路吧！”小宇找出一卷长纸，把它折成了手风琴的样子。", "“Then let's draw a road!” Yu found a long roll of paper and folded it like an accordion.", "folded", "折叠起来", "Yu kneels on his bedroom rug folding long white paper into a zigzag."],
+      ["他在纸的左边画上自己的家。蓝色小路经过学校，绕过烤红薯摊，停在第一道折痕上。", "He drew his house at the left edge. A blue road passed their school, curled around a sweet potato cart and stopped at the first fold.", "edge", "边缘", "Yu draws a blue road past a tiny school and a steaming sweet potato cart."],
+      ["小宇把画寄给了桥桥。桥桥接着画，一口气把小路画到了能闻见海风的地方。", "Yu mailed the picture to Qiao. She kept the road going until she could almost smell the salt in the air.", "mailed", "邮寄了", "Qiao draws waves by an open window overlooking the sea, a yellow parcel beside her."],
+      ["黄色的纸包来来回回。小路钻过小宇床底下的隧道，爬上桥桥新家的屋顶。", "The yellow parcel went back and forth. The road ran through a tunnel under Yu's bed and climbed onto Qiao's new roof.", "tunnel", "隧道", "A storybook blue road winds under a wooden bed and up onto a seaside roof."],
+      ["冬天，画又回到小宇手里。蓝色小路已经走到了纸的最右边。一点空白也没剩。", "In winter the picture came back to Yu. The blue road had reached the far right edge. There was no space left.", "space", "空地方", "Yu looks at the blue road running off the end of the long picture, snow outside."],
+      ["小宇舍不得画上句号。他捏着纸的两头。咦？小路的开头和结尾，刚好一样高！", "Yu didn't want the road to end. He held up both ends of the paper. The blue lines were at the same height!", "height", "高度", "Yu brings the ends of the picture close together, the blue lines almost touching."],
+      ["寒假，桥桥回来了。她扶着纸，小宇贴上胶带。他们坐在一圈城市和大海的正中间。", "Qiao came back for the holidays. She held the paper while Yu taped the ends together. They sat inside a ring of streets and sea.", "ring", "圆环", "Both friends sit inside a huge loop of illustrated paper showing city streets and sea."],
+      ["“到我家啦！”桥桥的手指停了下来。“再走一小步，”小宇说，“就到我家了。”", "“Here's my house!” Qiao's finger came to a stop. “One more little step,” said Yu, “and you're at mine.”", "step", "一步", "Close view of the friends tracing a blue road between two tiny houses by the taped seam."]
+    ],
+    "quiz": ["画完最后一折，小宇为什么还可以沿着蓝色小路一直走？", ["他把画的两头接成了一个圈", "桥桥又寄来了一卷白纸", "他擦掉了第一折的图画"], 0, "纸的两端接在一起，小路的终点也就成了起点。两家只隔着一道接缝。"]
+  },
+  {
+    "slug": "midnight-flower",
+    "title": "午夜的花客",
+    "en": "The Midnight Visitor",
+    "topic": "自然科学",
+    "blurb": "蜜蜂早已收工，月光花却刚开门。谁来帮它送花粉？",
+    "art": "Lin, a child in lavender pajamas with short wavy dark hair, watches a silver-brown hawk moth on white trumpet-shaped moonflowers. A vine-covered balcony under an indigo summer sky.",
+    "pages": [
+      ["暑假的一个傍晚，琳琳跟奶奶坐在阳台上。最后一只蜜蜂飞走了，月光花却刚刚开门。", "One summer evening, Lin sat on the balcony with Grandma. The last bee flew away just as the moonflowers began to open.", "balcony", "阳台", "Lin and Grandma sit on a vine-covered balcony as a bee flies away into the dusk."],
+      ["白花一朵接一朵，像拧紧的小伞，忽地舒展开来。甜甜的香气一路飘进了屋。", "One by one, the white flowers opened like little umbrellas. A sweet smell drifted right into the house.", "drifted", "飘了过去", "White moonflowers unfurl like umbrellas beside a billowing curtain in the evening breeze."],
+      ["“蜜蜂都回家了，谁来把花粉送到别的花上呢？”琳琳把小板凳挪近了些。", "“If the bees have gone home, who will carry pollen to the other flowers?” Lin pulled her little stool closer.", "pollen", "花粉", "Lin pulls her low stool close to a luminous white flower and peers inside."],
+      ["今晚她获准陪奶奶守到午夜。快到十二点，一团毛茸茸的小影子飞到花前，悬在了半空。", "Tonight she could stay up with Grandma until midnight. Just before twelve, a small furry shadow appeared and hovered beside a flower.", "hovered", "悬停", "A furry moth silhouette hangs beside a white bloom as Lin watches under the moon."],
+      ["“天蛾。”奶奶悄声说。它的翅膀扇得飞快，脑袋下边，一根细细的长管舒展开来。", "“A hawk moth,” Grandma whispered. Its wings beat very fast. A long, thin tube uncurled from under its head.", "tube", "细管", "Close view of a silver-brown hawk moth extending its slender feeding tube toward a blossom."],
+      ["长管探到花的深处，吸起了花蜜。天蛾往前一凑，毛茸茸的脑袋就蹭上了花粉。", "The tube reached deep into the flower to drink nectar. As the moth moved closer, pollen dusted its furry head.", "nectar", "花蜜", "A hovering hawk moth sips from a deep trumpet flower, pale pollen on its fuzzy head."],
+      ["它又飞向另一朵月光花。脑袋一碰，有些花粉就可能粘到这朵花的柱头上。", "Off it went to another moonflower. A brush of its head could leave some pollen on the sticky tip called the stigma.", "stigma", "柱头", "Close view of the dusted moth touching the center of a fresh white moonflower."],
+      ["“这就是传粉。要是一切顺利，过些日子，花朵后面的小鼓包里就会长出种子。”", "“That's pollination. If all goes well, seeds will grow inside the little swelling at the base of the flower.”", "seeds", "种子", "Grandma gently points to the small green base under a moonflower while Lin leans closer."],
+      ["第二天，琳琳起床时，白花已合上。她在观察本上画了一位夜班邮递员，长着一双翅膀。", "By the time Lin woke up, the flowers had closed. In her notebook she drew a mail carrier with wings who worked at night.", "wings", "翅膀", "In morning light, Lin sketches a moth with a tiny mailbag beside curled moonflowers."]
+    ],
+    "quiz": ["天蛾喝花蜜时，为什么也可能帮花传粉？", ["它会把花蜜变成种子", "它把花瓣扇到另一朵花上", "身上沾到的花粉可能碰到另一朵花的柱头"], 2, "天蛾凑近花朵时可能沾上花粉。它再去拜访别的花，就有机会把花粉带过去。"]
+  },
+  {
+    "slug": "fish-lantern-parade",
+    "title": "鱼灯游上街",
+    "en": "When the Lanterns Swim",
+    "topic": "人文艺术",
+    "blurb": "鱼鳞齐了，尾巴也有了，阿衡的鱼灯怎么还不会游？",
+    "art": "Heng, a boy in a teal padded jacket, and his silver-haired grandmother make a glowing vermilion fish lantern. A riverside Chinese village at Lunar New Year, white walls and dark tiled roofs.",
+    "pages": [
+      ["往年过年，阿衡总骑在爸爸肩上看鱼灯。今年，外婆给他留了一捆细细的竹篾。", "Every New Year, Heng watched the fish parade from Dad's shoulders. This year, Grandma saved him a bundle of thin bamboo strips.", "bamboo", "竹子", "Grandma offers Heng a bundle of flexible bamboo strips in a sunlit village courtyard."],
+      ["外婆弯竹篾，阿衡系棉线。鱼脑袋圆鼓鼓，鱼尾巴翘起来。阳光从鱼肚子里穿了过去。", "Grandma bent the strips and Heng tied them with string. The fish had a round head and a curly tail. Sunlight shone right through it.", "string", "细绳", "Grandma bends a bamboo hoop while Heng ties a string around a fish-shaped frame."],
+      ["他们给竹架糊上薄纸。阿衡蘸足了红颜料，从鱼头到鱼尾，一排一排地画鳞片。", "They covered the frame with thin paper. Heng dipped his brush in red paint and added rows of scales from head to tail.", "scales", "鱼鳞", "Heng paints overlapping red scales onto the paper fish lantern in the warm courtyard."],
+      ["天一黑，外婆按亮鱼肚里的小电灯。阿衡举起灯竿，手心里像是托着一团会发光的火。", "At dusk Grandma switched on the little light inside. Heng lifted the pole. It felt like holding a glowing ball of fire.", "glowing", "发亮的", "Heng raises a vermilion fish lantern on a short pole, its glow warming his face."],
+      ["巷口游来一群大鱼。别人的鱼一会儿潜水，一会儿跳浪。阿衡的鱼呢？直挺挺地站着。", "A school of big fish came down the lane, diving and leaping over waves. What about Heng's fish? It stood stiff and still.", "stiff", "僵直的", "A parade of glowing fish swoops through a narrow lane while Heng holds his fish rigidly."],
+      ["阿衡使劲摇灯竿。鱼头晕了，他也晕了。外婆笑着点点自己的膝盖：“水在这儿呢。”", "Heng shook the pole until he and the fish both got dizzy. Grandma tapped her knees with a smile. “Here's your water.”", "knees", "膝盖", "Grandma bends her knees with a playful smile beside a puzzled Heng holding the lantern."],
+      ["膝盖一弯，鱼钻进了水里。踮起脚尖，鱼又跃出水面。阿衡用脚在石板路上画起了波浪。", "When Heng bent his knees, the fish dived. When he rose on tiptoe, it leaped out. Heng drew waves with his feet on the stones.", "waves", "波浪", "Heng rises on tiptoe, making his glowing fish leap gracefully above the cobblestones."],
+      ["前头的大鱼转了个弯，阿衡跟上去。整条巷子里，红光一浪追着一浪，涌向河边。", "The big fish ahead turned a corner. Heng followed. Wave after wave of red light rolled through the lane toward the river.", "corner", "转角", "Heng joins a winding stream of red fish lanterns reflected in the dark village river."],
+      ["夜深了，鱼灯睡在墙边。被窝里，有一双脚丫子，还在一上一下地游。", "Late that night, the fish slept by the wall. Under the quilt, a pair of feet kept swimming up and down.", "quilt", "被子", "Heng’s toes wriggle beneath a blue quilt beside an unlit fish lantern leaning against the wall."]
+    ],
+    "quiz": ["外婆说“水在这儿呢”，为什么要指自己的膝盖？", ["提醒阿衡去河里玩水", "教阿衡用身体的起伏带动鱼灯", "让阿衡把灯竿架在膝盖上"], 1, "弯膝、踮脚，身体一起一伏，手里的鱼灯也就有了潜水和跳浪的模样。"]
+  },
+  {
+    "slug": "backward-tracks",
+    "title": "倒着走的脚印",
+    "en": "The Backward Tracks",
+    "topic": "探索冒险",
+    "blurb": "雪地上的大脚印和小脚印，为什么把安安引向了相反的方向？",
+    "art": "Andy, a child in a vivid orange parka and blue mittens, walks with a ranger in a green coat on a snowy North American birch trail. A white snowshoe hare with dark ear tips hides among saplings.",
+    "pages": [
+      ["雪停了。安安跟着护林员走进白桦林。一串新脚印横穿小径，像白毯上的一行针脚。", "The snow stopped. Andy followed the ranger into the birch woods. A line of fresh tracks crossed the trail like stitches in a white blanket.", "tracks", "足迹", "Andy and the ranger discover a trail of animal prints across fresh snow in a birch wood."],
+      ["每一组都有长长的大脚印，还有圆圆的小脚印。护林员说：“一只白靴兔刚从这儿经过。”", "Each group had long prints and small round ones. “A snowshoe hare just came through here,” said the ranger.", "hare", "野兔", "Andy kneels beside a cluster of long and short hare prints pressed into soft snow."],
+      ["小脚印靠近溪边，大脚印靠近山坡。白靴兔的前脚小，那它一定是下坡去小溪了！", "The small prints were nearer the stream. The big ones were nearer the hill. A hare has small front feet, so it must have gone downhill!", "stream", "小溪", "Andy points eagerly downhill toward a ribbon of blue water between snowy banks."],
+      ["安安朝溪边望了半天。背后，山坡上，忽然有一双黑尖尖的长耳朵竖了起来。", "Andy watched the stream for a long time. Behind him, up on the hill, a pair of long ears with black tips suddenly stood up.", "hill", "山坡", "Behind Andy, black-tipped white ears peek up from a snowy bank on the hill."],
+      ["“它倒着走上山啦？”护林员没说话，只举起戴着手套的双手，演了一遍兔子跳。", "“Did it go up backward?” The ranger raised both mittened hands and showed him how a hare hops through the snow.", "backward", "向后", "The ranger crouches and uses her green gloves to explain a hop in the snow."],
+      ["起跳，腾空，前脚先落地。接着，两只又长又大的后脚从身体两边往前一摆……", "Up in the air goes the hare! Its front feet land first. Then its big back feet swing forward, one on each side.", "swing", "摆动", "Side view of a white snowshoe hare mid-bound, forepaws touching snow and hind legs swinging forward."],
+      ["啪嗒，后脚落在了前脚的前面！安安再看那串脚印。原来大脚印朝着的那一头，才是它去的方向。", "The back feet land ahead of the front feet! Andy looked again. The big prints showed him which way the hare had gone.", "ahead", "在前面", "A white hare bounds uphill, leaving a line of prints while Andy watches from the trail."],
+      ["这回，安安在小径上静静地等。山坡上，一团白雪动了动，低头啃起一截细树枝。", "This time Andy waited quietly on the trail. On the hillside, a lump of snow moved and began nibbling a twig.", "twig", "细树枝", "The camouflaged white hare nibbles a slim brown twig among snowy birch saplings."],
+      ["回程的雪地上，安安留下了一串歪歪扭扭的脚印。谁来猜猜看，他在哪儿试着学兔子跳？", "On the way home, Andy left a crooked line of footprints. Can you guess where he tried to hop like a hare?", "crooked", "弯弯曲曲的", "Andy hops playfully in orange boots along the snowy path as the ranger smiles."]
+    ],
+    "quiz": ["只看一组跳跃的兔脚印，安安该怎样判断前进方向？", ["看大脚印在小脚印的哪一边", "看离溪水最近的是哪一边", "看哪边的积雪比较厚"], 0, "白靴兔跳跃时，后脚会越过先落地的前脚，所以一组脚印中，大脚印落在前进方向的那一侧。"]
+  }
+]

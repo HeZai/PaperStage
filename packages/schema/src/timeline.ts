@@ -8,6 +8,9 @@ export const WordTimestampSchema = z
     startMs: z.number().int().nonnegative(),
     endMs: z.number().int().positive(),
     phonetic: z.string().optional(),
+    audioTrackId: z.string().min(1).optional(),
+    /** The spelling and definition are available without a recorded pronunciation. */
+    textOnly: z.literal(true).optional(),
     isTargetVocabulary: z.boolean().default(false),
   })
   .superRefine((val, ctx) => {
@@ -25,6 +28,7 @@ export const SentenceSpecSchema = z.object({
   id: z.string().min(1),
   text: z.string().min(1),
   translation: z.string().optional(),
+  pinyin: z.array(z.string().min(1)).optional(),
   audioTrackId: z.string().min(1).optional(),
   words: z.array(WordTimestampSchema).min(1),
 });
@@ -34,6 +38,8 @@ export const AudioTrackSpecSchema = z.object({
   id: z.string().min(1),
   role: z.enum(['narration', 'sfx', 'ambience', 'word-pronunciation']),
   src: z.string().min(1),
+  /** Offset in a shared narration file. Omitted for standalone clips. */
+  startMs: z.number().int().nonnegative().optional(),
   durationMs: z.number().int().positive(),
   volume: z.number().min(0).max(1).default(1),
   loop: z.boolean().default(false),

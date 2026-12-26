@@ -3,7 +3,7 @@ import { useReaderStore } from '../store/useReaderStore.ts';
 
 export function CoverOverlay() {
   const manifest = useReaderStore((s) => s.manifest);
-  const availableBooks = useReaderStore((s) => s.availableBooks);
+  const availableBooks = useReaderStore((s) => s.availableBooks).filter((book) => !book.summary);
   const activeBookSlug = useReaderStore((s) => s.activeBookSlug);
   const isLoadingBook = useReaderStore((s) => s.isLoadingBook);
   const selectBook = useReaderStore((s) => s.selectBook);
@@ -16,10 +16,10 @@ export function CoverOverlay() {
 
   return (
     <div
-      className="absolute inset-0 z-20 flex items-center justify-center p-6 pointer-events-none"
+      className="absolute inset-0 z-20 flex items-center justify-center p-2 sm:p-6 pointer-events-none"
       data-testid="cover-overlay"
     >
-      <div className="pointer-events-auto flex max-w-md flex-col items-center rounded-3xl bg-[#FFFAF0]/92 px-8 py-7 text-center shadow-xl border-2 border-[#E7D3B3] backdrop-blur-md">
+      <div className="pointer-events-auto flex max-h-full overflow-auto max-w-md flex-col items-center rounded-3xl bg-[#FFFAF0]/92 px-4 py-4 sm:px-8 sm:py-7 text-center shadow-xl border-2 border-[#E7D3B3] backdrop-blur-md">
         <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#F5E4C8] px-3.5 py-1 text-xs font-bold text-[#9C5C24]">
           <Sparkles className="h-3.5 w-3.5" />
           <span>3D Pop-Up Picture Book · ORT Stage {manifest.englishLevel.ortStage}</span>

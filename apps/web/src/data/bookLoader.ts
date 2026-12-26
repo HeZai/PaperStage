@@ -1,4 +1,5 @@
-import { parseBookManifest, type BookManifest } from '@paperstage/schema';
+import { fetchResource } from './resources.ts';
+import { BookSummarySchema, parseBookManifest, type BookManifest, type BookSummary, type TargetAge } from '@paperstage/schema';
 import { pipsHoneyPicnicManifest } from './pipsHoneyPicnic.ts';
 
 export interface BookshelfBookItem {
@@ -11,6 +12,10 @@ export interface BookshelfBookItem {
   cefr: 'Pre-A1' | 'A1' | 'A2';
   spreadCount: number;
   coverColor: string;
+  coverSrc?: string;
+  rank?: number;
+  targetAge?: TargetAge;
+  summary?: BookSummary;
   manifestPath?: string;
   source: 'bundled' | 'generated';
 }
@@ -35,7 +40,7 @@ export const BUNDLED_BOOK_ITEM: BookshelfBookItem = {
  * with the bundled demo book. Fails gracefully when no generated books exist yet.
  */
 export async function fetchBookshelfCatalog(
-  fetchImpl: typeof fetch = globalThis.fetch,
+  fetchImpl: typeof fetch = fetchResource,
 ): Promise<BookshelfBookItem[]> {
   try {
     const response = await fetchImpl('/books/index.json');
@@ -50,6 +55,7 @@ export async function fetchBookshelfCatalog(
           .filter(
             (b) =>
               Boolean(b?.slug && b?.title && b?.manifestPath) &&
+              (!b.summary || (b.coverSrc && BookSummarySchema.safeParse(b.summary).success)) &&
               b.id !== BUNDLED_BOOK_ITEM.id &&
               b.slug !== BUNDLED_BOOK_ITEM.id,
           )
@@ -69,7 +75,7 @@ export async function fetchBookshelfCatalog(
  */
 export async function loadBookManifestBySlug(
   slug: string,
-  fetchImpl: typeof fetch = globalThis.fetch,
+  fetchImpl: typeof fetch = fetchResource,
 ): Promise<BookManifest> {
   if (slug === BUNDLED_BOOK_SLUG) {
     return pipsHoneyPicnicManifest;

@@ -1,0 +1,172 @@
+[
+  {
+    "slug": "fox-above-the-clouds",
+    "title": "小狐狸的云海",
+    "en": "Fox and the Sea of Clouds",
+    "topic": "探索冒险",
+    "blurb": "小狐狸飞去看海，却在山谷里碰上了一位公鸡船长。",
+    "art": "Little red fox in a teal vintage pilot cap with brown aviator goggles perched on top, golden-yellow scarf streaming behind him, in a wicker basket under a rainbow-striped hot-air balloon. Misty green mountain valley at dawn.",
+    "pages": [
+      ["天刚亮，小狐狸就坐着彩虹热气球出发了。他想去看大海。", "At dawn, Fox takes off in his rainbow balloon. He wants to see the sea.", "dawn", "黎明", "Wide view of Fox lifting off in his rainbow balloon above dark pine trees against a peach sunrise."],
+      ["山谷里，白色的波浪滚呀滚。“咦，大海有这么近吗？”", "White waves roll through the valley. “Can the sea be this close?”", "waves", "波浪", "From high behind Fox, soft white fog billows like waves between green mountain peaks."],
+      ["一条红船从白浪里冒出来。船上神气地站着一只大公鸡！", "A red boat pokes out of the waves. A proud rooster stands on top!", "rooster", "公鸡", "A rooster balances on the pointed ridge of a red roof peeking out of white mist like a boat, the barn completely hidden below."],
+      ["“船长，早上好！”小狐狸喊道。船底下传来一声低低的“哞——”。", "“Morning, Captain!” calls Fox. A long, low “Moooo!” comes from under the boat.", "captain", "船长", "Fox leans over the basket rim to wave at the rooster on the floating red shape in the fog."],
+      ["太阳晒暖了山谷，雾散了。原来是一座红顶谷仓，门口站着一头牛。", "The sun warms the valley. The fog lifts. There stands a barn with a red roof and a cow outside.", "fog", "雾", "Sunlight reveals the whole red-roofed barn on green grass, rooster on the ridge and a cow at the door, wisps of fog drifting away."],
+      ["“原来是云海呀！”小狐狸笑了，“公鸡船长，明天能带我一起开船吗？”", "“A sea of clouds!” laughs Fox. “Captain Rooster, can I sail with you tomorrow?”", "sail", "乘船航行", "The rooster flaps its wings toward a laughing Fox drifting past the roof in his rainbow balloon, distant hills still wrapped in clouds."]
+    ],
+    "quiz": ["小狐狸看到的“红船”其实是什么？", ["热气球的篮子", "谷仓的屋顶", "牛吃草的木槽"], 1, "雾遮住了谷仓，只露出尖尖的红屋顶，看起来就像一条船。"]
+  },
+  {
+    "slug": "pea-pod-lift",
+    "title": "豌豆电梯",
+    "en": "The Pea Pod Lift",
+    "topic": "奇幻想象",
+    "blurb": "明明要去顶楼，豌豆电梯怎么一头钻进了泥土里？",
+    "art": "Dot, a tiny red ladybug with black spots and a bright yellow satchel, rides inside a magical open green pea pod lift on a curling vine. Dewy giant garden after a shower.",
+    "pages": [
+      ["雨水打湿了小瓢虫点点的翅膀。她收好翅膀，走进豌豆电梯。", "Rain wets Dot’s wings. She folds them up and steps into a pea pod lift.", "wings", "翅膀", "Dot steps off a rain-speckled leaf into the hollow green pea pod hanging from a thick vine."],
+      ["“去顶楼，谢谢！”点点拉了拉卷须。嗖！电梯往下冲。", "“Top floor, please!” Dot pulls a curly vine. Whoosh! The lift shoots down.", "down", "向下", "Startled Dot clutches a curling vine as the green pod zooms down past broad leaves toward the soil."],
+      ["叮！门开在泥土里。一条蚯蚓捧着大蛋糕。“我也去顶楼！”", "Ding! The door opens underground. A worm holds a big cake. “Top floor for me, too!”", "cake", "蛋糕", "In a cutaway of a cozy underground burrow, a smiling pink earthworm offers a round cream cake at the open lift."],
+      ["电梯这回往上走了。刚到半路，吱呀一声，又停了。", "This time the lift goes up. Halfway to the top, it creaks to a stop.", "stop", "停下", "Halfway up the green vine, Dot and the earthworm steady the cream cake as the pod stops beside a leaf."],
+      ["“等等！”蜗牛举起一颗草莓，“还有一位乘客，要去蛋糕顶上！”", "“Wait!” A snail holds up a strawberry. “One more passenger, going to the top of the cake!”", "strawberry", "草莓", "A little snail on the leaf proudly lifts a huge shiny red strawberry toward the passengers."],
+      ["叮！顶楼到了。“点点，生日快乐！”哎呀，原来电梯是去接她的生日惊喜啦！", "Ding! At the top, everyone cheers. “Happy birthday, Dot!” So that’s why the lift made all those stops!", "birthday", "生日", "At the vine top, delighted Dot, earthworm and snail gather around the cake crowned by the strawberry, under bright flower garlands."]
+    ],
+    "quiz": ["豌豆电梯第一次停下时，谁在门外？", ["举着草莓的蜗牛", "拿着花环的蝴蝶", "捧着蛋糕的蚯蚓"], 2, "电梯先钻到了地下，接上蚯蚓和蛋糕，然后才往上走。"]
+  },
+  {
+    "slug": "clay-duck",
+    "title": "小碗长了嘴",
+    "en": "A Bowl with a Beak",
+    "topic": "人文艺术",
+    "blurb": "米米一不小心捏歪了碗口，窗外正好传来一声“嘎”！",
+    "art": "Chinese girl Mimi with twin black hair buns and a saffron apron, her silver-haired grandpa in a blue smock, sunlit pottery studio by a pond. Soft ivory clay becomes a duck-shaped milk jug with a yellow beak.",
+    "pages": [
+      ["米米跟爷爷学做小碗。她用大拇指在软软的陶泥上按出一个窝。", "Mimi is making a bowl with Grandpa. She presses her thumb into a ball of soft clay.", "clay", "陶泥", "The girl presses her thumb into a pale clay ball on a wooden workbench as Grandpa watches."],
+      ["捏一下，转一转。再捏一下……哎呀，圆圆的碗口尖了一块！", "Pinch and turn. Pinch and turn. Oh dear, one side of the round rim has a point!", "point", "尖角", "Close-up of small hands holding a soft clay bowl with one distinctly pinched lip."],
+      ["“要把它捏圆吗？”爷爷问。窗外传来一声响亮的“嘎！”", "“Shall we make it round again?” asks Grandpa. A loud “Quack!” comes from outside.", "round", "圆的", "The girl looks out the open workshop window at a white duck with a vivid yellow beak."],
+      ["米米添上眼睛，捏出小尾巴，把尖尖的碗口涂成了黄色。", "She adds eyes and a little tail. She paints the point yellow for a beak.", "beak", "鸟嘴", "The girl brushes yellow onto the spout of her little duck bowl with black dot eyes and a raised tail."],
+      ["晾干、烧制、上釉、再烧一次。等窑凉了，一只亮晶晶的小鸭子出窑啦！", "Grandpa dries, fires and glazes the bowl. He fires it again. When the kiln cools, out comes a shiny duck!", "shiny", "亮晶晶的", "Grandpa presents the glossy white duck jug with its bright yellow beak, a cool closed pottery kiln behind him."],
+      ["早饭桌上，牛奶从黄嘴巴里流进了杯子。“嘎！还要来一点吗？”", "At breakfast, milk pours from that yellow beak into a cup. “Quack! Would you like some more?”", "milk", "牛奶", "The smiling girl pours milk from the yellow beak of her white duck jug into a blue cup at breakfast."]
+    ],
+    "quiz": ["米米留下了尖尖的碗口，后来它有什么用？", ["可以从这里倒牛奶", "方便把小碗挂起来", "可以当小碗的盖子"], 0, "米米把尖角变成了鸭嘴。小碗一歪，牛奶就顺着鸭嘴流出来。"]
+  },
+  {
+    "slug": "shadow-race",
+    "title": "影子赛跑",
+    "en": "The Shadow Race",
+    "topic": "自然科学",
+    "blurb": "一条小路，一场从早跑到晚的比赛。影子怎么忽前忽后？",
+    "art": "Plump yellow duckling in a blue cap on a broad sunlit pale path across a meadow. Shadow is always a flat dark duck silhouette attached to the feet, stretching away from sunlight.",
+    "pages": [
+      ["清早，小鸭背对着太阳，刚喊完“起跑”，影子就冲到了前面。", "The morning sun is behind Duck. “Go!” he calls, but his shadow is already far ahead.", "shadow", "影子", "Side view, low morning sun at the left, Duck facing right with a very long shadow stretching to the right."],
+      ["小鸭跑得飞快。两只脚掌啪嗒啪嗒，怎么也踩不到影子的脑袋。", "Duck runs as fast as he can. Slap, slap! His feet never quite reach his shadow’s head.", "feet", "脚", "Close side view of Duck sprinting right after the head of his long dark shadow on the path."],
+      ["中午，太阳爬得高高的。影子缩到了脚边。“你跑累啦？”", "At noon, the sun is high. The shadow is short. “Getting tired?” asks Duck.", "noon", "中午", "From above, Duck looks down at the very short shadow beside his feet under a high midday sun."],
+      ["傍晚，小鸭又沿着老方向跑。这回太阳在前，影子落在了后面！", "In the evening, Duck runs the same way. Now the sun is in front and his shadow trails behind!", "behind", "在后面", "Side view of Duck still running right toward a low orange sun at the right, long shadow trailing to the left."],
+      ["小鸭转身往回跑。嗖！影子又抢了先。“嘿，你总躲在背光的那一边！”", "Duck turns around. His shadow is ahead again! “Hey, you always hide on the side away from the sun!”", "ahead", "在前面", "At sunset Duck turns to face left, his long shadow still stretching left, low sun at the right."],
+      ["小鸭侧过身，让阳光照着一边的翅膀。这下好啦，两个好朋友并排散步。", "Duck turns so the sun shines on one wing. Now the two friends can walk side by side.", "wing", "翅膀", "Front view of Duck strolling happily toward us, warm light from the right, duck-shaped shadow stretching sideways to the left."]
+    ],
+    "quiz": ["傍晚小鸭一转身，影子为什么又跑到了前面？", ["影子想赢得比赛", "小鸭换了跑的方向，影子仍在背光的一边", "小鸭把帽子戴反了"], 1, "太阳还在原来的方向。小鸭从迎着太阳跑变成了背对太阳跑，影子就在前面啦。"]
+  },
+  {
+    "slug": "coral-grumbles",
+    "title": "章鱼气鼓鼓",
+    "en": "A Wave of Anger",
+    "topic": "情绪成长",
+    "blurb": "辛辛苦苦搭的高塔倒了，小章鱼的八条腕足都气坏了。",
+    "art": "A small round coral-pink octopus with expressive brows and a tiny rust-colored hermit crab in a spiral cream shell, building a green seaweed castle on a sandy turquoise seabed.",
+    "pages": [
+      ["小章鱼泡泡搭了一座海草城堡。她挑了最白的贝壳，放在最高的塔尖上。", "Bubbles builds a seaweed castle. She puts her whitest shell on the tallest tower.", "tower", "高塔", "Happy pink octopus gently places a white scallop shell on the highest turret of a green seaweed castle."],
+      ["寄居蟹正倒着走。咔嚓！他一屁股坐塌了高塔。", "A little hermit crab is backing up. Crunch! He sits right on the tower.", "crab", "螃蟹", "A surprised hermit crab has landed on a toppled seaweed turret, white shell falling onto the sand."],
+      ["泡泡气得鼓了起来。八条腕足都想把寄居蟹推得远远的。", "Bubbles puffs up. Every one of her eight arms wants to push the crab far away.", "push", "推", "Close-up of indignant pink octopus with curled arms, looking at the fallen tower without touching the crab."],
+      ["“先让我一个人待会儿。”泡泡抱紧一块圆石头，等心里的大浪慢慢变小。", "“I need a little space.” Bubbles hugs a round rock until the big waves inside her grow small.", "space", "空间", "The octopus hugs a smooth blue stone with closed eyes in a quiet patch of sand, crab waiting in the distance."],
+      ["“塔倒了，我很生气。”泡泡说。“对不起，”寄居蟹说，“我能帮你修吗？”", "“I’m angry because my tower fell,” says Bubbles. “I’m sorry,” says the crab. “Can I help you fix it?”", "angry", "生气的", "Calmer octopus and apologetic crab sit face to face, the crab offering the fallen white shell."],
+      ["“好呀。咱们再开一扇大门，大到你倒着走也能进来！”", "“Yes. Let’s add a big gate, too. One you can fit through even when you walk backwards!”", "gate", "大门", "A smiling octopus watches her friend back through a wide arch in the repaired green castle with its shell-topped tower."]
+    ],
+    "quiz": ["高塔塌了，泡泡怎么让自己慢慢平静下来？", ["把寄居蟹推走", "把城堡推倒重搭", "请朋友先等一等，自己抱抱圆石头"], 2, "泡泡说出自己需要一点空间，等心里的大浪变小了，再告诉朋友她为什么生气。"]
+  },
+  {
+    "slug": "sock-detective",
+    "title": "袜子侦探",
+    "en": "The Sock Detective",
+    "topic": "生活认知",
+    "blurb": "条纹袜失踪了。线索竟然在向小侦探招手！",
+    "art": "Leo, a Chinese boy with oversized round glasses, black bowl-cut hair and a turquoise T-shirt, searches for an orange striped sock among clean laundry in a sunny courtyard. Dad wears a pale blue shirt.",
+    "pages": [
+      ["收好晒干的衣服，乐乐只找到一只橙色条纹袜。它的搭档去哪儿了？", "Leo brings in the dry laundry. He finds one orange striped sock. Where is its partner?", "sock", "袜子", "The boy holds up one orange-and-cream striped sock over a wicker laundry basket under a clothesline."],
+      ["乐乐推推眼镜，开始破案。他翻遍洗衣篮，发现了一颗扣子。", "Leo pushes up his glasses. Time to investigate! He searches the basket and finds a button.", "button", "纽扣", "The boy peers into the woven basket, a tiny blue button in his palm, glasses slipping down his nose."],
+      ["他使劲抖了抖床单。一块小手帕飘了出来，正好盖住他的脸。", "He gives the sheet a good shake. A little handkerchief floats down and lands on his face.", "sheet", "床单", "A red square handkerchief lands over the boy’s face as he shakes a billowing white sheet."],
+      ["爸爸穿上刚晒干的衬衫，向他招招手。“小侦探，有线索了吗？”", "Dad puts on his clean shirt and waves. “Any clues yet, Detective?”", "clues", "线索", "Dad in a pale blue long-sleeved shirt waves cheerfully from the courtyard doorway at the puzzled boy."],
+      ["等一等！爸爸的袖口也在招手。一小截橙色条纹，晃来晃去。", "Wait! Something is waving from Dad’s sleeve. A little bit of orange, with stripes!", "sleeve", "袖子", "Close-up of the orange striped sock peeking out from the cuff of Dad’s raised blue shirt sleeve."],
+      ["乐乐一拉，找齐了！他把两只袜子套到手上。“结案啦！”袜子侦探们齐声说。", "One tug, and there it is! Leo puts a sock on each hand. “Case closed!” say the sock detectives.", "hand", "手", "Grinning boy with both hands in matching orange striped socks like talking puppets, Dad laughing behind him."]
+    ],
+    "quiz": ["第二只袜子藏在哪里？", ["爸爸的衬衫袖子里", "床单的折缝里", "洗衣篮底下"], 0, "爸爸一招手，袖口的橙色条纹也跟着晃。乐乐顺着这条线索找到了袜子。"]
+  },
+  {
+    "slug": "snail-shortcut",
+    "title": "蜗牛的近路",
+    "en": "Snail Knows a Shortcut",
+    "topic": "友情与爱",
+    "blurb": "跑得最快的小兔，需要爬得最慢的朋友来带路。",
+    "art": "A white rabbit with an orange backpack and a tiny snail with a russet spiral shell in a lush, oversized rose garden. A hidden green tunnel leads to a picnic at a lily pond.",
+    "pages": [
+      ["池塘边的野餐就要开始了。小兔还在花园里绕圈，急得耳朵都打结了。", "The picnic by the pond is starting! Rabbit runs in circles in the garden, her ears in a knot.", "picnic", "野餐", "Flustered white rabbit dashes around a curving garden path between high rose bushes, long ears tangled."],
+      ["“我知道一条近路！”蜗牛说，“跟我来。”他往前爬了……一片叶子那么远。", "“I know a shortcut!” says Snail. “Follow me.” He travels the whole length of one leaf.", "shortcut", "近路", "The small snail proudly reaches the end of a broad leaf as Rabbit crouches beside it."],
+      ["“要搭车吗？”小兔趴下身。蜗牛爬上橙色背包。“司机师傅，前面左转！”", "“Need a ride?” Rabbit bends down. Snail climbs onto the orange backpack. “Turn left up ahead, driver!”", "driver", "司机", "Snail rides atop Rabbit’s orange backpack, one feeler pointing left at a fork in the path."],
+      ["“停车！”面前只有一丛蔷薇。“请乘客低头，”蜗牛说，“司机也低头。”", "“Stop!” All Rabbit can see is a rose bush. “Heads down, passengers,” says Snail. “That means you too, driver.”", "bush", "灌木丛", "The two friends stop at a wall of pink roses, Rabbit beginning to lower both ears."],
+      ["小兔把鼻子贴近地面。叶子底下藏着一条绿隧道，另一头就是池塘！", "Rabbit puts her nose to the ground. A green tunnel under the leaves leads straight to the pond!", "tunnel", "隧道", "Ground-level view of Rabbit and Snail peering into an archway of leaves with a sparkling blue pond beyond."],
+      ["野餐还没开吃呢！小兔递给蜗牛一片生菜。“多谢带路！”“多谢让我搭车！”", "They’re just in time! Rabbit offers Snail a lettuce leaf. “Thanks for the directions!” “Thanks for the ride!”", "lettuce", "生菜", "Under low leaves by the pond, Rabbit offers Snail a ruffled lettuce leaf on a red checked picnic cloth."]
+    ],
+    "quiz": ["小兔之前为什么没看见那条近路？", ["她不会往左转", "隧道藏在贴近地面的叶子底下", "隧道在池塘对岸"], 1, "蜗牛贴着地面爬，容易发现低低的入口。小兔也趴下来，就看见了。"]
+  },
+  {
+    "slug": "dune-whistle",
+    "title": "沙丘在吹口哨",
+    "en": "The Whistling Dune",
+    "topic": "探索冒险",
+    "blurb": "风一起，沙丘就唱歌。小沙鼠要找出藏在沙子里的歌手。",
+    "art": "Small sandy gerbil named Sha with large dark eyes and a cobalt-blue scarf, exploring rolling golden dunes with a few tufts of desert grass. A half-buried turquoise clay bottle and a small brown water flask.",
+    "pages": [
+      ["小沙鼠沙沙刚翻过一道沙丘，就听见一声长长的口哨。“呜——”", "Sha the gerbil climbs over a sand dune. A long, low whistle greets her.", "whistle", "口哨声", "A tiny gerbil crests a wide golden dune, one ear cocked, blue scarf streaming in the wind."],
+      ["“谁在那儿？”沙沙绕过岩石，扒开草丛，连一根胡须也没看见。", "“Who’s there?” Sha looks behind a rock and under the grass. Not a whisker in sight!", "grass", "草", "Sha peeks behind a red sandstone rock into a tuft of tall dry grass, empty dunes beyond."],
+      ["风停了。蓝围巾垂下来，口哨声也停了。沙沙竖起耳朵，等着。", "The wind drops. Her blue scarf hangs still. The whistle stops, too, and Sha waits.", "wind", "风", "Sha waits with ears raised and the blue scarf hanging straight down in a perfectly still desert hollow."],
+      ["风又来了。“呜——”细沙飞开，露出一只蓝陶瓶的瓶口。", "Another gust blows the sand away. There’s that sound again, right by the neck of a blue bottle!", "bottle", "瓶子", "Wind brushes sand away from the open neck of a half-buried turquoise pottery bottle beside Sha."],
+      ["沙沙用爪子盖住瓶口，安静了。爪子一抬，陶瓶又唱了起来！", "Sha covers the opening with a paw. Silence. She lifts her paw and the bottle sings again!", "paw", "爪子", "Close-up of Sha carefully covering the round bottle opening with her soft paw, scarf fluttering behind her."],
+      ["沙沙拿出水壶，朝壶口横着吹了一口气。一高一低，沙丘上多了一位歌手。", "Sha blows across the top of her flask. One high note, one low note. Now the dune has two singers.", "note", "乐音", "Sha blows across her own open brown flask next to the blue bottle, scarf dancing in the breeze at sunset."]
+    ],
+    "quiz": ["哪一次尝试最能说明口哨声是从瓶口传出来的？", ["翻过沙丘", "绕到岩石后面", "盖住瓶口，再松开爪子"], 2, "风还在吹。盖住瓶口，声音就停，松开又响了。沙沙找到了藏在沙里的歌手。"]
+  },
+  {
+    "slug": "umbrella-fish",
+    "title": "伞上的鱼",
+    "en": "The Fish on My Umbrella",
+    "topic": "奇幻想象",
+    "blurb": "小雨想送一条鱼回到天上。天空那么高，她要怎么够到呢？",
+    "art": "Chinese girl Yu with a black bob in a yellow raincoat and green boots carrying a scarlet umbrella. A magical turquoise flying fish with a red fan-shaped tail. Rainy city street of pastel houses, mirror-like puddles.",
+    "pages": [
+      ["大雨哗哗下。小雨刚撑开红伞，啪嗒！一条蓝鱼落在伞上，红尾巴一甩一甩。", "Yu opens her red umbrella in the rain. Plop! A blue fish lands on top, waving its red tail.", "tail", "尾巴", "A turquoise fish with a bright red fan tail lands on the dome of the red umbrella above a surprised girl."],
+      ["小雨把伞倒过来，接住小鱼。“请送我回家吧。我的家在天上！”", "She turns the umbrella upside down to catch the fish. “Please take me home. I live in the sky!”", "sky", "天空", "Girl cradles an upside-down open umbrella, the little fish swimming in rainwater collected inside it."],
+      ["小雨爬上台阶，踮起脚，把伞举得高高的。还是够不着云。", "She climbs the steps, stands on tiptoe and lifts the umbrella high. The clouds are still out of reach.", "clouds", "云朵", "On low porch steps the girl stretches the upside-down umbrella toward soft distant clouds overhead."],
+      ["“再低一点！”小鱼喊道。小雨低下头。哎呀，脚边的水洼里也有一片天！", "“Lower!” calls the fish. She looks down. There’s another sky in the puddle by her boots!", "puddle", "水洼", "Looking straight down past green boots into a large puddle reflecting a brilliant blue sky with white clouds."],
+      ["小雨把伞轻轻一斜。蓝鱼滑进水洼，嗖地一钻，钻进了一朵白云。", "She tips the umbrella gently. The blue fish slides into the puddle and dives into a white cloud.", "gently", "轻轻地", "The umbrella tilts near the ground as the turquoise fish dives into a reflected cloud, red tail above ripples."],
+      ["雨停了。天上游过一群蓝鱼。小雨一眼就认出了那条挥着红尾巴的鱼。", "The rain stops. A school of blue fish swims across the sky. One little red tail waves hello.", "school", "鱼群", "Girl with folded red umbrella gazes up at turquoise fish swimming across sunlit sky, one little fish waving a vivid red tail."]
+    ],
+    "quiz": ["小鱼是从哪里游回天上的？", ["映着白云的水洼", "屋顶的烟囱", "高高的台阶"], 0, "小雨低下头，发现水洼里也有一片天空。小鱼就从那片天空游回了家。"]
+  },
+  {
+    "slug": "indigo-garden",
+    "title": "蓝布上的花园",
+    "en": "An Indigo Garden",
+    "topic": "人文艺术",
+    "blurb": "一块白布，一团棉线，一缸靛蓝。小枣要和奶奶一起种花。",
+    "art": "Chinese girl Zao with black braids tied by red ribbons, cream blouse, and Grandma with silver hair in a bun wearing an indigo apron. Traditional tie-dye courtyard with a clay vat, bamboo poles and waving blue cloth.",
+    "pages": [
+      ["小枣想在白布上种一座花园。奶奶却把画笔收起来，递给她一团棉线。", "Zao wants a garden on her white cloth. Grandma puts the brushes away and hands her some cotton thread.", "thread", "棉线", "Grandma offers a ball of pale cotton thread to Zao beside a square of white fabric on a wooden table."],
+      ["拎起一小撮布，用线紧紧缠住。不一会儿，平地上冒出了许多小山包。", "Pinch up some cloth. Wrap the thread tightly around it. Soon little hills rise all over the cloth.", "tightly", "紧紧地", "Close view of Zao tying thread around tufts of white fabric, a cluster of little cloth peaks."],
+      ["奶奶把布浸进靛蓝染缸，再提出来。风一吹，布在空气里慢慢变蓝。", "Grandma dips the cloth into the indigo vat and lifts it out. In the air, it slowly turns blue.", "air", "空气", "Grandma with protective gloves lifts the tied fabric from a big earthen vat as greenish folds begin to turn blue in the breeze."],
+      ["晾衣绳上，一排蓝色小山包。“奶奶，说好的花呢？”奶奶指了指棉线。", "Blue hills hang on the line. “But Grandma, where are the flowers?” Grandma points to the thread.", "flowers", "花朵", "Zao examines the still-tied blue fabric hanging on the line, Grandma pointing to one tied tuft."],
+      ["小枣拆开棉线。扎得紧的地方没染上蓝色。一朵朵白花开出来了！", "Zao unties the thread. The tight bands kept the dye out. White flowers bloom across the blue!", "dye", "染料", "As Zao spreads the fabric out, white flower-like rings of resist dye emerge on a deep indigo field."],
+      ["小枣把蓝布披在肩上，一溜烟跑过院子。她的花园也跟着飞起来啦！", "Zao drapes the cloth over her shoulders and runs across the yard. Her garden flies behind her!", "garden", "花园", "Zao runs through the courtyard laughing, a billowing indigo cape covered in white flower rings streaming behind her."]
+    ],
+    "quiz": ["蓝布上的白花纹是怎么来的？", ["奶奶用白色颜料画上去的", "棉线扎紧的地方不容易染上颜色", "白布上的小花被风吹白了"], 1, "扎紧的地方挡住了染料。拆开棉线，留白的部分就组成了花纹。"]
+  }
+]

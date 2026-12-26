@@ -32,7 +32,22 @@ jobs:
         run: npm run typecheck
 
       - name: Run unit tests
-        run: npm test
+        run: npm test && npm run test:pwa:worker
 
       - name: Production build
-        run: npm run build
+        run: npm run build && npm run test:size
+
+      - name: Verify the 3D reader, offline cold starts and interrupted PWA updates
+        run: npm run test:three && npm run test:pwa && npm run test:pwa:updates && npm run test:three:library
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+
+      - name: Check the shelf and every book on tablet and phone
+        run: npm run test:shelf && npm run test:books && npm run test:words && npm run test:sound && npm run test:landscape
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+
+      - name: Verify all 50 books without network access
+        run: npm run build:offline && npm run test:three -- --offline=dist/offline/index.html && npm run test:books -- --offline=dist/offline/index.html
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
