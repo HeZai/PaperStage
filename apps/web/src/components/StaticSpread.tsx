@@ -1,7 +1,7 @@
 import { useLayoutEffect } from 'react';
 import { chapterKey } from '../data/chapter.ts';
 import { pipsHoneyPicnicManifest } from '../data/pipsHoneyPicnic.ts';
-import { resource } from '../data/resources.ts';
+import { resource } from '../data/stageResource.ts';
 import { isTurning, useReaderStore } from '../store/useReaderStore.ts';
 
 // Emergency reading view only. The regular controls, narration and task results

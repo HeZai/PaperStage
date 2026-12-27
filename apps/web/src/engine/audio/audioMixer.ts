@@ -1,4 +1,4 @@
-import { resource } from '../../data/resources.ts';
+import { resource } from '../../data/stageResource.ts';
 import { voiceClip } from './voice.ts';
 import { getSharedAudioContext, unlockWebAudio } from '../audioUnlock.ts';
 

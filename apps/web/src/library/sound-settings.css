@@ -1,0 +1,81 @@
+.shelf-header nav .audio-settings[aria-expanded=true], .reader .audio-settings[aria-expanded=true] { color: var(--library-green); }
+.reader .audio-settings, .close-sound {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #44645b;
+}
+.sound-dialog, .reader dialog.sound-dialog {
+  position: fixed;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.5;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(388px, 92vw);
+  border: 1px solid #e9e6db;
+  border-radius: 24px;
+  max-height: 92dvh;
+  box-shadow: 0 15px 70px #061c2044;
+  background: #fffdf7;
+  color: var(--library-ink);
+  overscroll-behavior: contain;
+}
+.sound-dialog::backdrop { background: #112c2d80; }
+body:has(.sound-dialog[open]) { overflow: hidden; }
+.sound-box { padding: 24px; }
+.sound-box h2 { font-weight: 740; font-size: 21px; margin: 0 0 14px; }
+.sound-box .close-sound { position: absolute; top: 18px; right: 17px; }
+.sound-box button[role=switch], .shelf-header nav .sound-box button[role=switch] {
+  width: 100%;
+  border-bottom: 1px solid #eee8dc;
+  padding: 15px 0;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #26423d;
+  line-height: 1.45;
+  text-align: left;
+  font-weight: 660;
+}
+.sound-box small { display: block; font-size: 14px; font-weight: 460; color: #586f67; margin-top: 3px; }
+.sound-box p { margin: 19px 0 0; color: #5c6f69; font-size: 14px; line-height: 1.65; font-weight: 430; }
+.sound-symbol {
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: #e2f4eb;
+  color: #117561;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+}
+.sound-box button:nth-of-type(3) .sound-symbol { background: #ffedc9; color: #986120; }
+.sound-switch {
+  margin-left: auto;
+  flex: none;
+  border-radius: 20px;
+  padding: 3px;
+  background: #adbab7;
+  width: 50px;
+  height: 30px;
+}
+.sound-switch i {
+  height: 24px;
+  width: 24px;
+  background: white;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--library-green);
+  transition: transform .15s;
+}
+.sound-box [aria-checked=true] .sound-switch { background: var(--library-green); }
+.sound-box [aria-checked=true] .sound-switch i { transform: translateX(20px); }
+.shelf-header nav .sound-box button svg { display: block !important; }
+.shelf-header nav .sound-box .close-sound { position: absolute; display: grid; padding: 0; }
+@media (max-width: 378px) { .sound-box { padding: 21px 17px; } }

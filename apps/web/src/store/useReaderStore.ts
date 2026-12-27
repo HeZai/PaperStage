@@ -235,7 +235,7 @@ export const useReaderStore = create<ReaderStore>((set, get) => ({
 
   loadBookshelf: async () => {
     const books = await fetchBookshelfCatalog();
-    set({ availableBooks: books });
+    set({ availableBooks: books.filter((b) => !b.summary) });
   },
 
   selectBook: async (slug) => {

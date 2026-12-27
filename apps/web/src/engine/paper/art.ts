@@ -1,4 +1,4 @@
-import { resource } from '../../data/resources.ts';
+import { resource } from '../../data/stageResource.ts';
 import * as THREE from 'three/src/Three.Core.js';
 
 // The atlas rectangles are in source pixels, including transparent gutters.

@@ -1,6 +1,7 @@
 // Bundle the reader as a portable document. No local server, CDN, fetch
 // interception or relaxed file access policy is needed to read this edition.
 import { build } from 'vite';
+import { stageAssets } from './stageAssets.ts';
 import react from '@vitejs/plugin-react';
 import { readFile, mkdir, readdir, writeFile } from 'node:fs/promises';
 import { dirname, extname, resolve } from 'node:path';
@@ -31,7 +32,7 @@ const result = await build({
     cssCodeSplit: false,
     chunkSizeWarningLimit: 1500,
     rollupOptions: {
-      input: resolve(root, 'src/main.tsx'),
+      input: resolve(root, 'src/stage.tsx'),
       output: { inlineDynamicImports: true, format: 'iife' },
     },
   },
@@ -58,7 +59,9 @@ async function include(folder) {
     add('/' + path, await readFile(resolve(root, 'public', path)));
   }
 }
-for (const folder of ['paper', 'voice', 'books', 'stills']) await include(folder);
+const { folders, catalog } = stageAssets(resolve(root, 'public'));
+add('/books/index.json', catalog);
+for (const folder of folders) await include(folder);
 // Vite can emit the fonts in either order. Keep the portable file reproducible.
 for (const asset of chunks
   .filter((c) => c.type === 'asset')
@@ -104,7 +107,7 @@ const credits = await Promise.all(
     return name + '\n' + text;
   }),
 );
-const html = await readFile(resolve(root, 'index.html'), 'utf8');
+const html = await readFile(resolve(root, 'stage/index.html'), 'utf8');
 const args = [bundled, '/' + worker.fileName, String(worker.source), String(sheet.source)];
 const setup = '(' + install.toString() + ')(...' + JSON.stringify(args) + ');';
 const inline = (code) => '<script>' + code.replace(/<\/script/gi, '<\\/script') + '</script>';

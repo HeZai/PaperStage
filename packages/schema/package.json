@@ -6,6 +6,8 @@
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "exports": {
+    "./word": "./src/word.ts",
+    "./levels": "./src/levels.ts",
     ".": {
       "types": "./src/index.ts",
       "default": "./src/index.ts"

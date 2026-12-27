@@ -1,24 +1,2026 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-24T07:33:12.213Z",
+  "updatedAt": "2026-12-26T08:29:49.812Z",
   "books": [
     {
-      "slug": "pips-honey-picnic",
-      "id": "pips-honey-picnic",
-      "title": "Pip's Honey Picnic",
-      "subtitle": "A Warm Pop-Up English Adventure",
-      "author": "PaperStage AI Studio",
+      "id": "bear-borrows-the-moon",
+      "slug": "bear-borrows-the-moon",
+      "title": "小熊借月亮",
+      "subtitle": "Bear Borrows the Moon",
+      "rank": 0,
+      "author": "PaperStage",
       "ortStage": 1,
       "cefr": "Pre-A1",
       "targetAge": {
-        "min": 5,
+        "min": 2,
+        "max": 3
+      },
+      "spreadCount": 6,
+      "coverColor": "#A8CDE4",
+      "coverSrc": "/books/bear-borrows-the-moon/cover.webp",
+      "manifestPath": "/books/bear-borrows-the-moon/book.json",
+      "summary": {
+        "level": 1,
+        "topic": "友情与爱",
+        "blurb": "小兔怕黑，小熊能用一只碗把月亮借来吗？",
+        "titlePinyin": "xiao xiong jie yue liang",
+        "keywords": [
+          "dark",
+          "黑的",
+          "moon",
+          "月亮",
+          "water",
+          "水",
+          "bowl",
+          "碗",
+          "wobbles",
+          "摇摇晃晃",
+          "night",
+          "夜晚"
+        ]
+      }
+    },
+    {
+      "id": "cloud-bakery",
+      "slug": "cloud-bakery",
+      "title": "云朵面包店",
+      "subtitle": "The Cloud Bakery",
+      "rank": 1,
+      "author": "PaperStage",
+      "ortStage": 1,
+      "cefr": "Pre-A1",
+      "targetAge": {
+        "min": 2,
+        "max": 3
+      },
+      "spreadCount": 6,
+      "coverColor": "#A8CDE4",
+      "coverSrc": "/books/cloud-bakery/cover.webp",
+      "manifestPath": "/books/cloud-bakery/book.json",
+      "summary": {
+        "level": 1,
+        "topic": "奇幻想象",
+        "blurb": "云朵揉成的面包，一出炉就飞跑啦！",
+        "titlePinyin": "yun duo mian bao dian",
+        "keywords": [
+          "bakery",
+          "面包店",
+          "cloud",
+          "云朵",
+          "grows",
+          "长大",
+          "bread",
+          "面包",
+          "float",
+          "飘起来",
+          "breakfast",
+          "早饭"
+        ]
+      }
+    },
+    {
+      "id": "snail-shortcut",
+      "slug": "snail-shortcut",
+      "title": "蜗牛的近路",
+      "subtitle": "Snail Knows a Shortcut",
+      "rank": 2,
+      "author": "PaperStage",
+      "ortStage": 4,
+      "cefr": "A1",
+      "targetAge": {
+        "min": 6,
         "max": 7
       },
+      "spreadCount": 6,
+      "coverColor": "#BDD29C",
+      "coverSrc": "/books/snail-shortcut/cover.webp",
+      "manifestPath": "/books/snail-shortcut/book.json",
+      "summary": {
+        "level": 3,
+        "topic": "友情与爱",
+        "blurb": "跑得最快的小兔，需要爬得最慢的朋友来带路。",
+        "titlePinyin": "wo niu de jin lu",
+        "keywords": [
+          "picnic",
+          "野餐",
+          "shortcut",
+          "近路",
+          "driver",
+          "司机",
+          "bush",
+          "灌木丛",
+          "tunnel",
+          "隧道",
+          "lettuce",
+          "生菜"
+        ]
+      }
+    },
+    {
+      "id": "fish-lantern-parade",
+      "slug": "fish-lantern-parade",
+      "title": "鱼灯游上街",
+      "subtitle": "When the Lanterns Swim",
+      "rank": 3,
+      "author": "PaperStage",
+      "ortStage": 6,
+      "cefr": "A2",
+      "targetAge": {
+        "min": 8,
+        "max": 9
+      },
       "spreadCount": 9,
-      "coverColor": "#E5AA68",
-      "manifestPath": "/books/pips-honey-picnic/book.json",
-      "generatedAt": "2026-12-24T07:33:12.213Z",
-      "offlineFallback": true
+      "coverColor": "#D3CBE8",
+      "coverSrc": "/books/fish-lantern-parade/cover.webp",
+      "manifestPath": "/books/fish-lantern-parade/book.json",
+      "summary": {
+        "level": 4,
+        "topic": "人文艺术",
+        "blurb": "鱼鳞齐了，尾巴也有了，阿衡的鱼灯怎么还不会游？",
+        "titlePinyin": "yu deng you shang jie",
+        "keywords": [
+          "bamboo",
+          "竹子",
+          "string",
+          "细绳",
+          "scales",
+          "鱼鳞",
+          "glowing",
+          "发亮的",
+          "stiff",
+          "僵直的",
+          "knees",
+          "膝盖",
+          "waves",
+          "波浪",
+          "corner",
+          "转角",
+          "quilt",
+          "被子"
+        ]
+      }
+    },
+    {
+      "id": "whale-takes-a-breath",
+      "slug": "whale-takes-a-breath",
+      "title": "小鲸鱼，换口气",
+      "subtitle": "Little Whale Takes a Breath",
+      "rank": 4,
+      "author": "PaperStage",
+      "ortStage": 1,
+      "cefr": "Pre-A1",
+      "targetAge": {
+        "min": 2,
+        "max": 3
+      },
+      "spreadCount": 6,
+      "coverColor": "#A8CDE4",
+      "coverSrc": "/books/whale-takes-a-breath/cover.webp",
+      "manifestPath": "/books/whale-takes-a-breath/book.json",
+      "summary": {
+        "level": 1,
+        "topic": "自然科学",
+        "blurb": "小鱼留在水里，小鲸鱼为什么要往上游？",
+        "titlePinyin": "xiao jing yu huan kou qi",
+        "keywords": [
+          "dives",
+          "下潜",
+          "fish",
+          "鱼",
+          "gills",
+          "鳃",
+          "up",
+          "向上",
+          "air",
+          "空气",
+          "breath",
+          "一口气"
+        ]
+      }
+    },
+    {
+      "id": "star-mender",
+      "slug": "star-mender",
+      "title": "缝星星的女孩",
+      "subtitle": "The Star Mender",
+      "rank": 5,
+      "author": "PaperStage",
+      "ortStage": 8,
+      "cefr": "A2",
+      "targetAge": {
+        "min": 10,
+        "max": 12
+      },
+      "spreadCount": 9,
+      "coverColor": "#F5D690",
+      "coverSrc": "/books/star-mender/cover.webp",
+      "manifestPath": "/books/star-mender/book.json",
+      "summary": {
+        "level": 5,
+        "topic": "奇幻想象",
+        "blurb": "一颗缝得牢牢的星星，怎么每晚都往河里跳？",
+        "titlePinyin": "feng xing xing de nv hai",
+        "keywords": [
+          "velvet",
+          "绒布",
+          "splash",
+          "落水声",
+          "thread",
+          "缝线",
+          "scissors",
+          "剪刀",
+          "pointed",
+          "指了指",
+          "reflection",
+          "倒影",
+          "surface",
+          "表面",
+          "swing",
+          "秋千",
+          "bend",
+          "河湾"
+        ]
+      }
+    },
+    {
+      "id": "fox-above-the-clouds",
+      "slug": "fox-above-the-clouds",
+      "title": "小狐狸的云海",
+      "subtitle": "Fox and the Sea of Clouds",
+      "rank": 6,
+      "author": "PaperStage",
+      "ortStage": 4,
+      "cefr": "A1",
+      "targetAge": {
+        "min": 6,
+        "max": 7
+      },
+      "spreadCount": 6,
+      "coverColor": "#BDD29C",
+      "coverSrc": "/books/fox-above-the-clouds/cover.webp",
+      "manifestPath": "/books/fox-above-the-clouds/book.json",
+      "summary": {
+        "level": 3,
+        "topic": "探索冒险",
+        "blurb": "小狐狸飞去看海，却在山谷里碰上了一位公鸡船长。",
+        "titlePinyin": "xiao hu li de yun hai",
+        "keywords": [
+          "dawn",
+          "黎明",
+          "waves",
+          "波浪",
+          "rooster",
+          "公鸡",
+          "captain",
+          "船长",
+          "fog",
+          "雾",
+          "sail",
+          "乘船航行"
+        ]
+      }
+    },
+    {
+      "id": "tiger-cubs-lion-dance",
+      "slug": "tiger-cubs-lion-dance",
+      "title": "小虎舞狮",
+      "subtitle": "Two Tigers and a Dancing Lion",
+      "rank": 7,
+      "author": "PaperStage",
+      "ortStage": 2,
+      "cefr": "Pre-A1",
+      "targetAge": {
+        "min": 4,
+        "max": 5
+      },
+      "spreadCount": 6,
+      "coverColor": "#F8BE8C",
+      "coverSrc": "/books/tiger-cubs-lion-dance/cover.webp",
+      "manifestPath": "/books/tiger-cubs-lion-dance/book.json",
+      "summary": {
+        "level": 2,
+        "topic": "人文艺术",
+        "blurb": "哥哥舞狮头，我舞狮尾。谁说尾巴没戏唱？",
+        "titlePinyin": "xiao hu wu shi",
+        "keywords": [
+          "tail",
+          "尾巴",
+          "roar",
+          "吼叫",
+          "crouched",
+          "蹲下了",
+          "giggled",
+          "咯咯笑了",
+          "together",
+          "一起",
+          "wiggle",
+          "扭一扭"
+        ]
+      }
+    },
+    {
+      "id": "leaf-boat-ahoy",
+      "slug": "leaf-boat-ahoy",
+      "title": "叶子小船，出发！",
+      "subtitle": "All Aboard the Leaf Boat!",
+      "rank": 8,
+      "author": "PaperStage",
+      "ortStage": 1,
+      "cefr": "Pre-A1",
+      "targetAge": {
+        "min": 2,
+        "max": 3
+      },
+      "spreadCount": 6,
+      "coverColor": "#A8CDE4",
+      "coverSrc": "/books/leaf-boat-ahoy/cover.webp",
+      "manifestPath": "/books/leaf-boat-ahoy/book.json",
+      "summary": {
+        "level": 1,
+        "topic": "探索冒险",
+        "blurb": "风停了，叶子小船怎么才能划到荷花旁？",
+        "titlePinyin": "ye zi xiao chuan chu fa",
+        "keywords": [
+          "leaf",
+          "树叶",
+          "lotus",
+          "荷花",
+          "wind",
+          "风",
+          "twig",
+          "小树枝",
+          "paddle",
+          "划船",
+          "flower",
+          "花"
+        ]
+      }
+    },
+    {
+      "id": "grandmas-long-scarf",
+      "slug": "grandmas-long-scarf",
+      "title": "外婆的长围巾",
+      "subtitle": "Grandma's Long Scarf",
+      "rank": 9,
+      "author": "PaperStage",
+      "ortStage": 2,
+      "cefr": "Pre-A1",
+      "targetAge": {
+        "min": 4,
+        "max": 5
+      },
+      "spreadCount": 6,
+      "coverColor": "#F8BE8C",
+      "coverSrc": "/books/grandmas-long-scarf/cover.webp",
+      "manifestPath": "/books/grandmas-long-scarf/book.json",
+      "summary": {
+        "level": 2,
+        "topic": "友情与爱",
+        "blurb": "小羊的围巾一直拖到雪地上。外婆量错了尺寸吗？",
+        "titlePinyin": "wai po de chang wei jin",
+        "keywords": [
+          "scarf",
+          "围巾",
+          "snow",
+          "雪",
+          "size",
+          "尺寸",
+          "shivering",
+          "打哆嗦",
+          "neck",
+          "脖子",
+          "hug",
+          "拥抱"
+        ]
+      }
+    },
+    {
+      "id": "sock-detective",
+      "slug": "sock-detective",
+      "title": "袜子侦探",
+      "subtitle": "The Sock Detective",
+      "rank": 10,
+      "author": "PaperStage",
+      "ortStage": 4,
+      "cefr": "A1",
+      "targetAge": {
+        "min": 6,
+        "max": 7
+      },
+      "spreadCount": 6,
+      "coverColor": "#BDD29C",
+      "coverSrc": "/books/sock-detective/cover.webp",
+      "manifestPath": "/books/sock-detective/book.json",
+      "summary": {
+        "level": 3,
+        "topic": "生活认知",
+        "blurb": "条纹袜失踪了。线索竟然在向小侦探招手！",
+        "titlePinyin": "wa zi zhen tan",
+        "keywords": [
+          "sock",
+          "袜子",
+          "button",
+          "纽扣",
+          "sheet",
+          "床单",
+          "clues",
+          "线索",
+          "sleeve",
+          "袖子",
+          "hand",
+          "手"
+        ]
+      }
+    },
+    {
+      "id": "coral-grumbles",
+      "slug": "coral-grumbles",
+      "title": "章鱼气鼓鼓",
+      "subtitle": "A Wave of Anger",
+      "rank": 11,
+      "author": "PaperStage",
+      "ortStage": 4,
+      "cefr": "A1",
+      "targetAge": {
+        "min": 6,
+        "max": 7
+      },
+      "spreadCount": 6,
+      "coverColor": "#BDD29C",
+      "coverSrc": "/books/coral-grumbles/cover.webp",
+      "manifestPath": "/books/coral-grumbles/book.json",
+      "summary": {
+        "level": 3,
+        "topic": "情绪成长",
+        "blurb": "辛辛苦苦搭的高塔倒了，小章鱼的八条腕足都气坏了。",
+        "titlePinyin": "zhang yu qi gu gu",
+        "keywords": [
+          "tower",
+          "高塔",
+          "crab",
+          "螃蟹",
+          "push",
+          "推",
+          "space",
+          "空间",
+          "angry",
+          "生气的",
+          "gate",
+          "大门"
+        ]
+      }
+    },
+    {
+      "id": "seed-stretches",
+      "slug": "seed-stretches",
+      "title": "种子伸懒腰",
+      "subtitle": "A Seed Stretches",
+      "rank": 12,
+      "author": "PaperStage",
+      "ortStage": 1,
+      "cefr": "Pre-A1",
+      "targetAge": {
+        "min": 2,
+        "max": 3
+      },
+      "spreadCount": 6,
+      "coverColor": "#A8CDE4",
+      "coverSrc": "/books/seed-stretches/cover.webp",
+      "manifestPath": "/books/seed-stretches/book.json",
+      "summary": {
+        "level": 1,
+        "topic": "自然科学",
+        "blurb": "小种子醒了，先往上长，还是先往下长？",
+        "titlePinyin": "zhong zi shen lan yao",
+        "keywords": [
+          "seed",
+          "种子",
+          "rain",
+          "雨水",
+          "coat",
+          "外衣",
+          "root",
+          "根",
+          "shoot",
+          "嫩芽",
+          "sun",
+          "太阳"
+        ]
+      }
+    },
+    {
+      "id": "cloud-laundry",
+      "slug": "cloud-laundry",
+      "title": "云朵洗衣铺",
+      "subtitle": "The Cloud Laundry",
+      "rank": 13,
+      "author": "PaperStage",
+      "ortStage": 6,
+      "cefr": "A2",
+      "targetAge": {
+        "min": 8,
+        "max": 9
+      },
+      "spreadCount": 9,
+      "coverColor": "#D3CBE8",
+      "coverSrc": "/books/cloud-laundry/cover.webp",
+      "manifestPath": "/books/cloud-laundry/book.json",
+      "summary": {
+        "level": 4,
+        "topic": "奇幻想象",
+        "blurb": "小云想洗掉一身泥点，却想保住胸口那一小片晚霞。",
+        "titlePinyin": "yun duo xi yi pu",
+        "keywords": [
+          "row",
+          "一排",
+          "patch",
+          "小块色斑",
+          "leave",
+          "留下",
+          "brush",
+          "刷子",
+          "bubble",
+          "泡泡",
+          "net",
+          "网兜",
+          "burst",
+          "破裂",
+          "squeezed",
+          "挤了进去",
+          "strawberry",
+          "草莓"
+        ]
+      }
+    },
+    {
+      "id": "hedgehog-peeks-out",
+      "slug": "hedgehog-peeks-out",
+      "title": "慢慢探出头",
+      "subtitle": "Hedgehog Peeks Out",
+      "rank": 14,
+      "author": "PaperStage",
+      "ortStage": 1,
+      "cefr": "Pre-A1",
+      "targetAge": {
+        "min": 2,
+        "max": 3
+      },
+      "spreadCount": 6,
+      "coverColor": "#A8CDE4",
+      "coverSrc": "/books/hedgehog-peeks-out/cover.webp",
+      "manifestPath": "/books/hedgehog-peeks-out/book.json",
+      "summary": {
+        "level": 1,
+        "topic": "情绪成长",
+        "blurb": "雷声好响！小刺猬和蜗牛一起听起了小小的声音。",
+        "titlePinyin": "man man tan chu tou",
+        "keywords": [
+          "thunder",
+          "雷声",
+          "ball",
+          "球",
+          "scared",
+          "害怕的",
+          "listen",
+          "听",
+          "slowly",
+          "慢慢地",
+          "nose",
+          "鼻子"
+        ]
+      }
+    },
+    {
+      "id": "dune-whistle",
+      "slug": "dune-whistle",
+      "title": "沙丘在吹口哨",
+      "subtitle": "The Whistling Dune",
+      "rank": 15,
+      "author": "PaperStage",
+      "ortStage": 4,
+      "cefr": "A1",
+      "targetAge": {
+        "min": 6,
+        "max": 7
+      },
+      "spreadCount": 6,
+      "coverColor": "#BDD29C",
+      "coverSrc": "/books/dune-whistle/cover.webp",
+      "manifestPath": "/books/dune-whistle/book.json",
+      "summary": {
+        "level": 3,
+        "topic": "探索冒险",
+        "blurb": "风一起，沙丘就唱歌。小沙鼠要找出藏在沙子里的歌手。",
+        "titlePinyin": "sha qiu zai chui kou shao",
+        "keywords": [
+          "whistle",
+          "口哨声",
+          "grass",
+          "草",
+          "wind",
+          "风",
+          "bottle",
+          "瓶子",
+          "paw",
+          "爪子",
+          "note",
+          "乐音"
+        ]
+      }
+    },
+    {
+      "id": "tracks-in-the-snow",
+      "slug": "tracks-in-the-snow",
+      "title": "雪地里的脚印",
+      "subtitle": "Tracks in the Snow",
+      "rank": 16,
+      "author": "PaperStage",
+      "ortStage": 2,
+      "cefr": "Pre-A1",
+      "targetAge": {
+        "min": 4,
+        "max": 5
+      },
+      "spreadCount": 6,
+      "coverColor": "#F8BE8C",
+      "coverSrc": "/books/tracks-in-the-snow/cover.webp",
+      "manifestPath": "/books/tracks-in-the-snow/book.json",
+      "summary": {
+        "level": 2,
+        "topic": "探索冒险",
+        "blurb": "一串脚印到了坡顶就不见了。小企鹅决定趴下来看看。",
+        "titlePinyin": "xue di li de jiao yin",
+        "keywords": [
+          "footprints",
+          "脚印",
+          "hill",
+          "小山坡",
+          "wide",
+          "宽的",
+          "belly",
+          "肚皮",
+          "friend",
+          "朋友",
+          "giant",
+          "巨大的"
+        ]
+      }
+    },
+    {
+      "id": "umbrella-fish",
+      "slug": "umbrella-fish",
+      "title": "伞上的鱼",
+      "subtitle": "The Fish on My Umbrella",
+      "rank": 17,
+      "author": "PaperStage",
+      "ortStage": 4,
+      "cefr": "A1",
+      "targetAge": {
+        "min": 6,
+        "max": 7
+      },
+      "spreadCount": 6,
+      "coverColor": "#BDD29C",
+      "coverSrc": "/books/umbrella-fish/cover.webp",
+      "manifestPath": "/books/umbrella-fish/book.json",
+      "summary": {
+        "level": 3,
+        "topic": "奇幻想象",
+        "blurb": "小雨想送一条鱼回到天上。天空那么高，她要怎么够到呢？",
+        "titlePinyin": "san shang de yu",
+        "keywords": [
+          "tail",
+          "尾巴",
+          "sky",
+          "天空",
+          "clouds",
+          "云朵",
+          "puddle",
+          "水洼",
+          "gently",
+          "轻轻地",
+          "school",
+          "鱼群"
+        ]
+      }
+    },
+    {
+      "id": "first-cup-of-soy",
+      "slug": "first-cup-of-soy",
+      "title": "豆浆店醒了",
+      "subtitle": "The Soy Milk Shop Wakes Up",
+      "rank": 18,
+      "author": "PaperStage",
+      "ortStage": 2,
+      "cefr": "Pre-A1",
+      "targetAge": {
+        "min": 4,
+        "max": 5
+      },
+      "spreadCount": 6,
+      "coverColor": "#F8BE8C",
+      "coverSrc": "/books/first-cup-of-soy/cover.webp",
+      "manifestPath": "/books/first-cup-of-soy/book.json",
+      "summary": {
+        "level": 2,
+        "topic": "生活认知",
+        "blurb": "天刚亮，豆浆煮好啦。第一杯要留给谁？",
+        "titlePinyin": "dou jiang dian xing le",
+        "keywords": [
+          "sunrise",
+          "日出",
+          "soybeans",
+          "黄豆",
+          "water",
+          "水",
+          "pot",
+          "锅",
+          "bell",
+          "铃铛",
+          "cup",
+          "杯子"
+        ]
+      }
+    },
+    {
+      "id": "indigo-garden",
+      "slug": "indigo-garden",
+      "title": "蓝布上的花园",
+      "subtitle": "An Indigo Garden",
+      "rank": 19,
+      "author": "PaperStage",
+      "ortStage": 4,
+      "cefr": "A1",
+      "targetAge": {
+        "min": 6,
+        "max": 7
+      },
+      "spreadCount": 6,
+      "coverColor": "#BDD29C",
+      "coverSrc": "/books/indigo-garden/cover.webp",
+      "manifestPath": "/books/indigo-garden/book.json",
+      "summary": {
+        "level": 3,
+        "topic": "人文艺术",
+        "blurb": "一块白布，一团棉线，一缸靛蓝。小枣要和奶奶一起种花。",
+        "titlePinyin": "lan bu shang de hua yuan",
+        "keywords": [
+          "thread",
+          "棉线",
+          "tightly",
+          "紧紧地",
+          "air",
+          "空气",
+          "flowers",
+          "花朵",
+          "dye",
+          "染料",
+          "garden",
+          "花园"
+        ]
+      }
+    },
+    {
+      "id": "grumpy-little-train",
+      "slug": "grumpy-little-train",
+      "title": "生气的小火车",
+      "subtitle": "The Grumpy Little Train",
+      "rank": 20,
+      "author": "PaperStage",
+      "ortStage": 1,
+      "cefr": "Pre-A1",
+      "targetAge": {
+        "min": 2,
+        "max": 3
+      },
+      "spreadCount": 6,
+      "coverColor": "#A8CDE4",
+      "coverSrc": "/books/grumpy-little-train/cover.webp",
+      "manifestPath": "/books/grumpy-little-train/book.json",
+      "summary": {
+        "level": 1,
+        "topic": "情绪成长",
+        "blurb": "红灯还亮着，小火车有一肚子气，怎么办？",
+        "titlePinyin": "sheng qi de xiao huo che",
+        "keywords": [
+          "red",
+          "红色的",
+          "go",
+          "往前走",
+          "angry",
+          "生气的",
+          "slow",
+          "慢慢的",
+          "long",
+          "长长的",
+          "wait",
+          "等待"
+        ]
+      }
+    },
+    {
+      "id": "midnight-flower",
+      "slug": "midnight-flower",
+      "title": "午夜的花客",
+      "subtitle": "The Midnight Visitor",
+      "rank": 21,
+      "author": "PaperStage",
+      "ortStage": 6,
+      "cefr": "A2",
+      "targetAge": {
+        "min": 8,
+        "max": 9
+      },
+      "spreadCount": 9,
+      "coverColor": "#D3CBE8",
+      "coverSrc": "/books/midnight-flower/cover.webp",
+      "manifestPath": "/books/midnight-flower/book.json",
+      "summary": {
+        "level": 4,
+        "topic": "自然科学",
+        "blurb": "蜜蜂早已收工，月光花却刚开门。谁来帮它送花粉？",
+        "titlePinyin": "wu ye de hua ke",
+        "keywords": [
+          "balcony",
+          "阳台",
+          "drifted",
+          "飘了过去",
+          "pollen",
+          "花粉",
+          "hovered",
+          "悬停",
+          "tube",
+          "细管",
+          "nectar",
+          "花蜜",
+          "stigma",
+          "柱头",
+          "seeds",
+          "种子",
+          "wings",
+          "翅膀"
+        ]
+      }
+    },
+    {
+      "id": "shadow-race",
+      "slug": "shadow-race",
+      "title": "影子赛跑",
+      "subtitle": "The Shadow Race",
+      "rank": 22,
+      "author": "PaperStage",
+      "ortStage": 4,
+      "cefr": "A1",
+      "targetAge": {
+        "min": 6,
+        "max": 7
+      },
+      "spreadCount": 6,
+      "coverColor": "#BDD29C",
+      "coverSrc": "/books/shadow-race/cover.webp",
+      "manifestPath": "/books/shadow-race/book.json",
+      "summary": {
+        "level": 3,
+        "topic": "自然科学",
+        "blurb": "一条小路，一场从早跑到晚的比赛。影子怎么忽前忽后？",
+        "titlePinyin": "ying zi sai pao",
+        "keywords": [
+          "shadow",
+          "影子",
+          "feet",
+          "脚",
+          "noon",
+          "中午",
+          "behind",
+          "在后面",
+          "ahead",
+          "在前面",
+          "wing",
+          "翅膀"
+        ]
+      }
+    },
+    {
+      "id": "pocket-for-the-wind",
+      "slug": "pocket-for-the-wind",
+      "title": "给风缝口袋",
+      "subtitle": "A Pocket for the Wind",
+      "rank": 23,
+      "author": "PaperStage",
+      "ortStage": 2,
+      "cefr": "Pre-A1",
+      "targetAge": {
+        "min": 4,
+        "max": 5
+      },
+      "spreadCount": 6,
+      "coverColor": "#F8BE8C",
+      "coverSrc": "/books/pocket-for-the-wind/cover.webp",
+      "manifestPath": "/books/pocket-for-the-wind/book.json",
+      "summary": {
+        "level": 2,
+        "topic": "奇幻想象",
+        "blurb": "风来找狐狸裁缝，要一个能装下一点点自己的口袋。",
+        "titlePinyin": "gei feng feng kou dai",
+        "keywords": [
+          "pocket",
+          "口袋",
+          "inside",
+          "在里面",
+          "cloth",
+          "布",
+          "blueberry",
+          "蓝莓",
+          "hot",
+          "炎热的",
+          "breeze",
+          "微风"
+        ]
+      }
+    },
+    {
+      "id": "elephant-boots",
+      "slug": "elephant-boots",
+      "title": "小象穿雨靴",
+      "subtitle": "Elephant's Rain Boots",
+      "rank": 24,
+      "author": "PaperStage",
+      "ortStage": 1,
+      "cefr": "Pre-A1",
+      "targetAge": {
+        "min": 2,
+        "max": 3
+      },
+      "spreadCount": 6,
+      "coverColor": "#A8CDE4",
+      "coverSrc": "/books/elephant-boots/cover.webp",
+      "manifestPath": "/books/elephant-boots/book.json",
+      "summary": {
+        "level": 1,
+        "topic": "生活认知",
+        "blurb": "穿好雨靴，一只脚却痒痒的。呱，谁在叫？",
+        "titlePinyin": "xiao xiang chuan yu xue",
+        "keywords": [
+          "boots",
+          "靴子",
+          "right",
+          "右边的",
+          "left",
+          "左边的",
+          "croak",
+          "呱呱叫",
+          "frog",
+          "青蛙",
+          "jump",
+          "跳"
+        ]
+      }
+    },
+    {
+      "id": "clay-duck",
+      "slug": "clay-duck",
+      "title": "小碗长了嘴",
+      "subtitle": "A Bowl with a Beak",
+      "rank": 25,
+      "author": "PaperStage",
+      "ortStage": 4,
+      "cefr": "A1",
+      "targetAge": {
+        "min": 6,
+        "max": 7
+      },
+      "spreadCount": 6,
+      "coverColor": "#BDD29C",
+      "coverSrc": "/books/clay-duck/cover.webp",
+      "manifestPath": "/books/clay-duck/book.json",
+      "summary": {
+        "level": 3,
+        "topic": "人文艺术",
+        "blurb": "米米一不小心捏歪了碗口，窗外正好传来一声“嘎”！",
+        "titlePinyin": "xiao wan zhang le zui",
+        "keywords": [
+          "clay",
+          "陶泥",
+          "point",
+          "尖角",
+          "round",
+          "圆的",
+          "beak",
+          "鸟嘴",
+          "shiny",
+          "亮晶晶的",
+          "milk",
+          "牛奶"
+        ]
+      }
+    },
+    {
+      "id": "home-of-a-butterfly",
+      "slug": "home-of-a-butterfly",
+      "title": "蝴蝶住过的小房子",
+      "subtitle": "The Butterfly's Little House",
+      "rank": 26,
+      "author": "PaperStage",
+      "ortStage": 2,
+      "cefr": "Pre-A1",
+      "targetAge": {
+        "min": 4,
+        "max": 5
+      },
+      "spreadCount": 6,
+      "coverColor": "#F8BE8C",
+      "coverSrc": "/books/home-of-a-butterfly/cover.webp",
+      "manifestPath": "/books/home-of-a-butterfly/book.json",
+      "summary": {
+        "level": 2,
+        "topic": "自然科学",
+        "blurb": "叶子底下的小绿房子慢慢变透明了，谁住在里面？",
+        "titlePinyin": "hu die zhu guo de xiao fang zi",
+        "keywords": [
+          "egg",
+          "卵",
+          "caterpillar",
+          "毛毛虫",
+          "hook",
+          "钩子",
+          "chrysalis",
+          "蛹",
+          "wings",
+          "翅膀",
+          "butterfly",
+          "蝴蝶"
+        ]
+      }
+    },
+    {
+      "id": "the-longest-picture",
+      "slug": "the-longest-picture",
+      "title": "最长的画",
+      "subtitle": "The Longest Picture",
+      "rank": 27,
+      "author": "PaperStage",
+      "ortStage": 6,
+      "cefr": "A2",
+      "targetAge": {
+        "min": 8,
+        "max": 9
+      },
+      "spreadCount": 9,
+      "coverColor": "#D3CBE8",
+      "coverSrc": "/books/the-longest-picture/cover.webp",
+      "manifestPath": "/books/the-longest-picture/book.json",
+      "summary": {
+        "level": 4,
+        "topic": "友情与爱",
+        "blurb": "两个好朋友，一卷长纸，一条蓝色小路。路走到纸边怎么办？",
+        "titlePinyin": "zui chang de hua",
+        "keywords": [
+          "coast",
+          "海边",
+          "folded",
+          "折叠起来",
+          "edge",
+          "边缘",
+          "mailed",
+          "邮寄了",
+          "tunnel",
+          "隧道",
+          "space",
+          "空地方",
+          "height",
+          "高度",
+          "ring",
+          "圆环",
+          "step",
+          "一步"
+        ]
+      }
+    },
+    {
+      "id": "rabbit-on-the-wall",
+      "slug": "rabbit-on-the-wall",
+      "title": "墙上的小兔",
+      "subtitle": "Rabbit on the Wall",
+      "rank": 28,
+      "author": "PaperStage",
+      "ortStage": 1,
+      "cefr": "Pre-A1",
+      "targetAge": {
+        "min": 2,
+        "max": 3
+      },
+      "spreadCount": 6,
+      "coverColor": "#A8CDE4",
+      "coverSrc": "/books/rabbit-on-the-wall/cover.webp",
+      "manifestPath": "/books/rabbit-on-the-wall/book.json",
+      "summary": {
+        "level": 1,
+        "topic": "人文艺术",
+        "blurb": "一盏灯，一只手，今晚的小戏开演喽！",
+        "titlePinyin": "qiang shang de xiao tu",
+        "keywords": [
+          "lamp",
+          "台灯",
+          "rabbit",
+          "兔子",
+          "big",
+          "大的",
+          "tiny",
+          "小小的",
+          "where",
+          "在哪里",
+          "quilt",
+          "被子"
+        ]
+      }
+    },
+    {
+      "id": "silvery-snail-trail",
+      "slug": "silvery-snail-trail",
+      "title": "蜗牛的银丝带",
+      "subtitle": "The Snail's Silver Ribbon",
+      "rank": 29,
+      "author": "PaperStage",
+      "ortStage": 2,
+      "cefr": "Pre-A1",
+      "targetAge": {
+        "min": 4,
+        "max": 5
+      },
+      "spreadCount": 6,
+      "coverColor": "#F8BE8C",
+      "coverSrc": "/books/silvery-snail-trail/cover.webp",
+      "manifestPath": "/books/silvery-snail-trail/book.json",
+      "summary": {
+        "level": 2,
+        "topic": "自然科学",
+        "blurb": "菜叶上的银丝带爬过石头，还在一点点变长。",
+        "titlePinyin": "wo niu de yin si dai",
+        "keywords": [
+          "ribbon",
+          "丝带",
+          "star",
+          "星星",
+          "stone",
+          "石头",
+          "snail",
+          "蜗牛",
+          "slippery",
+          "滑溜溜的",
+          "go",
+          "走"
+        ]
+      }
+    },
+    {
+      "id": "pea-pod-lift",
+      "slug": "pea-pod-lift",
+      "title": "豌豆电梯",
+      "subtitle": "The Pea Pod Lift",
+      "rank": 30,
+      "author": "PaperStage",
+      "ortStage": 4,
+      "cefr": "A1",
+      "targetAge": {
+        "min": 6,
+        "max": 7
+      },
+      "spreadCount": 6,
+      "coverColor": "#BDD29C",
+      "coverSrc": "/books/pea-pod-lift/cover.webp",
+      "manifestPath": "/books/pea-pod-lift/book.json",
+      "summary": {
+        "level": 3,
+        "topic": "奇幻想象",
+        "blurb": "明明要去顶楼，豌豆电梯怎么一头钻进了泥土里？",
+        "titlePinyin": "wan dou dian ti",
+        "keywords": [
+          "wings",
+          "翅膀",
+          "down",
+          "向下",
+          "cake",
+          "蛋糕",
+          "stop",
+          "停下",
+          "strawberry",
+          "草莓",
+          "birthday",
+          "生日"
+        ]
+      }
+    },
+    {
+      "id": "blue-paint-splash",
+      "slug": "blue-paint-splash",
+      "title": "哎呀，一大滴蓝！",
+      "subtitle": "Oops! A Big Blue Drop!",
+      "rank": 31,
+      "author": "PaperStage",
+      "ortStage": 2,
+      "cefr": "Pre-A1",
+      "targetAge": {
+        "min": 4,
+        "max": 5
+      },
+      "spreadCount": 6,
+      "coverColor": "#F8BE8C",
+      "coverSrc": "/books/blue-paint-splash/cover.webp",
+      "manifestPath": "/books/blue-paint-splash/book.json",
+      "summary": {
+        "level": 2,
+        "topic": "情绪成长",
+        "blurb": "画了三天的森林，被一滴蓝颜料弄花了。歪过头再看看呢？",
+        "titlePinyin": "ai ya yi da di lan",
+        "keywords": [
+          "forest",
+          "森林",
+          "drop",
+          "一滴",
+          "wipe",
+          "擦",
+          "upset",
+          "难过的",
+          "lake",
+          "湖",
+          "swan",
+          "天鹅"
+        ]
+      }
+    },
+    {
+      "id": "spoon-in-the-bath",
+      "slug": "spoon-in-the-bath",
+      "title": "小勺去洗澡",
+      "subtitle": "A Bath for Little Spoon",
+      "rank": 32,
+      "author": "PaperStage",
+      "ortStage": 1,
+      "cefr": "Pre-A1",
+      "targetAge": {
+        "min": 2,
+        "max": 3
+      },
+      "spreadCount": 6,
+      "coverColor": "#A8CDE4",
+      "coverSrc": "/books/spoon-in-the-bath/cover.webp",
+      "manifestPath": "/books/spoon-in-the-bath/book.json",
+      "summary": {
+        "level": 1,
+        "topic": "生活认知",
+        "blurb": "小勺洗干净了，亮亮的勺子里藏着谁？",
+        "titlePinyin": "xiao shao qu xi zao",
+        "keywords": [
+          "spoon",
+          "勺子",
+          "soup",
+          "汤",
+          "yogurt",
+          "酸奶",
+          "bath",
+          "洗澡",
+          "rinse",
+          "冲洗",
+          "face",
+          "脸"
+        ]
+      }
+    },
+    {
+      "id": "backward-tracks",
+      "slug": "backward-tracks",
+      "title": "倒着走的脚印",
+      "subtitle": "The Backward Tracks",
+      "rank": 33,
+      "author": "PaperStage",
+      "ortStage": 6,
+      "cefr": "A2",
+      "targetAge": {
+        "min": 8,
+        "max": 9
+      },
+      "spreadCount": 9,
+      "coverColor": "#D3CBE8",
+      "coverSrc": "/books/backward-tracks/cover.webp",
+      "manifestPath": "/books/backward-tracks/book.json",
+      "summary": {
+        "level": 4,
+        "topic": "探索冒险",
+        "blurb": "雪地上的大脚印和小脚印，为什么把安安引向了相反的方向？",
+        "titlePinyin": "dao zhe zou de jiao yin",
+        "keywords": [
+          "tracks",
+          "足迹",
+          "hare",
+          "野兔",
+          "stream",
+          "小溪",
+          "hill",
+          "山坡",
+          "backward",
+          "向后",
+          "swing",
+          "摆动",
+          "ahead",
+          "在前面",
+          "twig",
+          "细树枝",
+          "crooked",
+          "弯弯曲曲的"
+        ]
+      }
+    },
+    {
+      "id": "tiny-song",
+      "slug": "tiny-song",
+      "title": "我的声音好小",
+      "subtitle": "My Tiny Voice",
+      "rank": 34,
+      "author": "PaperStage",
+      "ortStage": 2,
+      "cefr": "Pre-A1",
+      "targetAge": {
+        "min": 4,
+        "max": 5
+      },
+      "spreadCount": 6,
+      "coverColor": "#F8BE8C",
+      "coverSrc": "/books/tiny-song/cover.webp",
+      "manifestPath": "/books/tiny-song/book.json",
+      "summary": {
+        "level": 2,
+        "topic": "情绪成长",
+        "blurb": "小黄鸟的歌声轻得像一根绒毛。谁能听得见呢？",
+        "titlePinyin": "wo de sheng yin hao xiao",
+        "keywords": [
+          "chorus",
+          "合唱",
+          "beak",
+          "鸟嘴",
+          "leaf",
+          "叶子",
+          "nest",
+          "鸟窝",
+          "quiet",
+          "轻柔的",
+          "again",
+          "再一次"
+        ]
+      }
+    },
+    {
+      "id": "bus-ride-with-dad",
+      "slug": "bus-ride-with-dad",
+      "title": "爸爸，咱们坐公交",
+      "subtitle": "A Bus Ride with Dad",
+      "rank": 35,
+      "author": "PaperStage",
+      "ortStage": 2,
+      "cefr": "Pre-A1",
+      "targetAge": {
+        "min": 4,
+        "max": 5
+      },
+      "spreadCount": 6,
+      "coverColor": "#F8BE8C",
+      "coverSrc": "/books/bus-ride-with-dad/cover.webp",
+      "manifestPath": "/books/bus-ride-with-dad/book.json",
+      "summary": {
+        "level": 2,
+        "topic": "生活认知",
+        "blurb": "“我先！”车门内外，两个小朋友说出了同一句话。",
+        "titlePinyin": "ba ba zan men zuo gong jiao",
+        "keywords": [
+          "first",
+          "先",
+          "door",
+          "门",
+          "stroller",
+          "婴儿车",
+          "backpack",
+          "背包",
+          "stop",
+          "车站",
+          "aside",
+          "向旁边"
+        ]
+      }
+    },
+    {
+      "id": "cicada-coat",
+      "slug": "cicada-coat",
+      "title": "会爬树的外套",
+      "subtitle": "The Coat That Climbed a Tree",
+      "rank": 36,
+      "author": "PaperStage",
+      "ortStage": 6,
+      "cefr": "A2",
+      "targetAge": {
+        "min": 8,
+        "max": 9
+      },
+      "spreadCount": 9,
+      "coverColor": "#D3CBE8",
+      "coverSrc": "/books/cicada-coat/cover.webp",
+      "manifestPath": "/books/cicada-coat/book.json",
+      "summary": {
+        "level": 4,
+        "topic": "自然科学",
+        "blurb": "树干上挂着一件空外套，六只脚还紧紧抓着树皮。谁穿过它？",
+        "titlePinyin": "hui pa shu de wai tao",
+        "keywords": [
+          "empty",
+          "空的",
+          "roots",
+          "树根",
+          "sap",
+          "树液",
+          "bark",
+          "树皮",
+          "splits",
+          "裂开",
+          "crumpled",
+          "皱成一团的",
+          "unfold",
+          "展开",
+          "leaves",
+          "树叶",
+          "lends",
+          "借给"
+        ]
+      }
+    },
+    {
+      "id": "shadow-tailor",
+      "slug": "shadow-tailor",
+      "title": "皮影小裁缝",
+      "subtitle": "The Shadow Tailor",
+      "rank": 37,
+      "author": "PaperStage",
+      "ortStage": 6,
+      "cefr": "A2",
+      "targetAge": {
+        "min": 8,
+        "max": 9
+      },
+      "spreadCount": 9,
+      "coverColor": "#D3CBE8",
+      "coverSrc": "/books/shadow-tailor/cover.webp",
+      "manifestPath": "/books/shadow-tailor/book.json",
+      "summary": {
+        "level": 4,
+        "topic": "人文艺术",
+        "blurb": "开演前，皮影小驴丢了尾巴。小裁缝能在幕布上补救吗？",
+        "titlePinyin": "pi ying xiao cai feng",
+        "keywords": [
+          "rods",
+          "操纵杆",
+          "chest",
+          "箱子",
+          "tailor",
+          "裁缝",
+          "gong",
+          "锣",
+          "patterns",
+          "花纹",
+          "hoof",
+          "蹄子",
+          "short",
+          "短的",
+          "tassel",
+          "流苏",
+          "tomorrow",
+          "明天"
+        ]
+      }
+    },
+    {
+      "id": "puffin-beacon",
+      "slug": "puffin-beacon",
+      "title": "海雾中的灯塔",
+      "subtitle": "The Lighthouse in the Mist",
+      "rank": 38,
+      "author": "PaperStage",
+      "ortStage": 6,
+      "cefr": "A2",
+      "targetAge": {
+        "min": 8,
+        "max": 9
+      },
+      "spreadCount": 9,
+      "coverColor": "#D3CBE8",
+      "coverSrc": "/books/puffin-beacon/cover.webp",
+      "manifestPath": "/books/puffin-beacon/book.json",
+      "summary": {
+        "level": 4,
+        "topic": "探索冒险",
+        "blurb": "小海鹦第一次送信，地图上的红白灯塔却从海岛上消失了。",
+        "titlePinyin": "hai wu zhong de deng ta",
+        "keywords": [
+          "letter",
+          "信",
+          "map",
+          "地图",
+          "disappears",
+          "消失",
+          "waits",
+          "等待",
+          "cave",
+          "洞穴",
+          "deep",
+          "低沉的",
+          "path",
+          "小路",
+          "drawing",
+          "图画",
+          "reply",
+          "回信"
+        ]
+      }
+    },
+    {
+      "id": "last-tomato",
+      "slug": "last-tomato",
+      "title": "番茄的旅行",
+      "subtitle": "The Last Tomato",
+      "rank": 39,
+      "author": "PaperStage",
+      "ortStage": 6,
+      "cefr": "A2",
+      "targetAge": {
+        "min": 8,
+        "max": 9
+      },
+      "spreadCount": 9,
+      "coverColor": "#D3CBE8",
+      "coverSrc": "/books/last-tomato/cover.webp",
+      "manifestPath": "/books/last-tomato/book.json",
+      "summary": {
+        "level": 4,
+        "topic": "生活认知",
+        "blurb": "摊位上只剩一颗歪歪的番茄。为了走到这里，它经历了什么？",
+        "titlePinyin": "fan qie de lv xing",
+        "keywords": [
+          "market",
+          "集市",
+          "round",
+          "圆的",
+          "bridge",
+          "桥",
+          "greenhouse",
+          "温室",
+          "ripen",
+          "成熟",
+          "shallow",
+          "浅的",
+          "smooth",
+          "光滑的",
+          "slices",
+          "切开",
+          "customer",
+          "顾客"
+        ]
+      }
+    },
+    {
+      "id": "goodbye-orchestra",
+      "slug": "goodbye-orchestra",
+      "title": "再见，小乐队",
+      "subtitle": "The Goodbye Orchestra",
+      "rank": 40,
+      "author": "PaperStage",
+      "ortStage": 6,
+      "cefr": "A2",
+      "targetAge": {
+        "min": 8,
+        "max": 9
+      },
+      "spreadCount": 9,
+      "coverColor": "#D3CBE8",
+      "coverSrc": "/books/goodbye-orchestra/cover.webp",
+      "manifestPath": "/books/goodbye-orchestra/book.json",
+      "summary": {
+        "level": 4,
+        "topic": "情绪成长",
+        "blurb": "好朋友就要搬去海边，阿波想把整条小巷装进一台录音机。",
+        "titlePinyin": "zai jian xiao yue dui",
+        "keywords": [
+          "lane",
+          "小巷",
+          "tape",
+          "磁带",
+          "bell",
+          "铃铛",
+          "steam",
+          "蒸汽",
+          "beneath",
+          "在……下面",
+          "erase",
+          "擦除",
+          "side",
+          "一面",
+          "parcel",
+          "包裹",
+          "drummer",
+          "鼓手"
+        ]
+      }
+    },
+    {
+      "id": "wooden-spring",
+      "slug": "wooden-spring",
+      "title": "木匣里的春天",
+      "subtitle": "Spring in a Wooden Box",
+      "rank": 41,
+      "author": "PaperStage",
+      "ortStage": 8,
+      "cefr": "A2",
+      "targetAge": {
+        "min": 10,
+        "max": 12
+      },
+      "spreadCount": 9,
+      "coverColor": "#F5D690",
+      "coverSrc": "/books/wooden-spring/cover.webp",
+      "manifestPath": "/books/wooden-spring/book.json",
+      "summary": {
+        "level": 5,
+        "topic": "人文艺术",
+        "blurb": "一句小诗里有两个“春”，木匣里却只剩一枚活字。小禾有办法吗？",
+        "titlePinyin": "mu xia li de chun tian",
+        "keywords": [
+          "bookmark",
+          "书签",
+          "raised",
+          "凸起的",
+          "carve",
+          "雕刻",
+          "sheet",
+          "一张纸",
+          "ink",
+          "墨",
+          "pile",
+          "一摞",
+          "corner",
+          "角",
+          "gap",
+          "空隙",
+          "borrow",
+          "借用"
+        ]
+      }
+    },
+    {
+      "id": "reef-clock",
+      "slug": "reef-clock",
+      "title": "礁石上的钟",
+      "subtitle": "The Clock on the Rocks",
+      "rank": 42,
+      "author": "PaperStage",
+      "ortStage": 8,
+      "cefr": "A2",
+      "targetAge": {
+        "min": 10,
+        "max": 12
+      },
+      "spreadCount": 9,
+      "coverColor": "#F5D690",
+      "coverSrc": "/books/reef-clock/cover.webp",
+      "manifestPath": "/books/reef-clock/book.json",
+      "summary": {
+        "level": 5,
+        "topic": "自然科学",
+        "blurb": "同一块礁石，同一个钟点，绿色的海葵为什么不见了？",
+        "titlePinyin": "jiao shi shang de zhong",
+        "keywords": [
+          "rail",
+          "栏杆",
+          "tentacles",
+          "触手",
+          "disappeared",
+          "消失了",
+          "tide",
+          "潮汐",
+          "coast",
+          "海岸",
+          "foam",
+          "浪花",
+          "binoculars",
+          "双筒望远镜",
+          "cluster",
+          "一簇",
+          "recorded",
+          "记录了"
+        ]
+      }
+    },
+    {
+      "id": "wind-post",
+      "slug": "wind-post",
+      "title": "风里的邮局",
+      "subtitle": "The Post Office in the Wind",
+      "rank": 43,
+      "author": "PaperStage",
+      "ortStage": 8,
+      "cefr": "A2",
+      "targetAge": {
+        "min": 10,
+        "max": 12
+      },
+      "spreadCount": 9,
+      "coverColor": "#F5D690",
+      "coverSrc": "/books/wind-post/cover.webp",
+      "manifestPath": "/books/wind-post/book.json",
+      "summary": {
+        "level": 5,
+        "topic": "探索冒险",
+        "blurb": "一封没有地名的信，要寄到“闻得见肉桂面包香的地方”。",
+        "titlePinyin": "feng li de you ju",
+        "keywords": [
+          "envelope",
+          "信封",
+          "drifted",
+          "漂流",
+          "crumb",
+          "面包屑",
+          "scarf",
+          "围巾",
+          "blocked",
+          "挡住了",
+          "chimney",
+          "烟囱",
+          "invitation",
+          "邀请",
+          "dough",
+          "面团",
+          "reply",
+          "答复"
+        ]
+      }
+    },
+    {
+      "id": "missing-note",
+      "slug": "missing-note",
+      "title": "走丢的音符",
+      "subtitle": "The Missing Note",
+      "rank": 44,
+      "author": "PaperStage",
+      "ortStage": 8,
+      "cefr": "A2",
+      "targetAge": {
+        "min": 10,
+        "max": 12
+      },
+      "spreadCount": 9,
+      "coverColor": "#F5D690",
+      "coverSrc": "/books/missing-note/cover.webp",
+      "manifestPath": "/books/missing-note/book.json",
+      "summary": {
+        "level": 5,
+        "topic": "情绪成长",
+        "blurb": "第一次上台，最熟悉的那个音偏偏没来。接下来，琴弓该落在哪里？",
+        "titlePinyin": "zou diu de yin fu",
+        "keywords": [
+          "backstage",
+          "在后台",
+          "curtain",
+          "幕布",
+          "drummer",
+          "鼓手",
+          "bow",
+          "琴弓",
+          "bar",
+          "小节",
+          "steady",
+          "平稳的",
+          "breath",
+          "呼吸",
+          "applause",
+          "掌声",
+          "kettle",
+          "水壶"
+        ]
+      }
+    },
+    {
+      "id": "the-last-ferry",
+      "slug": "the-last-ferry",
+      "title": "最后一班渡船",
+      "subtitle": "The Last Ferry",
+      "rank": 45,
+      "author": "PaperStage",
+      "ortStage": 8,
+      "cefr": "A2",
+      "targetAge": {
+        "min": 10,
+        "max": 12
+      },
+      "spreadCount": 9,
+      "coverColor": "#F5D690",
+      "coverSrc": "/books/the-last-ferry/cover.webp",
+      "manifestPath": "/books/the-last-ferry/book.json",
+      "summary": {
+        "level": 5,
+        "topic": "友情与爱",
+        "blurb": "明天大桥通车。外婆说了三十年的那句“明天见”，今天还说得出口吗？",
+        "titlePinyin": "zui hou yi ban du chuan",
+        "keywords": [
+          "banks",
+          "河岸",
+          "invisible",
+          "看不见的",
+          "passenger",
+          "乘客",
+          "row",
+          "一排",
+          "wheel",
+          "舵轮",
+          "cabin",
+          "船舱",
+          "sunrise",
+          "日出",
+          "daybreak",
+          "黎明",
+          "cross",
+          "穿过"
+        ]
+      }
+    },
+    {
+      "id": "saturday-repairs",
+      "slug": "saturday-repairs",
+      "title": "星期六修理铺",
+      "subtitle": "The Saturday Repair Shop",
+      "rank": 46,
+      "author": "PaperStage",
+      "ortStage": 8,
+      "cefr": "A2",
+      "targetAge": {
+        "min": 10,
+        "max": 12
+      },
+      "spreadCount": 9,
+      "coverColor": "#F5D690",
+      "coverSrc": "/books/saturday-repairs/cover.webp",
+      "manifestPath": "/books/saturday-repairs/book.json",
+      "summary": {
+        "level": 5,
+        "topic": "生活认知",
+        "blurb": "伞面、伞骨、伞柄全都换过了，这还是原来的那把伞吗？",
+        "titlePinyin": "xing qi liu xiu li pu",
+        "keywords": [
+          "apprentice",
+          "学徒",
+          "strap",
+          "扣带",
+          "replaced",
+          "更换了",
+          "handle",
+          "手柄",
+          "scrap",
+          "小块碎片",
+          "test",
+          "检验",
+          "soaked",
+          "湿透的",
+          "sleeve",
+          "衣袖",
+          "habit",
+          "习惯"
+        ]
+      }
+    },
+    {
+      "id": "singing-kite",
+      "slug": "singing-kite",
+      "title": "会唱歌的风筝",
+      "subtitle": "The Singing Kite",
+      "rank": 47,
+      "author": "PaperStage",
+      "ortStage": 8,
+      "cefr": "A2",
+      "targetAge": {
+        "min": 10,
+        "max": 12
+      },
+      "spreadCount": 9,
+      "coverColor": "#F5D690",
+      "coverSrc": "/books/singing-kite/cover.webp",
+      "manifestPath": "/books/singing-kite/book.json",
+      "summary": {
+        "level": 5,
+        "topic": "人文艺术",
+        "blurb": "一架板鹞带着满身哨口飞上天，阿同能认出自己的那一声吗？",
+        "titlePinyin": "hui chang ge de feng zheng",
+        "keywords": [
+          "hum",
+          "嗡嗡声",
+          "whistles",
+          "哨子",
+          "pattern",
+          "图案",
+          "breeze",
+          "微风",
+          "opening",
+          "开口",
+          "yawned",
+          "打了哈欠",
+          "strand",
+          "一缕",
+          "among",
+          "在……之中",
+          "winter",
+          "冬天"
+        ]
+      }
+    },
+    {
+      "id": "cave-of-echoes",
+      "slug": "cave-of-echoes",
+      "title": "回声洞探险",
+      "subtitle": "The Secret of Echo Cave",
+      "rank": 48,
+      "author": "PaperStage",
+      "ortStage": 8,
+      "cefr": "A2",
+      "targetAge": {
+        "min": 10,
+        "max": 12
+      },
+      "spreadCount": 9,
+      "coverColor": "#F5D690",
+      "coverSrc": "/books/cave-of-echoes/cover.webp",
+      "manifestPath": "/books/cave-of-echoes/book.json",
+      "summary": {
+        "level": 5,
+        "topic": "探索冒险",
+        "blurb": "走进高山里的石灰岩洞，带一片海回家。向导出的谜题，姐弟俩能解开吗？",
+        "titlePinyin": "hui sheng dong tan xian",
+        "keywords": [
+          "riddle",
+          "谜语",
+          "headlamps",
+          "头灯",
+          "roar",
+          "轰响",
+          "underground",
+          "地下的",
+          "ceiling",
+          "天花板",
+          "ridge",
+          "凸起的纹路",
+          "fossil",
+          "化石",
+          "sketchbook",
+          "速写本",
+          "exit",
+          "出口"
+        ]
+      }
+    },
+    {
+      "id": "city-of-swifts",
+      "slug": "city-of-swifts",
+      "title": "雨燕住的城",
+      "subtitle": "A City for Swifts",
+      "rank": 49,
+      "author": "PaperStage",
+      "ortStage": 8,
+      "cefr": "A2",
+      "targetAge": {
+        "min": 10,
+        "max": 12
+      },
+      "spreadCount": 9,
+      "coverColor": "#F5D690",
+      "coverSrc": "/books/city-of-swifts/cover.webp",
+      "manifestPath": "/books/city-of-swifts/book.json",
+      "summary": {
+        "level": 5,
+        "topic": "自然科学",
+        "blurb": "雨燕要飞到非洲去，老屋要修屋顶。来年春天，屋檐下的门还在吗？",
+        "titlePinyin": "yu yan zhu de cheng",
+        "keywords": [
+          "eaves",
+          "屋檐",
+          "beam",
+          "横梁",
+          "insects",
+          "昆虫",
+          "tracked",
+          "追踪过",
+          "leaking",
+          "漏水的",
+          "architect",
+          "建筑师",
+          "entrances",
+          "入口",
+          "willow",
+          "柳树",
+          "journey",
+          "旅程"
+        ]
+      }
     }
   ]
 }

@@ -6,8 +6,15 @@ import { pipsHoneyPicnicManifest } from '../apps/web/src/data/pipsHoneyPicnic.ts
 
 const root = 'apps/web/public/books';
 const catalog = JSON.parse(readFileSync(`${root}/index.json`, 'utf8')) as {
-  books: { slug: string; id: string; title: string; coverColor: string; manifestPath: string }[];
+  books: { summary?: unknown; slug: string; id: string; title: string; coverColor: string; manifestPath: string }[];
 };
+
+catalog.books = catalog.books.filter((book) => !book.summary);
+// Earlier exports are no longer listed in the live catalog. Keep exercising the saved file.
+if (!catalog.books.some((b) => b.slug === pipsHoneyPicnicManifest.id)) {
+  const { id: slug, title, cover } = pipsHoneyPicnicManifest;
+  catalog.books.push({ slug, id: slug, title, coverColor: cover.coverColor, manifestPath: '/books/' + slug + '/book.json' });
+}
 
 export interface Book {
   slug: string;
@@ -102,7 +109,7 @@ export async function emulateGraphics(page: Page, mode: 'accelerated' | 'softwar
 export async function load(page: Page, book: Book = bundled, quality?: 'accelerated' | 'software') {
   if (quality) await emulateGraphics(page, quality);
   if (book.alias) await installBook(page, book);
-  await page.goto('/');
+  await page.goto('/stage/');
   await current(page, 'cover');
   await expect(stage(page)).toHaveAttribute('data-renderer', 'webgl');
   if (quality) await expect(page.locator('main')).toHaveAttribute('data-graphics', quality);

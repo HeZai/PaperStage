@@ -92,7 +92,7 @@ test.describe('Projection and residency', () => {
   }
   test('@regression a software WebGL context warns once and keeps the book playable', async ({ page }) => {
     await emulateGraphics(page, 'software');
-    await page.goto('/');
+    await page.goto('/stage/');
     await current(page, 'cover');
     await expect(stage(page)).toHaveAttribute('data-renderer', 'webgl');
     await expect(page.locator('main')).toHaveAttribute('data-graphics', 'software');
@@ -126,7 +126,7 @@ test.describe('Projection and residency', () => {
   });
   test('@regression no WebGL still leaves every picture, task and page control usable', async ({ page }) => {
     await emulateGraphics(page, 'static');
-    await page.goto('/');
+    await page.goto('/stage/');
     const surface = stage(page);
     await expect(surface).toHaveAttribute('data-renderer', 'static');
     const notice = page.getByRole('complementary', { name: 'Graphics settings' });
@@ -136,7 +136,7 @@ test.describe('Projection and residency', () => {
     await page.setViewportSize({ width: 568, height: 320 });
     const image = surface.locator('img');
     const visiblePicture = async (suffix: string) => {
-      await expect(image).toHaveAttribute('src', '/stills/' + suffix + '.webp');
+      await expect(image).toHaveAttribute('src', '/stage/stills/' + suffix + '.webp');
       await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(300);
       await expect(image).toBeVisible();
     };
@@ -175,7 +175,7 @@ test.describe('Projection and residency', () => {
       });
     await expect(stage(page)).toHaveAttribute('data-renderer', 'static');
     await expect(stage(page)).toHaveAttribute('data-scene', bundled.manifest.spreads[0]!.id);
-    await expect(stage(page).locator('img')).toHaveAttribute('src', '/stills/wake-up.webp');
+    await expect(stage(page).locator('img')).toHaveAttribute('src', '/stage/stills/wake-up.webp');
     await expect(page.getByRole('complementary', { name: 'Graphics settings' })).toContainText(
       'picture mode',
     );

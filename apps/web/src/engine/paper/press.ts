@@ -1,5 +1,5 @@
 import workerUrl from './press.worker.ts?worker&url';
-import { resource } from '../../data/resources.ts';
+import { resource } from '../../data/stageResource.ts';
 import type { BookManifest } from '@paperstage/schema';
 import { PrintRun, type PrintedScene, recycle } from './printRun.ts';
 

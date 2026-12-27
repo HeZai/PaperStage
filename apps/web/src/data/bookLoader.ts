@@ -1,6 +1,6 @@
-import { resource } from './resources.ts';
+import { resource } from './stageResource.ts';
 import { repairEdition } from './chapter.ts';
-import { parseBookManifest, type BookManifest } from '@paperstage/schema';
+import { BookSummarySchema, StageManifestSchema, type BookManifest, type BookSummary, type TargetAge } from '@paperstage/schema';
 import { pipsHoneyPicnicManifest } from './pipsHoneyPicnic.ts';
 
 export interface BookshelfBookItem {
@@ -13,6 +13,10 @@ export interface BookshelfBookItem {
   cefr: 'Pre-A1' | 'A1' | 'A2';
   spreadCount: number;
   coverColor: string;
+  coverSrc?: string;
+  rank?: number;
+  targetAge?: TargetAge;
+  summary?: BookSummary;
   manifestPath?: string;
   offlineFallback?: boolean;
   source: 'bundled' | 'generated';
@@ -53,6 +57,7 @@ export async function fetchBookshelfCatalog(
           .filter(
             (b) =>
               Boolean(b?.slug && b?.title && b?.manifestPath) &&
+              (!b.summary || (b.coverSrc && BookSummarySchema.safeParse(b.summary).success)) &&
               b.id !== BUNDLED_BOOK_ITEM.id &&
               b.slug !== BUNDLED_BOOK_ITEM.id,
           )
@@ -84,6 +89,6 @@ export async function loadBookManifestBySlug(
   }
   const raw = await response.json();
   // Read-time compatibility also covers the narration clock and rewind controls.
-  const book = parseBookManifest(raw);
+  const book = StageManifestSchema.parse(raw);
   return { ...book, spreads: book.spreads.map((spread) => repairEdition(spread)) };
 }

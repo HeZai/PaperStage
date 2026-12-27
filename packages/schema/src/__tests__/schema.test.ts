@@ -171,6 +171,19 @@ describe('@paperstage/schema', () => {
     expect(manifest.spreads[0]?.mechanisms[0]?.type).toBe('v-fold');
   });
 
+  it('preserves the original theatre timing and audio IDs alongside translated text', () => {
+    const source = createValidManifest();
+    const stage = source.spreads[0]!;
+    Object.assign(stage.sentences[0]!, {
+      translation: '皮普带着蜂蜜。', pinyin: ['pí', 'pǔ', 'dài', 'zhe', 'fēng', 'mì'],
+      audioTrackId: stage.audioTracks[0]!.id,
+    });
+    const spread = parseBookManifest(source).spreads[0]!;
+    expect(spread.sentences).toEqual(stage.sentences);
+    expect(spread.audioTracks).toEqual(stage.audioTracks);
+    expect(spread.autoPlayTimeline).toEqual(stage.autoPlayTimeline);
+  });
+
   it('validates all 6 parametric mechanism types via discriminated union', () => {
     const mechanisms = [
       {

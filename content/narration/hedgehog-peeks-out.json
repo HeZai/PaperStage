@@ -1,0 +1,161 @@
+{
+  "textHash": "414d334ab00e55c8df2d2783e6b399c7d1c37ba3f785ea766e1cbd14b414b05b",
+  "wordStarts": {
+    "en1": [
+      0,
+      1390,
+      1675,
+      2285,
+      2501
+    ],
+    "en2": [
+      0,
+      975,
+      1616,
+      1929,
+      2079
+    ],
+    "en3": [
+      0,
+      501,
+      1161,
+      2050,
+      2591
+    ],
+    "en4": [
+      0,
+      1120,
+      1775,
+      2400
+    ],
+    "en5": [
+      0,
+      1250,
+      1809,
+      2225
+    ],
+    "en6": [
+      0,
+      1170,
+      1353,
+      2175,
+      2920,
+      3216,
+      3560
+    ]
+  },
+  "clips": {
+    "en1": [
+      0,
+      2975
+    ],
+    "en2": [
+      3140,
+      2590
+    ],
+    "en3": [
+      5895,
+      3270
+    ],
+    "en4": [
+      9330,
+      3105
+    ],
+    "en5": [
+      12600,
+      2735
+    ],
+    "en6": [
+      15500,
+      4320
+    ],
+    "word-the": [
+      1033,
+      820,
+      "01"
+    ],
+    "word-into": [
+      16325,
+      900,
+      "01"
+    ],
+    "word-a": [
+      61,
+      815,
+      "01"
+    ],
+    "word-too": [
+      35039,
+      890,
+      "01"
+    ],
+    "word-out": [
+      14261,
+      800,
+      "01"
+    ],
+    "word-plop": [
+      40978,
+      810,
+      "10"
+    ],
+    "word-lands": [
+      33020,
+      1070,
+      "04"
+    ],
+    "word-on": [
+      6286,
+      725,
+      "01"
+    ],
+    "word-his": [
+      19382,
+      795,
+      "01"
+    ],
+    "word-nose": [
+      36367,
+      885,
+      "07"
+    ]
+  },
+  "silentWords": [
+    "word-boom",
+    "word-thunder",
+    "word-is",
+    "word-loud",
+    "word-hedgehog",
+    "word-curls",
+    "word-ball",
+    "word-i'm",
+    "word-scared",
+    "word-whispers",
+    "word-snail",
+    "word-listen",
+    "word-drip",
+    "word-drop",
+    "word-slowly",
+    "word-peeks"
+  ],
+  "audioHash": "00010139d7c24c8cea33999fe35099fd3337ce107ddefd74664d9da8a115927c",
+  "durationMs": 19896,
+  "banks": {
+    "01": {
+      "audioHash": "b12dd0a4ff927e8bd19df930dbe204fdee1740671ad08775192349e52aaedbe9",
+      "durationMs": 42168
+    },
+    "04": {
+      "audioHash": "515d11e33154b826202026d17f8897384b98b63c2c4901829ba93778388dceea",
+      "durationMs": 41976
+    },
+    "07": {
+      "audioHash": "530a57bae304b9a053824778a81d298d3391229eb06163b16f9017c88a0098cf",
+      "durationMs": 42024
+    },
+    "10": {
+      "audioHash": "8ae8e0eb9bec0c46e41b703b1f38d83d397e5c50f2a34961d0ad6c7314f7b29c",
+      "durationMs": 41832
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "textHash": "56ae650bf05ad51a29fae91bb481c72984564efab91c62d772b300a57c7b0f6c",
+  "wordStarts": {},
+  "clips": {
+    "word-red": [
+      28550,
+      885,
+      "02"
+    ],
+    "word-light": [
+      38758,
+      1090,
+      "04"
+    ],
+    "word-little": [
+      5025,
+      1088,
+      "01"
+    ],
+    "word-train": [
+      54,
+      895
+    ],
+    "word-stops": [
+      35026,
+      1190,
+      "04"
+    ],
+    "word-but": [
+      37242,
+      795,
+      "01"
+    ],
+    "word-i": [
+      22403,
+      850,
+      "01"
+    ],
+    "word-want": [
+      40025,
+      925,
+      "04"
+    ],
+    "word-to": [
+      4001,
+      870,
+      "01"
+    ],
+    "word-go": [
+      26296,
+      855,
+      "02"
+    ],
+    "word-so": [
+      8476,
+      885,
+      "02"
+    ],
+    "word-angry": [
+      12663,
+      885,
+      "11"
+    ],
+    "word-a": [
+      61,
+      815,
+      "01"
+    ],
+    "word-slow": [
+      13717,
+      1030,
+      "11"
+    ],
+    "word-breath": [
+      35450,
+      760,
+      "07"
+    ],
+    "word-in": [
+      2985,
+      840,
+      "01"
+    ],
+    "word-long": [
+      31901,
+      945,
+      "01"
+    ],
+    "word-out": [
+      14261,
+      800,
+      "01"
+    ],
+    "word-whooo": [
+      1109,
+      1165
+    ],
+    "word-still": [
+      29609,
+      895,
+      "02"
+    ],
+    "word-can": [
+      38193,
+      820,
+      "01"
+    ],
+    "word-wait": [
+      39768,
+      1030,
+      "07"
+    ],
+    "word-now": [
+      2200,
+      885,
+      "04"
+    ]
+  },
+  "readAlongMs": {
+    "en1": 6000,
+    "en2": 6100,
+    "en3": 6200,
+    "en4": 6400,
+    "en5": 7600,
+    "en6": 6800
+  },
+  "silentWords": [
+    "word-i'm"
+  ],
+  "audioHash": "7b2b2366f7c792da82c47fc117d9a3aa8aacb1a1f9efd235b991008f599861b0",
+  "durationMs": 2328,
+  "banks": {
+    "01": {
+      "audioHash": "b12dd0a4ff927e8bd19df930dbe204fdee1740671ad08775192349e52aaedbe9",
+      "durationMs": 42168
+    },
+    "02": {
+      "audioHash": "9d87bffe3356c9a853842be32b86af2229a8354237ea25a2a2966b2bd22e531f",
+      "durationMs": 42384
+    },
+    "04": {
+      "audioHash": "515d11e33154b826202026d17f8897384b98b63c2c4901829ba93778388dceea",
+      "durationMs": 41976
+    },
+    "07": {
+      "audioHash": "530a57bae304b9a053824778a81d298d3391229eb06163b16f9017c88a0098cf",
+      "durationMs": 42024
+    },
+    "11": {
+      "audioHash": "1768022a7c3ea7d25afa9a7b4a1fbcf7b1dafe8630c38b2f689d73002df74326",
+      "durationMs": 42000
+    }
+  }
+}

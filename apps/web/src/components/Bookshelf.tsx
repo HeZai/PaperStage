@@ -28,6 +28,9 @@ export function Bookshelf({ onClose }: { onClose: () => void }) {
     >
       <section>
         <h2>Bookshelf</h2>
+        {location.protocol.startsWith('http') && (
+          <a href="/#library" className="library-return">Back to Little Fox Library</a>
+        )}
         {failed && <p role="alert">This book could not open. Try again or choose another.</p>}
         <button className="close" type="button" onClick={onClose} aria-label="Close bookshelf">
           <X />

@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,6 +24,33 @@ describe('End-to-End 5-Stage Offline Book Pipeline & Agent Skills', () => {
     for (const dir of tempDirs.splice(0)) {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it('preserves the curated catalog and blocks generated books from replacing a library volume', async () => {
+    const outRoot = mkdtempSync(join(tmpdir(), 'paperstage-mixed-'));
+    tempDirs.push(outRoot);
+    const library = join(REPO_ROOT, 'apps/web/public/books');
+    const slug = 'bear-borrows-the-moon';
+    mkdirSync(join(outRoot, slug));
+    const indexFile = join(outRoot, 'index.json');
+    const manifest = join(outRoot, slug, 'book.json');
+    copyFileSync(join(library, 'index.json'), indexFile);
+    copyFileSync(join(library, slug, 'book.json'), manifest);
+    const before = readFileSync(manifest, 'utf8');
+    const catalog = () => JSON.parse(readFileSync(indexFile, 'utf8')).books as { slug: string; summary?: unknown }[];
+    const beforeCatalog = catalog();
+    const options = {
+      theme: 'Bear Borrows the Moon', englishLevel: 'ort-stage-1-plus' as const,
+      offline: true, outputRootDir: outRoot, spreadCount: 6,
+    };
+    await expect(runBookPipeline({ ...options, slug })).rejects.toThrow(/another --slug/);
+    expect(readFileSync(manifest, 'utf8')).toBe(before);
+    expect(catalog()).toEqual(beforeCatalog);
+    const result = await runBookPipeline({ ...options, slug: 'extra-stage-book' });
+    expect(result.verificationReport.passed).toBe(true);
+    const after = catalog();
+    expect(after.filter((b) => b.summary)).toHaveLength(50);
+    expect(after).toEqual(expect.arrayContaining(beforeCatalog));
   });
 
   it('generates a complete 9-spread BookManifest that passes parseBookManifest with zero errors', async () => {

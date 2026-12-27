@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "小狐绘本馆",
+  "short_name": "小狐绘本",
+  "description": "50 本原创中英双语绘本，分龄选书、看图找一找、英文点读，保存后可以离线阅读。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fffcf6",
+  "theme_color": "#fffcf6",
+  "categories": ["books", "education", "kids"],
+  "icons": [
+    { "src": "/icons/fox-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "/icons/fox-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
+    { "src": "/icons/fox-maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "继续阅读", "url": "/#history" },
+    { "name": "我的收藏", "url": "/#favorites" }
+  ]
+}

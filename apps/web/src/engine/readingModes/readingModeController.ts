@@ -1,5 +1,5 @@
 import type { CharacterSpec, InteractiveTaskSpec, MechanismSpec, SpreadSpec } from '@paperstage/schema';
-import { wordKey } from '@paperstage/schema';
+import { wordKey } from '@paperstage/schema/word';
 import { chapterKey } from '../../data/chapter.ts';
 import type { SfxPreset } from '../audio/audioMixer.ts';
 

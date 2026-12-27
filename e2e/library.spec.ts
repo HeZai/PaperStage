@@ -150,3 +150,23 @@ test('@regression abridged editions retain all six playable chapters, task links
   }
   await current(page, 'cover');
 });
+
+test('@regression launch the pop-up from the 50-book shelf and return without mixing catalogs', async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', (req) => {
+    if (new URL(req.url()).pathname.startsWith('/stage/')) requests.push(req.url());
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.locator('.volume')).toHaveCount(50);
+  const link = page.getByRole('link', { name: /Pip.s Honey Picnic/ });
+  await expect(link).toBeVisible();
+  expect(await link.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  expect(requests).toEqual([]);
+  await link.click();
+  await current(page, 'cover');
+  await page.getByRole('button', { name: 'Bookshelf' }).click();
+  await expect(page.locator('[data-book]')).toHaveCount(1);
+  await page.getByRole('link', { name: 'Back to Little Fox Library' }).click();
+  await expect(page.locator('.volume')).toHaveCount(50);
+});

@@ -283,6 +283,10 @@ export function runBookAssemblerVerifier(
   );
 
   if (!dryRun) {
+    // Rebuilding a generated book must never replace a curated bilingual edition.
+    if (existsSync(manifestPath) && JSON.parse(readFileSync(manifestPath, 'utf8')).guide) {
+      throw Error(`The library already contains "${storyBible.slug}". Choose another --slug.`);
+    }
     mkdirSync(outputDir, { recursive: true });
 
     // Write cover & layer SVG assets for offline preview

@@ -79,8 +79,11 @@ export function buildWordTimestamps(
  * Automated QA gate for Stage 4 (Audio & Timeline Studio).
  */
 export function validateAudioTimeline(
-  pkg: AudioTimelinePackage,
-  popupMotion: PopupMotionPackage,
+  pkg: {
+    provider: AudioTimelinePackage['provider'] | 'local-narration';
+    spreads: Pick<SpreadAudioTimeline, 'spreadId' | 'audioTracks' | 'sentences' | 'hotspots' | 'autoPlayTimeline'>[];
+  },
+  popupMotion: { spreads: Pick<PopupMotionPackage['spreads'][number], 'characters' | 'mechanisms'>[] },
 ): QACheckResult {
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -103,6 +106,8 @@ export function validateAudioTimeline(
 
     // 1. Validate sentences & monotonic word timestamps & 5–7yo speech pacing
     for (const sentence of spreadAudio.sentences) {
+      // A library read-along has a reading timer instead of spoken-word pacing.
+      const readAlong = pkg.provider === 'local-narration' && !sentence.audioTrackId;
       if (sentence.audioTrackId && !trackIds.has(sentence.audioTrackId)) {
         errors.push(
           `Sentence "${sentence.id}" references dangling audioTrackId "${sentence.audioTrackId}".`,
@@ -112,6 +117,9 @@ export function validateAudioTimeline(
       let prevEndMs = -1;
       for (const word of sentence.words) {
         totalWords += 1;
+        if (word.audioTrackId && !trackIds.has(word.audioTrackId)) {
+          errors.push(`Word "${word.word}" is missing its pronunciation audio.`);
+        }
         if (word.startMs < 0 || word.endMs <= word.startMs) {
           errors.push(
             `Word "${word.word}" in "${sentence.id}" has invalid timestamps [${word.startMs}, ${word.endMs}].`,
@@ -123,7 +131,7 @@ export function validateAudioTimeline(
           );
         }
         const dur = word.endMs - word.startMs;
-        if (dur < MIN_WORD_DURATION_MS || dur > MAX_WORD_DURATION_MS) {
+        if (!readAlong && (dur < MIN_WORD_DURATION_MS || dur > MAX_WORD_DURATION_MS)) {
           errors.push(
             `Word "${word.word}" duration ${dur}ms outside 5–7yo pacing bounds [${MIN_WORD_DURATION_MS}, ${MAX_WORD_DURATION_MS}].`,
           );
@@ -131,7 +139,7 @@ export function validateAudioTimeline(
         prevEndMs = word.endMs;
       }
 
-      if (sentence.words.length > 0) {
+      if (!readAlong && sentence.words.length > 0) {
         const spanMs =
           sentence.words.at(-1)!.endMs - sentence.words[0]!.startMs;
         const wpm = (sentence.words.length / Math.max(1, spanMs)) * 60_000;
