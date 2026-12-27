@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { safeParseBookManifest } from '@paperstage/schema';
+import { safeParseBookManifest, StageManifestSchema } from '@paperstage/schema';
 import { runBookPipeline } from '../pipeline.ts';
 
 async function edition(spreadCount: number, theme = "Pip's Honey Picnic") {
@@ -63,7 +63,7 @@ describe('Every generated scene has a working target', () => {
     const line = book.spreads[0]!.sentences[0]!;
     Object.assign(line, { translation: 'unused', pinyin: 'unused' });
     Object.assign(line.words[0]!, { phonetic: 'unused', pinyin: 'unused' });
-    const parsed = safeParseBookManifest(book);
+    const parsed = StageManifestSchema.safeParse(book);
     expect(parsed.success).toBe(true);
     if (parsed.success) expect(JSON.stringify(parsed.data)).not.toContain('unused');
   });
