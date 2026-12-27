@@ -1,9 +1,14 @@
 import { resource } from '../../data/stageResource.ts';
-import { voiceClip } from './voice.ts';
+import {
+  getActiveVoiceBankAudioUrl,
+  parseClipUrl,
+  stripClipFragment,
+  voiceClip,
+} from './voice.ts';
 import { getSharedAudioContext, unlockWebAudio } from '../audioUnlock.ts';
 
-// Offsets, durations, level and speed for the dry paper and prop sounds.
-// One short buffer keeps wheel ticks and flap edges responsive on touch screens.
+// 公共干声纸艺与道具拟音雪碧图偏移、时长、音量倍率与回放速率。
+// 单个短缓冲常驻内存，保证触屏拨动转盘与翻页边角零延迟响应。
 const foleyUrl = '/voice/paper.mp3';
 const foley = {
   edge: [0, 0.471, 0.18, 1.22],
@@ -18,50 +23,148 @@ const foley = {
 
 export type AudioBusName = 'bgm' | 'speech' | 'sfx';
 
-export type SfxPreset = keyof typeof foley | 'tap-pop' | 'munch' | 'hop' | 'giggle' | 'sparkle' | 'hint';
+export type SfxPreset =
+  | keyof typeof foley
+  | 'tap-pop'
+  | 'munch'
+  | 'hop'
+  | 'giggle'
+  | 'sparkle'
+  | 'hint'
+  | (string & {});
+
+/** 挂载在每个 AudioBufferSourceNode 上的只读探针元数据，供 E2E 区分三轨并校验非静音。 */
+export interface PaperStageAudioMeta {
+  readonly bus: AudioBusName;
+  readonly id: string;
+  readonly url: string;
+}
 
 export interface PlaySpeechOptions {
-  /** Optional static audio URL (MP3/WAV/OGG from OpenAI audio pipeline) */
+  /** 静态音频 URL（MP3/WAV/OGG），支持附带 `#clip=startMs,durationMs` 切片参数 */
   url?: string;
-  /** Spoken English text used for Web Speech API fallback & duration estimation */
+  /** 朗读英文文本，用于语音索引匹配、Web Speech API 回退与时长估算 */
   text: string;
-  /** Speech rate (e.g. 0.78 for slow single-word pronunciation, 0.96 for narration) */
+  /** 语速倍率（如单词点读 0.78、整句朗读 0.96） */
   rate?: number;
-  /** Expected duration in ms for deterministic offline/CI fallback timing */
+  /** 离线或 CI 兜底的确定性时长（毫秒） */
   durationMs?: number;
-  /** Seek into a recording when a paused page resumes. */
+  /** 暂停恢复时的续播偏移（毫秒） */
   offsetMs?: number;
-  /** Volume multiplier [0..1] */
+  /** 共享雪碧图中的切片起始偏移（秒） */
+  clipStartSec?: number;
+  /** 共享雪碧图中的切片时长（秒） */
+  clipDurationSec?: number;
+  /** 音轨标识，供 E2E 探针记录 */
+  trackId?: string;
+  /** 音量倍率 [0..1] */
   volume?: number;
-  /** Called when speech playback begins */
+  /** 语音开始播放时触发 */
   onStart?: () => void;
-  /** Called when speech playback finishes naturally (not on cancel) */
+  /** 语音自然播完时触发（取消时不触发） */
   onEnd?: () => void;
 }
 
 export interface AudioMixerOptions {
-  /** Optional injected AudioContext (useful for testing or custom contexts) */
+  /** 可选注入的 AudioContext（便于单元测试或复用外部上下文） */
   audioContext?: AudioContext | null;
-  /** BGM attenuation in dB during speech (default 11 dB, within 10–12 dB spec) */
+  /** 语音播报期间的 BGM 压低分贝数（默认 11 dB，限制在 10–12 dB） */
   duckDb?: number;
-  /** Default base gain for each bus */
+  /** 各总线默认基础增益 */
   baseBgmGain?: number;
   baseSpeechGain?: number;
   baseSfxGain?: number;
-  /** Optional custom fetch implementation for testing */
+  /** 解码缓冲 LRU 缓存上限（默认 16） */
+  maxCacheEntries?: number;
+  /** 可选自定义 fetch 实现（用于单测） */
   fetcher?: typeof fetch;
 }
 
+interface SfxBankClip {
+  start: number;
+  duration: number;
+  level: number;
+  rate: number;
+}
+
+interface SfxBankState {
+  slug: string;
+  audioUrl: string;
+  clips: Map<string, SfxBankClip>;
+}
+
+interface BgmVoice {
+  source: AudioBufferSourceNode;
+  gain: GainNode;
+  url: string;
+}
+
+interface SfxBankManifest {
+  clips?: Record<string, number[]>;
+  [key: string]: unknown;
+}
+
+const bgmLoopStarts = new WeakMap<AudioBuffer, number>();
+
 /**
- * Converts decibels to linear gain multiplier.
- * For -11 dB: 10^(-11/20) ≈ 0.2818.
+ * 在解码后的 BGM 缓冲区上执行一次 2.2s 等功率余弦交叉淡入淡出：
+ * 首次播放保留自然前奏，循环回绕时直接跳至 `loopStart` 实现零爆音无缝衔接。
+ */
+function joinBgmEnds(buffer: AudioBuffer): number {
+  const cached = bgmLoopStarts.get(buffer);
+  if (cached !== undefined) return cached;
+  if (
+    !buffer ||
+    typeof buffer.getChannelData !== 'function' ||
+    !Number.isFinite(buffer.sampleRate) ||
+    !Number.isFinite(buffer.length) ||
+    !Number.isFinite(buffer.numberOfChannels)
+  ) {
+    return 0;
+  }
+  const count = Math.min(Math.round(buffer.sampleRate * 2.2), Math.floor(buffer.length / 4));
+  if (count < 2) {
+    bgmLoopStarts.set(buffer, 0);
+    return 0;
+  }
+  const tail = buffer.length - count;
+  for (let ch = 0; ch < buffer.numberOfChannels; ch++) {
+    const data = buffer.getChannelData(ch);
+    if (!data || data.length < buffer.length) continue;
+    for (let i = 0; i < count; i++) {
+      const phase = (i / (count - 1)) * (Math.PI / 2);
+      data[tail + i] = data[tail + i]! * Math.cos(phase) + data[i]! * Math.sin(phase);
+    }
+  }
+  const loopStart = count / buffer.sampleRate;
+  bgmLoopStarts.set(buffer, loopStart);
+  return loopStart;
+}
+
+/**
+ * 为 AudioBufferSourceNode 挂载只读的 `paperStageAudio` 元数据，供 E2E 验证三轨音频。
+ */
+function attachAudioMeta(source: AudioBufferSourceNode, meta: PaperStageAudioMeta): void {
+  try {
+    Object.defineProperty(source, 'paperStageAudio', {
+      value: Object.freeze(meta),
+      enumerable: true,
+      configurable: true,
+    });
+  } catch {
+    // 忽略只读宿主对象异常
+  }
+}
+
+/**
+ * 将分贝值转换为线性增益倍率。例如 -11 dB ≈ 0.2818。
  */
 export function dbToGain(db: number): number {
   return Math.pow(10, db / 20);
 }
 
 /**
- * Estimates natural child-friendly English speech duration in milliseconds.
+ * 估算面向儿童的英文朗读自然时长（毫秒）。
  */
 export function estimateSpeechDurationMs(text: string, rate = 0.96): number {
   const words = text.trim().split(/\s+/).filter(Boolean).length;
@@ -69,7 +172,7 @@ export function estimateSpeechDurationMs(text: string, rate = 0.96): number {
   if (words <= 1) {
     return Math.round(720 / safeRate);
   }
-  // ~340ms per word for warm, clear 5-7yo English narration
+  // 幼儿英文朗读平均约 340ms/词 + 280ms 句尾留白
   return Math.max(900, Math.round((words * 340 + 280) / safeRate));
 }
 
@@ -79,12 +182,11 @@ interface ActiveSpeechHandle {
 }
 
 /**
- * Web Audio 3-Track Mixer for PaperStage:
- * - 3 independent GainNode buses: `bgm`, `speech`, `sfx` -> `masterGain` -> `destination`
- * - Smooth automatic BGM ducking (10–12 dB attenuation) whenever `speech` plays
- * - Real audio URL loading & playback (MP3/WAV/OGG) with graceful automatic fallback
- *   to procedural Web Audio synthesis + Web Speech API / deterministic timer clock
- * - Never throws or blocks when audio assets or Web Audio APIs are absent (offline / CI)
+ * PaperStage 三轨 Web Audio 混音器：
+ * - 3 条独立 GainNode 总线：`bgm`、`speech`、`sfx` -> `masterGain` -> `destination`
+ * - 语音播放期间自动平滑压低 BGM 10–12 dB（默认 11 dB），播完自动恢复
+ * - 支持每本 3D 机关书独立的无缝循环 BGM、专属 SFX 雪碧图与语音雪碧图切片播放
+ * - 缺失文件或离线环境下自动优雅回退至程序化合成音 + Web Speech API / 确定性时钟，绝不抛错阻塞
  */
 export class AudioMixer {
   private ctx: AudioContext | null = null;
@@ -97,6 +199,7 @@ export class AudioMixer {
 
   private readonly duckDb: number;
   private readonly baseGains: Record<AudioBusName, number>;
+  private readonly maxCacheEntries: number;
   private readonly fetcher?: typeof fetch;
 
   private muted = false;
@@ -108,8 +211,15 @@ export class AudioMixer {
   private activeSpeech: ActiveSpeechHandle | null = null;
 
   private bgmRunning = false;
+  private bgmUrl: string | null = null;
   private bgmTimer: ReturnType<typeof setInterval> | null = null;
   private bgmStepIndex = 0;
+  private bgmGeneration = 0;
+  private bgmVoice: BgmVoice | null = null;
+  private bgmFading: BgmVoice | null = null;
+
+  private sfxBank: SfxBankState | null = null;
+  private sfxBankGeneration = 0;
 
   private readonly bufferCache = new Map<string, AudioBuffer>();
   private readonly inFlight = new Map<string, Promise<AudioBuffer | null>>();
@@ -124,6 +234,7 @@ export class AudioMixer {
       speech: options.baseSpeechGain ?? 1.0,
       sfx: options.baseSfxGain ?? 0.68,
     };
+    this.maxCacheEntries = Math.max(4, options.maxCacheEntries ?? 16);
     this.currentBgmGain = this.baseGains.bgm;
     this.fetcher = options.fetcher;
 
@@ -132,7 +243,7 @@ export class AudioMixer {
     }
   }
 
-  /** Attaches or initializes the Web Audio graph on the provided AudioContext. */
+  /** 将指定 AudioContext 挂载到三轨混音图。 */
   attachAudioContext(ctx: AudioContext | null): boolean {
     if (!ctx) return false;
     if (this.ctx === ctx && this.masterGain) {
@@ -165,18 +276,21 @@ export class AudioMixer {
     }
   }
 
-  /** Unlocks iPad Safari Web Audio inside a user gesture and attaches the shared context. */
+  /** 在用户手势回调中解锁 Safari/iPad Web Audio 并预热公共纸艺音效。 */
   async unlock(): Promise<boolean> {
     const unlocked = await unlockWebAudio();
     const shared = getSharedAudioContext();
     if (shared) {
       this.attachAudioContext(shared);
     }
-    if (unlocked && !this.muted) void this.loadAudioBuffer(foleyUrl);
+    if (unlocked && !this.muted) {
+      void this.loadAudioBuffer(foleyUrl);
+      if (this.sfxBank) void this.loadAudioBuffer(this.sfxBank.audioUrl);
+    }
     return unlocked;
   }
 
-  /** Ensures the shared AudioContext is attached if already unlocked elsewhere. */
+  /** 确保复用全局已解锁的共享 AudioContext。 */
   syncSharedContext(): void {
     if (!this.ctx) {
       const shared = getSharedAudioContext();
@@ -222,7 +336,7 @@ export class AudioMixer {
     return this.bgmRunning;
   }
 
-  /** Mutes or unmutes all 3 buses via the master GainNode. */
+  /** 通过主增益节点静音或取消静音全部三轨。 */
   setMuted(muted: boolean): void {
     this.muted = muted;
     if (muted) this.cancelSpeech();
@@ -230,14 +344,14 @@ export class AudioMixer {
       try {
         window.speechSynthesis.cancel();
       } catch {
-        // Ignore browser speechSynthesis errors
+        // 忽略浏览器 speechSynthesis 异常
       }
     }
 
     this.updateMasterGain();
   }
 
-  /** Silence an inactive tab without changing the reader's mute preference. */
+  /** 标签页进入后台时暂停播放且保留用户的静音偏好。 */
   setHidden(hidden: boolean): void {
     if (this.hidden === hidden) return;
     this.hidden = hidden;
@@ -267,7 +381,7 @@ export class AudioMixer {
     return this.muted;
   }
 
-  /** Smoothly ducks BGM by 10–12 dB (default 11 dB) when speech starts. */
+  /** 语音起播时平滑压低 BGM（默认 -11 dB）。 */
   duckBgm(rampSeconds = 0.16): void {
     this.ducked = true;
     const target = this.getDuckedBgmGain();
@@ -275,7 +389,7 @@ export class AudioMixer {
     this.rampBusGain('bgm', target, rampSeconds);
   }
 
-  /** Smoothly restores BGM to base gain when speech finishes. */
+  /** 语音结束时平滑恢复 BGM 至基础音量。 */
   unduckBgm(rampSeconds = 0.34): void {
     this.ducked = false;
     const target = this.baseGains.bgm;
@@ -297,16 +411,66 @@ export class AudioMixer {
     }
   }
 
-  /** Starts gentle warm music-box pentatonic BGM loop on the `bgm` bus. */
-  startBgm(): void {
-    this.syncSharedContext();
-    if (this.bgmRunning || this.hidden || this.muted) return;
-    this.bgmRunning = true;
+  /** 立即释放一个正在播放或淡出的 BGM 音频源。 */
+  private silenceBgmVoice(voice: BgmVoice): void {
+    try {
+      voice.source.onended = null;
+      voice.source.stop();
+      voice.source.disconnect();
+      voice.gain.disconnect();
+    } catch {
+      // 忽略已停止节点异常
+    }
+  }
 
-    // Gentle C-major pentatonic music-box notes (Hz)
+  /** 将当前 BGM 音频源平滑淡出（默认 0.6s 交叉切书）或立即停止。 */
+  private retireBgmVoice(fadeSeconds: number): void {
+    const voice = this.bgmVoice;
+    if (this.bgmFading && (voice || !fadeSeconds)) {
+      this.silenceBgmVoice(this.bgmFading);
+      this.bgmFading = null;
+    }
+    if (!voice) return;
+    this.bgmVoice = null;
+    if (!fadeSeconds || !this.ctx || this.ctx.state === 'suspended') {
+      this.silenceBgmVoice(voice);
+      return;
+    }
+    this.bgmFading = voice;
+    const now = this.ctx.currentTime ?? 0;
+    try {
+      voice.gain.gain.cancelScheduledValues?.(now);
+      voice.gain.gain.setValueAtTime?.(voice.gain.gain.value, now);
+      voice.gain.gain.linearRampToValueAtTime?.(0, now + fadeSeconds);
+      voice.source.onended = () => {
+        if (this.bgmFading === voice) this.bgmFading = null;
+        try {
+          voice.source.disconnect();
+          voice.gain.disconnect();
+        } catch {
+          // 忽略断开异常
+        }
+      };
+      voice.source.stop(now + fadeSeconds + 0.02);
+    } catch {
+      this.silenceBgmVoice(voice);
+      if (this.bgmFading === voice) this.bgmFading = null;
+    }
+  }
+
+  private stopSynthBgmTimer(): void {
+    if (this.bgmTimer !== null) {
+      clearInterval(this.bgmTimer);
+      this.bgmTimer = null;
+    }
+  }
+
+  /** 启动原版 C 大调五声音阶柔和八音盒振荡器（用于 Pip 或外部 BGM 加载失败兜底）。 */
+  private startSynthBgmLoop(): void {
+    this.stopSynthBgmTimer();
     const melodyHz = [523.25, 659.25, 783.99, 659.25, 587.33, 440.0, 523.25, 392.0];
     const playNote = () => {
-      if (!this.bgmRunning || this.muted) return;
+      if (!this.bgmRunning || this.muted || this.hidden) return;
       this.syncSharedContext();
       if (!this.ctx || !this.buses.bgm || this.ctx.state === 'suspended') return;
 
@@ -329,7 +493,7 @@ export class AudioMixer {
         osc.start(now);
         osc.stop(now + 1.4);
       } catch {
-        // Ignore oscillator scheduling issues in restricted environments
+        // 受限环境下忽略振荡器调度错误
       }
     };
 
@@ -337,19 +501,173 @@ export class AudioMixer {
     this.bgmTimer = setInterval(playNote, 1500);
   }
 
+  /**
+   * 在 `bgm` 总线上启动背景音乐：
+   * - 传入 `url` 时加载本书专属 MP3 BGM，解码后执行 2.2s 余弦等功率无缝循环并以 0.6s 交叉淡入淡出切歌；
+   * - 显式传入 `undefined` 或未设置过 URL 时播放柔和八音盒合成循环（兼容 Pip 原行为）；
+   * - 外部 BGM 加载/解码失败时自动静默回退至八音盒合成循环。
+   */
+  startBgm(url?: string): void {
+    this.syncSharedContext();
+    const hasExplicitArg = arguments.length > 0;
+    const nextUrl = hasExplicitArg ? (url ? stripClipFragment(url) : null) : this.bgmUrl;
+    const urlChanged = nextUrl !== this.bgmUrl;
+    this.bgmUrl = nextUrl;
+
+    if (this.hidden || this.muted) {
+      if (urlChanged) {
+        this.bgmGeneration += 1;
+        this.retireBgmVoice(0);
+      }
+      return;
+    }
+
+    // 同一首外部 BGM 已在播放中，避免重复重启
+    if (this.bgmRunning && !urlChanged && (this.bgmUrl ? this.bgmVoice?.url === this.bgmUrl : this.bgmTimer !== null)) {
+      return;
+    }
+
+    this.bgmRunning = true;
+    const gen = ++this.bgmGeneration;
+
+    if (!this.bgmUrl) {
+      this.retireBgmVoice(0.6);
+      this.startSynthBgmLoop();
+      return;
+    }
+
+    const targetUrl = this.bgmUrl;
+    this.stopSynthBgmTimer();
+    void this.loadAudioBuffer(targetUrl).then((buffer) => {
+      if (gen !== this.bgmGeneration || !this.bgmRunning || this.hidden || this.muted) return;
+      this.syncSharedContext();
+      if (!buffer || !this.ctx || !this.buses.bgm) {
+        // 加载失败或上下文不可用时平滑回退到八音盒合成音
+        this.retireBgmVoice(0.2);
+        this.startSynthBgmLoop();
+        return;
+      }
+
+      try {
+        const loopStart = joinBgmEnds(buffer);
+        const source = this.ctx.createBufferSource();
+        const env = this.ctx.createGain();
+        source.buffer = buffer;
+        source.loop = true;
+        source.loopStart = loopStart;
+        attachAudioMeta(source, { bus: 'bgm', id: targetUrl, url: targetUrl });
+
+        const now = this.ctx.currentTime ?? 0;
+        env.gain.setValueAtTime?.(0, now);
+        env.gain.linearRampToValueAtTime?.(1, now + 0.6);
+        if (typeof env.gain.linearRampToValueAtTime !== 'function') {
+          env.gain.value = 1;
+        }
+
+        source.connect(env);
+        env.connect(this.buses.bgm);
+
+        const voice: BgmVoice = { source, gain: env, url: targetUrl };
+        source.onended = () => {
+          if (this.bgmVoice === voice) this.bgmVoice = null;
+          if (this.bgmFading === voice) this.bgmFading = null;
+          try {
+            source.disconnect();
+            env.disconnect();
+          } catch {
+            // 忽略断开异常
+          }
+        };
+
+        this.retireBgmVoice(0.6);
+        this.bgmVoice = voice;
+        source.start(now, 0);
+      } catch {
+        this.retireBgmVoice(0.2);
+        this.startSynthBgmLoop();
+      }
+    });
+  }
+
+  /** 停止当前 BGM（保留 `bgmUrl` 以便标签页切回前台时无缝续播）。 */
   stopBgm(): void {
     this.bgmRunning = false;
-    if (this.bgmTimer !== null) {
-      clearInterval(this.bgmTimer);
-      this.bgmTimer = null;
-    }
+    this.bgmGeneration += 1;
+    this.stopSynthBgmTimer();
+    this.retireBgmVoice(0);
   }
 
   /**
-   * Loads and decodes a real audio URL (MP3/WAV/OGG) with in-memory caching.
-   * Returns null gracefully on network errors, non-audio responses, or decode failures.
+   * 加载当前 3D 机关书的专属 SFX 雪碧图索引（sfx.json）并后台预解码 sfx.mp3。
    */
-  async loadAudioBuffer(url: string): Promise<AudioBuffer | null> {
+  async loadSfxBank(slug: string, manifestUrl: string, audioUrl: string): Promise<void> {
+    const gen = ++this.sfxBankGeneration;
+    const fetchFn = this.fetcher ?? (typeof fetch !== 'undefined' ? fetch : undefined);
+    if (!fetchFn) return;
+
+    try {
+      const response = await fetchFn(resource(manifestUrl));
+      if (!response.ok) return;
+      const raw = (await response.json()) as SfxBankManifest;
+      if (gen !== this.sfxBankGeneration) return;
+
+      const sourceMap =
+        raw && typeof raw.clips === 'object' && raw.clips !== null
+          ? raw.clips
+          : (raw as Record<string, number[]>);
+      const clips = new Map<string, SfxBankClip>();
+
+      for (const [id, tuple] of Object.entries(sourceMap)) {
+        if (!Array.isArray(tuple) || tuple.length < 2) continue;
+        const startMs = Number(tuple[0]);
+        const durMs = Number(tuple[1]);
+        if (!Number.isFinite(startMs) || !Number.isFinite(durMs) || durMs <= 0) continue;
+        const level = Number.isFinite(Number(tuple[2])) ? Number(tuple[2]) : 0.92;
+        const rate = Number.isFinite(Number(tuple[3])) ? Number(tuple[3]) : 1;
+        clips.set(id, {
+          start: Math.max(0, startMs) / 1000,
+          duration: durMs / 1000,
+          level,
+          rate,
+        });
+      }
+
+      const cleanAudioUrl = stripClipFragment(audioUrl);
+      this.sfxBank = { slug, audioUrl: cleanAudioUrl, clips };
+      if (!this.muted && !this.hidden) {
+        await this.loadAudioBuffer(cleanAudioUrl);
+      }
+    } catch {
+      // 索引加载失败时保持原有公共纸艺音效与合成兜底，绝不阻断阅读
+    }
+  }
+
+  /** 清空本书专属 SFX 雪碧图并重置外部 BGM 绑定（如切回 Pip's Honey Picnic 时）。 */
+  clearSfxBank(): void {
+    this.sfxBankGeneration += 1;
+    this.sfxBank = null;
+    if (this.bgmUrl) {
+      this.bgmUrl = null;
+      this.stopBgm();
+    }
+  }
+
+  /** 返回受保护不应被 LRU 缓存逐出的活跃音频 URL 集合。 */
+  private getPinnedCacheUrls(): Set<string> {
+    const pinned = new Set<string>([foleyUrl]);
+    if (this.bgmUrl) pinned.add(this.bgmUrl);
+    if (this.sfxBank?.audioUrl) pinned.add(this.sfxBank.audioUrl);
+    const activeVoice = getActiveVoiceBankAudioUrl();
+    if (activeVoice) pinned.add(activeVoice);
+    return pinned;
+  }
+
+  /**
+   * 加载并解码静态音频（MP3/WAV/OGG）并写入内存 LRU 缓存（上限 16，锁定当前书活跃音频与 paper.mp3）。
+   * 网络错误、非音频响应或解码失败时静默返回 null。
+   */
+  async loadAudioBuffer(rawUrl: string): Promise<AudioBuffer | null> {
+    const url = stripClipFragment(rawUrl);
     if (!url || (this.retryAfter.get(url) ?? 0) > Date.now()) return null;
     this.retryAfter.delete(url);
     const cached = this.bufferCache.get(url);
@@ -379,14 +697,13 @@ export class AudioMixer {
 
     const unavailable = () => {
       if (this.cacheGeneration === generation) {
-        // Back off briefly when offline. Reopening a spread later can recover.
+        // 离线或临时超时后短暂退避，稍后再次打开页面可自动重试恢复
         if (this.retryAfter.size >= 32) this.retryAfter.delete(this.retryAfter.keys().next().value!);
         this.retryAfter.set(url, Date.now() + 2500);
       }
       return null;
     };
-    // A stalled download must not hold the book indefinitely. Use the same
-    // fallback as a missing file, and allow a later replay to try again.
+    // 防止网络挂起阻塞阅读流程，4 秒超时后平滑走兜底逻辑
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 4000);
     try {
@@ -397,13 +714,20 @@ export class AudioMixer {
       if (!data?.byteLength) return unavailable();
       const decoded = await this.ctx.decodeAudioData(data);
       if (generation !== this.cacheGeneration) return null;
-      // Keep the small shared word/prompt banks and a handful of recent pages.
-      if (this.bufferCache.size >= 8) {
+      // 保持最多 maxCacheEntries（默认 16）份解码缓冲，优先保护当前书活跃音轨与公共纸艺音
+      if (this.bufferCache.size >= this.maxCacheEntries) {
+        const pinned = this.getPinnedCacheUrls();
+        let evicted = false;
         for (const key of this.bufferCache.keys()) {
-          if (key !== foleyUrl) {
+          if (!pinned.has(key)) {
             this.bufferCache.delete(key);
+            evicted = true;
             break;
           }
+        }
+        if (!evicted) {
+          const oldest = this.bufferCache.keys().next().value;
+          if (oldest !== undefined) this.bufferCache.delete(oldest);
         }
       }
       this.bufferCache.set(url, decoded);
@@ -416,9 +740,9 @@ export class AudioMixer {
   }
 
   /**
-   * Plays spoken English audio (narration, character dialogue, single-word pronunciation, or prompt).
-   * Automatically ducks BGM by 10–12 dB during speech and restores BGM smoothly when done.
-   * Falls back cleanly to Web Speech API + deterministic timer clock when static audio URLs are absent.
+   * 播放英文朗读（整句旁白、角色短句、单词点读或互动任务提示）。
+   * 支持 `clipStartSec`/`clipDurationSec` 与 `#clip=` 雪碧图切片播放；
+   * 播放期间自动压低 BGM 10–12 dB，结束后平滑恢复；缺音轨时自动回退至 Web Speech API + 确定性时钟。
    */
   async playSpeech(options: PlaySpeechOptions): Promise<{ usedFallback: boolean; durationMs: number }> {
     this.syncSharedContext();
@@ -462,7 +786,7 @@ export class AudioMixer {
             activeGain?.disconnect();
           }
         } catch {
-          // Already stopped
+          // 音源已停止
         }
         activeSource = null;
       }
@@ -486,7 +810,7 @@ export class AudioMixer {
           try {
             window.speechSynthesis.cancel();
           } catch {
-            // Ignore
+            // 忽略异常
           }
         }
         finalize(true);
@@ -498,8 +822,17 @@ export class AudioMixer {
     this.duckBgm();
     options.onStart?.();
 
-    // 1) Try real audio URL if provided and Web Audio is available
-    const clip = voiceClip(options.text, options.url);
+    // 1) 解析真实音频 URL 与雪碧图切片偏移（优先使用显式 clipStartSec / clipDurationSec）
+    const clip =
+      options.url && (options.clipStartSec !== undefined || options.clipDurationSec !== undefined)
+        ? {
+            url: parseClipUrl(options.url).url,
+            offset: Math.max(0, options.clipStartSec ?? 0),
+            duration: options.clipDurationSec,
+            id: options.trackId ?? options.text,
+          }
+        : voiceClip(options.text, options.url);
+
     if (!this.muted && clip && this.ctx && this.buses.speech) {
       const buffer = await this.loadAudioBuffer(clip.url);
       if (cancelled) {
@@ -509,12 +842,17 @@ export class AudioMixer {
         try {
           const source = this.ctx.createBufferSource();
           source.buffer = buffer;
+          attachAudioMeta(source, {
+            bus: 'speech',
+            id: clip.id ?? options.trackId ?? options.text,
+            url: clip.url,
+          });
           const seek = Math.max(0, (options.offsetMs ?? 0) / 1000);
-          const length = Math.max(
-            0,
-            Math.min(buffer.duration - clip.offset, clip.duration ?? Infinity) - seek,
-          );
-          // Recorded voices already have their intended pacing and pitch.
+          const remainingInBuffer = Number.isFinite(buffer.duration)
+            ? buffer.duration - clip.offset
+            : clip.duration ?? estimatedDurationMs / 1000;
+          const length = Math.max(0, Math.min(remainingInBuffer, clip.duration ?? Infinity) - seek);
+          // 已录制的真人/AI 语音已具备合适语速与音高，保持原速播放
           source.playbackRate.value = 1;
           const gainNode = this.ctx.createGain();
           activeGain = gainNode;
@@ -533,7 +871,7 @@ export class AudioMixer {
           source.start(0, clip.offset + seek, length);
           return { usedFallback: false, durationMs };
         } catch {
-          // Fall through to synthesis fallback
+          // 解码或调度异常时平滑落入合成兜底
         }
       }
     }
@@ -542,7 +880,7 @@ export class AudioMixer {
       return { usedFallback: true, durationMs: 0 };
     }
 
-    // 2) Graceful offline fallback: subtle warm voice-cue tone + Web Speech API (if available) + deterministic timer
+    // 2) 离线兜底：轻柔提示音 + 浏览器 Web Speech API（若可用）+ 确定性完成时钟
     if (!this.muted) this.playSoftSpeechCueTone();
 
     if (
@@ -562,15 +900,14 @@ export class AudioMixer {
           if (!cancelled) finalize(false);
         };
         utterance.onerror = () => {
-          // Let deterministic timer finish cleanly
+          // 交由确定性定时器平稳收尾
         };
         window.speechSynthesis.speak(utterance);
       } catch {
-        // Headless or restricted browser: deterministic timer handles completion
+        // 无头或受限环境由确定性定时器驱动收尾
       }
     }
 
-    // Always schedule a deterministic completion timer so headless/CI environments never hang
     fallbackTimer = setTimeout(() => {
       if (!cancelled) {
         finalize(false);
@@ -580,7 +917,7 @@ export class AudioMixer {
     return { usedFallback: true, durationMs: estimatedDurationMs };
   }
 
-  /** Cancels any in-flight speech immediately and smoothly restores BGM gain. */
+  /** 立即取消正在播放的语音并平滑恢复 BGM 音量。 */
   cancelSpeech(): void {
     if (this.activeSpeech) {
       this.activeSpeech.cancel();
@@ -591,8 +928,10 @@ export class AudioMixer {
     }
   }
 
-  /** Play a short prop sound on the effects bus. Never wait for a network
-   * request once the gesture has started, or its sound could arrive late. */
+  /**
+   * 在音效总线即时播放一条道具/机关音效（优先命中当前书专属 SFX 雪碧图，其次公共 paper.mp3，最后合成兜底）。
+   * 手势触发后绝不阻塞等待网络，避免音效延迟。
+   */
   playSfx(preset: SfxPreset, levelScale = 1): void {
     this.syncSharedContext();
     if (this.hidden || this.muted || !this.ctx || !this.buses.sfx) return;
@@ -600,6 +939,33 @@ export class AudioMixer {
 
     try {
       const now = this.ctx.currentTime;
+
+      // 1) 优先命中当前书专属 GPT sound + Foley 雪碧图
+      if (this.sfxBank) {
+        const bookClip = this.sfxBank.clips.get(preset);
+        if (bookClip) {
+          const buffer = this.bufferCache.get(this.sfxBank.audioUrl);
+          if (buffer) {
+            const sample = this.ctx.createBufferSource();
+            const volume = this.ctx.createGain();
+            sample.buffer = buffer;
+            sample.playbackRate.value = bookClip.rate;
+            volume.gain.value = bookClip.level * levelScale;
+            attachAudioMeta(sample, { bus: 'sfx', id: preset, url: this.sfxBank.audioUrl });
+            sample.connect(volume);
+            volume.connect(this.buses.sfx);
+            sample.onended = () => {
+              sample.disconnect();
+              volume.disconnect();
+            };
+            sample.start(now, bookClip.start, bookClip.duration);
+            return;
+          }
+          void this.loadAudioBuffer(this.sfxBank.audioUrl);
+        }
+      }
+
+      // 2) 回退公共干声纸艺雪碧图（/voice/paper.mp3）
       if (Object.hasOwn(foley, preset)) {
         const buffer = this.bufferCache.get(foleyUrl);
         if (buffer) {
@@ -609,6 +975,7 @@ export class AudioMixer {
           sample.buffer = buffer;
           sample.playbackRate.value = rate;
           volume.gain.value = level * levelScale;
+          attachAudioMeta(sample, { bus: 'sfx', id: preset, url: foleyUrl });
           sample.connect(volume);
           volume.connect(this.buses.sfx);
           sample.onended = () => {
@@ -620,6 +987,8 @@ export class AudioMixer {
         }
         void this.loadAudioBuffer(foleyUrl);
       }
+
+      // 3) 最终回退轻量 Web Audio 程序化合成音
       switch (preset) {
         case 'land':
         case 'edge':
@@ -658,9 +1027,12 @@ export class AudioMixer {
         case 'hint':
           this.synthChimeNotes(now, [440, 523.25], 0.12, 0.18, 'sine');
           break;
+        default:
+          this.synthSweep(now, 420, 660, 0.11, 'sine', 0.2);
+          break;
       }
     } catch {
-      // Never throw on Web Audio synth errors
+      // 合成兜底永不抛错
     }
   }
 
@@ -681,7 +1053,7 @@ export class AudioMixer {
       osc.start(now);
       osc.stop(now + 0.14);
     } catch {
-      // Ignore
+      // 忽略异常
     }
   }
 
@@ -776,6 +1148,9 @@ export class AudioMixer {
 
   dispose(): void {
     this.stopBgm();
+    this.bgmUrl = null;
+    this.sfxBank = null;
+    this.sfxBankGeneration += 1;
     this.cancelSpeech();
     this.bufferCache.clear();
     this.retryAfter.clear();

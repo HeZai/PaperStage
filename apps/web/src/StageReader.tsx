@@ -21,10 +21,20 @@ export function StageReader() {
   const turning = useReaderStore(isTurning);
   const opening = useReaderStore((s) => s.coverOpenProgress < 1);
   const loadBookshelf = useReaderStore((s) => s.loadBookshelf);
+  const selectBook = useReaderStore((s) => s.selectBook);
   const [shelf, setShelf] = useState(false);
   useEffect(() => {
     void loadBookshelf();
-  }, [loadBookshelf]);
+    const requested = new URLSearchParams(window.location.search).get('book')?.trim();
+    if (
+      requested &&
+      /^[a-z0-9-]+$/.test(requested) &&
+      requested !== 'pips-honey-picnic' &&
+      requested !== useReaderStore.getState().activeBookSlug
+    ) {
+      void selectBook(requested);
+    }
+  }, [loadBookshelf, selectBook]);
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (shelf || e.altKey || e.metaKey || e.ctrlKey) return;

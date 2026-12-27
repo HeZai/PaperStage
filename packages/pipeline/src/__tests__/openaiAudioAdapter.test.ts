@@ -180,4 +180,48 @@ describe('OpenAIAudioAdapter', () => {
       expect(msg).toContain('[REDACTED]');
     }
   });
+
+  it('supports mp3 responseFormat and per-request gpt-audio-1.5 model override', async () => {
+    const fakeMp3 = new Uint8Array([0x49, 0x44, 0x33, 0x04, 0x00]);
+    const mockFetch = vi.fn(async (input: string | URL | Request) => {
+      const url = String(input);
+      if (url.endsWith('/audio/speech')) {
+        return new Response(Buffer.from(fakeMp3), {
+          status: 200,
+          headers: { 'Content-Type': 'audio/mpeg' },
+        });
+      }
+      return new Response(
+        JSON.stringify({
+          choices: [{ message: { audio: { data: Buffer.from(fakeMp3).toString('base64') } } }],
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      );
+    });
+
+    const adapter = new OpenAIAudioAdapter({
+      env: { VID_IMAGE_API_KEY: 'proxy-fallback-token-9999' },
+      fetchImpl: mockFetch as unknown as typeof fetch,
+    });
+
+    const tts = await adapter.generateSpeech({
+      kind: 'word',
+      text: 'moon',
+      responseFormat: 'mp3',
+      estimatedDurationMs: 600,
+    });
+    expect(tts.extension).toBe('mp3');
+    expect(tts.mimeType).toBe('audio/mpeg');
+
+    const sfx = await adapter.generateSound({
+      kind: 'sfx',
+      prompt: 'Splish!',
+      model: 'gpt-audio-1.5',
+      responseFormat: 'mp3',
+      estimatedDurationMs: 700,
+    });
+    expect(sfx.model).toBe('gpt-audio-1.5');
+    expect(sfx.extension).toBe('mp3');
+    expect(sfx.mimeType).toBe('audio/mpeg');
+  });
 });

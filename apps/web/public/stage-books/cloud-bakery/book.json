@@ -1,0 +1,1487 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "cloud-bakery",
+  "title": "The Cloud Bakery",
+  "subtitle": "A Sky-High Pop-Up Story",
+  "author": "PaperStage Studio",
+  "illustrator": "Cloud Hilltop Atelier",
+  "locale": "en-US",
+  "englishLevel": {
+    "ortStage": 1,
+    "cefr": "Pre-A1",
+    "lexileRange": "BR-80L"
+  },
+  "targetAge": {
+    "min": 2,
+    "max": 3
+  },
+  "theme": {
+    "aesthetic": "warm-hilltop-bakery",
+    "backgroundHex": "#FBF5E8",
+    "paperHex": "#FDF6E6",
+    "primaryAccentHex": "#F18A7B",
+    "secondaryAccentHex": "#54A8F4",
+    "inkHex": "#4F372A"
+  },
+  "supportedModes": [
+    "auto-read",
+    "point-and-read",
+    "interactive-task"
+  ],
+  "cover": {
+    "title": "The Cloud Bakery",
+    "subtitle": "Tap Open Book to bake with Bunny",
+    "coverColor": "#68A9E3",
+    "spineColor": "#4479AD",
+    "foilColor": "#FFF8EA",
+    "ctaLabel": "Open Book"
+  },
+  "spreads": [
+    {
+      "index": 0,
+      "id": "bakery-shutters",
+      "title": "1. Open the Bakery",
+      "leftPageColor": "#FDF4DF",
+      "rightPageColor": "#FAF0D6",
+      "lightingMood": "morning",
+      "sceneLayers": [
+        {
+          "id": "cb-layer-p1-wall",
+          "name": "Sunlit Hilltop Bakery Wall",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "fallbackColor": "#E8CEAC"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "cb-p1-shutters",
+          "type": "flap",
+          "label": "Heart Bakery Shutters",
+          "side": "right",
+          "position": [0.35, 0, -0.72],
+          "hingeEdge": "left",
+          "width": 1.72,
+          "height": 1.38,
+          "maxOpenAngleDeg": 135,
+          "color": "#6992A3",
+          "accentColor": "#FBC74E",
+          "revealText": "Welcome to the Cloud Bakery!"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-bunny-p1",
+          "name": "Bunny Baker",
+          "side": "left",
+          "position": [-1.42, 0, 0.42],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/cloud-bakery/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2400,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/cloud-bakery/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p1-shutters",
+          "label": "Bakery shutters",
+          "spokenWord": "bakery",
+          "side": "right",
+          "position": [0.35, 1.05, -0.68],
+          "audioTrackId": "word-bakery",
+          "linkedMechanismId": "cb-p1-shutters"
+        },
+        {
+          "id": "hs-p1-flowers",
+          "label": "Window flowers",
+          "spokenWord": "little",
+          "side": "right",
+          "position": [1.75, 0.48, 0.78],
+          "audioTrackId": "word-little"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "cb-s1-sent-1",
+          "text": "Bunny opens her little bakery.",
+          "audioTrackId": "en1",
+          "words": [
+            {
+              "word": "Bunny",
+              "startMs": 0,
+              "endMs": 1200,
+              "audioTrackId": "word-bunny",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "opens",
+              "startMs": 1200,
+              "endMs": 1975,
+              "audioTrackId": "word-opens",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "her",
+              "startMs": 1975,
+              "endMs": 2271,
+              "audioTrackId": "word-her",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "little",
+              "startMs": 2271,
+              "endMs": 2695,
+              "audioTrackId": "word-little",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "bakery.",
+              "startMs": 2695,
+              "endMs": 3440,
+              "audioTrackId": "word-bakery",
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en1",
+          "role": "narration",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 0,
+          "durationMs": 3440,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-1",
+          "role": "narration",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 40851,
+          "durationMs": 2100,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-bunny",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 22115,
+          "durationMs": 854,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-opens",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 23089,
+          "durationMs": 844,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-her",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 24053,
+          "durationMs": 664,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-little",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 24837,
+          "durationMs": 874,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-bakery",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 25831,
+          "durationMs": 754,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3640,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "cb-p1-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "cb-s1-sent-1"
+          },
+          {
+            "id": "cb-p1-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en1"
+          },
+          {
+            "id": "cb-p1-cue-char",
+            "atMs": 420,
+            "action": "set-character-state",
+            "characterId": "char-bunny-p1",
+            "state": "action"
+          },
+          {
+            "id": "cb-p1-cue-mech",
+            "atMs": 1200,
+            "action": "trigger-mechanism",
+            "mechanismId": "cb-p1-shutters",
+            "targetProgress": 1,
+            "durationMs": 780
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-cb-p1",
+        "kind": "tap-hotspot",
+        "promptText": "Open the bakery shutters!",
+        "promptAudioTrackId": "prompt-1",
+        "targetIds": ["hs-p1-shutters"],
+        "successMessage": "Welcome! The cloud bakery is open!",
+        "hintText": "Tap the blue heart shutters to welcome the morning sun!"
+      }
+    },
+    {
+      "index": 1,
+      "id": "knead-cloud",
+      "title": "2. Knead a Cloud",
+      "leftPageColor": "#F9EDD5",
+      "rightPageColor": "#F7E9CE",
+      "lightingMood": "morning",
+      "sceneLayers": [
+        {
+          "id": "cb-layer-p2-counter",
+          "name": "Warm Wooden Bakery Counter",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.82,
+          "fallbackColor": "#D2956B"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "cb-p2-knead",
+          "type": "pull-tab",
+          "label": "Cloud Kneading Slider",
+          "side": "center",
+          "position": [-0.62, 0, 1.24],
+          "direction": "right",
+          "travelDistance": 1.32,
+          "tabWidth": 0.56,
+          "tabHeight": 0.46,
+          "color": "#D2956B",
+          "accentColor": "#FBC74E"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-bunny-p2",
+          "name": "Bunny Baker",
+          "side": "left",
+          "position": [-1.36, 0, 0.28],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/cloud-bakery/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/cloud-bakery/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p2-cloud",
+          "label": "Soft cloud dough",
+          "spokenWord": "cloud",
+          "side": "center",
+          "position": [0.08, 0.88, 0.16],
+          "audioTrackId": "word-cloud",
+          "linkedMechanismId": "cb-p2-knead"
+        },
+        {
+          "id": "hs-p2-bowl",
+          "label": "Blue mixing bowl",
+          "spokenWord": "kneads",
+          "side": "right",
+          "position": [1.66, 0.84, 0.18],
+          "audioTrackId": "word-kneads"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "cb-s2-sent-1",
+          "text": "She kneads a little cloud.",
+          "audioTrackId": "en2",
+          "words": [
+            {
+              "word": "She",
+              "startMs": 0,
+              "endMs": 888,
+              "audioTrackId": "word-she",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "kneads",
+              "startMs": 888,
+              "endMs": 1825,
+              "audioTrackId": "word-kneads",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "a",
+              "startMs": 1825,
+              "endMs": 2031,
+              "audioTrackId": "word-a",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "little",
+              "startMs": 2031,
+              "endMs": 2638,
+              "audioTrackId": "word-little",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "cloud.",
+              "startMs": 2638,
+              "endMs": 3830,
+              "audioTrackId": "word-cloud",
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en2",
+          "role": "narration",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 3560,
+          "durationMs": 3830,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-2",
+          "role": "narration",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 43071,
+          "durationMs": 2730,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-she",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 26705,
+          "durationMs": 734,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-kneads",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 27559,
+          "durationMs": 934,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-a",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 28613,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-little",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 24837,
+          "durationMs": 874,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-cloud",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 29437,
+          "durationMs": 594,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4030,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "cb-p2-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "cb-s2-sent-1"
+          },
+          {
+            "id": "cb-p2-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en2"
+          },
+          {
+            "id": "cb-p2-cue-char",
+            "atMs": 500,
+            "action": "set-character-state",
+            "characterId": "char-bunny-p2",
+            "state": "action"
+          },
+          {
+            "id": "cb-p2-cue-mech",
+            "atMs": 1250,
+            "action": "trigger-mechanism",
+            "mechanismId": "cb-p2-knead",
+            "targetProgress": 1,
+            "durationMs": 900
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-cb-p2",
+        "kind": "pull-mechanism",
+        "promptText": "Slide to knead the soft cloud!",
+        "promptAudioTrackId": "prompt-2",
+        "targetIds": ["cb-p2-knead"],
+        "successMessage": "Squish, squish! Soft cloud dough!",
+        "hintText": "Slide or tap the wooden pull tab to knead the fluffy cloud!"
+      }
+    },
+    {
+      "index": 2,
+      "id": "growing-dough",
+      "title": "3. Growing Dough",
+      "leftPageColor": "#FBF2DC",
+      "rightPageColor": "#F7EBD1",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "cb-layer-p3-room",
+          "name": "Cream Bakery Rising Station",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.85,
+          "fallbackColor": "#E3C8A4"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "cb-p3-grow",
+          "type": "v-fold",
+          "label": "Rising Cloud Dough Tower",
+          "side": "right",
+          "position": [0.42, 0, 0.24],
+          "foldAngleDeg": 92,
+          "creaseOffset": 0,
+          "width": 1.65,
+          "height": 2.15,
+          "depth": 0.95,
+          "anchor": [0.42, 0.24],
+          "color": "#6992A3",
+          "accentColor": "#F8E9D3"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-bunny-p3",
+          "name": "Bunny Baker",
+          "side": "left",
+          "position": [-1.36, 0, 0.36],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/cloud-bakery/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/cloud-bakery/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p3-bowl",
+          "label": "Blue mixing bowl",
+          "spokenWord": "grows",
+          "side": "right",
+          "position": [0.42, 0.72, 0.36],
+          "audioTrackId": "word-grows",
+          "linkedMechanismId": "cb-p3-grow"
+        },
+        {
+          "id": "hs-p3-dough",
+          "label": "Fluffy cloud dough",
+          "spokenWord": "dough",
+          "side": "right",
+          "position": [1.82, 0.56, 0.72],
+          "audioTrackId": "word-dough"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "cb-s3-sent-1",
+          "text": "The dough grows and grows!",
+          "audioTrackId": "en3",
+          "words": [
+            {
+              "word": "The",
+              "startMs": 0,
+              "endMs": 668,
+              "audioTrackId": "word-the",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "dough",
+              "startMs": 668,
+              "endMs": 1265,
+              "audioTrackId": "word-dough",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "grows",
+              "startMs": 1265,
+              "endMs": 2285,
+              "audioTrackId": "word-grows",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "and",
+              "startMs": 2285,
+              "endMs": 2728,
+              "audioTrackId": "word-and",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "grows!",
+              "startMs": 2728,
+              "endMs": 3785,
+              "audioTrackId": "word-grows",
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en3",
+          "role": "narration",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 7510,
+          "durationMs": 3785,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-3",
+          "role": "narration",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 45921,
+          "durationMs": 2930,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-the",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 30151,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-dough",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 30975,
+          "durationMs": 444,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-grows",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 31539,
+          "durationMs": 834,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-and",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 32493,
+          "durationMs": 484,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3985,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "cb-p3-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "cb-s3-sent-1"
+          },
+          {
+            "id": "cb-p3-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en3"
+          },
+          {
+            "id": "cb-p3-cue-char",
+            "atMs": 550,
+            "action": "set-character-state",
+            "characterId": "char-bunny-p3",
+            "state": "action"
+          },
+          {
+            "id": "cb-p3-cue-mech",
+            "atMs": 1265,
+            "action": "trigger-mechanism",
+            "mechanismId": "cb-p3-grow",
+            "targetProgress": 1,
+            "durationMs": 950
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-cb-p3",
+        "kind": "tap-hotspot",
+        "promptText": "Tap the bowl! Watch it grow!",
+        "promptAudioTrackId": "prompt-3",
+        "targetIds": ["hs-p3-bowl"],
+        "successMessage": "Poof! The dough grew so tall!",
+        "hintText": "Tap the blue mixing bowl to make the fluffy dough rise high!"
+      }
+    },
+    {
+      "index": 3,
+      "id": "oven-ding",
+      "title": "4. Cloud Bread Ready",
+      "leftPageColor": "#FCEBD1",
+      "rightPageColor": "#F9E2BE",
+      "lightingMood": "sunset",
+      "sceneLayers": [
+        {
+          "id": "cb-layer-p4-oven",
+          "name": "Warm Brick Oven Hearth",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.82,
+          "fallbackColor": "#D49B6E"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "cb-p4-oven",
+          "type": "flap",
+          "label": "Brick Oven Door",
+          "side": "right",
+          "position": [0.46, 0, -0.35],
+          "hingeEdge": "bottom",
+          "width": 1.48,
+          "height": 1.15,
+          "maxOpenAngleDeg": 100,
+          "color": "#B96A4B",
+          "accentColor": "#F4B15C",
+          "revealText": "Ding! Golden cloud bread!"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-bunny-p4",
+          "name": "Bunny Baker",
+          "side": "left",
+          "position": [-1.38, 0, 0.42],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/cloud-bakery/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/cloud-bakery/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p4-oven",
+          "label": "Brick oven door",
+          "spokenWord": "bread",
+          "side": "right",
+          "position": [0.46, 0.85, -0.18],
+          "audioTrackId": "word-bread",
+          "linkedMechanismId": "cb-p4-oven"
+        },
+        {
+          "id": "hs-p4-bun",
+          "label": "Golden cloud bun",
+          "spokenWord": "ready",
+          "side": "right",
+          "position": [1.85, 0.54, 0.68],
+          "audioTrackId": "word-ready"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "cb-s4-sent-1",
+          "text": "Ding! The cloud bread is ready!",
+          "audioTrackId": "en4",
+          "words": [
+            {
+              "word": "Ding!",
+              "startMs": 0,
+              "endMs": 1140,
+              "audioTrackId": "word-ding",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "The",
+              "startMs": 1140,
+              "endMs": 1400,
+              "audioTrackId": "word-the",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "cloud",
+              "startMs": 1400,
+              "endMs": 2105,
+              "audioTrackId": "word-cloud",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "bread",
+              "startMs": 2105,
+              "endMs": 2745,
+              "audioTrackId": "word-bread",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "is",
+              "startMs": 2745,
+              "endMs": 2976,
+              "audioTrackId": "word-is",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "ready!",
+              "startMs": 2976,
+              "endMs": 3745,
+              "audioTrackId": "word-ready",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en4",
+          "role": "narration",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 11415,
+          "durationMs": 3745,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-4",
+          "role": "narration",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 48971,
+          "durationMs": 2450,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-ding",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 33097,
+          "durationMs": 614,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-the",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 30151,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-cloud",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 29437,
+          "durationMs": 594,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-bread",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 33831,
+          "durationMs": 564,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-is",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 34515,
+          "durationMs": 524,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-ready",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 35159,
+          "durationMs": 494,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3945,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "cb-p4-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "cb-s4-sent-1"
+          },
+          {
+            "id": "cb-p4-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en4"
+          },
+          {
+            "id": "cb-p4-cue-mech",
+            "atMs": 950,
+            "action": "trigger-mechanism",
+            "mechanismId": "cb-p4-oven",
+            "targetProgress": 1,
+            "durationMs": 820
+          },
+          {
+            "id": "cb-p4-cue-char",
+            "atMs": 1400,
+            "action": "set-character-state",
+            "characterId": "char-bunny-p4",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-cb-p4",
+        "kind": "tap-hotspot",
+        "promptText": "Open the oven! Ding!",
+        "promptAudioTrackId": "prompt-4",
+        "targetIds": ["hs-p4-oven"],
+        "successMessage": "Ding! Warm golden cloud bread!",
+        "hintText": "Tap the brick oven door to slide out the warm cloud bread!"
+      }
+    },
+    {
+      "index": 4,
+      "id": "floating-buns",
+      "title": "5. Floating Buns",
+      "leftPageColor": "#FDF6E3",
+      "rightPageColor": "#F5F1E0",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "cb-layer-p5-window",
+          "name": "Open Arched Bakery Window",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.88,
+          "fallbackColor": "#54A8F4"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "cb-p5-float",
+          "type": "parallel-box",
+          "label": "Floating Cloud Buns Lift",
+          "side": "center",
+          "position": [-0.28, 0, 0.44],
+          "width": 1.68,
+          "height": 1.48,
+          "depth": 0.96,
+          "strutLength": 1.12,
+          "color": "#F4B15C",
+          "accentColor": "#54A8F4"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-bunny-p5",
+          "name": "Bunny Baker",
+          "side": "left",
+          "position": [-1.66, 0, 0.52],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/cloud-bakery/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/cloud-bakery/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p5-tray",
+          "label": "Cloud bun tray",
+          "spokenWord": "float",
+          "side": "center",
+          "position": [-0.28, 0.68, 0.44],
+          "audioTrackId": "word-float",
+          "linkedMechanismId": "cb-p5-float"
+        },
+        {
+          "id": "hs-p5-bun",
+          "label": "Window cloud bun",
+          "spokenWord": "buns",
+          "side": "right",
+          "position": [1.56, 0.88, 0.24],
+          "audioTrackId": "word-buns"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "cb-s5-sent-1",
+          "text": "Oh! The buns float away!",
+          "audioTrackId": "en5",
+          "words": [
+            {
+              "word": "Oh!",
+              "startMs": 0,
+              "endMs": 1075,
+              "audioTrackId": "word-oh",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "The",
+              "startMs": 1075,
+              "endMs": 1305,
+              "audioTrackId": "word-the",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "buns",
+              "startMs": 1305,
+              "endMs": 2105,
+              "audioTrackId": "word-buns",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "float",
+              "startMs": 2105,
+              "endMs": 2721,
+              "audioTrackId": "word-float",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "away!",
+              "startMs": 2721,
+              "endMs": 3265,
+              "audioTrackId": "word-away",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en5",
+          "role": "narration",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 15280,
+          "durationMs": 3265,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-5",
+          "role": "narration",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 51541,
+          "durationMs": 3010,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-oh",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 35773,
+          "durationMs": 384,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-the",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 30151,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-buns",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 36277,
+          "durationMs": 684,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-float",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 37081,
+          "durationMs": 394,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-away",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 37595,
+          "durationMs": 614,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3465,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "cb-p5-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "cb-s5-sent-1"
+          },
+          {
+            "id": "cb-p5-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en5"
+          },
+          {
+            "id": "cb-p5-cue-mech",
+            "atMs": 1150,
+            "action": "trigger-mechanism",
+            "mechanismId": "cb-p5-float",
+            "targetProgress": 1,
+            "durationMs": 920
+          },
+          {
+            "id": "cb-p5-cue-char",
+            "atMs": 1350,
+            "action": "set-character-state",
+            "characterId": "char-bunny-p5",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-cb-p5",
+        "kind": "tap-hotspot",
+        "promptText": "Lift the tray! Watch them float!",
+        "promptAudioTrackId": "prompt-5",
+        "targetIds": ["hs-p5-tray"],
+        "successMessage": "Whoa! The cloud buns float away!",
+        "hintText": "Tap the warm baking tray to send the cloud buns sailing!"
+      }
+    },
+    {
+      "index": 5,
+      "id": "sky-breakfast",
+      "title": "6. Sky Breakfast",
+      "leftPageColor": "#EAF4FB",
+      "rightPageColor": "#FDF5E4",
+      "lightingMood": "morning",
+      "sceneLayers": [
+        {
+          "id": "cb-layer-p6-sky",
+          "name": "Sunny Hilltop Morning Sky",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.92,
+          "fallbackColor": "#54A8F4"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "cb-p6-wheel",
+          "type": "wheel",
+          "label": "Sky Breakfast Cloud Wheel",
+          "side": "right",
+          "position": [0.58, 1.12, -0.26],
+          "radius": 1.05,
+          "segments": 6,
+          "initialAngleDeg": 0,
+          "stepAngleDeg": 60,
+          "pivot": [0.58, -0.26],
+          "color": "#54A8F4",
+          "accentColor": "#FBC74E"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-bunny-p6",
+          "name": "Bunny Baker",
+          "side": "left",
+          "position": [-1.52, 0, 0.38],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/cloud-bakery/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/cloud-bakery/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        },
+        {
+          "id": "char-bird-p6",
+          "name": "Bluebird",
+          "side": "right",
+          "position": [1.62, 0.55, 0.72],
+          "scale": 0.9,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/cloud-bakery/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1800,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/cloud-bakery/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1200,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p6-wheel",
+          "label": "Sky breakfast wheel",
+          "spokenWord": "breakfast",
+          "side": "right",
+          "position": [0.58, 1.12, -0.22],
+          "audioTrackId": "word-breakfast",
+          "linkedMechanismId": "cb-p6-wheel"
+        },
+        {
+          "id": "hs-p6-birds",
+          "label": "Little bluebird",
+          "spokenWord": "birds",
+          "side": "right",
+          "position": [1.62, 0.76, 0.72],
+          "audioTrackId": "word-birds",
+          "linkedCharacterId": "char-bird-p6"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "cb-s6-sent-1",
+          "text": "Breakfast is here, little birds!",
+          "audioTrackId": "en6",
+          "words": [
+            {
+              "word": "Breakfast",
+              "startMs": 0,
+              "endMs": 985,
+              "audioTrackId": "word-breakfast",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "is",
+              "startMs": 985,
+              "endMs": 1285,
+              "audioTrackId": "word-is",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "here,",
+              "startMs": 1285,
+              "endMs": 1955,
+              "audioTrackId": "word-here",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "little",
+              "startMs": 1955,
+              "endMs": 2485,
+              "audioTrackId": "word-little",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "birds!",
+              "startMs": 2485,
+              "endMs": 3330,
+              "audioTrackId": "word-birds",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en6",
+          "role": "narration",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 18665,
+          "durationMs": 3330,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-6",
+          "role": "narration",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 54671,
+          "durationMs": 2730,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-breakfast",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 38329,
+          "durationMs": 924,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-is",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 34515,
+          "durationMs": 524,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-here",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 39373,
+          "durationMs": 384,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-little",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 24837,
+          "durationMs": 874,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-birds",
+          "role": "word-pronunciation",
+          "src": "/stage-books/cloud-bakery/voice.mp3",
+          "startMs": 39877,
+          "durationMs": 854,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3530,
+        "autoAdvanceOnComplete": false,
+        "cues": [
+          {
+            "id": "cb-p6-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "cb-s6-sent-1"
+          },
+          {
+            "id": "cb-p6-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en6"
+          },
+          {
+            "id": "cb-p6-cue-mech",
+            "atMs": 985,
+            "action": "trigger-mechanism",
+            "mechanismId": "cb-p6-wheel",
+            "targetProgress": 1,
+            "durationMs": 950
+          },
+          {
+            "id": "cb-p6-cue-bird",
+            "atMs": 1450,
+            "action": "set-character-state",
+            "characterId": "char-bird-p6",
+            "state": "action"
+          },
+          {
+            "id": "cb-p6-cue-bunny",
+            "atMs": 1750,
+            "action": "set-character-state",
+            "characterId": "char-bunny-p6",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-cb-p6",
+        "kind": "spin-wheel",
+        "promptText": "Spin the clouds for little birds!",
+        "promptAudioTrackId": "prompt-6",
+        "targetIds": ["cb-p6-wheel"],
+        "successMessage": "Chirp, chirp! Yummy sky breakfast!",
+        "hintText": "Spin or tap the cloud wheel so the little birds land for breakfast!"
+      }
+    }
+  ]
+}

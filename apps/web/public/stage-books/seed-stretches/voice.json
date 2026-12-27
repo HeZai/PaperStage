@@ -1,0 +1,287 @@
+{
+  "slug": "seed-stretches",
+  "audio": "/stage-books/seed-stretches/voice.mp3",
+  "sampleRate": 24000,
+  "durationMs": 91085,
+  "wordStarts": {
+    "en1": [
+      0,
+      755,
+      1978,
+      2802,
+      3122,
+      3328
+    ],
+    "en2": [
+      0,
+      970,
+      1840,
+      2320,
+      2503
+    ],
+    "en3": [
+      0,
+      1155,
+      1386,
+      1875,
+      2370
+    ],
+    "en4": [
+      0,
+      331,
+      868,
+      1750,
+      2378
+    ],
+    "en5": [
+      0,
+      248,
+      671,
+      1780,
+      2665
+    ],
+    "en6": [
+      0,
+      273,
+      743,
+      1735,
+      2630
+    ]
+  },
+  "clips": {
+    "en1": [
+      0,
+      4052
+    ],
+    "en2": [
+      4172,
+      3220
+    ],
+    "en3": [
+      7512,
+      3290
+    ],
+    "en4": [
+      10922,
+      3170
+    ],
+    "en5": [
+      14212,
+      3215
+    ],
+    "en6": [
+      17547,
+      3370
+    ],
+    "word-a": [
+      21037,
+      704
+    ],
+    "word-seed": [
+      21861,
+      874
+    ],
+    "word-sleeps": [
+      22855,
+      894
+    ],
+    "word-in": [
+      23869,
+      734
+    ],
+    "word-the": [
+      24723,
+      704
+    ],
+    "word-soil": [
+      25547,
+      824
+    ],
+    "word-rain": [
+      26491,
+      754
+    ],
+    "word-soaks": [
+      27365,
+      914
+    ],
+    "word-into": [
+      28399,
+      794
+    ],
+    "word-pop": [
+      29313,
+      254
+    ],
+    "word-coat": [
+      29687,
+      704
+    ],
+    "word-splits": [
+      30511,
+      924
+    ],
+    "word-little": [
+      31555,
+      874
+    ],
+    "word-root": [
+      32549,
+      784
+    ],
+    "word-grows": [
+      33453,
+      834
+    ],
+    "word-down": [
+      34407,
+      734
+    ],
+    "word-shoot": [
+      35261,
+      1074
+    ],
+    "word-up": [
+      36455,
+      674
+    ],
+    "word-big": [
+      37249,
+      624
+    ],
+    "word-stretch": [
+      37993,
+      1054
+    ],
+    "word-hello": [
+      39167,
+      664
+    ],
+    "word-sun": [
+      39951,
+      894
+    ],
+    "prompt-1": [
+      40965,
+      1880
+    ],
+    "prompt-2": [
+      42965,
+      2420
+    ],
+    "prompt-3": [
+      45505,
+      2210
+    ],
+    "prompt-4": [
+      47835,
+      2420
+    ],
+    "prompt-5": [
+      50375,
+      3920
+    ],
+    "prompt-6": [
+      54415,
+      2880
+    ],
+    "success-1": [
+      57415,
+      4200
+    ],
+    "success-2": [
+      61735,
+      3940
+    ],
+    "success-3": [
+      65795,
+      3410
+    ],
+    "success-4": [
+      69325,
+      3660
+    ],
+    "success-5": [
+      73105,
+      2130
+    ],
+    "success-6": [
+      75355,
+      3790
+    ],
+    "char-1": [
+      79265,
+      4030
+    ],
+    "char-2": [
+      83415,
+      3730
+    ],
+    "char-3": [
+      87265,
+      3700
+    ]
+  },
+  "texts": {
+    "a seed sleeps in the soil": "en1",
+    "rain soaks into the soil": "en2",
+    "pop the seed coat splits": "en3",
+    "a little root grows down": "en4",
+    "a little shoot grows up": "en5",
+    "a big stretch hello sun": "en6",
+    "a": "word-a",
+    "seed": "word-seed",
+    "sleeps": "word-sleeps",
+    "in": "word-in",
+    "the": "word-the",
+    "soil": "word-soil",
+    "rain": "word-rain",
+    "soaks": "word-soaks",
+    "into": "word-into",
+    "pop": "word-pop",
+    "coat": "word-coat",
+    "splits": "word-splits",
+    "little": "word-little",
+    "root": "word-root",
+    "grows": "word-grows",
+    "down": "word-down",
+    "shoot": "word-shoot",
+    "up": "word-up",
+    "big": "word-big",
+    "stretch": "word-stretch",
+    "hello": "word-hello",
+    "sun": "word-sun",
+    "peek into the cozy soil": "prompt-1",
+    "pull the rain into the soil": "prompt-2",
+    "tap the seed coat pop": "prompt-3",
+    "help the little root grow down": "prompt-4",
+    "push the green shoot up up": "prompt-5",
+    "turn the sun stretch little leaves": "prompt-6",
+    "shh a striped seed sleeps inside": "success-1",
+    "drip drop cool rain wakes the seed": "success-2",
+    "pop the striped seed coat splits": "success-3",
+    "down down strong roots hold tight": "success-4",
+    "up it pops through the soil": "success-5",
+    "big stretch hello warm sunshine": "success-6",
+    "shh a little striped seed is waking up": "char-1",
+    "first the tiny root grows down into the soft soil": "char-2",
+    "hooray stretch your green leaves to the warm sun": "char-3"
+  },
+  "dialogues": [
+    {
+      "id": "char-1",
+      "speaker": "Ladybug",
+      "text": "Shh! A little striped seed is waking up!"
+    },
+    {
+      "id": "char-2",
+      "speaker": "Snail",
+      "text": "First the tiny root grows down into the soft soil."
+    },
+    {
+      "id": "char-3",
+      "speaker": "Ladybug",
+      "text": "Hooray! Stretch your green leaves to the warm sun!"
+    }
+  ]
+}

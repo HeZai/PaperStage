@@ -1,6 +1,13 @@
 import { resource } from './stageResource.ts';
 import { repairEdition } from './chapter.ts';
-import { BookSummarySchema, StageManifestSchema, type BookManifest, type BookSummary, type TargetAge } from '@paperstage/schema';
+import { findStageBookMeta } from './stageCatalog.ts';
+import {
+  BookSummarySchema,
+  StageManifestSchema,
+  type BookManifest,
+  type BookSummary,
+  type TargetAge,
+} from '@paperstage/schema';
 import { pipsHoneyPicnicManifest } from './pipsHoneyPicnic.ts';
 
 export interface BookshelfBookItem {
@@ -37,58 +44,84 @@ export const BUNDLED_BOOK_ITEM: BookshelfBookItem = {
   source: 'bundled',
 };
 
-/**
- * Fetches `apps/web/public/books/index.json` if present and merges generated books
- * with the bundled demo book. Fails gracefully when no generated books exist yet.
- */
-export async function fetchBookshelfCatalog(
-  fetchImpl: typeof fetch = globalThis.fetch,
+type RawCatalogEntry = Omit<BookshelfBookItem, 'source'>;
+
+function embeddedAssets(): Record<string, string> | undefined {
+  return (globalThis as typeof globalThis & { __paperStageAssets?: Record<string, string> })
+    .__paperStageAssets;
+}
+
+async function readCatalogFile(
+  path: string,
+  fetchImpl: typeof fetch,
 ): Promise<BookshelfBookItem[]> {
+  // 单文件离线版仅读取实际内嵌的目录，避免在离线模式产生多余请求
+  const embedded = embeddedAssets();
+  if (embedded && !embedded[path]) return [];
   try {
-    const response = await fetchImpl(resource('/books/index.json'));
-    if (!response.ok) {
-      return [BUNDLED_BOOK_ITEM];
-    }
-    const json = (await response.json()) as {
-      books?: Array<Omit<BookshelfBookItem, 'source'>>;
-    };
-    const generated: BookshelfBookItem[] = Array.isArray(json.books)
-      ? json.books
-          .filter(
-            (b) =>
-              Boolean(b?.slug && b?.title && b?.manifestPath) &&
-              (!b.summary || (b.coverSrc && BookSummarySchema.safeParse(b.summary).success)) &&
-              b.id !== BUNDLED_BOOK_ITEM.id &&
-              b.slug !== BUNDLED_BOOK_ITEM.id,
-          )
-          .map((b) => ({
-            ...b,
-            source: 'generated' as const,
-          }))
-      : [];
-    return [BUNDLED_BOOK_ITEM, ...generated];
+    const response = await fetchImpl(resource(path));
+    if (!response.ok) return [];
+    const json = (await response.json()) as { books?: RawCatalogEntry[] };
+    if (!Array.isArray(json.books)) return [];
+    return json.books
+      .filter(
+        (b) =>
+          Boolean(b?.slug && b?.title && b?.manifestPath) &&
+          (!b.summary || (b.coverSrc && BookSummarySchema.safeParse(b.summary).success)) &&
+          b.id !== BUNDLED_BOOK_ITEM.id &&
+          b.slug !== BUNDLED_BOOK_ITEM.id,
+      )
+      .map((b) => ({
+        ...b,
+        source: 'generated' as const,
+      }));
   } catch {
-    return [BUNDLED_BOOK_ITEM];
+    return [];
   }
 }
 
 /**
- * Loads and strictly validates a BookManifest by slug (either bundled or from /books/<slug>/book.json).
+ * 合并内置旗舰书、`/stage-books/index.json`（10 本幼儿启蒙 3D 机关书）与 `/books/index.json`（兼容旧版与测试注入书）。
+ */
+export async function fetchBookshelfCatalog(
+  fetchImpl: typeof fetch = globalThis.fetch,
+): Promise<BookshelfBookItem[]> {
+  const [stageBooks, legacyBooks] = await Promise.all([
+    readCatalogFile('/stage-books/index.json', fetchImpl),
+    readCatalogFile('/books/index.json', fetchImpl),
+  ]);
+  const seen = new Set<string>([BUNDLED_BOOK_SLUG, BUNDLED_BOOK_ITEM.id]);
+  const merged: BookshelfBookItem[] = [BUNDLED_BOOK_ITEM];
+  for (const item of [...stageBooks, ...legacyBooks]) {
+    if (seen.has(item.slug)) continue;
+    seen.add(item.slug);
+    merged.push(item);
+  }
+  return merged;
+}
+
+/**
+ * 按 slug 加载并严格校验 3D 机关书 BookManifest（优先使用 manifestPath 或 stageCatalog 路径，兼容 `/books/<slug>/book.json`）。
  */
 export async function loadBookManifestBySlug(
   slug: string,
   fetchImpl: typeof fetch = globalThis.fetch,
+  manifestPath?: string,
 ): Promise<BookManifest> {
   if (slug === BUNDLED_BOOK_SLUG) {
     return pipsHoneyPicnicManifest;
   }
 
-  const response = await fetchImpl(resource(`/books/${encodeURIComponent(slug)}/book.json`));
+  const targetPath =
+    manifestPath ??
+    findStageBookMeta(slug)?.manifestPath ??
+    `/books/${encodeURIComponent(slug)}/book.json`;
+  const response = await fetchImpl(resource(targetPath));
   if (!response.ok) {
     throw new Error(`Failed to load book manifest for "${slug}" (${response.status})`);
   }
   const raw = await response.json();
-  // Read-time compatibility also covers the narration clock and rewind controls.
+  // 读取期兼容：同步修补旧版机关书的计时与机构定义
   const book = StageManifestSchema.parse(raw);
   return { ...book, spreads: book.spreads.map((spread) => repairEdition(spread)) };
 }

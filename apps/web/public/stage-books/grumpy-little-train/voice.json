@@ -1,0 +1,294 @@
+{
+  "slug": "grumpy-little-train",
+  "audio": "/stage-books/grumpy-little-train/voice.mp3",
+  "sampleRate": 24000,
+  "durationMs": 91156,
+  "wordStarts": {
+    "en1": [
+      0,
+      480,
+      1700,
+      1960,
+      2420
+    ],
+    "en2": [
+      0,
+      340,
+      760,
+      1140,
+      1440
+    ],
+    "en3": [
+      0,
+      460,
+      1160
+    ],
+    "en4": [
+      0,
+      320,
+      900,
+      1480
+    ],
+    "en5": [
+      0,
+      300,
+      800,
+      1240,
+      3460
+    ],
+    "en6": [
+      0,
+      520,
+      1800,
+      1980,
+      2220,
+      2480
+    ]
+  },
+  "clips": {
+    "en1": [
+      0,
+      3290
+    ],
+    "en2": [
+      3410,
+      1850
+    ],
+    "en3": [
+      5380,
+      1870
+    ],
+    "en4": [
+      7370,
+      2010
+    ],
+    "en5": [
+      9500,
+      3580
+    ],
+    "en6": [
+      13200,
+      2800
+    ],
+    "word-red": [
+      16120,
+      784
+    ],
+    "word-light": [
+      17024,
+      954
+    ],
+    "word-little": [
+      18098,
+      874
+    ],
+    "word-train": [
+      19092,
+      784
+    ],
+    "word-stops": [
+      19996,
+      1084
+    ],
+    "word-but": [
+      21200,
+      684
+    ],
+    "word-i": [
+      22004,
+      734
+    ],
+    "word-want": [
+      22858,
+      804
+    ],
+    "word-to": [
+      23782,
+      754
+    ],
+    "word-go": [
+      24656,
+      754
+    ],
+    "word-i'm": [
+      25530,
+      474
+    ],
+    "word-so": [
+      26124,
+      774
+    ],
+    "word-angry": [
+      27018,
+      784
+    ],
+    "word-a": [
+      27922,
+      704
+    ],
+    "word-slow": [
+      28746,
+      924
+    ],
+    "word-breath": [
+      29790,
+      574
+    ],
+    "word-in": [
+      30484,
+      734
+    ],
+    "word-long": [
+      31338,
+      824
+    ],
+    "word-out": [
+      32282,
+      694
+    ],
+    "word-whooo": [
+      33096,
+      1054
+    ],
+    "word-still": [
+      34270,
+      684
+    ],
+    "word-can": [
+      35074,
+      714
+    ],
+    "word-wait": [
+      35908,
+      844
+    ],
+    "word-now": [
+      36872,
+      724
+    ],
+    "prompt-1": [
+      37716,
+      3520
+    ],
+    "prompt-2": [
+      41356,
+      1900
+    ],
+    "prompt-3": [
+      43376,
+      2910
+    ],
+    "prompt-4": [
+      46406,
+      3170
+    ],
+    "prompt-5": [
+      49696,
+      2940
+    ],
+    "prompt-6": [
+      52756,
+      3250
+    ],
+    "success-1": [
+      56126,
+      2250
+    ],
+    "success-2": [
+      58496,
+      4200
+    ],
+    "success-3": [
+      62816,
+      3890
+    ],
+    "success-4": [
+      66826,
+      3420
+    ],
+    "success-5": [
+      70366,
+      3350
+    ],
+    "success-6": [
+      73836,
+      3280
+    ],
+    "char-1": [
+      77236,
+      4550
+    ],
+    "char-2": [
+      81906,
+      4660
+    ],
+    "char-3": [
+      86686,
+      4350
+    ]
+  },
+  "texts": {
+    "red light little train stops": "en1",
+    "but i want to go": "en2",
+    "i'm so angry": "en3",
+    "a slow breath in": "en4",
+    "a long breath out whooo": "en5",
+    "still red i can wait now": "en6",
+    "red": "word-red",
+    "light": "word-light",
+    "little": "word-little",
+    "train": "word-train",
+    "stops": "word-stops",
+    "but": "word-but",
+    "i": "word-i",
+    "want": "word-want",
+    "to": "word-to",
+    "go": "word-go",
+    "i'm": "word-i'm",
+    "so": "word-so",
+    "angry": "word-angry",
+    "a": "word-a",
+    "slow": "word-slow",
+    "breath": "word-breath",
+    "in": "word-in",
+    "long": "word-long",
+    "out": "word-out",
+    "whooo": "word-whooo",
+    "still": "word-still",
+    "can": "word-can",
+    "wait": "word-wait",
+    "now": "word-now",
+    "tap the red light stop train": "prompt-1",
+    "stretch out the curvy track": "prompt-2",
+    "tap train puff out the grumps": "prompt-3",
+    "turn slowly take a breath in": "prompt-4",
+    "pull up the long steam ribbon": "prompt-5",
+    "tap the flower watch butterfly land": "prompt-6",
+    "click red light means stop": "success-1",
+    "zoom not yet the light is red": "success-2",
+    "puff puff little train is angry": "success-3",
+    "breathe in slowly calm and cozy": "success-4",
+    "whooo all the grumps float away": "success-5",
+    "still red and little train can wait": "success-6",
+    "hmph red light again i want to chug down the hill": "char-1",
+    "slow breath in long breath out whooo": "char-2",
+    "look at that pretty butterfly i can wait right here": "char-3"
+  },
+  "dialogues": [
+    {
+      "id": "char-1",
+      "speaker": "Little Train",
+      "text": "Hmph! Red light again! I want to chug down the hill!"
+    },
+    {
+      "id": "char-2",
+      "speaker": "Little Train",
+      "text": "Slow breath in... long breath out. Whooo!"
+    },
+    {
+      "id": "char-3",
+      "speaker": "Little Train",
+      "text": "Look at that pretty butterfly! I can wait right here."
+    }
+  ]
+}

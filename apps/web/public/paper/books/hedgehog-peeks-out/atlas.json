@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "hedgehog-peeks-out",
+  "sheets": {
+    "sheet-1": {
+      "path": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 431296,
+      "webpQuality": 86
+    }
+  },
+  "sprites": {
+    "hedgehog-scared": {
+      "sheet": "sheet-1",
+      "x": 63,
+      "y": 20,
+      "w": 273,
+      "h": 314,
+      "bounds": [
+        63,
+        20,
+        336,
+        334
+      ],
+      "aspect": 0.8694,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "hedgehog-ball": {
+      "sheet": "sheet-1",
+      "x": 417,
+      "y": 20,
+      "w": 322,
+      "h": 314,
+      "bounds": [
+        417,
+        20,
+        739,
+        334
+      ],
+      "aspect": 1.0255,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "hedgehog-peek": {
+      "sheet": "sheet-1",
+      "x": 818,
+      "y": 20,
+      "w": 279,
+      "h": 314,
+      "bounds": [
+        818,
+        20,
+        1097,
+        334
+      ],
+      "aspect": 0.8885,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "hedgehog-giggle": {
+      "sheet": "sheet-1",
+      "x": 1201,
+      "y": 20,
+      "w": 270,
+      "h": 314,
+      "bounds": [
+        1201,
+        20,
+        1471,
+        334
+      ],
+      "aspect": 0.8599,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "snail-shy": {
+      "sheet": "sheet-1",
+      "x": 20,
+      "y": 355,
+      "w": 359,
+      "h": 311,
+      "bounds": [
+        20,
+        355,
+        379,
+        666
+      ],
+      "aspect": 1.1543,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "snail-happy": {
+      "sheet": "sheet-1",
+      "x": 460,
+      "y": 354,
+      "w": 236,
+      "h": 314,
+      "bounds": [
+        460,
+        354,
+        696,
+        668
+      ],
+      "aspect": 0.7516,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "big-leaf": {
+      "sheet": "sheet-1",
+      "x": 778,
+      "y": 374,
+      "w": 359,
+      "h": 273,
+      "bounds": [
+        778,
+        374,
+        1137,
+        647
+      ],
+      "aspect": 1.315,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "raindrop-big": {
+      "sheet": "sheet-1",
+      "x": 1234,
+      "y": 354,
+      "w": 204,
+      "h": 314,
+      "bounds": [
+        1234,
+        354,
+        1438,
+        668
+      ],
+      "aspect": 0.6497,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "thundercloud": {
+      "sheet": "sheet-1",
+      "x": 24,
+      "y": 688,
+      "w": 351,
+      "h": 314,
+      "bounds": [
+        24,
+        688,
+        375,
+        1002
+      ],
+      "aspect": 1.1178,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "hydrangea-pot": {
+      "sheet": "sheet-1",
+      "x": 429,
+      "y": 688,
+      "w": 299,
+      "h": 314,
+      "bounds": [
+        429,
+        688,
+        728,
+        1002
+      ],
+      "aspect": 0.9522,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "watering-can": {
+      "sheet": "sheet-1",
+      "x": 795,
+      "y": 688,
+      "w": 324,
+      "h": 314,
+      "bounds": [
+        795,
+        688,
+        1119,
+        1002
+      ],
+      "aspect": 1.0318,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "coneflowers": {
+      "sheet": "sheet-1",
+      "x": 1197,
+      "y": 688,
+      "w": 279,
+      "h": 314,
+      "bounds": [
+        1197,
+        688,
+        1476,
+        1002
+      ],
+      "aspect": 0.8885,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    }
+  }
+}

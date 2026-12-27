@@ -1,0 +1,306 @@
+{
+  "slug": "hedgehog-peeks-out",
+  "audio": "/stage-books/hedgehog-peeks-out/voice.mp3",
+  "sampleRate": 24000,
+  "durationMs": 88979,
+  "wordStarts": {
+    "en1": [
+      0,
+      1390,
+      1675,
+      2285,
+      2501
+    ],
+    "en2": [
+      0,
+      975,
+      1616,
+      1929,
+      2079
+    ],
+    "en3": [
+      0,
+      501,
+      1161,
+      2050,
+      2591
+    ],
+    "en4": [
+      0,
+      1120,
+      1775,
+      2400
+    ],
+    "en5": [
+      0,
+      1250,
+      1809,
+      2225
+    ],
+    "en6": [
+      0,
+      1170,
+      1353,
+      2175,
+      2920,
+      3216,
+      3560
+    ]
+  },
+  "clips": {
+    "en1": [
+      0,
+      2975
+    ],
+    "en2": [
+      3095,
+      2590
+    ],
+    "en3": [
+      5805,
+      3270
+    ],
+    "en4": [
+      9195,
+      3105
+    ],
+    "en5": [
+      12420,
+      2735
+    ],
+    "en6": [
+      15275,
+      4320
+    ],
+    "word-boom": [
+      19715,
+      504
+    ],
+    "word-the": [
+      20339,
+      704
+    ],
+    "word-thunder": [
+      21163,
+      654
+    ],
+    "word-is": [
+      21937,
+      524
+    ],
+    "word-loud": [
+      22581,
+      734
+    ],
+    "word-hedgehog": [
+      23435,
+      644
+    ],
+    "word-curls": [
+      24199,
+      874
+    ],
+    "word-into": [
+      25193,
+      794
+    ],
+    "word-a": [
+      26107,
+      704
+    ],
+    "word-ball": [
+      26931,
+      524
+    ],
+    "word-i'm": [
+      27575,
+      474
+    ],
+    "word-scared": [
+      28169,
+      804
+    ],
+    "word-too": [
+      29093,
+      764
+    ],
+    "word-whispers": [
+      29977,
+      924
+    ],
+    "word-snail": [
+      31021,
+      994
+    ],
+    "word-listen": [
+      32135,
+      854
+    ],
+    "word-drip": [
+      33109,
+      374
+    ],
+    "word-drop": [
+      33603,
+      564
+    ],
+    "word-slowly": [
+      34287,
+      1534
+    ],
+    "word-peeks": [
+      35941,
+      644
+    ],
+    "word-out": [
+      36705,
+      694
+    ],
+    "word-plop": [
+      37519,
+      294
+    ],
+    "word-lands": [
+      37933,
+      954
+    ],
+    "word-on": [
+      39007,
+      624
+    ],
+    "word-his": [
+      39751,
+      674
+    ],
+    "word-nose": [
+      40545,
+      774
+    ],
+    "prompt-1": [
+      41439,
+      2270
+    ],
+    "prompt-2": [
+      43829,
+      2920
+    ],
+    "prompt-3": [
+      46869,
+      3150
+    ],
+    "prompt-4": [
+      50139,
+      2810
+    ],
+    "prompt-5": [
+      53069,
+      3300
+    ],
+    "prompt-6": [
+      56489,
+      3670
+    ],
+    "success-1": [
+      60279,
+      2430
+    ],
+    "success-2": [
+      62829,
+      2240
+    ],
+    "success-3": [
+      65189,
+      1740
+    ],
+    "success-4": [
+      67049,
+      3330
+    ],
+    "success-5": [
+      70499,
+      2420
+    ],
+    "success-6": [
+      73039,
+      3570
+    ],
+    "char-1": [
+      76729,
+      4260
+    ],
+    "char-2": [
+      81109,
+      3660
+    ],
+    "char-3": [
+      84889,
+      3970
+    ]
+  },
+  "texts": {
+    "boom the thunder is loud": "en1",
+    "hedgehog curls into a ball": "en2",
+    "i'm scared too whispers snail": "en3",
+    "listen drip drip drop": "en4",
+    "slowly hedgehog peeks out": "en5",
+    "plop a drop lands on his nose": "en6",
+    "boom": "word-boom",
+    "the": "word-the",
+    "thunder": "word-thunder",
+    "is": "word-is",
+    "loud": "word-loud",
+    "hedgehog": "word-hedgehog",
+    "curls": "word-curls",
+    "into": "word-into",
+    "a": "word-a",
+    "ball": "word-ball",
+    "i'm": "word-i'm",
+    "scared": "word-scared",
+    "too": "word-too",
+    "whispers": "word-whispers",
+    "snail": "word-snail",
+    "listen": "word-listen",
+    "drip": "word-drip",
+    "drop": "word-drop",
+    "slowly": "word-slowly",
+    "peeks": "word-peeks",
+    "out": "word-out",
+    "plop": "word-plop",
+    "lands": "word-lands",
+    "on": "word-on",
+    "his": "word-his",
+    "nose": "word-nose",
+    "pull the big leaf for shelter": "prompt-1",
+    "tap hedgehog to curl up": "prompt-2",
+    "slide snail's sunny yellow shell": "prompt-3",
+    "slide the raindrop down the leaf": "prompt-4",
+    "turn slowly peek out hedgehog": "prompt-5",
+    "tap the drop plop on his nose": "prompt-6",
+    "safe under the big green leaf": "success-1",
+    "cozy round prickly ball": "success-2",
+    "friends stay close together": "success-3",
+    "drip drip drop rain sings": "success-4",
+    "brave hedgehog peeks right out": "success-5",
+    "plop hehe what a tickly nose": "success-6",
+    "oh that thunder is loud hold my paw": "char-1",
+    "listen closely the raindrops sound like music": "char-2",
+    "hehe a tickly drop landed on my nose": "char-3"
+  },
+  "dialogues": [
+    {
+      "id": "char-1",
+      "speaker": "Hedgehog",
+      "text": "Oh, that thunder is loud. Hold my paw!"
+    },
+    {
+      "id": "char-2",
+      "speaker": "Snail",
+      "text": "Listen closely. The raindrops sound like music."
+    },
+    {
+      "id": "char-3",
+      "speaker": "Hedgehog",
+      "text": "Hehe! A tickly drop landed on my nose!"
+    }
+  ]
+}

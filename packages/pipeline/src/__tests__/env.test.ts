@@ -64,6 +64,11 @@ describe('env & secret redaction utilities', () => {
     expect(config.musicModel).toBe(DEFAULT_OPENAI_AUDIO_MODEL);
   });
 
+  it('falls back to VID_IMAGE_API_KEY when OPENAI_API_KEY is unset', () => {
+    const config = resolveOpenAIConfig({ VID_IMAGE_API_KEY: 'proxy-token-fallback-1234' });
+    expect(config.apiKey).toBe('proxy-token-fallback-1234');
+  });
+
   it('redacts sk- keys, Bearer tokens, and explicit secret values', () => {
     const secret = 'sk-proj-superSecretKeyValue12345';
     const raw = `Auth failed for Bearer ${secret} using key ${secret}`;

@@ -1,0 +1,1529 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "elephant-boots",
+  "title": "Elephant's Rain Boots",
+  "subtitle": "A Puddle Jump Pop-Up Story",
+  "author": "PaperStage Studio",
+  "illustrator": "Rainy Porch Watercolor Atelier",
+  "locale": "en-US",
+  "englishLevel": {
+    "ortStage": 1,
+    "cefr": "Pre-A1",
+    "lexileRange": "BR-120L"
+  },
+  "targetAge": {
+    "min": 2,
+    "max": 3
+  },
+  "theme": {
+    "aesthetic": "rainy-porch-watercolor",
+    "backgroundHex": "#EAF1F4",
+    "paperHex": "#F5F8F9",
+    "primaryAccentHex": "#E8B616",
+    "secondaryAccentHex": "#6C95BA",
+    "inkHex": "#3A3632"
+  },
+  "supportedModes": [
+    "auto-read",
+    "point-and-read",
+    "interactive-task"
+  ],
+  "cover": {
+    "title": "Elephant's Rain Boots",
+    "subtitle": "A Puddle Jump Pop-Up Story",
+    "coverColor": "#6C95BA",
+    "spineColor": "#476887",
+    "foilColor": "#FFF8E6",
+    "ctaLabel": "Open Book"
+  },
+  "spreads": [
+    {
+      "index": 0,
+      "id": "rainy-doorstep",
+      "title": "1. Rainy Doorstep",
+      "leftPageColor": "#EBF2F4",
+      "rightPageColor": "#E5EEF2",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "eb-p1-layer-porch",
+          "name": "Sheltered Rainy Doorstep",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.2,
+          "fallbackColor": "#85A1AC"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "eb-p1-puddle",
+          "type": "v-fold",
+          "label": "Splashy Doorstep Puddle",
+          "side": "center",
+          "position": [0.24, 0, 0.92],
+          "rotationYDeg": 0,
+          "foldAngleDeg": 88,
+          "creaseOffset": 0,
+          "width": 1.95,
+          "height": 1.3,
+          "depth": 0.9,
+          "anchor": [0.24, 0.92],
+          "color": "#AED2E5",
+          "accentColor": "#FBCD0B"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-elephant-p1",
+          "name": "Little Elephant",
+          "side": "left",
+          "position": [-1.12, 0, 0.16],
+          "scale": 1,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/assets/characters/elephant-sit-idle.mp4",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/assets/characters/elephant-sit-action.mp4",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p1-puddle",
+          "label": "Splashy Puddle",
+          "spokenWord": "rain",
+          "side": "center",
+          "position": [0.24, 0.42, 0.92],
+          "audioTrackId": "word-rain",
+          "linkedMechanismId": "eb-p1-puddle"
+        },
+        {
+          "id": "hs-p1-boots",
+          "label": "Yellow Boots",
+          "spokenWord": "boots",
+          "side": "left",
+          "position": [-1.12, 0.36, 0.22],
+          "audioTrackId": "word-boots",
+          "linkedCharacterId": "char-elephant-p1"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "eb-p1-s1",
+          "text": "Rain! My boots are on!",
+          "audioTrackId": "en1",
+          "words": [
+            {
+              "word": "Rain!",
+              "startMs": 0,
+              "endMs": 1840,
+              "audioTrackId": "word-rain",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "My",
+              "startMs": 1840,
+              "endMs": 2101,
+              "audioTrackId": "word-my",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "boots",
+              "startMs": 2101,
+              "endMs": 2581,
+              "audioTrackId": "word-boots",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "are",
+              "startMs": 2581,
+              "endMs": 2765,
+              "audioTrackId": "word-are",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "on!",
+              "startMs": 2765,
+              "endMs": 3225,
+              "audioTrackId": "word-on",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en1",
+          "role": "narration",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 0,
+          "durationMs": 3225,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-rain",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 20585,
+          "durationMs": 754,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-my",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 21459,
+          "durationMs": 644,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-boots",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 22223,
+          "durationMs": 854,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-are",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 23197,
+          "durationMs": 724,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-on",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 24041,
+          "durationMs": 624,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-1",
+          "role": "narration",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 45193,
+          "durationMs": 2550,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3625,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "eb-p1-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "eb-p1-s1"
+          },
+          {
+            "id": "eb-p1-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en1"
+          },
+          {
+            "id": "eb-p1-cue-char",
+            "atMs": 420,
+            "action": "set-character-state",
+            "characterId": "char-elephant-p1",
+            "state": "action"
+          },
+          {
+            "id": "eb-p1-cue-mech",
+            "atMs": 1450,
+            "action": "trigger-mechanism",
+            "mechanismId": "eb-p1-puddle",
+            "targetProgress": 1,
+            "durationMs": 680
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-eb-1",
+        "kind": "tap-hotspot",
+        "promptText": "Tap the puddle! Splash!",
+        "promptAudioTrackId": "prompt-1",
+        "targetIds": ["hs-p1-puddle"],
+        "successMessage": "Pitter-patter! Bright yellow boots!",
+        "hintText": "Tap the shiny puddle on the doorstep!"
+      }
+    },
+    {
+      "index": 1,
+      "id": "right-boot",
+      "title": "2. Right Boot Fits",
+      "leftPageColor": "#ECF2F5",
+      "rightPageColor": "#E6EFF3",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "eb-p2-layer-step",
+          "name": "Wet Stone Doorstep",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.15,
+          "fallbackColor": "#85A1AC"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "eb-p2-pull-boot",
+          "type": "pull-tab",
+          "label": "Right Yellow Boot Tab",
+          "side": "right",
+          "position": [1.84, 0, 0.56],
+          "direction": "up",
+          "travelDistance": 0.92,
+          "tabWidth": 0.62,
+          "tabHeight": 0.52,
+          "color": "#FBCD0B",
+          "accentColor": "#85A1C8"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-elephant-p2",
+          "name": "Little Elephant",
+          "side": "left",
+          "position": [-0.94, 0, 0.2],
+          "scale": 1,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/assets/characters/elephant-sit-idle.mp4",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/assets/characters/elephant-sit-action.mp4",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p2-right-boot",
+          "label": "Right Yellow Boot",
+          "spokenWord": "right",
+          "side": "right",
+          "position": [1.84, 0.65, 0.56],
+          "audioTrackId": "word-right",
+          "linkedMechanismId": "eb-p2-pull-boot"
+        },
+        {
+          "id": "hs-p2-boot-sole",
+          "label": "Sunny Boot",
+          "spokenWord": "boot",
+          "side": "center",
+          "position": [0.38, 0.52, 0.68],
+          "audioTrackId": "word-boot"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "eb-p2-s1",
+          "text": "My right boot fits!",
+          "audioTrackId": "en2",
+          "words": [
+            {
+              "word": "My",
+              "startMs": 0,
+              "endMs": 558,
+              "audioTrackId": "word-my",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "right",
+              "startMs": 558,
+              "endMs": 1075,
+              "audioTrackId": "word-right",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "boot",
+              "startMs": 1075,
+              "endMs": 1701,
+              "audioTrackId": "word-boot",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "fits!",
+              "startMs": 1701,
+              "endMs": 2680,
+              "audioTrackId": "word-fits",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en2",
+          "role": "narration",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 3345,
+          "durationMs": 2680,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-my",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 21459,
+          "durationMs": 644,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-right",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 24785,
+          "durationMs": 864,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-boot",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 25769,
+          "durationMs": 774,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-fits",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 26663,
+          "durationMs": 734,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-2",
+          "role": "narration",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 47863,
+          "durationMs": 2170,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3080,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "eb-p2-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "eb-p2-s1"
+          },
+          {
+            "id": "eb-p2-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en2"
+          },
+          {
+            "id": "eb-p2-cue-char",
+            "atMs": 420,
+            "action": "set-character-state",
+            "characterId": "char-elephant-p2",
+            "state": "action"
+          },
+          {
+            "id": "eb-p2-cue-mech",
+            "atMs": 1150,
+            "action": "trigger-mechanism",
+            "mechanismId": "eb-p2-pull-boot",
+            "targetProgress": 1,
+            "durationMs": 720
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-eb-2",
+        "kind": "pull-mechanism",
+        "promptText": "Pull up the right yellow boot!",
+        "promptAudioTrackId": "prompt-2",
+        "targetIds": ["eb-p2-pull-boot"],
+        "successMessage": "Snug fit! Right boot is on!",
+        "hintText": "Pull or tap the bright yellow tab on the right!"
+      }
+    },
+    {
+      "index": 2,
+      "id": "tickly-left",
+      "title": "3. Tickly Left Foot",
+      "leftPageColor": "#EBF1F4",
+      "rightPageColor": "#E4EDF2",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "eb-p3-layer-porch",
+          "name": "Porch Step Close-Up",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.15,
+          "fallbackColor": "#85A1AC"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "eb-p3-flap-boot",
+          "type": "flap",
+          "label": "Wiggly Left Boot Flap",
+          "side": "right",
+          "position": [1.38, 0, 0.42],
+          "hingeEdge": "right",
+          "width": 1.08,
+          "height": 1.4,
+          "maxOpenAngleDeg": 135,
+          "color": "#FBCD0B",
+          "accentColor": "#92B233",
+          "revealText": "Something tickles inside!"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-elephant-p3",
+          "name": "Little Elephant",
+          "side": "left",
+          "position": [-1.22, 0, 0.16],
+          "scale": 1,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/assets/characters/elephant-puzzled-idle.mp4",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/assets/characters/elephant-puzzled-action.mp4",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p3-left-boot",
+          "label": "Wiggly Left Boot",
+          "spokenWord": "left",
+          "side": "right",
+          "position": [1.38, 0.62, 0.42],
+          "audioTrackId": "word-left",
+          "linkedMechanismId": "eb-p3-flap-boot"
+        },
+        {
+          "id": "hs-p3-pink-foot",
+          "label": "Tickly Foot",
+          "spokenWord": "foot",
+          "side": "center",
+          "position": [0.05, 0.58, 0.72],
+          "audioTrackId": "word-foot"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "eb-p3-s1",
+          "text": "Hey! Something tickles my left foot!",
+          "audioTrackId": "en3",
+          "words": [
+            {
+              "word": "Hey!",
+              "startMs": 0,
+              "endMs": 1255,
+              "audioTrackId": "word-hey",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "Something",
+              "startMs": 1255,
+              "endMs": 1968,
+              "audioTrackId": "word-something",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "tickles",
+              "startMs": 1968,
+              "endMs": 2641,
+              "audioTrackId": "word-tickles",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "my",
+              "startMs": 2641,
+              "endMs": 2848,
+              "audioTrackId": "word-my",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "left",
+              "startMs": 2848,
+              "endMs": 3225,
+              "audioTrackId": "word-left",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "foot!",
+              "startMs": 3225,
+              "endMs": 3820,
+              "audioTrackId": "word-foot",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en3",
+          "role": "narration",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 6145,
+          "durationMs": 3820,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-hey",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 27517,
+          "durationMs": 724,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-something",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 28361,
+          "durationMs": 1044,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-tickles",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 29525,
+          "durationMs": 894,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-my",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 21459,
+          "durationMs": 644,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-left",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 30539,
+          "durationMs": 844,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-foot",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 31503,
+          "durationMs": 774,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-3",
+          "role": "narration",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 50153,
+          "durationMs": 1740,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4220,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "eb-p3-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "eb-p3-s1"
+          },
+          {
+            "id": "eb-p3-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en3"
+          },
+          {
+            "id": "eb-p3-cue-char",
+            "atMs": 500,
+            "action": "set-character-state",
+            "characterId": "char-elephant-p3",
+            "state": "action"
+          },
+          {
+            "id": "eb-p3-cue-mech",
+            "atMs": 1820,
+            "action": "trigger-mechanism",
+            "mechanismId": "eb-p3-flap-boot",
+            "targetProgress": 1,
+            "durationMs": 680
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-eb-3",
+        "kind": "tap-hotspot",
+        "promptText": "Tap the wiggly left boot!",
+        "promptAudioTrackId": "prompt-3",
+        "targetIds": ["hs-p3-left-boot"],
+        "successMessage": "Hehe! Something tickles inside!",
+        "hintText": "Tap the yellow left boot flap on the right!"
+      }
+    },
+    {
+      "index": 3,
+      "id": "croaking-boot",
+      "title": "4. Croaking Boot",
+      "leftPageColor": "#EAEFF3",
+      "rightPageColor": "#E3ECF0",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "eb-p4-layer-door",
+          "name": "Warm Doorway Porch",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.18,
+          "fallbackColor": "#85A1AC"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "eb-p4-lift-boot",
+          "type": "parallel-box",
+          "label": "Listening Boot Lift",
+          "side": "center",
+          "position": [0.36, 0, 0.45],
+          "width": 1.32,
+          "height": 1.28,
+          "depth": 0.72,
+          "strutLength": 0.88,
+          "color": "#FBCD0B",
+          "accentColor": "#92B233"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-elephant-p4",
+          "name": "Little Elephant",
+          "side": "left",
+          "position": [-1.18, 0, 0.16],
+          "scale": 1,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/assets/characters/elephant-listen-idle.mp4",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/assets/characters/elephant-listen-action.mp4",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p4-croak-boot",
+          "label": "Croaking Boot",
+          "spokenWord": "croak",
+          "side": "center",
+          "position": [0.36, 0.62, 0.45],
+          "audioTrackId": "word-croak",
+          "linkedMechanismId": "eb-p4-lift-boot"
+        },
+        {
+          "id": "hs-p4-ribbit",
+          "label": "Porch Flower Pot",
+          "spokenWord": "ribbit",
+          "side": "right",
+          "position": [1.88, 0.52, 0.42],
+          "audioTrackId": "word-ribbit"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "eb-p4-s1",
+          "text": "\"Ribbit!\" Did my boot just croak?",
+          "audioTrackId": "en4",
+          "words": [
+            {
+              "word": "\"Ribbit!\"",
+              "startMs": 0,
+              "endMs": 2140,
+              "audioTrackId": "word-ribbit",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "Did",
+              "startMs": 2140,
+              "endMs": 2325,
+              "audioTrackId": "word-did",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "my",
+              "startMs": 2325,
+              "endMs": 2531,
+              "audioTrackId": "word-my",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "boot",
+              "startMs": 2531,
+              "endMs": 2925,
+              "audioTrackId": "word-boot",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "just",
+              "startMs": 2925,
+              "endMs": 3171,
+              "audioTrackId": "word-just",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "croak?",
+              "startMs": 3171,
+              "endMs": 3790,
+              "audioTrackId": "word-croak",
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en4",
+          "role": "narration",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 10085,
+          "durationMs": 3790,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-ribbit",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 32397,
+          "durationMs": 864,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-did",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 33381,
+          "durationMs": 734,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-my",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 21459,
+          "durationMs": 644,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-boot",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 25769,
+          "durationMs": 774,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-just",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 34235,
+          "durationMs": 764,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-croak",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 35119,
+          "durationMs": 734,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-4",
+          "role": "narration",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 52013,
+          "durationMs": 2460,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4190,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "eb-p4-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "eb-p4-s1"
+          },
+          {
+            "id": "eb-p4-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en4"
+          },
+          {
+            "id": "eb-p4-cue-char",
+            "atMs": 520,
+            "action": "set-character-state",
+            "characterId": "char-elephant-p4",
+            "state": "action"
+          },
+          {
+            "id": "eb-p4-cue-mech",
+            "atMs": 1760,
+            "action": "trigger-mechanism",
+            "mechanismId": "eb-p4-lift-boot",
+            "targetProgress": 1,
+            "durationMs": 700
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-eb-4",
+        "kind": "tap-hotspot",
+        "promptText": "Hold the boot up to his ear!",
+        "promptAudioTrackId": "prompt-4",
+        "targetIds": ["hs-p4-croak-boot"],
+        "successMessage": "Ribbit! A croaking yellow boot!",
+        "hintText": "Tap the yellow boot in the center to hold it up!"
+      }
+    },
+    {
+      "index": 4,
+      "id": "frog-pop",
+      "title": "5. Out Hops Frog",
+      "leftPageColor": "#ECF3F6",
+      "rightPageColor": "#E5F0F5",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "eb-p5-layer-pop",
+          "name": "Spring Rain Doorstep",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.2,
+          "fallbackColor": "#96B7C6"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "eb-p5-spring-wheel",
+          "type": "wheel",
+          "label": "Frog Spring Wheel",
+          "side": "right",
+          "position": [1.66, 0, -0.32],
+          "radius": 0.84,
+          "segments": 4,
+          "initialAngleDeg": 0,
+          "stepAngleDeg": 90,
+          "pivot": [1.66, -0.32],
+          "color": "#FBCD0B",
+          "accentColor": "#92B233"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-elephant-p5",
+          "name": "Little Elephant",
+          "side": "left",
+          "position": [-1.42, 0, 0.34],
+          "scale": 1,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/assets/characters/elephant-puzzled-idle.mp4",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/assets/characters/elephant-puzzled-action.mp4",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        },
+        {
+          "id": "char-frog-p5",
+          "name": "Little Frog",
+          "side": "center",
+          "position": [0.42, 0.45, 0.28],
+          "scale": 0.92,
+          "initialState": "idle",
+          "attachedMechanismId": "eb-p5-spring-wheel",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/assets/characters/frog-peek-idle.mp4",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/assets/characters/frog-leap-action.mp4",
+              "fps": 24,
+              "durationMs": 1500,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p5-frog",
+          "label": "Spring Wheel",
+          "spokenWord": "frog",
+          "side": "right",
+          "position": [1.66, 0.95, -0.32],
+          "audioTrackId": "word-frog",
+          "linkedMechanismId": "eb-p5-spring-wheel"
+        },
+        {
+          "id": "hs-p5-hops",
+          "label": "Open Yellow Boot",
+          "spokenWord": "hops",
+          "side": "center",
+          "position": [-0.14, 0.34, 0.92],
+          "audioTrackId": "word-hops"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "eb-p5-s1",
+          "text": "Out hops a little frog!",
+          "audioTrackId": "en5",
+          "words": [
+            {
+              "word": "Out",
+              "startMs": 0,
+              "endMs": 521,
+              "audioTrackId": "word-out",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "hops",
+              "startMs": 521,
+              "endMs": 1330,
+              "audioTrackId": "word-hops",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "a",
+              "startMs": 1330,
+              "endMs": 1481,
+              "audioTrackId": "word-a",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "little",
+              "startMs": 1481,
+              "endMs": 1905,
+              "audioTrackId": "word-little",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "frog!",
+              "startMs": 1905,
+              "endMs": 2505,
+              "audioTrackId": "word-frog",
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en5",
+          "role": "narration",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 13995,
+          "durationMs": 2505,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-out",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 35973,
+          "durationMs": 694,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-hops",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 36787,
+          "durationMs": 724,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-a",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 37631,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-little",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 38455,
+          "durationMs": 874,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-frog",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 39449,
+          "durationMs": 754,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-5",
+          "role": "narration",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 54593,
+          "durationMs": 2770,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 2925,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "eb-p5-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "eb-p5-s1"
+          },
+          {
+            "id": "eb-p5-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en5"
+          },
+          {
+            "id": "eb-p5-cue-char",
+            "atMs": 480,
+            "action": "set-character-state",
+            "characterId": "char-frog-p5",
+            "state": "action"
+          },
+          {
+            "id": "eb-p5-cue-mech",
+            "atMs": 1020,
+            "action": "trigger-mechanism",
+            "mechanismId": "eb-p5-spring-wheel",
+            "targetProgress": 1,
+            "durationMs": 740
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-eb-5",
+        "kind": "spin-wheel",
+        "promptText": "Spin! Pop out the surprise!",
+        "promptAudioTrackId": "prompt-5",
+        "targetIds": ["eb-p5-spring-wheel"],
+        "successMessage": "Ribbit! Out hops a little green frog!",
+        "hintText": "Spin or tap the spring wheel on the right!"
+      }
+    },
+    {
+      "index": 5,
+      "id": "puddle-jump",
+      "title": "6. Jump Together",
+      "leftPageColor": "#EDF4F7",
+      "rightPageColor": "#E7F2F7",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "eb-p6-layer-courtyard",
+          "name": "Big Rainy Puddle Courtyard",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.18,
+          "fallbackColor": "#AED2E5"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "eb-p6-puddle-bridge",
+          "type": "accordion-bridge",
+          "label": "Puddle Springboard Bridge",
+          "side": "center",
+          "position": [0, 0, 0.88],
+          "folds": 6,
+          "spanWidth": 2.45,
+          "bridgeDepth": 0.68,
+          "archHeight": 0.64,
+          "leftAnchor": [-1.22, 0.88],
+          "rightAnchor": [1.22, 0.88],
+          "color": "#AED2E5",
+          "accentColor": "#FBCD0B"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-elephant-p6",
+          "name": "Little Elephant",
+          "side": "left",
+          "position": [-1.28, 0, 0.14],
+          "scale": 1,
+          "initialState": "idle",
+          "attachedMechanismId": "eb-p6-puddle-bridge",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/assets/characters/elephant-jump-idle.mp4",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/assets/characters/elephant-jump-action.mp4",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        },
+        {
+          "id": "char-frog-p6",
+          "name": "Little Frog",
+          "side": "right",
+          "position": [1.26, 0, 0.18],
+          "scale": 0.94,
+          "initialState": "idle",
+          "attachedMechanismId": "eb-p6-puddle-bridge",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/assets/characters/frog-leap-idle.mp4",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/assets/characters/frog-leap-action.mp4",
+              "fps": 24,
+              "durationMs": 1500,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p6-jump",
+          "label": "Puddle Bridge",
+          "spokenWord": "jump",
+          "side": "center",
+          "position": [0, 0.44, 0.88],
+          "audioTrackId": "word-jump",
+          "linkedMechanismId": "eb-p6-puddle-bridge"
+        },
+        {
+          "id": "hs-p6-splash",
+          "label": "Big Splash",
+          "spokenWord": "splash",
+          "side": "right",
+          "position": [1.86, 0.36, 0.96],
+          "audioTrackId": "word-splash"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "eb-p6-s1",
+          "text": "Splish, splash! Let's jump together!",
+          "audioTrackId": "en6",
+          "words": [
+            {
+              "word": "Splish,",
+              "startMs": 0,
+              "endMs": 1360,
+              "audioTrackId": "word-splish",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "splash!",
+              "startMs": 1360,
+              "endMs": 2425,
+              "audioTrackId": "word-splash",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "Let's",
+              "startMs": 2425,
+              "endMs": 2750,
+              "audioTrackId": "word-let's",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "jump",
+              "startMs": 2750,
+              "endMs": 3310,
+              "audioTrackId": "word-jump",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "together!",
+              "startMs": 3310,
+              "endMs": 3845,
+              "audioTrackId": "word-together",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en6",
+          "role": "narration",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 16620,
+          "durationMs": 3845,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-splish",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 40323,
+          "durationMs": 1024,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-splash",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 41467,
+          "durationMs": 914,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-let's",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 42501,
+          "durationMs": 874,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-jump",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 43495,
+          "durationMs": 484,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-together",
+          "role": "word-pronunciation",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 44099,
+          "durationMs": 974,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-6",
+          "role": "narration",
+          "src": "/stage-books/elephant-boots/voice.mp3",
+          "startMs": 57483,
+          "durationMs": 1870,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4245,
+        "autoAdvanceOnComplete": false,
+        "cues": [
+          {
+            "id": "eb-p6-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "eb-p6-s1"
+          },
+          {
+            "id": "eb-p6-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en6"
+          },
+          {
+            "id": "eb-p6-cue-char-1",
+            "atMs": 500,
+            "action": "set-character-state",
+            "characterId": "char-elephant-p6",
+            "state": "action"
+          },
+          {
+            "id": "eb-p6-cue-mech",
+            "atMs": 1680,
+            "action": "trigger-mechanism",
+            "mechanismId": "eb-p6-puddle-bridge",
+            "targetProgress": 1,
+            "durationMs": 760
+          },
+          {
+            "id": "eb-p6-cue-char-2",
+            "atMs": 2200,
+            "action": "set-character-state",
+            "characterId": "char-frog-p6",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-eb-6",
+        "kind": "pull-mechanism",
+        "promptText": "Jump in the puddle together!",
+        "promptAudioTrackId": "prompt-6",
+        "targetIds": ["eb-p6-puddle-bridge"],
+        "successMessage": "Splish, splash! Best rainy day ever!",
+        "hintText": "Tap or slide the puddle bridge to jump together!"
+      }
+    }
+  ]
+}

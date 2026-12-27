@@ -1,4 +1,5 @@
 import { picture } from '../data/resources.ts';
+import { STAGE_LEVEL1_BOOKS } from '../data/stageCatalog.ts';
 import { SoundSettings } from './SoundSettings.tsx';
 import { OfflineShelf } from './OfflineShelf.tsx';
 import { site, prioritize, savedOnly, snapshot, subscribe } from './offline.ts';
@@ -193,12 +194,30 @@ export function Bookshelf({ tab, catalog, profile, save, onOpen, onFavorite }: B
       </p>}
       {tab === 'library' && !isFiltering &&
         <Highlights catalog={selection} profile={profile} open={(slug) => read(slug, 'feature-open')} />}
-      {import.meta.env.MODE !== 'offline' && tab === 'library' && online && !isFiltering &&
-        <a className="stage-link" href="/stage/">
-          <BookOpen size={24} aria-hidden="true" />
-          <strong lang="en">Pip’s Honey Picnic</strong>
-          <span>3D 英语机关书</span>
-        </a>}
+      {import.meta.env.MODE !== 'offline' && tab === 'library' && online && !isFiltering && (
+        <section className="stage-showcase" aria-label="3D English Pop-Up Books">
+          <a className="stage-link" href="/stage/">
+            <BookOpen size={24} aria-hidden="true" />
+            <strong lang="en">Pip’s Honey Picnic</strong>
+            <span>3D 英语机关书 · 共 {1 + STAGE_LEVEL1_BOOKS.length} 本</span>
+          </a>
+          <div className="stage-strip" role="list" aria-label="Early English 3D Pop-Up Books">
+            {STAGE_LEVEL1_BOOKS.map((item) => (
+              <a
+                key={item.slug}
+                role="listitem"
+                className="stage-pill"
+                href={'/stage/?book=' + item.slug}
+                lang="en"
+                style={{ backgroundColor: item.coverColor }}
+              >
+                <span className="stage-pill-dot" style={{ backgroundColor: item.accentColor }} aria-hidden="true" />
+                <strong>{item.title}</strong>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
       {!empty && <div className="topic-strip" aria-label="按主题筛选" role="group">
         {[undefined, ...TOPICS].map((t, i) => (
           <button type="button" key={i} aria-pressed={topic === t} onClick={() => update({ topic: t })}>

@@ -1,0 +1,285 @@
+{
+  "slug": "spoon-in-the-bath",
+  "audio": "/stage-books/spoon-in-the-bath/voice.mp3",
+  "sampleRate": 24000,
+  "durationMs": 83153,
+  "wordStarts": {
+    "en1": [
+      0,
+      974,
+      1725
+    ],
+    "en2": [
+      0,
+      265,
+      745,
+      1040,
+      1705,
+      3010
+    ],
+    "en3": [
+      0,
+      251,
+      731,
+      915,
+      2425
+    ],
+    "en4": [
+      0,
+      575,
+      838,
+      1815,
+      2688
+    ],
+    "en5": [
+      0,
+      765,
+      1735,
+      2354
+    ],
+    "en6": [
+      0,
+      350,
+      1085,
+      1235,
+      1583,
+      1766
+    ]
+  },
+  "clips": {
+    "en1": [
+      0,
+      2610
+    ],
+    "en2": [
+      2730,
+      3730
+    ],
+    "en3": [
+      6580,
+      3210
+    ],
+    "en4": [
+      9910,
+      3305
+    ],
+    "en5": [
+      13335,
+      3070
+    ],
+    "en6": [
+      16525,
+      2420
+    ],
+    "word-hello": [
+      19065,
+      664
+    ],
+    "word-little": [
+      19849,
+      874
+    ],
+    "word-spoon": [
+      20843,
+      884
+    ],
+    "word-a": [
+      21847,
+      704
+    ],
+    "word-scoop": [
+      22671,
+      934
+    ],
+    "word-of": [
+      23725,
+      594
+    ],
+    "word-pumpkin": [
+      24439,
+      894
+    ],
+    "word-soup": [
+      25453,
+      604
+    ],
+    "word-yum": [
+      26177,
+      654
+    ],
+    "word-yogurt": [
+      26951,
+      864
+    ],
+    "word-what": [
+      27935,
+      784
+    ],
+    "word-mess": [
+      28839,
+      774
+    ],
+    "word-bath": [
+      29733,
+      454
+    ],
+    "word-time": [
+      30307,
+      754
+    ],
+    "word-scrub": [
+      31181,
+      804
+    ],
+    "word-rinse": [
+      32105,
+      814
+    ],
+    "word-so": [
+      33039,
+      774
+    ],
+    "word-shiny": [
+      33933,
+      894
+    ],
+    "word-i": [
+      34947,
+      734
+    ],
+    "word-see": [
+      35801,
+      754
+    ],
+    "word-my": [
+      36675,
+      644
+    ],
+    "word-face": [
+      37439,
+      714
+    ],
+    "prompt-1": [
+      38273,
+      2290
+    ],
+    "prompt-2": [
+      40683,
+      1730
+    ],
+    "prompt-3": [
+      42533,
+      2410
+    ],
+    "prompt-4": [
+      45063,
+      2340
+    ],
+    "prompt-5": [
+      47523,
+      2760
+    ],
+    "prompt-6": [
+      50403,
+      2930
+    ],
+    "success-1": [
+      53453,
+      2380
+    ],
+    "success-2": [
+      55953,
+      4010
+    ],
+    "success-3": [
+      60083,
+      2560
+    ],
+    "success-4": [
+      62763,
+      3000
+    ],
+    "success-5": [
+      65883,
+      2660
+    ],
+    "success-6": [
+      68663,
+      2950
+    ],
+    "char-1": [
+      71733,
+      3430
+    ],
+    "char-2": [
+      75283,
+      4080
+    ],
+    "char-3": [
+      79483,
+      3550
+    ]
+  },
+  "texts": {
+    "hello little spoon": "en1",
+    "a scoop of pumpkin soup yum": "en2",
+    "a scoop of yogurt yum": "en3",
+    "what a mess bath time": "en4",
+    "scrub scrub rinse rinse": "en5",
+    "so shiny i see my face": "en6",
+    "hello": "word-hello",
+    "little": "word-little",
+    "spoon": "word-spoon",
+    "a": "word-a",
+    "scoop": "word-scoop",
+    "of": "word-of",
+    "pumpkin": "word-pumpkin",
+    "soup": "word-soup",
+    "yum": "word-yum",
+    "yogurt": "word-yogurt",
+    "what": "word-what",
+    "mess": "word-mess",
+    "bath": "word-bath",
+    "time": "word-time",
+    "scrub": "word-scrub",
+    "rinse": "word-rinse",
+    "so": "word-so",
+    "shiny": "word-shiny",
+    "i": "word-i",
+    "see": "word-see",
+    "my": "word-my",
+    "face": "word-face",
+    "say hello to little spoon": "prompt-1",
+    "pull up a scoop of soup": "prompt-2",
+    "open the yogurt cup yum": "prompt-3",
+    "jump into the soapy bath": "prompt-4",
+    "spin the sponge scrub scrub": "prompt-5",
+    "tap the shiny spoon who's there": "prompt-6",
+    "hello shiny little spoon": "success-1",
+    "yum warm golden pumpkin soup": "success-2",
+    "creamy yogurt so yummy": "success-3",
+    "splash a fluffy bubble hat": "success-4",
+    "rinse rinse clean and bright": "success-5",
+    "peek-a-boo i see my happy face": "success-6",
+    "hello friend ready for yummy pumpkin soup": "char-1",
+    "bubble bath time scrub my shiny silver face": "char-2",
+    "peek-a-boo look how shiny you are": "char-3"
+  },
+  "dialogues": [
+    {
+      "id": "char-1",
+      "speaker": "Little Spoon",
+      "text": "Hello, friend! Ready for yummy pumpkin soup?"
+    },
+    {
+      "id": "char-2",
+      "speaker": "Little Spoon",
+      "text": "Bubble bath time! Scrub my shiny silver face!"
+    },
+    {
+      "id": "char-3",
+      "speaker": "Toddler",
+      "text": "Peek-a-boo! Look how shiny you are!"
+    }
+  ]
+}

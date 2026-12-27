@@ -1,0 +1,312 @@
+{
+  "slug": "elephant-boots",
+  "audio": "/stage-books/elephant-boots/voice.mp3",
+  "sampleRate": 24000,
+  "durationMs": 90983,
+  "wordStarts": {
+    "en1": [
+      0,
+      1840,
+      2101,
+      2581,
+      2765
+    ],
+    "en2": [
+      0,
+      558,
+      1075,
+      1701
+    ],
+    "en3": [
+      0,
+      1255,
+      1968,
+      2641,
+      2848,
+      3225
+    ],
+    "en4": [
+      0,
+      2140,
+      2325,
+      2531,
+      2925,
+      3171
+    ],
+    "en5": [
+      0,
+      521,
+      1330,
+      1481,
+      1905
+    ],
+    "en6": [
+      0,
+      1360,
+      2425,
+      2750,
+      3310
+    ]
+  },
+  "clips": {
+    "en1": [
+      0,
+      3225
+    ],
+    "en2": [
+      3345,
+      2680
+    ],
+    "en3": [
+      6145,
+      3820
+    ],
+    "en4": [
+      10085,
+      3790
+    ],
+    "en5": [
+      13995,
+      2505
+    ],
+    "en6": [
+      16620,
+      3845
+    ],
+    "word-rain": [
+      20585,
+      754
+    ],
+    "word-my": [
+      21459,
+      644
+    ],
+    "word-boots": [
+      22223,
+      854
+    ],
+    "word-are": [
+      23197,
+      724
+    ],
+    "word-on": [
+      24041,
+      624
+    ],
+    "word-right": [
+      24785,
+      864
+    ],
+    "word-boot": [
+      25769,
+      774
+    ],
+    "word-fits": [
+      26663,
+      734
+    ],
+    "word-hey": [
+      27517,
+      724
+    ],
+    "word-something": [
+      28361,
+      1044
+    ],
+    "word-tickles": [
+      29525,
+      894
+    ],
+    "word-left": [
+      30539,
+      844
+    ],
+    "word-foot": [
+      31503,
+      774
+    ],
+    "word-ribbit": [
+      32397,
+      864
+    ],
+    "word-did": [
+      33381,
+      734
+    ],
+    "word-just": [
+      34235,
+      764
+    ],
+    "word-croak": [
+      35119,
+      734
+    ],
+    "word-out": [
+      35973,
+      694
+    ],
+    "word-hops": [
+      36787,
+      724
+    ],
+    "word-a": [
+      37631,
+      704
+    ],
+    "word-little": [
+      38455,
+      874
+    ],
+    "word-frog": [
+      39449,
+      754
+    ],
+    "word-splish": [
+      40323,
+      1024
+    ],
+    "word-splash": [
+      41467,
+      914
+    ],
+    "word-let's": [
+      42501,
+      874
+    ],
+    "word-jump": [
+      43495,
+      484
+    ],
+    "word-together": [
+      44099,
+      974
+    ],
+    "prompt-1": [
+      45193,
+      2550
+    ],
+    "prompt-2": [
+      47863,
+      2170
+    ],
+    "prompt-3": [
+      50153,
+      1740
+    ],
+    "prompt-4": [
+      52013,
+      2460
+    ],
+    "prompt-5": [
+      54593,
+      2770
+    ],
+    "prompt-6": [
+      57483,
+      1870
+    ],
+    "success-1": [
+      59473,
+      2730
+    ],
+    "success-2": [
+      62323,
+      2910
+    ],
+    "success-3": [
+      65353,
+      2860
+    ],
+    "success-4": [
+      68333,
+      2340
+    ],
+    "success-5": [
+      70793,
+      2940
+    ],
+    "success-6": [
+      73853,
+      3500
+    ],
+    "char-1": [
+      77473,
+      4740
+    ],
+    "char-2": [
+      82333,
+      4330
+    ],
+    "char-3": [
+      86783,
+      4080
+    ]
+  },
+  "texts": {
+    "rain my boots are on": "en1",
+    "my right boot fits": "en2",
+    "hey something tickles my left foot": "en3",
+    "ribbit did my boot just croak": "en4",
+    "out hops a little frog": "en5",
+    "splish splash let's jump together": "en6",
+    "rain": "word-rain",
+    "my": "word-my",
+    "boots": "word-boots",
+    "are": "word-are",
+    "on": "word-on",
+    "right": "word-right",
+    "boot": "word-boot",
+    "fits": "word-fits",
+    "hey": "word-hey",
+    "something": "word-something",
+    "tickles": "word-tickles",
+    "left": "word-left",
+    "foot": "word-foot",
+    "ribbit": "word-ribbit",
+    "did": "word-did",
+    "just": "word-just",
+    "croak": "word-croak",
+    "out": "word-out",
+    "hops": "word-hops",
+    "a": "word-a",
+    "little": "word-little",
+    "frog": "word-frog",
+    "splish": "word-splish",
+    "splash": "word-splash",
+    "let's": "word-let's",
+    "jump": "word-jump",
+    "together": "word-together",
+    "tap the puddle splash": "prompt-1",
+    "pull up the right yellow boot": "prompt-2",
+    "tap the wiggly left boot": "prompt-3",
+    "hold the boot up to his ear": "prompt-4",
+    "spin pop out the surprise": "prompt-5",
+    "jump in the puddle together": "prompt-6",
+    "pitter-patter bright yellow boots": "success-1",
+    "snug fit right boot is on": "success-2",
+    "hehe something tickles inside": "success-3",
+    "ribbit a croaking yellow boot": "success-4",
+    "ribbit out hops a little green frog": "success-5",
+    "splish splash best rainy day ever": "success-6",
+    "yay rain i love my bright yellow boots": "char-1",
+    "wait a minute why does my left boot go ribbit": "char-2",
+    "ribbit ribbit let's splash in the puddles together": "char-3"
+  },
+  "dialogues": [
+    {
+      "id": "char-1",
+      "speaker": "Elephant",
+      "text": "Yay, rain! I love my bright yellow boots!"
+    },
+    {
+      "id": "char-2",
+      "speaker": "Elephant",
+      "text": "Wait a minute! Why does my left boot go ribbit?"
+    },
+    {
+      "id": "char-3",
+      "speaker": "Frog",
+      "text": "Ribbit, ribbit! Let's splash in the puddles together!"
+    }
+  ]
+}
