@@ -43,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [pwa, web, offline, interactions]
+        suite: [pwa, web, offline, interactions, stage]
     env:
       CHROMIUM_PATH: /usr/bin/google-chrome
     steps:
@@ -79,3 +79,15 @@ jobs:
       - name: Check every word, sound controls and landscape reading
         if: matrix.suite == 'interactions'
         run: npm run test:words && npm run test:sound && npm run test:landscape
+      - name: Verify pop-up scenes, gestures, narration and graphics fallback
+        if: matrix.suite == 'stage'
+        env:
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: npx playwright test
+      - name: Save pop-up failure traces
+        if: failure() && matrix.suite == 'stage'
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7

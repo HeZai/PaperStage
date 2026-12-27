@@ -19,6 +19,7 @@ export const files = new Map();
 function collect(dir, prefix) {
   for (const item of readdirSync(dir, { withFileTypes: true })) {
     const path = prefix + '/' + item.name;
+    if (path === '/stage') continue; // The separate WebGL reader is outside the library cache.
     const file = join(dir, item.name);
     if (item.isDirectory()) collect(file, path);
     else {

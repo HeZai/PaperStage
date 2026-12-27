@@ -1,8 +1,9 @@
-import { ReadingGuideSchema, wordKey } from './library.ts';
+import { ReadingGuideSchema } from './library.ts';
+import { wordKey } from './word.ts';
 import { z } from 'zod';
 import { AssetRefSchema, ColorHexSchema, ReadingModeSchema } from './common.ts';
 import { SpreadSpecSchema, type SpreadSpec } from './spread.ts';
-import type { AudioTrackSpec } from './timeline.ts';
+import { SentenceSpecSchema, type AudioTrackSpec } from './timeline.ts';
 
 /** A bank is shared by spelling, never by page narration. Keep the release allowlist identical. */
 export function isLibraryAudioTrack(slug: string, track: Pick<AudioTrackSpec, 'id' | 'role' | 'src'>): boolean {
@@ -92,11 +93,10 @@ export const BookManifestSchema = z
     englishLevel: EnglishLevelSchema,
     targetAge: TargetAgeSchema,
     theme: BookThemeSchema,
-    supportedModes: z.array(ReadingModeSchema).min(1).default([
-      'auto-read',
-      'point-and-read',
-      'interactive-task',
-    ]),
+    supportedModes: z
+      .array(ReadingModeSchema)
+      .min(1)
+      .default(['auto-read', 'point-and-read', 'interactive-task']),
     cover: CoverSpecSchema,
     guide: ReadingGuideSchema.optional(),
     spreads: z.array(SpreadSpecSchema).min(1),
@@ -119,6 +119,27 @@ export const BookManifestSchema = z
         });
       }
       seenIds.add(spread.id);
+
+      if (book.guide) return; // Library games use hotspot IDs, checked against each guide below.
+      const parts = new Set(
+        [...spread.mechanisms, ...spread.characters, ...spread.hotspots].map((part) => part.id),
+      );
+      const task = spread.interactiveTask;
+      if (task) {
+        const words =
+          task.kind === 'find-word'
+            ? new Set(spread.sentences.flatMap((s) => s.words.map((w) => wordKey(w.word))).filter(Boolean))
+            : undefined;
+        task.targetIds.forEach((id, j) => {
+          const reachable = words ? words.has(wordKey(id)) : parts.has(id);
+          if (!reachable)
+            ctx.addIssue({
+              code: z.ZodIssueCode.custom,
+              path: ['spreads', i, 'interactiveTask', 'targetIds', j],
+              message: 'No interactive target "' + id + '" on ' + spread.id,
+            });
+        });
+      }
     });
     // The original 3D editions have different, more flexible page structures.
     if (!book.guide) return;
@@ -198,6 +219,15 @@ export const BookManifestSchema = z
   });
 
 export type BookManifest = z.infer<typeof BookManifestSchema>;
+
+// Stage imports drop annotations from older exports. The general parser must
+// keep bilingual captions, timestamps and audio IDs for the guided library.
+const stageSpread = SpreadSpecSchema.extend({
+  sentences: z.array(SentenceSpecSchema.omit({ translation: true, pinyin: true })).min(1),
+});
+export const StageManifestSchema = z.object({
+  spreads: z.array(stageSpread),
+}).passthrough().pipe(BookManifestSchema);
 
 /**
  * Validates and returns a strongly-typed BookManifest.

@@ -7,7 +7,6 @@ export const WordTimestampSchema = z
     word: z.string().min(1),
     startMs: z.number().int().nonnegative(),
     endMs: z.number().int().positive(),
-    phonetic: z.string().optional(),
     audioTrackId: z.string().min(1).optional(),
     /** The spelling and definition are available without a recorded pronunciation. */
     textOnly: z.literal(true).optional(),

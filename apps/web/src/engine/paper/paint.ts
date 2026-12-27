@@ -1,0 +1,287 @@
+import { paint, context, surface, type PaperContext } from './art.ts';
+
+type Ctx = PaperContext;
+export type Floor = 'home' | 'cover' | 'banquet' | 'path' | 'brook' | 'lawn' | 'evening';
+
+export function randomSource(seed: number) {
+  let state = seed;
+  return () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+}
+
+export function grain(c: Ctx, strength = 0.045) {
+  const rand = randomSource(59);
+  const size = 196;
+  const tile = surface(size, size);
+  const t = context(tile);
+  const pixels = t.createImageData(size, size);
+  for (let i = 0; i < pixels.data.length; i += 4) {
+    const gray = rand() > 0.5 ? 255 : 0;
+    pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = gray;
+    pixels.data[i + 3] = Math.floor((rand() + rand()) * 255 * strength);
+  }
+  t.putImageData(pixels, 0, 0);
+  c.save();
+  c.globalCompositeOperation = 'source-atop';
+  c.fillStyle = c.createPattern(tile, 'repeat')!;
+  c.fillRect(0, 0, c.canvas.width, c.canvas.height);
+  c.restore();
+}
+
+export function gingham(c: Ctx, x: number, y: number, w: number, h: number, cell: number) {
+  c.save();
+  c.translate(x, y);
+  c.shadowColor = '#82542f75';
+  c.shadowBlur = 11;
+  c.shadowOffsetX = -6;
+  c.shadowOffsetY = 9;
+  c.fillStyle = '#fff4d6';
+  c.beginPath();
+  c.roundRect(0, 0, w, h, 12);
+  c.fill();
+  c.clip();
+  c.shadowColor = 'transparent';
+  c.fillStyle = '#e3362c93';
+  for (let i = 0; i < w; i += cell * 2) c.fillRect(i, 0, cell, h);
+  for (let i = 0; i < h; i += cell * 2) c.fillRect(0, i, w, cell);
+  c.strokeStyle = '#ffffff75';
+  c.lineWidth = 1.5;
+  c.beginPath();
+  for (let i = 0; i < w; i += 5) {
+    c.moveTo(i, 0);
+    c.lineTo(i, h);
+  }
+  for (let i = 0; i < h; i += 7) {
+    c.moveTo(0, i);
+    c.lineTo(w, i);
+  }
+  c.stroke();
+  c.strokeStyle = '#fff3d0';
+  c.lineWidth = 3;
+  c.setLineDash([8, 5]);
+  c.strokeRect(9, 9, w - 18, h - 18);
+  c.restore();
+}
+
+function meadow(c: Ctx, index: number, floor: Floor) {
+  const rand = randomSource(index + 311);
+  const wash = c.createLinearGradient(0, 90, 0, 925);
+  const dark = floor === 'evening';
+  wash.addColorStop(0, dark ? '#627683' : '#9bb462');
+  wash.addColorStop(0.65, dark ? '#809075' : '#cddc87');
+  wash.addColorStop(1, dark ? '#d6ac78' : '#e2e7a2');
+  c.fillStyle = wash;
+  c.fillRect(0, 0, 1536, 1024);
+  for (let i = 0; i < 4000; i++) {
+    const x = rand() * 1536,
+      y = rand() * 1024;
+    c.beginPath();
+    c.ellipse(x, y, rand() * 22 + 2, rand() * 5 + 2, rand() * 0.6, 0, Math.PI * 2);
+    c.fillStyle = ['#55834020', '#ffef8738', '#fffdd92b', '#438a6826'][i % 4]!;
+    c.fill();
+  }
+  c.lineCap = 'round';
+  for (let i = 0; i < 280; i++) {
+    const x = rand() * 1536,
+      y = rand() * 1024;
+    c.lineWidth = rand() * 5 + 1;
+    c.strokeStyle = rand() > 0.5 ? '#59814673' : '#f2f49c8c';
+    c.beginPath();
+    c.moveTo(x - 6, y - 8);
+    c.lineTo(x, y);
+    c.lineTo(x + 4, y - 14);
+    c.stroke();
+    if (i % 4 === 0) {
+      c.fillStyle = i % 8 === 0 ? '#fffbe4' : '#ffdb35';
+      for (let j = 0; j < 5; j++) {
+        c.beginPath();
+        c.ellipse(x + Math.sin(j * 1.2566) * 6, y + Math.cos(j * 1.2566) * 6, 5, 7, j, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.fillStyle = '#e69931';
+      c.beginPath();
+      c.arc(x, y, 4, 0, Math.PI * 2);
+      c.fill();
+    }
+  }
+  if (floor === 'cover' || floor === 'banquet') {
+    c.save();
+    c.translate(768, 650);
+    c.rotate(index === -1 ? -0.06 : 0.075);
+    gingham(c, -430, -209, 860, 430, 42);
+    c.restore();
+  }
+  if (floor === 'path') {
+    c.strokeStyle = '#efd087';
+    c.lineWidth = 220;
+    c.beginPath();
+    c.moveTo(-10, 650);
+    c.bezierCurveTo(850, 730, 620, 350, 1290, -50);
+    c.stroke();
+  }
+  if (floor === 'brook') {
+    c.strokeStyle = '#7dd4de';
+    c.lineWidth = 460;
+    c.beginPath();
+    c.moveTo(835, 0);
+    c.bezierCurveTo(460, 320, 990, 690, 697, 1060);
+    c.stroke();
+    for (let i = 0; i < 170; ++i) {
+      const x = 750 + rand() * 300 - 150;
+      const y = rand() * 1024;
+      c.strokeStyle = i % 2 ? '#fffaf79c' : '#48879d53';
+      c.lineWidth = rand() * 4 + 1;
+      c.beginPath();
+      c.moveTo(x - 25, y);
+      c.quadraticCurveTo(x, y + 8, x + 25, y - 4);
+      c.stroke();
+    }
+  }
+}
+
+function floorboards(c: Ctx, index: number) {
+  const rand = randomSource(181);
+  c.fillStyle = '#a6674a';
+  c.fillRect(0, 0, 1536, 1024);
+  for (let y = 0; y < 1024; y += 118) {
+    for (let x = -rand() * 690; x < 1536; x += 690) {
+      c.fillStyle = ['#ebb97d', '#edc594', '#f2cc98', '#e9b47f'][Math.floor(rand() * 4)]!;
+      c.fillRect(x, y, 687, 115);
+      for (let v = 0; v < 48; v++) {
+        c.strokeStyle = v % 3 ? '#c979441e' : '#fff7db45';
+        c.lineWidth = rand() * 4;
+        const y0 = y + rand() * 115;
+        c.beginPath();
+        c.moveTo(x, y0);
+        c.bezierCurveTo(x + 120, y0 + rand() * 8, x + 440, y0 - rand() * 12, x + 687, y0);
+        c.stroke();
+      }
+    }
+  }
+  for (let i = 0; i < 14; i++) {
+    c.beginPath();
+    c.ellipse(765, 604, 505 - i * 9, 244 - i * 7, 0, 0, Math.PI * 2);
+    c.fillStyle = [
+      '#83503366',
+      '#fdefcb',
+      index === 2 ? '#d27955' : '#769f8a',
+      '#a4bf95',
+      '#fef1ca',
+      '#95b693',
+    ][Math.min(i, 5)]!;
+    c.fill();
+    c.strokeStyle = '#fff5cf65';
+    c.lineWidth = 5;
+    c.stroke();
+  }
+}
+
+export function groundImage(index: number, floor: Floor) {
+  const { image } = paint(1536, 1024, (c) => {
+    c.fillStyle = '#fff0cc';
+    c.fillRect(0, 0, 1536, 1024);
+    c.save();
+    c.beginPath();
+    c.roundRect(32, 39, 1472, 924, 20);
+    c.clip();
+    if (floor === 'home') floorboards(c, index);
+    else meadow(c, index, floor);
+    const light = c.createLinearGradient(0, 0, 0, 950);
+    light.addColorStop(0, '#784b3177');
+    light.addColorStop(0.65, '#b47c3405');
+    light.addColorStop(1, '#fff5d95c');
+    c.fillStyle = light;
+    c.fillRect(0, 0, 1536, 1024);
+    c.restore();
+    c.strokeStyle = '#ddaa5c92';
+    c.lineWidth = 2;
+    c.beginPath();
+    c.roundRect(19, 24, 1498, 962, 20);
+    c.stroke();
+    const crease = c.createLinearGradient(0, 0, 1536, 0);
+    for (const [p, color] of [
+      [0, '#bb814841'],
+      [0.02, '#ffe89800'],
+      [0.27, '#fff9ec40'],
+      [0.45, '#c0875100'],
+      [0.49, '#71432438'],
+      [0.5, '#63371499'],
+      [0.52, '#76482e26'],
+      [0.57, '#ffe9ac00'],
+      [0.78, '#fff9ec29'],
+      [1, '#bf99662b'],
+    ] as const) {
+      crease.addColorStop(p, color);
+    }
+    c.fillStyle = crease;
+    c.fillRect(0, 0, 1536, 1024);
+    grain(c);
+  });
+  return image;
+}
+
+export function sky(night = false, room = false) {
+  return paint(1100, 470, (c) => {
+    const g = c.createLinearGradient(0, 0, 0, 420);
+    g.addColorStop(0, night ? '#5a577e' : room ? '#fbddae' : '#87d3e7');
+    g.addColorStop(0.68, night ? '#ffab71' : room ? '#fff5da' : '#daf2e9');
+    g.addColorStop(1, night ? '#ffdf97' : '#fff5cd');
+    c.fillStyle = g;
+    c.beginPath();
+    c.moveTo(0, 470);
+    c.lineTo(0, 275);
+    c.bezierCurveTo(0, 120, 155, 68, 285, 102);
+    c.bezierCurveTo(392, -30, 699, -30, 805, 87);
+    c.bezierCurveTo(951, 35, 1100, 124, 1100, 296);
+    c.lineTo(1100, 470);
+    c.closePath();
+    c.fill();
+    c.save();
+    c.clip();
+    if (room) {
+      for (let i = 0; i < 1100; i += 42) {
+        c.fillStyle = '#ecc48e69';
+        c.fillRect(i, 0, 14, 430);
+        for (let j = 0; j < 470; j += 48) {
+          c.fillStyle = '#c18a575e';
+          c.beginPath();
+          c.ellipse(i + 28, j, 3, 5, 0, 0, Math.PI * 2);
+          c.fill();
+        }
+      }
+      c.fillStyle = '#95b3a0';
+      c.fillRect(0, 315, 1100, 156);
+      c.fillStyle = '#be9861';
+      c.fillRect(0, 306, 1100, 10);
+      c.fillStyle = '#fff0c8';
+      c.fillRect(0, 302, 1100, 5);
+    } else {
+      const rand = randomSource(304);
+      for (let i = 0; i < 160; i++) {
+        c.fillStyle = i % 2 === 0 ? '#fffffc0c' : '#fffffc0a';
+        c.beginPath();
+        c.ellipse(rand() * 1100, rand() * 470, rand() * 100 + 5, rand() * 46, rand() * 0.3, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
+    c.restore();
+    grain(c);
+  });
+}
+
+export function cloud() {
+  return paint(365, 156, (c) => {
+    const g = c.createLinearGradient(0, 0, 0, 150);
+    g.addColorStop(0, '#fffef2');
+    g.addColorStop(1, '#ffedcf');
+    c.fillStyle = g;
+    c.fill(
+      new Path2D(
+        'M 55 144 C -16 144 -4 81 61 90 C 52 51 94 35 122 52 C 141 -15 249 -7 243 79 C 281 46 318 70 313 99 C 371 98 371 144 312 144 Z',
+      ),
+    );
+    grain(c);
+  });
+}

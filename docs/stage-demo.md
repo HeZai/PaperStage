@@ -1,6 +1,6 @@
 # 立体书开发示例
 
-以下功能属于最初的 WebGL 可行性验证。运行 `npm run dev` 后访问 `/#stage` 查看。另建开发样书时请使用与正式书库不同的标识。
+以下功能属于最初的 WebGL 可行性验证。现版入口为 `/stage/`，运行和测试见[机关书说明](pop-up.md)。另建开发样书时请使用与正式书库不同的标识。
 
 ## *Pip's Honey Picnic* (9 Pop-Up Spreads)
 

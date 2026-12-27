@@ -9,7 +9,6 @@ import {
 } from './library/library.ts';
 import './library/library.css';
 
-const StageReader = import.meta.env.DEV ? lazy(() => import('./StageReader.tsx')) : null;
 const PictureReader = lazy(() => import('./library/PictureReader.tsx'));
 
 function Loading({ back }: { back?: () => void }) {
@@ -30,19 +29,16 @@ function Problem({ message, retry }: { message: string; retry: () => void }) {
 
 const getRoute = () => {
   const route = location.hash.split('?')[0]!.slice(1);
-  return !route || (route === 'stage' && !StageReader) ? 'library' : route;
+  return !route || route === 'stage' ? 'library' : route;
 };
 
 // A failed lazy import stays rejected until the document is reloaded.
-class ReaderBoundary extends Component<{ children: ReactNode; stage?: boolean }> {
+class ReaderBoundary extends Component<{ children: ReactNode }> {
   override state = { failed: false };
   static getDerivedStateFromError() { return { failed: true } }
   override render() {
     if (!this.state.failed) return this.props.children;
-    return this.props.stage
-      ? <Problem message="立体剧场需要支持 WebGL 的浏览器。你可以回到书架继续阅读。"
-          retry={() => this.setState({ failed: false })} />
-      : <Problem message="阅读器暂时没加载好，请检查网络或返回书架。" retry={() => location.reload()} />;
+    return <Problem message="阅读器暂时没加载好，请检查网络或返回书架。" retry={() => location.reload()} />;
   }
 }
 
@@ -55,7 +51,7 @@ export function App() {
   const [retry, setRetry] = useState(0);
   const slug = route.startsWith('read/') ? route.slice(5) : '';
   const tab: Tab = route === 'history' || route === 'favorites' ? route : 'library';
-  const isShelf = !slug && route !== 'stage';
+  const isShelf = !slug;
 
   useEffect(() => {
     const resume = () => { void soundscape.unlock() };
@@ -70,10 +66,10 @@ export function App() {
 
   useEffect(() => {
     soundscape.configure({
-      music: route !== 'stage' && profile.music, effects: route !== 'stage' && profile.effects,
+      music: profile.music, effects: profile.effects,
       score: chooseScore(slug),
     });
-  }, [profile.music, profile.effects, route, slug]);
+  }, [profile.music, profile.effects, slug]);
 
   useEffect(() => {
     const sync = () => setRoute(getRoute());
@@ -122,7 +118,7 @@ export function App() {
 
   useEffect(() => {
     const name = slug && book?.id === slug ? book.title
-      : StageReader && route === 'stage' ? '立体剧场' : tab === 'history' ? '阅读记录'
+      : tab === 'history' ? '阅读记录'
       : tab === 'favorites' ? '我的收藏' : '绘本馆';
     document.title = name + ' · 小狐绘本';
   }, [book, route, slug, tab]);
@@ -173,9 +169,6 @@ export function App() {
     }));
   }, []);
 
-  if (StageReader && route === 'stage') {
-    return <ReaderBoundary stage><Suspense fallback={<Loading />}><StageReader onExit={back} /></Suspense></ReaderBoundary>;
-  }
   if (slug) {
     if (failed === slug) return <Problem message={navigator.onLine ? '这本绘本暂时没有打开，请再试一次。'
       : '这本绘本还没存好，请联网后重试，或返回书架读已保存的绘本。'} retry={() => setRetry(retry + 1)} />;

@@ -132,6 +132,26 @@
 .shelf-search input::placeholder { color: #7c8881; opacity: 1; }
 .shelf-search button { padding: 6px; border-radius: 50%; }
 
+.stage-link {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 12px clamp(12px, 3vw, 28px);
+  margin-top: 16px;
+  border-radius: 16px;
+  background: #fff0cc;
+  color: #6e3c12;
+  text-decoration: none;
+}
+.stage-link svg { color: #975313; }
+.stage-link strong { font: 700 clamp(1.05rem, 2.3vw, 1.35rem) Georgia, serif; }
+.stage-link span { margin-left: auto; font-size: .93rem; font-weight: 700; }
+.stage-link:hover, .stage-link:focus-visible { background: #ffe2a2; }
+@media (max-width: 380px) {
+  .stage-link { gap: 4px 8px; }
+  .stage-link svg { display: none; }
+}
 .feature {
   isolation: isolate;
   position: relative;

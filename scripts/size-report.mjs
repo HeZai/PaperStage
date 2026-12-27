@@ -14,6 +14,7 @@ const index = readFileSync(join(dist, 'index.html'), 'utf8');
 const initial = new Set(['/index.html', ...[...index.matchAll(/\b(?:href|src)="(\/[^"]+\.(?:js|css))"/g)].map((m) => m[1])]);
 const details = [];
 const hashes = new Map();
+const stage = [];
 const media = new Set(['.mp3', '.webp', '.png', '.woff']);
 const sha = (buffer) => createHash('sha256').update(buffer).digest('hex');
 
@@ -23,6 +24,12 @@ function inspect(dir, prefix) {
     const path = prefix + '/' + entry.name;
     if (entry.isDirectory()) {
       inspect(file, path);
+      continue;
+    }
+    if (path.startsWith('/stage/')) {
+      const bytes = readFileSync(file);
+      assert.ok(entry.isFile() && bytes.length && !path.endsWith('.map'), path);
+      stage.push({ path, bytes: bytes.length, gzip: gzipSync(bytes).length });
       continue;
     }
     assert.ok(entry.isFile() && !/\.map$|\/pips-honey-picnic\/|verification-report/.test(path), path);
@@ -65,6 +72,11 @@ const groups = {
   sounds: group(/^\/books\/sounds\/.*\.mp3$/), font: group(/\.woff$/),
 };
 const total = sum(details);
+const popUp = sum(stage);
+assert.ok(stage.some((entry) => entry.path === '/stage/index.html'));
+assert.ok(popUp.bytes <= 13_000_000, 'Pop-up reader exceeds 13 MB');
+assert.ok(!stage.some((entry) => entry.path.includes('/books/') && entry.path.endsWith('/voice.mp3')));
+assert.ok(!index.includes('/stage/assets/'), 'The shelf must not preload the pop-up bundle');
 assert.equal(groups.initial.files, initial.size, 'Missing entry file');
 assert.ok(initial.size >= 3 && ![...initial].some((f) => f.includes('PictureReader')), 'Reader must be lazy');
 assert.equal(groups.reader.files, 2);
@@ -91,10 +103,10 @@ for (const [key, size] of Object.entries({
   totalBytes: total.bytes, totalGzip: total.gzip,
 })) assert.ok(size <= budgets[key], key + ' exceeds its budget: ' + size + ' > ' + budgets[key]);
 const report = {
-  verifiedAt: new Date().toISOString(), total, cache: sum(details.filter((e) => e.path !== '/sw.js')),
+  verifiedAt: new Date().toISOString(), total, popUp, cache: sum(details.filter((e) => e.path !== '/sw.js')),
   groups, budgets, initial: [...initial], mediaIdentical: hashes.size, details,
 };
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist/size-checks.json'), JSON.stringify(report, null, 2) + '\n');
-console.table({ ...groups, total });
+console.table({ ...groups, total, popUp });
 console.log('PASS ·', hashes.size, 'distinct, byte-identical media files including the title font, all 51 integrity checks and size budgets');

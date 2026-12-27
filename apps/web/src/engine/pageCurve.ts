@@ -10,7 +10,6 @@ export interface PageCurvePoint {
 
 export const BOOK_PAGE_WIDTH = 3.1;
 export const BOOK_PAGE_HEIGHT = 4.1;
-export const BOOK_PAGE_THICKNESS = 0.032;
 
 export function clamp01(value: number): number {
   if (value <= 0) return 0;
@@ -40,96 +39,31 @@ export function evaluateCurvedPagePoint(
   pageWidth = BOOK_PAGE_WIDTH,
   pageHeight = BOOK_PAGE_HEIGHT,
 ): PageCurvePoint {
-  const p = clamp01(progress);
-  const clampedU = clamp01(u);
+  // Integrate a unit tangent along the neutral surface of the sheet. A
+  // printed interval keeps its length even when the curl is at its tightest.
+  const angle = clamp01(progress) * Math.PI;
+  const lift = Math.sin(angle);
+  const t = clamp01(u);
+  const hinge = angle + lift * 0.14 * (1 + Math.cos(angle));
+  // A slightly tighter curl at the top lets the lower corner lead the turn.
+  const bend = lift * (1.11 - 0.24 * v) * t;
+  const half = bend / 2;
+  const sinc = Math.abs(half) < 1e-5 ? 1 - (half * half) / 6 : Math.sin(half) / half;
+  const chord = t * pageWidth * sinc;
+  const direction = hinge - half;
+  const tangent = hinge - bend;
 
-  // Subtle natural arch envelope peaking at mid-turn (p = 0.5)
-  const turnEnvelope = Math.sin(p * Math.PI);
-
-  // Base hinge angle from right (0) to left (π)
-  const baseAngle = p * Math.PI;
-
-  // Flexible cardstock lag: outer edge trails behind the spine rotation slightly
-  // during the turn, creating a natural S/C-curve bend, and relaxes completely at p=0 and p=1.
-  const curlLag = turnEnvelope * 0.42 * Math.pow(clampedU, 1.45);
-  // Gentle corner peel variation along Z (bottom corner leads slightly like a hand turning a page)
-  const cornerLead = turnEnvelope * 0.12 * v * clampedU;
-
-  const localAngle = clamp01((baseAngle - curlLag + cornerLead) / Math.PI) * Math.PI;
-
-  const radius = clampedU * pageWidth;
-  // Additional gentle upward bow in the middle of the sheet so cardstock feels springy
-  const archLift = turnEnvelope * Math.sin(clampedU * Math.PI) * 0.24;
-
-  const x = Math.cos(localAngle) * radius;
-  const y = Math.sin(localAngle) * radius + archLift;
-  const z = v * pageHeight;
-
-  // Approximate tangent along u via finite difference to get accurate surface normal
-  const eps = 0.004;
-  const uNext = Math.min(1, clampedU + eps);
-  const uPrev = Math.max(0, clampedU - eps);
-  const du = Math.max(1e-5, uNext - uPrev);
-
-  const angleNext =
-    clamp01(
-      (baseAngle - turnEnvelope * 0.42 * Math.pow(uNext, 1.45) + turnEnvelope * 0.12 * v * uNext) /
-        Math.PI,
-    ) * Math.PI;
-  const anglePrev =
-    clamp01(
-      (baseAngle - turnEnvelope * 0.42 * Math.pow(uPrev, 1.45) + turnEnvelope * 0.12 * v * uPrev) /
-        Math.PI,
-    ) * Math.PI;
-
-  const xNext = Math.cos(angleNext) * (uNext * pageWidth);
-  const yNext = Math.sin(angleNext) * (uNext * pageWidth) + turnEnvelope * Math.sin(uNext * Math.PI) * 0.24;
-  const xPrev = Math.cos(anglePrev) * (uPrev * pageWidth);
-  const yPrev = Math.sin(anglePrev) * (uPrev * pageWidth) + turnEnvelope * Math.sin(uPrev * Math.PI) * 0.24;
-
-  const tx = (xNext - xPrev) / du;
-  const ty = (yNext - yPrev) / du;
-  const len = Math.hypot(tx, ty) || 1;
-
-  // Rotate tangent (tx, ty) by +90 deg in XY plane to get +Y outward normal at p=0
-  const nx = -ty / len;
-  const ny = tx / len;
-
-  return { x, y, z, nx, ny, nz: 0 };
-}
-
-/**
- * Computes synchronized pop-up `openProgress` ∈ [0, 1] for outgoing and incoming spreads
- * during a page turn so pop-ups fold flat before the turning sheet sweeps over them
- * and unfold smoothly as the new spread opens.
- */
-export function computeSpreadOpenProgress(
-  role: 'outgoing' | 'incoming',
-  turnProgress: number,
-  direction: 'forward' | 'backward',
-): number {
-  const p = clamp01(turnProgress);
-  // Normalized transition t ∈ [0, 1] from start of turn to completion of turn
-  const t = direction === 'forward' ? p : 1 - p;
-
-  if (role === 'outgoing') {
-    // Fold flat quickly in first half of turn (t: 0 -> 0.45)
-    return 1 - smoothstep(0.0, 0.45, t);
-  }
-
-  // Unfold smoothly in second half of turn (t: 0.42 -> 1.0)
-  return smoothstep(0.42, 1.0, t);
-}
-
-/**
- * Computes a mechanism's local unfold progress given the spread's openProgress
- * and the mechanism's [unfoldStart, unfoldEnd] window.
- */
-export function computeMechanismUnfold(
-  spreadOpenProgress: number,
-  unfoldStart = 0,
-  unfoldEnd = 1,
-): number {
-  if (unfoldEnd <= unfoldStart) return clamp01(spreadOpenProgress);
-  return smoothstep(unfoldStart, unfoldEnd, clamp01(spreadOpenProgress));
+  // Include the slope along the spine, so the printed faces remain a constant
+  // distance apart even at a twisted outer corner. This is the derivative of
+  // the integrated arc with respect to v, projected onto its in-plane normal.
+  const slope = (0.12 * lift * pageWidth * (t * sinc) ** 2) / pageHeight;
+  const scale = 1 / Math.sqrt(1 + slope * slope);
+  return {
+    x: chord * Math.cos(direction),
+    y: chord * Math.sin(direction),
+    z: v * pageHeight,
+    nx: -Math.sin(tangent) * scale,
+    ny: Math.cos(tangent) * scale,
+    nz: -slope * scale,
+  };
 }

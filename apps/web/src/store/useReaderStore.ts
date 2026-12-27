@@ -1,9 +1,5 @@
 import { create } from 'zustand';
-import type {
-  BookManifest,
-  CharacterStateName,
-  ReadingMode,
-} from '@paperstage/schema';
+import type { BookManifest, ReadingMode } from '@paperstage/schema';
 import {
   BUNDLED_BOOK_ITEM,
   BUNDLED_BOOK_SLUG,
@@ -13,48 +9,38 @@ import {
 } from '../data/bookLoader.ts';
 import { pipsHoneyPicnicManifest } from '../data/pipsHoneyPicnic.ts';
 import { getAudioMixer } from '../engine/audio/index.ts';
-import type { CameraFocusRequest } from '../engine/camera/cameraRig.ts';
 import { clamp01 } from '../engine/pageCurve.ts';
 import {
   evaluateInteractiveTaskInteraction,
+  resolveTaskHintTargets,
   type TaskInteractionEvent,
 } from '../engine/readingModes/index.ts';
-import { SlidingWindowManager, type EvictionEvent } from '../engine/slidingWindow.ts';
 import type { TimelineRunnerStatus } from '../engine/timeline/index.ts';
+
+interface CameraFocusRequest {
+  target: [number, number, number];
+  zoomFactor?: number;
+  holdSeconds?: number;
+}
 
 export interface PageTurnState {
   active: boolean;
-  direction: 'forward' | 'backward';
-  fromIndex: number;
   toIndex: number;
-  /** Visual leaf angle progress: 0 = flat on right page, 1 = flat on left page */
+  /** In both directions 0 means the current scene and 1 means the destination. */
   progress: number;
-  targetProgress: number;
+  targetProgress: 0 | 1;
   isDragging: boolean;
 }
 
 export interface FloatingBadgeState {
-  id: string;
   title: string;
   subtitle?: string;
-  kind: 'vocab' | 'dialogue';
   token: number;
 }
 
 export interface SpreadTaskProgress {
   completed: boolean;
-  attempts: number;
-  feedbackKind: 'none' | 'success' | 'hint';
   feedbackMessage: string;
-  hintTargetIds: string[];
-  celebrationToken: number;
-}
-
-export interface CharacterStateCue {
-  spreadIndex: number;
-  characterId: string;
-  state: CharacterStateName;
-  token: number;
 }
 
 interface ReaderStore {
@@ -62,6 +48,8 @@ interface ReaderStore {
   availableBooks: BookshelfBookItem[];
   activeBookSlug: string;
   isLoadingBook: boolean;
+  failedBook: string | null;
+  finished: boolean;
   isBookOpen: boolean;
   coverOpenProgress: number;
   currentSpreadIndex: number;
@@ -70,10 +58,6 @@ interface ReaderStore {
   selectedWordIndex: number | null;
   audioUnlocked: boolean;
   isMuted: boolean;
-  windowManager: SlidingWindowManager;
-  activeWindow: number[];
-  evictionCount: number;
-  lastEviction: EvictionEvent | null;
 
   /** Word-level karaoke & timeline playback state */
   activeSentenceId: string | null;
@@ -81,8 +65,8 @@ interface ReaderStore {
   timelineStatus: TimelineRunnerStatus;
   autoReadPaused: boolean;
   replayToken: number;
-  sentencePlaybackRequest: { sentenceId: string; token: number } | null;
-  wordPlaybackRequest: { word: string; wordIndex: number; token: number } | null;
+  sentencePlaybackRequest: number;
+  wordPlaybackRequest: { word: string } | null;
   promptReplayToken: number;
 
   /** Floating vocabulary / character dialogue pill */
@@ -93,22 +77,20 @@ interface ReaderStore {
 
   /** Target interactProgress [0..1] per mechanism ID */
   mechanismProgress: Record<string, number>;
+  /** Automatic story cues never overwrite a reader’s own arrangement. */
+  savedPlayPose: Record<string, number> | null;
   /** When non-null, user is dragging an interactive mechanism and page-turn drag is locked out */
   activeMechanismDragId: string | null;
   /** Active camera push-in request, or null for default full-spread framing */
   cameraFocus: CameraFocusRequest | null;
-  /** Incremented token to cue multi-character story choreography on a spread */
-  storySequenceCue: { spreadIndex: number; token: number } | null;
-  /** Incremented token to cue an individual character state from SpreadTimeline */
-  characterCue: CharacterStateCue | null;
+  storySequenceCue: { spreadIndex: number } | null;
+  characterCue: { spreadIndex: number; characterId: string } | null;
 
   openBook: () => Promise<void>;
-  closeBook: () => void;
+  closeBook: (finish?: boolean) => void;
   loadBookshelf: () => Promise<void>;
   selectBook: (slug: string) => Promise<void>;
-  setCoverOpenProgress: (progress: number) => void;
   setReadingMode: (mode: ReadingMode) => void;
-  setSelectedWordIndex: (index: number | null) => void;
 
   toggleMuted: () => void;
   setMuted: (muted: boolean) => void;
@@ -116,9 +98,8 @@ interface ReaderStore {
   setKaraokeState: (sentenceId: string | null, wordIndex: number | null) => void;
   setTimelineStatus: (status: TimelineRunnerStatus) => void;
   toggleAutoReadPause: () => void;
-  setAutoReadPaused: (paused: boolean) => void;
   replayCurrentSpread: () => void;
-  requestSentencePlayback: (sentenceId: string) => void;
+  requestSentencePlayback: () => void;
   requestWordPlayback: (word: string, wordIndex: number) => void;
   requestPromptReplay: () => void;
 
@@ -126,101 +107,120 @@ interface ReaderStore {
   clearFloatingBadge: () => void;
 
   submitTaskInteraction: (spreadIndex: number, event: TaskInteractionEvent) => 'success' | 'hint' | 'ignored';
-  clearTaskHint: (spreadId: string) => void;
 
+  rewindMechanisms: () => void;
   setMechanismProgress: (mechanismId: string, progress: number) => void;
   toggleMechanismProgress: (mechanismId: string) => number;
   setActiveMechanismDrag: (mechanismId: string | null) => void;
   focusCameraOn: (request: CameraFocusRequest) => void;
-  resetCameraFocus: () => void;
   triggerStorySequence: (spreadIndex: number) => void;
-  triggerCharacterState: (spreadIndex: number, characterId: string, state: CharacterStateName) => void;
+  triggerCharacterState: (spreadIndex: number, characterId: string) => void;
 
   startNextTurn: () => void;
   startPrevTurn: () => void;
-  jumpToSpread: (index: number) => void;
-
-  beginDragTurn: (direction: 'forward' | 'backward') => boolean;
+  turnTo: (index: number, gesture?: 'drag') => boolean;
   updateDragTurn: (progress: number) => void;
-  endDragTurn: (velocityHint?: number) => void;
-  stepTurnAnimation: (deltaSeconds: number) => void;
+  cancelPageLoad: () => void;
+  endDragTurn: (velocityHint?: number, cancel?: boolean) => void;
+  stepTurnAnimation: (deltaSeconds: number, visibleProgress?: number) => void;
+}
+
+export function isTurning(s: ReaderStore) {
+  return s.turnState.active || s.coverOpenProgress !== (s.isBookOpen ? 1 : 0);
 }
 
 const IDLE_TURN: PageTurnState = {
   active: false,
-  direction: 'forward',
-  fromIndex: 0,
   toIndex: 0,
   progress: 0,
   targetProgress: 0,
   isDragging: false,
 };
 
-const initialWindowManager = new SlidingWindowManager(
-  pipsHoneyPicnicManifest.spreads.length,
-  -1,
-);
+function openingPose(s: ReaderStore, index: number) {
+  const mechanismProgress = { ...s.mechanismProgress };
+  for (const m of s.manifest.spreads[index]!.mechanisms) delete mechanismProgress[m.id];
+  return mechanismProgress;
+}
 
 export const useReaderStore = create<ReaderStore>((set, get) => ({
   manifest: pipsHoneyPicnicManifest,
   availableBooks: [BUNDLED_BOOK_ITEM],
   activeBookSlug: BUNDLED_BOOK_SLUG,
   isLoadingBook: false,
+  failedBook: null,
+  finished: false,
   isBookOpen: false,
   coverOpenProgress: 0,
   currentSpreadIndex: 0,
   turnState: IDLE_TURN,
-  readingMode: 'auto-read',
+  readingMode: 'interactive-task',
   selectedWordIndex: null,
   audioUnlocked: false,
   isMuted: false,
-  windowManager: initialWindowManager,
-  activeWindow: initialWindowManager.getActiveWindow(),
-  evictionCount: 0,
-  lastEviction: null,
   activeSentenceId: null,
   activeWordIndex: null,
   timelineStatus: 'idle',
   autoReadPaused: false,
   replayToken: 0,
-  sentencePlaybackRequest: null,
+  sentencePlaybackRequest: 0,
   wordPlaybackRequest: null,
   promptReplayToken: 0,
   activeFloatingBadge: null,
   taskStateBySpread: {},
   mechanismProgress: {},
+  savedPlayPose: null,
   activeMechanismDragId: null,
   cameraFocus: null,
   storySequenceCue: null,
   characterCue: null,
 
   openBook: async () => {
+    const state = get();
+    if (state.isBookOpen || state.coverOpenProgress > 0 || state.isLoadingBook) return;
+    const { finished } = state;
+    const currentSpreadIndex = finished ? 0 : state.currentSpreadIndex;
     const mixer = getAudioMixer();
-    const unlocked = await mixer.unlock();
-    mixer.playSfx('unfold');
-    if (!get().isMuted) {
+    const audio = state.isMuted ? Promise.resolve(false) : mixer.unlock();
+    set({
+      mechanismProgress: finished
+        ? {}
+        : state.readingMode === 'auto-read'
+          ? openingPose(state, currentSpreadIndex)
+          : state.mechanismProgress,
+      ...(finished ? { taskStateBySpread: {}, savedPlayPose: null, finished: false } : {}),
+      currentSpreadIndex,
+      isBookOpen: true,
+      autoReadPaused: false,
+    });
+    const unlocked = await audio;
+    if (unlocked) set({ audioUnlocked: true });
+    if (get().isBookOpen && !get().isMuted) {
+      mixer.playSfx('unfold');
       mixer.startBgm();
     }
-    const { windowManager, currentSpreadIndex } = get();
-    const evictions = windowManager.setCurrentSpread(currentSpreadIndex);
-    set((state) => ({
-      isBookOpen: true,
-      audioUnlocked: unlocked || state.audioUnlocked,
-      autoReadPaused: false,
-      activeWindow: windowManager.getActiveWindow(),
-      evictionCount: state.evictionCount + evictions.length,
-      lastEviction: evictions.at(-1) ?? state.lastEviction,
-    }));
   },
 
-  closeBook: () => {
+  closeBook: (finish = false) => {
+    const state = get();
+    if (
+      !state.isBookOpen ||
+      state.turnState.active ||
+      state.coverOpenProgress < 1 ||
+      state.activeMechanismDragId
+    )
+      return;
     const mixer = getAudioMixer();
     mixer.cancelSpeech();
     mixer.stopBgm();
-    const { windowManager } = get();
-    const evictions = windowManager.setCurrentSpread(-1);
-    set((state) => ({
+    set({
       isBookOpen: false,
+      finished: finish,
+      sentencePlaybackRequest: 0,
+      wordPlaybackRequest: null,
+      promptReplayToken: 0,
+      storySequenceCue: null,
+      characterCue: null,
       turnState: IDLE_TURN,
       selectedWordIndex: null,
       activeSentenceId: null,
@@ -230,31 +230,35 @@ export const useReaderStore = create<ReaderStore>((set, get) => ({
       activeFloatingBadge: null,
       activeMechanismDragId: null,
       cameraFocus: null,
-      activeWindow: windowManager.getActiveWindow(),
-      evictionCount: state.evictionCount + evictions.length,
-      lastEviction: evictions.at(-1) ?? state.lastEviction,
-    }));
+    });
   },
 
   loadBookshelf: async () => {
     const books = await fetchBookshelfCatalog();
-    set({ availableBooks: books });
+    set({ availableBooks: books.filter((b) => !b.summary) });
   },
 
   selectBook: async (slug) => {
-    if (get().activeBookSlug === slug) return;
-    set({ isLoadingBook: true });
+    if (get().activeBookSlug === slug || get().isLoadingBook) return;
+    set({ isLoadingBook: true, failedBook: null });
     try {
       const nextManifest = await loadBookManifestBySlug(slug);
       const mixer = getAudioMixer();
       mixer.cancelSpeech();
       mixer.stopBgm();
-      const nextWindowManager = new SlidingWindowManager(
-        nextManifest.spreads.length,
-        -1,
-      );
+
       set({
         manifest: nextManifest,
+        failedBook: null,
+        finished: false,
+        sentencePlaybackRequest: 0,
+        wordPlaybackRequest: null,
+        promptReplayToken: 0,
+        storySequenceCue: null,
+        characterCue: null,
+        readingMode: nextManifest.supportedModes.includes(get().readingMode)
+          ? get().readingMode
+          : nextManifest.supportedModes[0]!,
         activeBookSlug: slug,
         isLoadingBook: false,
         isBookOpen: false,
@@ -269,26 +273,47 @@ export const useReaderStore = create<ReaderStore>((set, get) => ({
         activeFloatingBadge: null,
         taskStateBySpread: {},
         mechanismProgress: {},
+        savedPlayPose: null,
         activeMechanismDragId: null,
         cameraFocus: null,
-        windowManager: nextWindowManager,
-        activeWindow: nextWindowManager.getActiveWindow(),
       });
     } catch {
-      set({ isLoadingBook: false });
+      set({ isLoadingBook: false, failedBook: slug });
     }
   },
 
-  setCoverOpenProgress: (progress) => {
-    set({ coverOpenProgress: clamp01(progress) });
-  },
-
   setReadingMode: (mode) => {
+    const state = get();
+    if (mode === state.readingMode || !state.manifest.supportedModes.includes(mode)) return;
+    const manual = state.readingMode === 'auto-read' ? (state.savedPlayPose ?? {}) : state.mechanismProgress;
+    let mechanismProgress = manual;
+    if (mode === 'auto-read') mechanismProgress = openingPose(state, state.currentSpreadIndex);
+    if (mode === 'interactive-task') {
+      // A prompt to open a flap must start with the flap closed, even if the
+      // reader already discovered it in Point & Read. Keep earned stars and
+      // unrelated pieces exactly where the reader left them.
+      mechanismProgress = { ...manual };
+      for (const spread of state.manifest.spreads) {
+        if (!spread.interactiveTask || state.taskStateBySpread[spread.id]?.completed) continue;
+        const targets = resolveTaskHintTargets(spread.interactiveTask, spread);
+        for (const piece of spread.mechanisms)
+          if (targets.includes(piece.id)) delete mechanismProgress[piece.id];
+      }
+    }
     const mixer = getAudioMixer();
     mixer.cancelSpeech();
     mixer.playSfx('tap-pop');
     set({
       readingMode: mode,
+      characterCue: null,
+      storySequenceCue: null,
+      mechanismProgress,
+      savedPlayPose: mode === 'auto-read' ? manual : null,
+      cameraFocus: null,
+      activeSentenceId: null,
+      sentencePlaybackRequest: 0,
+      wordPlaybackRequest: null,
+      promptReplayToken: 0,
       selectedWordIndex: null,
       activeWordIndex: null,
       activeFloatingBadge: null,
@@ -297,17 +322,18 @@ export const useReaderStore = create<ReaderStore>((set, get) => ({
     });
   },
 
-  setSelectedWordIndex: (index) => {
-    set({ selectedWordIndex: index });
-  },
-
-  toggleMuted: () => {
-    const nextMuted = getAudioMixer().toggleMuted();
-    set({ isMuted: nextMuted });
-  },
+  toggleMuted: () => get().setMuted(!get().isMuted),
 
   setMuted: (muted) => {
-    getAudioMixer().setMuted(muted);
+    const mixer = getAudioMixer();
+    mixer.setMuted(muted);
+    if (muted) mixer.stopBgm();
+    else if (get().isBookOpen) {
+      void mixer.unlock().then((ok) => {
+        if (ok) set({ audioUnlocked: true });
+        if (get().isBookOpen && !get().isMuted) mixer.startBgm();
+      });
+    }
     set({ isMuted: muted });
   },
 
@@ -323,42 +349,48 @@ export const useReaderStore = create<ReaderStore>((set, get) => ({
     set((state) => ({ autoReadPaused: !state.autoReadPaused }));
   },
 
-  setAutoReadPaused: (paused) => {
-    set({ autoReadPaused: paused });
-  },
-
   replayCurrentSpread: () => {
     getAudioMixer().cancelSpeech();
     set((state) => ({
       autoReadPaused: false,
       activeWordIndex: null,
+      selectedWordIndex: null,
+      wordPlaybackRequest: null,
       replayToken: state.replayToken + 1,
     }));
   },
 
-  requestSentencePlayback: (sentenceId) => {
+  requestSentencePlayback: () => {
     set((state) => ({
+      activeFloatingBadge: null,
       selectedWordIndex: null,
-      sentencePlaybackRequest: {
-        sentenceId,
-        token: (state.sentencePlaybackRequest?.token ?? 0) + 1,
-      },
+      sentencePlaybackRequest: state.sentencePlaybackRequest + 1,
     }));
   },
 
   requestWordPlayback: (word, wordIndex) => {
+    const s = get();
+    if (
+      s.readingMode === 'interactive-task' &&
+      s.manifest.spreads[s.currentSpreadIndex]?.interactiveTask?.kind === 'find-word'
+    ) {
+      const result = s.submitTaskInteraction(s.currentSpreadIndex, { kind: 'tap-word', word });
+      if (result !== 'ignored') {
+        set({ activeFloatingBadge: null, selectedWordIndex: wordIndex });
+        return;
+      }
+    }
     set((state) => ({
+      autoReadPaused: state.readingMode === 'auto-read' || state.autoReadPaused,
+      activeFloatingBadge: null,
       selectedWordIndex: wordIndex,
-      wordPlaybackRequest: {
-        word,
-        wordIndex,
-        token: (state.wordPlaybackRequest?.token ?? 0) + 1,
-      },
+      wordPlaybackRequest: { word },
     }));
   },
 
   requestPromptReplay: () => {
     set((state) => ({
+      activeFloatingBadge: null,
       promptReplayToken: state.promptReplayToken + 1,
     }));
   },
@@ -390,73 +422,30 @@ export const useReaderStore = create<ReaderStore>((set, get) => ({
       existing?.completed ?? false,
     );
 
-    if (result.outcome === 'ignored') {
-      return 'ignored';
-    }
+    if (result.outcome === 'ignored') return 'ignored';
 
+    const completed = result.outcome === 'success';
     const mixer = getAudioMixer();
-    if (result.outcome === 'success') {
-      mixer.playSfx('sparkle');
-      set((state) => ({
-        taskStateBySpread: {
-          ...state.taskStateBySpread,
-          [spread.id]: {
-            completed: true,
-            attempts: (existing?.attempts ?? 0) + 1,
-            feedbackKind: 'success',
-            feedbackMessage: result.message,
-            hintTargetIds: [],
-            celebrationToken: (existing?.celebrationToken ?? 0) + 1,
-          },
-        },
-        storySequenceCue: {
-          spreadIndex,
-          token: (state.storySequenceCue?.token ?? 0) + 1,
-        },
-      }));
-      void mixer.playSpeech({
-        text: result.message,
-        rate: 0.96,
-      });
-      return 'success';
-    }
-
-    // Wrong tap (zero frustration): gentle golden pulse + hint chime + replay English prompt
-    mixer.playSfx('hint');
+    mixer.playSfx(completed ? 'sparkle' : 'hint');
     set((state) => ({
       taskStateBySpread: {
         ...state.taskStateBySpread,
-        [spread.id]: {
-          completed: false,
-          attempts: (existing?.attempts ?? 0) + 1,
-          feedbackKind: 'hint',
-          feedbackMessage: result.message,
-          hintTargetIds: result.hintTargetIds,
-          celebrationToken: existing?.celebrationToken ?? 0,
-        },
+        [spread.id]: { completed, feedbackMessage: result.message },
       },
-      promptReplayToken: state.promptReplayToken + 1,
+      ...(completed
+        ? { storySequenceCue: { spreadIndex } }
+        : { promptReplayToken: state.promptReplayToken + 1 }),
     }));
-    return 'hint';
+    if (completed) void mixer.playSpeech({ text: result.message, rate: 0.96 });
+    return result.outcome;
   },
 
-  clearTaskHint: (spreadId) => {
-    set((state) => {
-      const existing = state.taskStateBySpread[spreadId];
-      if (!existing || existing.completed) return state;
-      return {
-        taskStateBySpread: {
-          ...state.taskStateBySpread,
-          [spreadId]: {
-            ...existing,
-            feedbackKind: 'none',
-            hintTargetIds: [],
-          },
-        },
-      };
-    });
-  },
-
+  rewindMechanisms: () =>
+    set((s) => ({
+      mechanismProgress: openingPose(s, s.currentSpreadIndex),
+      storySequenceCue: null,
+      characterCue: null,
+    })),
   setMechanismProgress: (mechanismId, progress) => {
     set((state) => ({
       mechanismProgress: {
@@ -486,246 +475,111 @@ export const useReaderStore = create<ReaderStore>((set, get) => ({
     set({ cameraFocus: request });
   },
 
-  resetCameraFocus: () => {
-    set({ cameraFocus: null });
-  },
+  triggerStorySequence: (spreadIndex) => set({ storySequenceCue: { spreadIndex } }),
+  triggerCharacterState: (spreadIndex, characterId) => set({ characterCue: { spreadIndex, characterId } }),
 
-  triggerStorySequence: (spreadIndex) => {
-    set((state) => ({
-      storySequenceCue: {
-        spreadIndex,
-        token: (state.storySequenceCue?.token ?? 0) + 1,
-      },
-    }));
-  },
+  startNextTurn: () => get().turnTo(get().currentSpreadIndex + 1),
+  startPrevTurn: () => get().turnTo(get().currentSpreadIndex - 1),
 
-  triggerCharacterState: (spreadIndex, characterId, stateName) => {
-    set((state) => ({
-      characterCue: {
-        spreadIndex,
-        characterId,
-        state: stateName,
-        token: (state.characterCue?.token ?? 0) + 1,
-      },
-    }));
-  },
-
-  startNextTurn: () => {
-    const { isBookOpen, currentSpreadIndex, manifest, turnState } = get();
-    if (!isBookOpen || turnState.active) return;
-    if (currentSpreadIndex >= manifest.spreads.length - 1) return;
-
-    const mixer = getAudioMixer();
-    mixer.cancelSpeech();
-    mixer.playSfx('page-turn');
-
-    set({
-      selectedWordIndex: null,
-      activeWordIndex: null,
-      activeFloatingBadge: null,
-      timelineStatus: 'idle',
-      cameraFocus: null,
-      activeMechanismDragId: null,
-      turnState: {
-        active: true,
-        direction: 'forward',
-        fromIndex: currentSpreadIndex,
-        toIndex: currentSpreadIndex + 1,
-        progress: 0,
-        targetProgress: 1,
-        isDragging: false,
-      },
-    });
-  },
-
-  startPrevTurn: () => {
-    const { isBookOpen, currentSpreadIndex, turnState } = get();
-    if (!isBookOpen || turnState.active) return;
-    if (currentSpreadIndex <= 0) return;
-
-    const mixer = getAudioMixer();
-    mixer.cancelSpeech();
-    mixer.playSfx('page-turn');
-
-    set({
-      selectedWordIndex: null,
-      activeWordIndex: null,
-      activeFloatingBadge: null,
-      timelineStatus: 'idle',
-      cameraFocus: null,
-      activeMechanismDragId: null,
-      turnState: {
-        active: true,
-        direction: 'backward',
-        fromIndex: currentSpreadIndex,
-        toIndex: currentSpreadIndex - 1,
-        progress: 1,
-        targetProgress: 0,
-        isDragging: false,
-      },
-    });
-  },
-
-  jumpToSpread: (index) => {
-    const { manifest, windowManager } = get();
-    const clamped = Math.max(0, Math.min(manifest.spreads.length - 1, index));
-    const mixer = getAudioMixer();
-    mixer.cancelSpeech();
-    mixer.playSfx('page-turn');
-    const evictions = windowManager.setCurrentSpread(clamped);
-    set((state) => ({
-      isBookOpen: true,
-      coverOpenProgress: 1,
-      currentSpreadIndex: clamped,
-      turnState: IDLE_TURN,
-      selectedWordIndex: null,
-      activeWordIndex: null,
-      activeFloatingBadge: null,
-      timelineStatus: 'idle',
-      cameraFocus: null,
-      activeMechanismDragId: null,
-      activeWindow: windowManager.getActiveWindow(),
-      evictionCount: state.evictionCount + evictions.length,
-      lastEviction: evictions.at(-1) ?? state.lastEviction,
-    }));
-  },
-
-  beginDragTurn: (direction) => {
-    const { isBookOpen, currentSpreadIndex, manifest, turnState, activeMechanismDragId } = get();
-    if (!isBookOpen || turnState.active || activeMechanismDragId !== null) return false;
-
-    if (direction === 'forward') {
-      if (currentSpreadIndex >= manifest.spreads.length - 1) return false;
-      getAudioMixer().cancelSpeech();
-      set({
-        selectedWordIndex: null,
-        activeWordIndex: null,
-        activeFloatingBadge: null,
-        turnState: {
-          active: true,
-          direction: 'forward',
-          fromIndex: currentSpreadIndex,
-          toIndex: currentSpreadIndex + 1,
-          progress: 0.01,
-          targetProgress: 0.01,
-          isDragging: true,
-        },
-      });
-      return true;
-    }
-
-    if (currentSpreadIndex <= 0) return false;
+  turnTo: (toIndex, gesture) => {
+    const s = get();
+    if (!s.isBookOpen || isTurning(s) || s.activeMechanismDragId) return false;
+    if (
+      !Number.isInteger(toIndex) ||
+      toIndex < 0 ||
+      toIndex >= s.manifest.spreads.length ||
+      toIndex === s.currentSpreadIndex
+    )
+      return false;
     getAudioMixer().cancelSpeech();
+    getAudioMixer().playSfx('edge');
     set({
       selectedWordIndex: null,
-      activeWordIndex: null,
+      sentencePlaybackRequest: 0,
+      wordPlaybackRequest: null,
+      promptReplayToken: 0,
       activeFloatingBadge: null,
-      turnState: {
-        active: true,
-        direction: 'backward',
-        fromIndex: currentSpreadIndex,
-        toIndex: currentSpreadIndex - 1,
-        progress: 0.99,
-        targetProgress: 0.99,
-        isDragging: true,
-      },
+      // Auto-Read can resume the same frame if a held leaf is released early.
+      ...(s.readingMode === 'auto-read'
+        ? {}
+        : {
+            activeSentenceId: null,
+            activeWordIndex: null,
+            timelineStatus: 'idle' as const,
+          }),
+      cameraFocus: null,
+      storySequenceCue: null,
+      characterCue: null,
+      turnState: { active: true, toIndex, progress: 0, targetProgress: 1, isDragging: gesture === 'drag' },
     });
     return true;
   },
 
   updateDragTurn: (progress) => {
     const { turnState } = get();
-    if (!turnState.active || !turnState.isDragging) return;
-    const p = clamp01(progress);
-    set({
-      turnState: {
-        ...turnState,
-        progress: p,
-        targetProgress: p,
-      },
-    });
+    if (turnState.isDragging) set({ turnState: { ...turnState, progress: clamp01(progress) } });
   },
 
-  endDragTurn: (velocityHint = 0) => {
+  endDragTurn: (velocity = 0, cancel = false) => {
     const { turnState } = get();
-    if (!turnState.active || !turnState.isDragging) return;
-
-    const shouldComplete =
-      turnState.direction === 'forward'
-        ? turnState.progress > 0.34 || velocityHint > 0.35
-        : turnState.progress < 0.66 || velocityHint < -0.35;
-
-    if (shouldComplete) {
-      getAudioMixer().playSfx('page-turn');
-    }
-
-    const targetProgress =
-      turnState.direction === 'forward'
-        ? shouldComplete
-          ? 1
-          : 0
-        : shouldComplete
-          ? 0
-          : 1;
-
-    set({
-      turnState: {
-        ...turnState,
-        isDragging: false,
-        targetProgress,
-      },
-    });
+    if (!turnState.isDragging) return;
+    const commit = !cancel && (turnState.progress > 0.34 || velocity > 0.35);
+    set({ turnState: { ...turnState, isDragging: false, targetProgress: commit ? 1 : 0 } });
   },
 
-  stepTurnAnimation: (deltaSeconds) => {
-    const { isBookOpen, coverOpenProgress, turnState, windowManager } = get();
-
-    // Animate cover opening/closing smoothly
-    const desiredCover = isBookOpen ? 1 : 0;
-    if (Math.abs(coverOpenProgress - desiredCover) > 0.002) {
-      const speed = 2.6;
-      const step = Math.sign(desiredCover - coverOpenProgress) * Math.min(Math.abs(desiredCover - coverOpenProgress), deltaSeconds * speed);
-      set({ coverOpenProgress: clamp01(coverOpenProgress + step) });
-    } else if (coverOpenProgress !== desiredCover) {
-      set({ coverOpenProgress: desiredCover });
+  cancelPageLoad: () => {
+    const s = get();
+    if (s.turnState.active) {
+      // After a failed automatic turn, stay here until the reader asks for
+      // another try. Resume must still have a narration clock to start.
+      const repeat = s.readingMode === 'auto-read' && s.timelineStatus === 'completed';
+      set({
+        turnState: IDLE_TURN,
+        ...(repeat ? { autoReadPaused: true, replayToken: s.replayToken + 1 } : {}),
+      });
+    } else if (s.isBookOpen && s.coverOpenProgress === 0) {
+      getAudioMixer().stopBgm();
+      set({ isBookOpen: false });
+    } else if (!s.isBookOpen && s.coverOpenProgress === 1) {
+      set({ isBookOpen: true, finished: false });
+      if (!s.isMuted) getAudioMixer().startBgm();
     }
+  },
 
-    if (!turnState.active || turnState.isDragging) return;
+  stepTurnAnimation: (deltaSeconds, visibleProgress) => {
+    const { isBookOpen, coverOpenProgress, turnState } = get();
 
-    const diff = turnState.targetProgress - turnState.progress;
-    const speed = 2.15;
-    const step = Math.sign(diff) * Math.min(Math.abs(diff), deltaSeconds * speed);
-    const nextProgress = clamp01(turnState.progress + step);
-
-    if (Math.abs(turnState.targetProgress - nextProgress) <= 0.003) {
-      const completedForward =
-        turnState.direction === 'forward' && turnState.targetProgress === 1;
-      const completedBackward =
-        turnState.direction === 'backward' && turnState.targetProgress === 0;
-
-      if (completedForward || completedBackward) {
-        const nextIndex = turnState.toIndex;
-        const evictions = windowManager.setCurrentSpread(nextIndex);
-        getAudioMixer().playSfx('unfold');
-        set((state) => ({
-          currentSpreadIndex: nextIndex,
-          turnState: IDLE_TURN,
-          activeWindow: windowManager.getActiveWindow(),
-          evictionCount: state.evictionCount + evictions.length,
-          lastEviction: evictions.at(-1) ?? state.lastEviction,
-        }));
-      } else {
-        // Snapped back to original spread
-        set({ turnState: IDLE_TURN });
-      }
+    const desiredCover = isBookOpen ? 1 : 0;
+    if (coverOpenProgress !== desiredCover) {
+      const distance = desiredCover - coverOpenProgress;
+      const step = deltaSeconds * 0.87;
+      set({
+        coverOpenProgress:
+          Math.abs(distance) <= step + 0.002 ? desiredCover : coverOpenProgress + Math.sign(distance) * step,
+      });
       return;
     }
+    if (!turnState.active || turnState.isDragging) return;
 
-    set({
-      turnState: {
-        ...turnState,
-        progress: nextProgress,
-      },
-    });
+    // A slow destination can leave the visible sheet behind the pointer.
+    const start = visibleProgress ?? turnState.progress;
+    const remaining = turnState.targetProgress - start;
+    const step = deltaSeconds * 0.99;
+    if (Math.abs(remaining) > step + 0.003) {
+      set({ turnState: { ...turnState, progress: start + Math.sign(remaining) * step } });
+    } else if (turnState.targetProgress === 0) {
+      set({ turnState: IDLE_TURN });
+    } else {
+      const next = turnState.toIndex;
+      set((state) => ({
+        currentSpreadIndex: next,
+        activeSentenceId: null,
+        activeWordIndex: null,
+        timelineStatus: 'idle',
+        mechanismProgress:
+          state.readingMode === 'auto-read' ? openingPose(state, next) : state.mechanismProgress,
+        turnState: IDLE_TURN,
+      }));
+    }
   },
 }));

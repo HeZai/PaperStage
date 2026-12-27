@@ -1,9 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { pipsHoneyPicnicManifest } from '../../../data/pipsHoneyPicnic.ts';
-import {
-  resolveActiveWordIndex,
-  SpreadTimelineRunner,
-} from '../spreadTimelineRunner.ts';
+import { resolveActiveWordIndex, SpreadTimelineRunner } from '../spreadTimelineRunner.ts';
 
 describe('SpreadTimelineRunner & Word-Level Karaoke Sync', () => {
   const spread1 = pipsHoneyPicnicManifest.spreads[0]!;
@@ -11,11 +8,12 @@ describe('SpreadTimelineRunner & Word-Level Karaoke Sync', () => {
 
   it('highlights each word in real time based on startMs/endMs timestamps', () => {
     const lastWord = sentence1.words[sentence1.words.length - 1]!;
-    expect(resolveActiveWordIndex(sentence1, 50)).toBe(0); // "Good" (0..360)
-    expect(resolveActiveWordIndex(sentence1, 500)).toBe(1); // "morning," (400..880)
-    expect(
-      resolveActiveWordIndex(sentence1, Math.round((lastWord.startMs + lastWord.endMs) / 2)),
-    ).toBe(sentence1.words.length - 1); // "sun."
+    expect(resolveActiveWordIndex(sentence1, 50)).toBeNull(); // room tone
+    expect(resolveActiveWordIndex(sentence1, 280)).toBe(0); // "Good"
+    expect(resolveActiveWordIndex(sentence1, 500)).toBe(1); // "morning,"
+    expect(resolveActiveWordIndex(sentence1, Math.round((lastWord.startMs + lastWord.endMs) / 2))).toBe(
+      sentence1.words.length - 1,
+    ); // "sun."
     expect(resolveActiveWordIndex(sentence1, lastWord.endMs + 500)).toBeNull();
   });
 
@@ -33,11 +31,11 @@ describe('SpreadTimelineRunner & Word-Level Karaoke Sync', () => {
     runner.load(spread1, { repeatAfterMePauseMs: 1500, autoAdvance: true });
     runner.play();
 
-    // Step to 500ms -> should have fired highlight-sentence (0ms), play-audio (120ms), set-character-state (450ms)
+    // Step to 500ms -> should have fired highlight-sentence (0ms), play-audio (0ms), set-character-state (450ms)
     const snap1 = runner.step(500);
     expect(snap1.status).toBe('playing');
     expect(snap1.activeSentenceId).toBe('s1-sent-1');
-    expect(snap1.activeWordIndex).toBe(1); // "wakes" (340..700)
+    expect(snap1.activeWordIndex).toBe(1); // "morning,"
     expect(firedCues).toEqual(['s1-cue-1', 's1-cue-2', 's1-cue-3']);
 
     // Pause freezes elapsed clock and active word
@@ -68,18 +66,23 @@ describe('SpreadTimelineRunner & Word-Level Karaoke Sync', () => {
     expect(wordHistory.length).toBeGreaterThan(2);
   });
 
-  it('supports replay and standalone sentence karaoke playback', () => {
+  it('replays the same non-advancing sentence as the read button', () => {
     const runner = new SpreadTimelineRunner();
-    runner.playSentence(sentence1);
+    runner.load(spread1, { autoAdvance: false, repeatAfterMePauseMs: 0 });
+    runner.play();
 
     expect(runner.getSnapshot().status).toBe('playing');
-    expect(runner.getSnapshot().activeWordIndex).toBe(0);
+    expect(runner.getSnapshot().activeWordIndex).toBeNull();
+    expect(runner.step(265).activeWordIndex).toBe(0);
 
-    runner.step(1450);
-    expect(runner.getSnapshot().activeWordIndex).toBe(3); // "Look" (1340..1700)
+    expect(runner.step(1250).activeWordIndex).toBeNull(); // pause between phrases
+    runner.step(600);
+    expect(runner.getSnapshot().activeWordIndex).toBe(3); // "Look"
 
-    runner.replay();
+    runner.stop();
+    runner.play();
     expect(runner.getSnapshot().elapsedMs).toBe(0);
-    expect(runner.getSnapshot().activeWordIndex).toBe(0);
+    expect(runner.getSnapshot().activeWordIndex).toBeNull();
+    expect(runner.step(265).activeWordIndex).toBe(0);
   });
 });

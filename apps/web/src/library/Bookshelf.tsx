@@ -1,7 +1,7 @@
 import { picture } from '../data/resources.ts';
 import { SoundSettings } from './SoundSettings.tsx';
 import { OfflineShelf } from './OfflineShelf.tsx';
-import { site, prioritize, savedOnly, subscribe } from './offline.ts';
+import { site, prioritize, savedOnly, snapshot, subscribe } from './offline.ts';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import {
   ArrowRight, ArrowUp, ArrowUpDown, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Clock3,
@@ -115,6 +115,7 @@ export function Bookshelf({ tab, catalog, profile, save, onOpen, onFavorite }: B
   }
   const search = useRef<HTMLInputElement>(null);
   const local = useSyncExternalStore(subscribe, savedOnly);
+  const online = useSyncExternalStore(subscribe, () => snapshot().online);
   const selection = local ? catalog.filter((book) => local.includes(book.slug)) : catalog;
   const books = findBooks(selection, tab, filters, profile);
   const { level, query, topic, sort } = filters;
@@ -192,6 +193,12 @@ export function Bookshelf({ tab, catalog, profile, save, onOpen, onFavorite }: B
       </p>}
       {tab === 'library' && !isFiltering &&
         <Highlights catalog={selection} profile={profile} open={(slug) => read(slug, 'feature-open')} />}
+      {import.meta.env.MODE !== 'offline' && tab === 'library' && online && !isFiltering &&
+        <a className="stage-link" href="/stage/">
+          <BookOpen size={24} aria-hidden="true" />
+          <strong lang="en">Pip’s Honey Picnic</strong>
+          <span>3D 英语机关书</span>
+        </a>}
       {!empty && <div className="topic-strip" aria-label="按主题筛选" role="group">
         {[undefined, ...TOPICS].map((t, i) => (
           <button type="button" key={i} aria-pressed={topic === t} onClick={() => update({ topic: t })}>

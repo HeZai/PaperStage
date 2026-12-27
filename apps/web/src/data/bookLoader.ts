@@ -1,5 +1,6 @@
-import { fetchResource } from './resources.ts';
-import { BookSummarySchema, parseBookManifest, type BookManifest, type BookSummary, type TargetAge } from '@paperstage/schema';
+import { resource } from './stageResource.ts';
+import { repairEdition } from './chapter.ts';
+import { BookSummarySchema, StageManifestSchema, type BookManifest, type BookSummary, type TargetAge } from '@paperstage/schema';
 import { pipsHoneyPicnicManifest } from './pipsHoneyPicnic.ts';
 
 export interface BookshelfBookItem {
@@ -17,6 +18,7 @@ export interface BookshelfBookItem {
   targetAge?: TargetAge;
   summary?: BookSummary;
   manifestPath?: string;
+  offlineFallback?: boolean;
   source: 'bundled' | 'generated';
 }
 
@@ -40,10 +42,10 @@ export const BUNDLED_BOOK_ITEM: BookshelfBookItem = {
  * with the bundled demo book. Fails gracefully when no generated books exist yet.
  */
 export async function fetchBookshelfCatalog(
-  fetchImpl: typeof fetch = fetchResource,
+  fetchImpl: typeof fetch = globalThis.fetch,
 ): Promise<BookshelfBookItem[]> {
   try {
-    const response = await fetchImpl('/books/index.json');
+    const response = await fetchImpl(resource('/books/index.json'));
     if (!response.ok) {
       return [BUNDLED_BOOK_ITEM];
     }
@@ -75,16 +77,18 @@ export async function fetchBookshelfCatalog(
  */
 export async function loadBookManifestBySlug(
   slug: string,
-  fetchImpl: typeof fetch = fetchResource,
+  fetchImpl: typeof fetch = globalThis.fetch,
 ): Promise<BookManifest> {
   if (slug === BUNDLED_BOOK_SLUG) {
     return pipsHoneyPicnicManifest;
   }
 
-  const response = await fetchImpl(`/books/${encodeURIComponent(slug)}/book.json`);
+  const response = await fetchImpl(resource(`/books/${encodeURIComponent(slug)}/book.json`));
   if (!response.ok) {
     throw new Error(`Failed to load book manifest for "${slug}" (${response.status})`);
   }
   const raw = await response.json();
-  return parseBookManifest(raw);
+  // Read-time compatibility also covers the narration clock and rewind controls.
+  const book = StageManifestSchema.parse(raw);
+  return { ...book, spreads: book.spreads.map((spread) => repairEdition(spread)) };
 }

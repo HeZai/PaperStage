@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  BOOK_PAGE_WIDTH,
-  computeMechanismUnfold,
-  computeSpreadOpenProgress,
-  evaluateCurvedPagePoint,
-} from '../pageCurve.ts';
+import { BOOK_PAGE_WIDTH, evaluateCurvedPagePoint } from '../pageCurve.ts';
 
 describe('evaluateCurvedPagePoint', () => {
   it('lies flat on the right side (+X) with +Y normal when progress = 0', () => {
@@ -37,24 +32,45 @@ describe('evaluateCurvedPagePoint', () => {
   });
 });
 
-describe('computeSpreadOpenProgress & computeMechanismUnfold', () => {
-  it('folds outgoing spread flat and unfolds incoming spread smoothly during forward turn', () => {
-    expect(computeSpreadOpenProgress('outgoing', 0, 'forward')).toBeCloseTo(1, 5);
-    expect(computeSpreadOpenProgress('outgoing', 0.5, 'forward')).toBeCloseTo(0, 5);
-    expect(computeSpreadOpenProgress('incoming', 0, 'forward')).toBeCloseTo(0, 5);
-    expect(computeSpreadOpenProgress('incoming', 1, 'forward')).toBeCloseTo(1, 5);
+describe('Printed paper during a turn', () => {
+  it('preserves lengths across the page at every sampled curl and corner', () => {
+    let longest = 0,
+      shortest = Infinity;
+    const segments = 52;
+    for (let j = 0; j <= 40; j++) {
+      for (const v of [-0.5, 0, 0.5]) {
+        let prior = evaluateCurvedPagePoint(0, v, j / 40);
+        for (let i = 1; i <= segments; i++) {
+          const pt = evaluateCurvedPagePoint(i / segments, v, j / 40);
+          const ratio = (Math.hypot(pt.x - prior.x, pt.y - prior.y) * segments) / BOOK_PAGE_WIDTH;
+          longest = Math.max(longest, ratio);
+          shortest = Math.min(shortest, ratio);
+          prior = pt;
+        }
+      }
+    }
+    // A straight segment is very slightly shorter than its arc.
+    expect(shortest).toBeGreaterThan(0.99997);
+    expect(longest).toBeLessThanOrEqual(1 + 1e-12);
   });
-
-  it('reverses fold/unfold symmetrically during backward turn (p: 1 -> 0)', () => {
-    expect(computeSpreadOpenProgress('outgoing', 1, 'backward')).toBeCloseTo(1, 5);
-    expect(computeSpreadOpenProgress('outgoing', 0.4, 'backward')).toBeCloseTo(0, 5);
-    expect(computeSpreadOpenProgress('incoming', 1, 'backward')).toBeCloseTo(0, 5);
-    expect(computeSpreadOpenProgress('incoming', 0, 'backward')).toBeCloseTo(1, 5);
-  });
-
-  it('respects mechanism unfoldStart and unfoldEnd bounds', () => {
-    expect(computeMechanismUnfold(0.2, 0.2, 0.8)).toBeCloseTo(0, 5);
-    expect(computeMechanismUnfold(0.5, 0.2, 0.8)).toBeCloseTo(0.5, 5);
-    expect(computeMechanismUnfold(0.8, 0.2, 0.8)).toBeCloseTo(1, 5);
+  it('uses a unit normal perpendicular to both the curl and the spine', () => {
+    const eps = 1e-5;
+    for (const progress of [0.01, 0.35, 0.5, 0.85, 0.99]) {
+      for (const u of [0.09, 0.45, 0.91]) {
+        for (const v of [-0.49, 0.02, 0.4]) {
+          const pt = evaluateCurvedPagePoint(u, v, progress);
+          expect(Math.hypot(pt.nx, pt.ny, pt.nz)).toBeCloseTo(1, 9);
+          for (const [du, dv] of [
+            [eps, 0],
+            [0, eps],
+          ] as const) {
+            const a = evaluateCurvedPagePoint(u - du, v - dv, progress);
+            const b = evaluateCurvedPagePoint(u + du, v + dv, progress);
+            const dot = (b.x - a.x) * pt.nx + (b.y - a.y) * pt.ny + (b.z - a.z) * pt.nz;
+            expect(dot / (2 * eps)).toBeCloseTo(0, 7);
+          }
+        }
+      }
+    }
   });
 });

@@ -145,6 +145,89 @@ describe('AudioMixer (Web Audio 3-Track Mixer)', () => {
     expect(mixer.getCurrentBgmGain()).toBeCloseTo(0.32, 4);
   });
 
+  it('shares a decode, starts only the latest take and fades it out on cancellation', async () => {
+    const { ctx } = createMockAudioContext();
+    const fetcher = vi.fn(async () => new Response(new Uint8Array([3, 2, 1])));
+    const mixer = new AudioMixer({ audioContext: ctx, fetcher });
+    vi.mocked(ctx.decodeAudioData).mockResolvedValue({ duration: 53.07 } as AudioBuffer);
+    const ended = vi.fn();
+    const first = mixer.playSpeech({ text: 'Window!', onEnd: ended });
+    const last = mixer.playSpeech({ text: 'Bed.', onEnd: ended });
+    expect((await first).durationMs).toBe(0);
+    expect((await last).usedFallback).toBe(false);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    expect(ctx.createBufferSource).toHaveBeenCalledTimes(1);
+    const source = vi.mocked(ctx.createBufferSource).mock.results[0]!.value as AudioBufferSourceNode;
+    expect(source.start).toHaveBeenCalledWith(0, expect.closeTo(8.76, 2), expect.closeTo(1.18, 2));
+    mixer.cancelSpeech();
+    expect(source.stop).toHaveBeenCalledWith(1.02);
+    expect(ended).not.toHaveBeenCalled();
+    expect(mixer.isDucked()).toBe(false);
+  });
+
+  it('recovers from transient failures and keeps only eight decoded buffers including paper sounds', async () => {
+    vi.useFakeTimers();
+    const { ctx } = createMockAudioContext();
+    const fetcher = vi.fn(async () => new Response(new Uint8Array([1, 2, 3])));
+    fetcher.mockRejectedValueOnce(new TypeError('offline'));
+    const mixer = new AudioMixer({ audioContext: ctx, fetcher });
+    const decoded = { duration: 4.825 } as AudioBuffer;
+    vi.mocked(ctx.decodeAudioData).mockResolvedValue(decoded);
+    const bank = '/voice/paper.mp3';
+    expect(await mixer.loadAudioBuffer(bank)).toBeNull();
+    expect(await mixer.loadAudioBuffer(bank)).toBeNull();
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    vi.advanceTimersByTime(2600);
+    expect(await mixer.loadAudioBuffer(bank)).toBe(decoded);
+    for (let i = 0; i < 10; i++) await mixer.loadAudioBuffer(String(i));
+    await mixer.loadAudioBuffer(bank);
+    await mixer.loadAudioBuffer('3');
+    expect(fetcher).toHaveBeenCalledTimes(12);
+    await mixer.loadAudioBuffer('2');
+    expect(fetcher).toHaveBeenCalledTimes(13);
+    mixer.dispose();
+    await mixer.loadAudioBuffer(bank);
+    expect(fetcher).toHaveBeenCalledTimes(14);
+  });
+
+  it('does not revive a stale fetch after disposal', async () => {
+    const { ctx } = createMockAudioContext();
+    const fetcher = vi.fn(async () => new Response(new Uint8Array([1, 2, 3])));
+    const mixer = new AudioMixer({ audioContext: ctx, fetcher });
+    vi.mocked(ctx.decodeAudioData).mockResolvedValue({ duration: 1 } as AudioBuffer);
+    const take = mixer.loadAudioBuffer('/clip');
+    mixer.dispose();
+    expect(await take).toBeNull();
+    expect(await mixer.loadAudioBuffer('/clip')).toHaveProperty('duration', 1);
+    expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+
+  it('pauses the background loop and effects independently of the mute preference', async () => {
+    vi.useFakeTimers();
+    const { ctx } = createMockAudioContext();
+    const mixer = new AudioMixer({ audioContext: ctx });
+    mixer.startBgm();
+    expect(mixer.isBgmRunning()).toBe(true);
+    mixer.setHidden(true);
+    expect(mixer.isBgmRunning()).toBe(false);
+    expect(mixer.isMuted()).toBe(false);
+    expect(mixer.getMasterGainNode()?.gain.value).toBe(0);
+    const before = vi.mocked(ctx.createOscillator).mock.calls.length;
+    mixer.startBgm();
+    mixer.playSfx('tap-pop');
+    await mixer.playSpeech({ text: 'Hello there!' });
+    vi.advanceTimersByTime(5200);
+    expect(vi.mocked(ctx.createOscillator).mock.calls.length).toBe(before);
+    mixer.setMuted(true);
+    mixer.setHidden(false);
+    expect(mixer.getMasterGainNode()?.gain.value).toBe(0);
+    mixer.setMuted(false);
+    mixer.startBgm();
+    expect(mixer.getMasterGainNode()?.gain.value).toBe(1);
+    expect(mixer.isBgmRunning()).toBe(true);
+    mixer.dispose();
+  });
+
   it('mutes and unmutes master gain cleanly without throwing', () => {
     const { ctx } = createMockAudioContext();
     const mixer = new AudioMixer({ audioContext: ctx });
@@ -162,7 +245,9 @@ describe('AudioMixer (Web Audio 3-Track Mixer)', () => {
 
   it('gracefully falls back without throwing when audio URL is missing (404 / offline) or AudioContext is absent', async () => {
     vi.useFakeTimers();
-    const failingFetch = vi.fn(async () => new Response('Not Found', { status: 404 })) as unknown as typeof fetch;
+    const failingFetch = vi.fn(
+      async () => new Response('Not Found', { status: 404 }),
+    ) as unknown as typeof fetch;
     const mixer = new AudioMixer({ audioContext: null, fetcher: failingFetch });
 
     const onEnd = vi.fn();
