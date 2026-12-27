@@ -1,0 +1,791 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "grumpy-little-train",
+  "title": "The Grumpy Little Train",
+  "subtitle": "A Railway Pop-Up Story",
+  "author": "PaperStage Studio",
+  "illustrator": "PaperStage Railway Atelier",
+  "locale": "en-US",
+  "englishLevel": {
+    "ortStage": 1,
+    "cefr": "Pre-A1",
+    "lexileRange": "BR-80L"
+  },
+  "targetAge": {
+    "min": 2,
+    "max": 3
+  },
+  "theme": {
+    "aesthetic": "vintage-impasto-railway",
+    "backgroundHex": "#F7F1E4",
+    "paperHex": "#F7EFE1",
+    "primaryAccentHex": "#137272",
+    "secondaryAccentHex": "#EF6951",
+    "inkHex": "#213738"
+  },
+  "supportedModes": [
+    "auto-read",
+    "point-and-read",
+    "interactive-task"
+  ],
+  "cover": {
+    "title": "The Grumpy Little Train",
+    "subtitle": "A Railway Pop-Up Story",
+    "coverColor": "#1F7A77",
+    "spineColor": "#124D4C",
+    "foilColor": "#FFF6E2",
+    "ctaLabel": "Open Book"
+  },
+  "spreads": [
+    {
+      "index": 0,
+      "id": "red-signal",
+      "title": "1. Red Light Stop",
+      "leftPageColor": "#F7EFE1",
+      "rightPageColor": "#F5ECD9",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "s1-railway-hills",
+          "name": "Sunny Railway Hills",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "fallbackColor": "#88C1EA"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s1-flap-signal",
+          "type": "flap",
+          "label": "Red Signal Flap",
+          "side": "right",
+          "position": [1.38, 0, -0.15],
+          "hingeEdge": "top",
+          "width": 0.72,
+          "height": 0.72,
+          "maxOpenAngleDeg": 145,
+          "color": "#EF6951",
+          "accentColor": "#D69E30",
+          "revealText": "Red light means stop!"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-train-s1",
+          "name": "Little Train",
+          "side": "left",
+          "position": [-0.95, 0, 0.34],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/grumpy-little-train/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/grumpy-little-train/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s1-signal",
+          "label": "Red Signal Light",
+          "spokenWord": "red",
+          "side": "right",
+          "position": [1.38, 1.25, -0.15],
+          "audioTrackId": "word-red",
+          "linkedMechanismId": "s1-flap-signal"
+        },
+        {
+          "id": "hs-s1-viaduct",
+          "label": "Stone Viaduct",
+          "spokenWord": "light",
+          "side": "left",
+          "position": [-1.55, 1.38, -0.92],
+          "audioTrackId": "word-light"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s1-sent-1",
+          "text": "Red light. Little Train stops.",
+          "audioTrackId": "en1",
+          "words": [
+            { "word": "Red", "startMs": 0, "endMs": 480, "audioTrackId": "word-red", "isTargetVocabulary": true },
+            { "word": "light.", "startMs": 480, "endMs": 1700, "audioTrackId": "word-light", "isTargetVocabulary": false },
+            { "word": "Little", "startMs": 1700, "endMs": 1960, "audioTrackId": "word-little", "isTargetVocabulary": false },
+            { "word": "Train", "startMs": 1960, "endMs": 2420, "audioTrackId": "word-train", "isTargetVocabulary": false },
+            { "word": "stops.", "startMs": 2420, "endMs": 3290, "audioTrackId": "word-stops", "isTargetVocabulary": false }
+          ]
+        }
+      ],
+      "audioTracks": [
+        { "id": "en1", "role": "narration", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 0, "durationMs": 3290, "volume": 1, "loop": false },
+        { "id": "prompt-1", "role": "narration", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 37716, "durationMs": 3520, "volume": 1, "loop": false },
+        { "id": "word-red", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 16120, "durationMs": 784, "volume": 1, "loop": false },
+        { "id": "word-light", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 17024, "durationMs": 954, "volume": 1, "loop": false },
+        { "id": "word-little", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 18098, "durationMs": 874, "volume": 1, "loop": false },
+        { "id": "word-train", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 19092, "durationMs": 784, "volume": 1, "loop": false },
+        { "id": "word-stops", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 19996, "durationMs": 1084, "volume": 1, "loop": false }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3520,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          { "id": "s1-cue-hl", "atMs": 0, "action": "highlight-sentence", "sentenceId": "s1-sent-1" },
+          { "id": "s1-cue-audio", "atMs": 0, "action": "play-audio", "audioTrackId": "en1" },
+          { "id": "s1-cue-mech", "atMs": 420, "action": "trigger-mechanism", "mechanismId": "s1-flap-signal", "targetProgress": 1, "durationMs": 680 },
+          { "id": "s1-cue-char", "atMs": 1920, "action": "set-character-state", "characterId": "char-train-s1", "state": "action" }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s1",
+        "kind": "tap-hotspot",
+        "promptText": "Tap the red light! Stop, Train!",
+        "promptAudioTrackId": "prompt-1",
+        "targetIds": ["hs-s1-signal"],
+        "successMessage": "Click! Red light means stop!",
+        "hintText": "Tap the tall red signal light on the right!"
+      }
+    },
+    {
+      "index": 1,
+      "id": "curvy-track",
+      "title": "2. Curvy Track Ahead",
+      "leftPageColor": "#F7EFE1",
+      "rightPageColor": "#F5ECD9",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "s2-green-valley",
+          "name": "Rolling Green Valley",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "fallbackColor": "#8A9C64"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s2-accordion-track",
+          "type": "accordion-bridge",
+          "label": "Curvy Wooden Track",
+          "side": "right",
+          "position": [1.15, 0, 0.25],
+          "folds": 6,
+          "spanWidth": 2.35,
+          "bridgeDepth": 0.68,
+          "archHeight": 0.42,
+          "leftAnchor": [-0.05, 0.25],
+          "rightAnchor": [2.25, 0.25],
+          "color": "#C8A368",
+          "accentColor": "#6F4B2E"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-train-s2",
+          "name": "Little Train",
+          "side": "left",
+          "position": [-1.38, 0, 0.42],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/grumpy-little-train/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/grumpy-little-train/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s2-track",
+          "label": "Curvy Railway Track",
+          "spokenWord": "go",
+          "side": "right",
+          "position": [1.15, 0.45, 0.25],
+          "audioTrackId": "word-go",
+          "linkedMechanismId": "s2-accordion-track"
+        },
+        {
+          "id": "hs-s2-signal",
+          "label": "Steady Red Light",
+          "spokenWord": "red",
+          "side": "center",
+          "position": [-0.15, 1.48, -0.45],
+          "audioTrackId": "word-red"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s2-sent-1",
+          "text": "But I want to go!",
+          "audioTrackId": "en2",
+          "words": [
+            { "word": "But", "startMs": 0, "endMs": 340, "audioTrackId": "word-but", "isTargetVocabulary": false },
+            { "word": "I", "startMs": 340, "endMs": 760, "audioTrackId": "word-i", "isTargetVocabulary": false },
+            { "word": "want", "startMs": 760, "endMs": 1140, "audioTrackId": "word-want", "isTargetVocabulary": false },
+            { "word": "to", "startMs": 1140, "endMs": 1440, "audioTrackId": "word-to", "isTargetVocabulary": false },
+            { "word": "go!", "startMs": 1440, "endMs": 1850, "audioTrackId": "word-go", "isTargetVocabulary": true }
+          ]
+        }
+      ],
+      "audioTracks": [
+        { "id": "en2", "role": "narration", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 3410, "durationMs": 1850, "volume": 1, "loop": false },
+        { "id": "prompt-2", "role": "narration", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 41356, "durationMs": 1900, "volume": 1, "loop": false },
+        { "id": "word-but", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 21200, "durationMs": 684, "volume": 1, "loop": false },
+        { "id": "word-i", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 22004, "durationMs": 734, "volume": 1, "loop": false },
+        { "id": "word-want", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 22858, "durationMs": 804, "volume": 1, "loop": false },
+        { "id": "word-to", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 23782, "durationMs": 754, "volume": 1, "loop": false },
+        { "id": "word-go", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 24656, "durationMs": 754, "volume": 1, "loop": false },
+        { "id": "word-red", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 16120, "durationMs": 784, "volume": 1, "loop": false }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 2100,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          { "id": "s2-cue-hl", "atMs": 0, "action": "highlight-sentence", "sentenceId": "s2-sent-1" },
+          { "id": "s2-cue-audio", "atMs": 0, "action": "play-audio", "audioTrackId": "en2" },
+          { "id": "s2-cue-mech", "atMs": 520, "action": "trigger-mechanism", "mechanismId": "s2-accordion-track", "targetProgress": 1, "durationMs": 760 },
+          { "id": "s2-cue-char", "atMs": 1150, "action": "set-character-state", "characterId": "char-train-s2", "state": "action" }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s2",
+        "kind": "pull-mechanism",
+        "promptText": "Stretch out the curvy track!",
+        "promptAudioTrackId": "prompt-2",
+        "targetIds": ["s2-accordion-track"],
+        "successMessage": "Zoom? Not yet, the light is red!",
+        "hintText": "Tap or stretch the folded wooden track on the right!"
+      }
+    },
+    {
+      "index": 2,
+      "id": "angry-puffs",
+      "title": "3. Puff Out the Grumps",
+      "leftPageColor": "#F8EFE0",
+      "rightPageColor": "#F6EAD7",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "s3-grumpy-close-up",
+          "name": "Grumpy Locomotive Close-Up",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "fallbackColor": "#E4AD84"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s3-vfold-steam",
+          "type": "v-fold",
+          "label": "Angry Steam Bursts",
+          "side": "center",
+          "position": [0.95, 0, 0.05],
+          "rotationYDeg": 0,
+          "foldAngleDeg": 92,
+          "creaseOffset": 0,
+          "width": 1.65,
+          "height": 1.45,
+          "depth": 0.9,
+          "anchor": [0.95, 0.05],
+          "color": "#F6E7DA",
+          "accentColor": "#CC4A3F"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-train-s3",
+          "name": "Little Train",
+          "side": "center",
+          "position": [-0.35, 0, 0.48],
+          "scale": 1.15,
+          "initialState": "idle",
+          "attachedMechanismId": "s3-vfold-steam",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/grumpy-little-train/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/grumpy-little-train/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s3-steam",
+          "label": "Grumpy Steam Clouds",
+          "spokenWord": "angry",
+          "side": "right",
+          "position": [1.05, 1.45, 0.05],
+          "audioTrackId": "word-angry",
+          "linkedMechanismId": "s3-vfold-steam"
+        },
+        {
+          "id": "hs-s3-bell",
+          "label": "Brass Train Bell",
+          "spokenWord": "train",
+          "side": "left",
+          "position": [-1.72, 1.25, 0.15],
+          "audioTrackId": "word-train"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s3-sent-1",
+          "text": "I'm so angry!",
+          "audioTrackId": "en3",
+          "words": [
+            { "word": "I'm", "startMs": 0, "endMs": 460, "audioTrackId": "word-i'm", "isTargetVocabulary": false },
+            { "word": "so", "startMs": 460, "endMs": 1160, "audioTrackId": "word-so", "isTargetVocabulary": false },
+            { "word": "angry!", "startMs": 1160, "endMs": 1870, "audioTrackId": "word-angry", "isTargetVocabulary": true }
+          ]
+        }
+      ],
+      "audioTracks": [
+        { "id": "en3", "role": "narration", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 5380, "durationMs": 1870, "volume": 1, "loop": false },
+        { "id": "prompt-3", "role": "narration", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 43376, "durationMs": 2910, "volume": 1, "loop": false },
+        { "id": "word-i'm", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 25530, "durationMs": 474, "volume": 1, "loop": false },
+        { "id": "word-so", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 26124, "durationMs": 774, "volume": 1, "loop": false },
+        { "id": "word-angry", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 27018, "durationMs": 784, "volume": 1, "loop": false },
+        { "id": "word-train", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 19092, "durationMs": 784, "volume": 1, "loop": false }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 2120,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          { "id": "s3-cue-hl", "atMs": 0, "action": "highlight-sentence", "sentenceId": "s3-sent-1" },
+          { "id": "s3-cue-audio", "atMs": 0, "action": "play-audio", "audioTrackId": "en3" },
+          { "id": "s3-cue-mech", "atMs": 480, "action": "trigger-mechanism", "mechanismId": "s3-vfold-steam", "targetProgress": 1, "durationMs": 680 },
+          { "id": "s3-cue-char", "atMs": 950, "action": "set-character-state", "characterId": "char-train-s3", "state": "action" }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s3",
+        "kind": "tap-hotspot",
+        "promptText": "Tap Train! Puff out the grumps!",
+        "promptAudioTrackId": "prompt-3",
+        "targetIds": ["hs-s3-steam"],
+        "successMessage": "Puff, puff! Little Train is angry!",
+        "hintText": "Tap the big steam cloud above Little Train!"
+      }
+    },
+    {
+      "index": 3,
+      "id": "slow-breath",
+      "title": "4. A Slow Breath In",
+      "leftPageColor": "#F5F1E5",
+      "rightPageColor": "#F1EFE6",
+      "lightingMood": "morning",
+      "sceneLayers": [
+        {
+          "id": "s4-calm-breeze",
+          "name": "Calm Breeze Hills",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "fallbackColor": "#88C1EA"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s4-wheel-breath",
+          "type": "wheel",
+          "label": "Slow Breath Wheel",
+          "side": "right",
+          "position": [1.36, 0, -0.45],
+          "radius": 0.94,
+          "segments": 4,
+          "initialAngleDeg": 0,
+          "stepAngleDeg": 90,
+          "pivot": [1.36, -0.45],
+          "color": "#88C1EA",
+          "accentColor": "#137272"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-train-s4",
+          "name": "Little Train",
+          "side": "left",
+          "position": [-0.68, 0, 0.45],
+          "scale": 1.05,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/grumpy-little-train/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/grumpy-little-train/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s4-breath",
+          "label": "Breathing Halo Wheel",
+          "spokenWord": "slow",
+          "side": "right",
+          "position": [1.36, 1.25, -0.45],
+          "audioTrackId": "word-slow",
+          "linkedMechanismId": "s4-wheel-breath"
+        },
+        {
+          "id": "hs-s4-daisy",
+          "label": "Roadside Pink Daisies",
+          "spokenWord": "breath",
+          "side": "left",
+          "position": [-1.88, 0.4, 0.95],
+          "audioTrackId": "word-breath"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s4-sent-1",
+          "text": "A slow breath in.",
+          "audioTrackId": "en4",
+          "words": [
+            { "word": "A", "startMs": 0, "endMs": 320, "audioTrackId": "word-a", "isTargetVocabulary": false },
+            { "word": "slow", "startMs": 320, "endMs": 900, "audioTrackId": "word-slow", "isTargetVocabulary": true },
+            { "word": "breath", "startMs": 900, "endMs": 1480, "audioTrackId": "word-breath", "isTargetVocabulary": false },
+            { "word": "in.", "startMs": 1480, "endMs": 2010, "audioTrackId": "word-in", "isTargetVocabulary": false }
+          ]
+        }
+      ],
+      "audioTracks": [
+        { "id": "en4", "role": "narration", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 7370, "durationMs": 2010, "volume": 1, "loop": false },
+        { "id": "prompt-4", "role": "narration", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 46406, "durationMs": 3170, "volume": 1, "loop": false },
+        { "id": "word-a", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 27922, "durationMs": 704, "volume": 1, "loop": false },
+        { "id": "word-slow", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 28746, "durationMs": 924, "volume": 1, "loop": false },
+        { "id": "word-breath", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 29790, "durationMs": 574, "volume": 1, "loop": false },
+        { "id": "word-in", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 30484, "durationMs": 734, "volume": 1, "loop": false }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 2250,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          { "id": "s4-cue-hl", "atMs": 0, "action": "highlight-sentence", "sentenceId": "s4-sent-1" },
+          { "id": "s4-cue-audio", "atMs": 0, "action": "play-audio", "audioTrackId": "en4" },
+          { "id": "s4-cue-mech", "atMs": 360, "action": "trigger-mechanism", "mechanismId": "s4-wheel-breath", "targetProgress": 1, "durationMs": 860 },
+          { "id": "s4-cue-char", "atMs": 920, "action": "set-character-state", "characterId": "char-train-s4", "state": "action" }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s4",
+        "kind": "spin-wheel",
+        "promptText": "Turn slowly! Take a breath in!",
+        "promptAudioTrackId": "prompt-4",
+        "targetIds": ["s4-wheel-breath"],
+        "successMessage": "Breathe in slowly... calm and cozy!",
+        "hintText": "Turn or tap the calm breathing wheel on the right!"
+      }
+    },
+    {
+      "index": 4,
+      "id": "long-whooo",
+      "title": "5. A Long Breath Out",
+      "leftPageColor": "#F6F0E3",
+      "rightPageColor": "#F4EEDB",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "s5-open-sky",
+          "name": "Bright Blue Sky Over Hills",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "fallbackColor": "#6EB0E4"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s5-pull-ribbon",
+          "type": "pull-tab",
+          "label": "Long Steam Ribbon Pull-Tab",
+          "side": "right",
+          "position": [1.96, 0, 0.52],
+          "direction": "up",
+          "travelDistance": 1.05,
+          "tabWidth": 0.62,
+          "tabHeight": 0.56,
+          "color": "#D69E30",
+          "accentColor": "#F6E7DA"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-train-s5",
+          "name": "Little Train",
+          "side": "left",
+          "position": [-1.22, 0, 0.48],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/grumpy-little-train/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/grumpy-little-train/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s5-ribbon",
+          "label": "Long White Steam Ribbon",
+          "spokenWord": "long",
+          "side": "right",
+          "position": [1.96, 0.88, 0.52],
+          "audioTrackId": "word-long",
+          "linkedMechanismId": "s5-pull-ribbon"
+        },
+        {
+          "id": "hs-s5-viaduct",
+          "label": "Hillside Viaduct",
+          "spokenWord": "whooo",
+          "side": "center",
+          "position": [-0.05, 1.5, -0.95],
+          "audioTrackId": "word-whooo"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s5-sent-1",
+          "text": "A long breath out. Whooo!",
+          "audioTrackId": "en5",
+          "words": [
+            { "word": "A", "startMs": 0, "endMs": 300, "audioTrackId": "word-a", "isTargetVocabulary": false },
+            { "word": "long", "startMs": 300, "endMs": 800, "audioTrackId": "word-long", "isTargetVocabulary": true },
+            { "word": "breath", "startMs": 800, "endMs": 1240, "audioTrackId": "word-breath", "isTargetVocabulary": false },
+            { "word": "out.", "startMs": 1240, "endMs": 3460, "audioTrackId": "word-out", "isTargetVocabulary": false },
+            { "word": "Whooo!", "startMs": 3460, "endMs": 3580, "audioTrackId": "word-whooo", "isTargetVocabulary": false }
+          ]
+        }
+      ],
+      "audioTracks": [
+        { "id": "en5", "role": "narration", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 9500, "durationMs": 3580, "volume": 1, "loop": false },
+        { "id": "prompt-5", "role": "narration", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 49696, "durationMs": 2940, "volume": 1, "loop": false },
+        { "id": "word-a", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 27922, "durationMs": 704, "volume": 1, "loop": false },
+        { "id": "word-long", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 31338, "durationMs": 824, "volume": 1, "loop": false },
+        { "id": "word-breath", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 29790, "durationMs": 574, "volume": 1, "loop": false },
+        { "id": "word-out", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 32282, "durationMs": 694, "volume": 1, "loop": false },
+        { "id": "word-whooo", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 33096, "durationMs": 1054, "volume": 1, "loop": false }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3760,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          { "id": "s5-cue-hl", "atMs": 0, "action": "highlight-sentence", "sentenceId": "s5-sent-1" },
+          { "id": "s5-cue-audio", "atMs": 0, "action": "play-audio", "audioTrackId": "en5" },
+          { "id": "s5-cue-mech", "atMs": 680, "action": "trigger-mechanism", "mechanismId": "s5-pull-ribbon", "targetProgress": 1, "durationMs": 950 },
+          { "id": "s5-cue-char", "atMs": 1800, "action": "set-character-state", "characterId": "char-train-s5", "state": "action" }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s5",
+        "kind": "pull-mechanism",
+        "promptText": "Pull up the long steam ribbon!",
+        "promptAudioTrackId": "prompt-5",
+        "targetIds": ["s5-pull-ribbon"],
+        "successMessage": "Whooo! All the grumps float away!",
+        "hintText": "Pull up or tap the golden lever on the right!"
+      }
+    },
+    {
+      "index": 5,
+      "id": "butterfly-wait",
+      "title": "6. I Can Wait Now",
+      "leftPageColor": "#F7F1E2",
+      "rightPageColor": "#F5EEDB",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "s6-daisy-meadow",
+          "name": "Sunny Daisy Meadow",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "fallbackColor": "#67874A"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s6-box-butterfly",
+          "type": "parallel-box",
+          "label": "Butterfly and Pink Daisies",
+          "side": "right",
+          "position": [1.42, 0, 0.56],
+          "width": 1.38,
+          "height": 1.15,
+          "depth": 0.78,
+          "strutLength": 0.76,
+          "color": "#E372B0",
+          "accentColor": "#F29D07"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-train-s6",
+          "name": "Little Train",
+          "side": "left",
+          "position": [-1.22, 0, 0.36],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/grumpy-little-train/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/grumpy-little-train/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s6-flower",
+          "label": "Pink Meadow Daisy",
+          "spokenWord": "wait",
+          "side": "right",
+          "position": [1.42, 0.65, 0.56],
+          "audioTrackId": "word-wait",
+          "linkedMechanismId": "s6-box-butterfly"
+        },
+        {
+          "id": "hs-s6-signal",
+          "label": "Still Red Signal",
+          "spokenWord": "red",
+          "side": "center",
+          "position": [0.36, 1.52, -0.38],
+          "audioTrackId": "word-red"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s6-sent-1",
+          "text": "Still red. I can wait now.",
+          "audioTrackId": "en6",
+          "words": [
+            { "word": "Still", "startMs": 0, "endMs": 520, "audioTrackId": "word-still", "isTargetVocabulary": false },
+            { "word": "red.", "startMs": 520, "endMs": 1800, "audioTrackId": "word-red", "isTargetVocabulary": false },
+            { "word": "I", "startMs": 1800, "endMs": 1980, "audioTrackId": "word-i", "isTargetVocabulary": false },
+            { "word": "can", "startMs": 1980, "endMs": 2220, "audioTrackId": "word-can", "isTargetVocabulary": false },
+            { "word": "wait", "startMs": 2220, "endMs": 2480, "audioTrackId": "word-wait", "isTargetVocabulary": true },
+            { "word": "now.", "startMs": 2480, "endMs": 2800, "audioTrackId": "word-now", "isTargetVocabulary": false }
+          ]
+        }
+      ],
+      "audioTracks": [
+        { "id": "en6", "role": "narration", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 13200, "durationMs": 2800, "volume": 1, "loop": false },
+        { "id": "prompt-6", "role": "narration", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 52756, "durationMs": 3250, "volume": 1, "loop": false },
+        { "id": "word-still", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 34270, "durationMs": 684, "volume": 1, "loop": false },
+        { "id": "word-red", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 16120, "durationMs": 784, "volume": 1, "loop": false },
+        { "id": "word-i", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 22004, "durationMs": 734, "volume": 1, "loop": false },
+        { "id": "word-can", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 35074, "durationMs": 714, "volume": 1, "loop": false },
+        { "id": "word-wait", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 35908, "durationMs": 844, "volume": 1, "loop": false },
+        { "id": "word-now", "role": "word-pronunciation", "src": "/stage-books/grumpy-little-train/voice.mp3", "startMs": 36872, "durationMs": 724, "volume": 1, "loop": false }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3040,
+        "autoAdvanceOnComplete": false,
+        "cues": [
+          { "id": "s6-cue-hl", "atMs": 0, "action": "highlight-sentence", "sentenceId": "s6-sent-1" },
+          { "id": "s6-cue-audio", "atMs": 0, "action": "play-audio", "audioTrackId": "en6" },
+          { "id": "s6-cue-mech", "atMs": 950, "action": "trigger-mechanism", "mechanismId": "s6-box-butterfly", "targetProgress": 1, "durationMs": 920 },
+          { "id": "s6-cue-char", "atMs": 1950, "action": "set-character-state", "characterId": "char-train-s6", "state": "action" }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s6",
+        "kind": "tap-hotspot",
+        "promptText": "Tap the flower! Watch Butterfly land!",
+        "promptAudioTrackId": "prompt-6",
+        "targetIds": ["hs-s6-flower"],
+        "successMessage": "Still red, and Little Train can wait!",
+        "hintText": "Tap the pink daisies on the right to welcome the butterfly!"
+      }
+    }
+  ]
+}

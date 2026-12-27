@@ -1,0 +1,1585 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "whale-takes-a-breath",
+  "title": "Little Whale Takes a Breath",
+  "subtitle": "An Ocean Pop-Up Story",
+  "author": "PaperStage Studio",
+  "illustrator": "Ocean Pastel Atelier",
+  "locale": "en-US",
+  "englishLevel": {
+    "ortStage": 1,
+    "cefr": "Pre-A1",
+    "lexileRange": "BR-120L"
+  },
+  "targetAge": {
+    "min": 2,
+    "max": 3
+  },
+  "theme": {
+    "aesthetic": "ocean-pastel-popup",
+    "backgroundHex": "#EDF6FB",
+    "paperHex": "#F4FAFD",
+    "primaryAccentHex": "#1C7B94",
+    "secondaryAccentHex": "#E3713B",
+    "inkHex": "#0B3554"
+  },
+  "supportedModes": [
+    "auto-read",
+    "point-and-read",
+    "interactive-task"
+  ],
+  "cover": {
+    "title": "Little Whale Takes a Breath",
+    "subtitle": "Dive into the blue sea with Little Whale",
+    "coverColor": "#1C7B94",
+    "spineColor": "#0D4359",
+    "foilColor": "#FFF8EB",
+    "ctaLabel": "Open Book"
+  },
+  "spreads": [
+    {
+      "index": 0,
+      "id": "deep-dive",
+      "title": "1. Deep Dive",
+      "leftPageColor": "#EAF4FA",
+      "rightPageColor": "#E5F2F9",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "s1-deep-sea",
+          "name": "Sunlit Deep Blue Sea",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.5,
+          "fallbackColor": "#024572"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s1-pull-dive",
+          "type": "pull-tab",
+          "label": "Deep Dive Pull-Tab",
+          "side": "right",
+          "position": [1.85, 0, 0.55],
+          "direction": "down",
+          "travelDistance": 0.92,
+          "tabWidth": 0.72,
+          "tabHeight": 0.46,
+          "color": "#1C7B94",
+          "accentColor": "#E3713B"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-whale-s1",
+          "name": "Little Whale",
+          "side": "center",
+          "position": [-0.35, 0.65, 0.25],
+          "scale": 1.05,
+          "initialState": "idle",
+          "attachedMechanismId": "s1-pull-dive",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/whale-takes-a-breath/whale-dive.mp4",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/whale-takes-a-breath/whale-dive-action.mp4",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s1-dive",
+          "label": "Dive Pull-Tab",
+          "spokenWord": "dives",
+          "side": "right",
+          "position": [1.85, 0.75, 0.55],
+          "audioTrackId": "word-dives",
+          "linkedMechanismId": "s1-pull-dive"
+        },
+        {
+          "id": "hs-s1-kelp",
+          "label": "Deep Sea Kelp",
+          "spokenWord": "down",
+          "side": "left",
+          "position": [-1.85, 0.65, 0.58],
+          "audioTrackId": "word-down"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s1-sent-1",
+          "text": "Little Whale dives down, down, down.",
+          "audioTrackId": "en1",
+          "words": [
+            {
+              "word": "Little",
+              "startMs": 0,
+              "endMs": 505,
+              "audioTrackId": "word-little",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "Whale",
+              "startMs": 505,
+              "endMs": 1018,
+              "audioTrackId": "word-whale",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "dives",
+              "startMs": 1018,
+              "endMs": 1555,
+              "audioTrackId": "word-dives",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "down,",
+              "startMs": 1555,
+              "endMs": 2298,
+              "audioTrackId": "word-down",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "down,",
+              "startMs": 2298,
+              "endMs": 3121,
+              "audioTrackId": "word-down",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "down.",
+              "startMs": 3121,
+              "endMs": 3915,
+              "audioTrackId": "word-down",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en1",
+          "role": "narration",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 0,
+          "durationMs": 3915,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-1",
+          "role": "narration",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 47969,
+          "durationMs": 2820,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-little",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 24675,
+          "durationMs": 874,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-whale",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 25669,
+          "durationMs": 854,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-dives",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 26643,
+          "durationMs": 804,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-down",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 27567,
+          "durationMs": 734,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4160,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s1-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s1-sent-1"
+          },
+          {
+            "id": "s1-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en1"
+          },
+          {
+            "id": "s1-cue-char",
+            "atMs": 520,
+            "action": "set-character-state",
+            "characterId": "char-whale-s1",
+            "state": "action"
+          },
+          {
+            "id": "s1-cue-mech",
+            "atMs": 1020,
+            "action": "trigger-mechanism",
+            "mechanismId": "s1-pull-dive",
+            "targetProgress": 1,
+            "durationMs": 950
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s1",
+        "kind": "pull-mechanism",
+        "promptText": "Pull down to dive deep!",
+        "promptAudioTrackId": "prompt-1",
+        "targetIds": ["s1-pull-dive"],
+        "successMessage": "Splash! Down, down, down!",
+        "hintText": "Pull or tap the coral dive tab on the right!"
+      }
+    },
+    {
+      "index": 1,
+      "id": "orange-school",
+      "title": "2. Orange Fish School",
+      "leftPageColor": "#E6F3F9",
+      "rightPageColor": "#E3F0F8",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "s2-swirl-sea",
+          "name": "Swirling Deep Ocean",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.5,
+          "fallbackColor": "#012F5B"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s2-wheel-fish",
+          "type": "wheel",
+          "label": "Orange Fish Wheel",
+          "side": "right",
+          "position": [1.35, 0, -0.15],
+          "radius": 0.92,
+          "segments": 6,
+          "initialAngleDeg": 0,
+          "stepAngleDeg": 60,
+          "pivot": [1.35, -0.15],
+          "color": "#1C7B94",
+          "accentColor": "#E3713B"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-whale-s2",
+          "name": "Little Whale",
+          "side": "left",
+          "position": [-1.25, 0.45, 0.45],
+          "scale": 1.05,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/whale-takes-a-breath/whale-swim.mp4",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/whale-takes-a-breath/whale-swim-action.mp4",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        },
+        {
+          "id": "char-fish-s2",
+          "name": "Orange Fish",
+          "side": "right",
+          "position": [0.35, 1.15, 0.48],
+          "scale": 0.9,
+          "initialState": "idle",
+          "attachedMechanismId": "s2-wheel-fish",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/whale-takes-a-breath/fish-school.mp4",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/whale-takes-a-breath/fish-school-action.mp4",
+              "fps": 24,
+              "durationMs": 1500,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s2-fish",
+          "label": "Orange Fish Wheel",
+          "spokenWord": "fish",
+          "side": "right",
+          "position": [1.35, 0.95, 0.15],
+          "audioTrackId": "word-fish",
+          "linkedMechanismId": "s2-wheel-fish"
+        },
+        {
+          "id": "hs-s2-school",
+          "label": "Friendly Whale",
+          "spokenWord": "school",
+          "side": "left",
+          "position": [-1.25, 0.85, 0.45],
+          "audioTrackId": "word-school",
+          "linkedCharacterId": "char-whale-s2"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s2-sent-1",
+          "text": "A school of fish swims by.",
+          "audioTrackId": "en2",
+          "words": [
+            {
+              "word": "A",
+              "startMs": 0,
+              "endMs": 408,
+              "audioTrackId": "word-a",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "school",
+              "startMs": 408,
+              "endMs": 1015,
+              "audioTrackId": "word-school",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "of",
+              "startMs": 1015,
+              "endMs": 1255,
+              "audioTrackId": "word-of",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "fish",
+              "startMs": 1255,
+              "endMs": 2185,
+              "audioTrackId": "word-fish",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "swims",
+              "startMs": 2185,
+              "endMs": 2968,
+              "audioTrackId": "word-swims",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "by.",
+              "startMs": 2968,
+              "endMs": 3645,
+              "audioTrackId": "word-by",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en2",
+          "role": "narration",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 4035,
+          "durationMs": 3645,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-2",
+          "role": "narration",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 50909,
+          "durationMs": 2490,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-a",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 28421,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-school",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 29245,
+          "durationMs": 964,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-of",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 30329,
+          "durationMs": 594,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-fish",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 31043,
+          "durationMs": 784,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-swims",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 31947,
+          "durationMs": 994,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-by",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 33061,
+          "durationMs": 634,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3890,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s2-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s2-sent-1"
+          },
+          {
+            "id": "s2-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en2"
+          },
+          {
+            "id": "s2-cue-mech",
+            "atMs": 1050,
+            "action": "trigger-mechanism",
+            "mechanismId": "s2-wheel-fish",
+            "targetProgress": 1,
+            "durationMs": 920
+          },
+          {
+            "id": "s2-cue-char",
+            "atMs": 1500,
+            "action": "set-character-state",
+            "characterId": "char-whale-s2",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s2",
+        "kind": "spin-wheel",
+        "promptText": "Spin the little orange fish!",
+        "promptAudioTrackId": "prompt-2",
+        "targetIds": ["s2-wheel-fish"],
+        "successMessage": "Swish! Look at all the fish!",
+        "hintText": "Spin or tap the orange fish wheel on the right!"
+      }
+    },
+    {
+      "index": 2,
+      "id": "tiny-gills",
+      "title": "3. Tiny Gills",
+      "leftPageColor": "#E7F4F9",
+      "rightPageColor": "#E4F1F8",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "s3-closeup-water",
+          "name": "Close-Up Coral Sea",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.45,
+          "fallbackColor": "#07577A"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s3-flap-gills",
+          "type": "flap",
+          "label": "Fish Gill Flap",
+          "side": "center",
+          "position": [0.42, 0.35, 0.42],
+          "hingeEdge": "left",
+          "width": 0.88,
+          "height": 0.9,
+          "maxOpenAngleDeg": 135,
+          "color": "#E3713B",
+          "accentColor": "#F29AA7",
+          "revealText": "Soft pink gills breathe in water!"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-fish-s3",
+          "name": "Orange Fish",
+          "side": "center",
+          "position": [-0.95, 0.55, 0.22],
+          "scale": 1.15,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/whale-takes-a-breath/fish-closeup.mp4",
+              "fps": 24,
+              "durationMs": 2100,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/whale-takes-a-breath/fish-closeup-action.mp4",
+              "fps": 24,
+              "durationMs": 1500,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s3-gills",
+          "label": "Fish Gill Cover",
+          "spokenWord": "gills",
+          "side": "center",
+          "position": [0.48, 0.92, 0.48],
+          "audioTrackId": "word-gills",
+          "linkedMechanismId": "s3-flap-gills"
+        },
+        {
+          "id": "hs-s3-breathe",
+          "label": "Silver Water Bubbles",
+          "spokenWord": "breathe",
+          "side": "right",
+          "position": [1.85, 1.02, 0.42],
+          "audioTrackId": "word-breathe"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s3-sent-1",
+          "text": "Fish breathe through their gills.",
+          "audioTrackId": "en3",
+          "words": [
+            {
+              "word": "Fish",
+              "startMs": 0,
+              "endMs": 1080,
+              "audioTrackId": "word-fish",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "breathe",
+              "startMs": 1080,
+              "endMs": 1780,
+              "audioTrackId": "word-breathe",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "through",
+              "startMs": 1780,
+              "endMs": 2125,
+              "audioTrackId": "word-through",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "their",
+              "startMs": 2125,
+              "endMs": 2445,
+              "audioTrackId": "word-their",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "gills.",
+              "startMs": 2445,
+              "endMs": 3260,
+              "audioTrackId": "word-gills",
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en3",
+          "role": "narration",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 7800,
+          "durationMs": 3260,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-3",
+          "role": "narration",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 53519,
+          "durationMs": 2630,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-fish",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 31043,
+          "durationMs": 784,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-breathe",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 33815,
+          "durationMs": 814,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-through",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 34749,
+          "durationMs": 894,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-their",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 35763,
+          "durationMs": 794,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-gills",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 36677,
+          "durationMs": 804,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3510,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s3-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s3-sent-1"
+          },
+          {
+            "id": "s3-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en3"
+          },
+          {
+            "id": "s3-cue-char",
+            "atMs": 700,
+            "action": "set-character-state",
+            "characterId": "char-fish-s3",
+            "state": "action"
+          },
+          {
+            "id": "s3-cue-mech",
+            "atMs": 1450,
+            "action": "trigger-mechanism",
+            "mechanismId": "s3-flap-gills",
+            "targetProgress": 1,
+            "durationMs": 850
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s3",
+        "kind": "tap-hotspot",
+        "promptText": "Tap the fish's tiny gill!",
+        "promptAudioTrackId": "prompt-3",
+        "targetIds": ["hs-s3-gills"],
+        "successMessage": "Bubble, bubble! Fish use gills!",
+        "hintText": "Tap the curved orange gill cover behind the eye!"
+      }
+    },
+    {
+      "index": 3,
+      "id": "swim-up",
+      "title": "4. Swim Up to the Sun",
+      "leftPageColor": "#EBF6FC",
+      "rightPageColor": "#E7F4FB",
+      "lightingMood": "morning",
+      "sceneLayers": [
+        {
+          "id": "s4-sunlit-rise",
+          "name": "Sunlit Rising Ocean",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.5,
+          "fallbackColor": "#0A648F"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s4-box-rise",
+          "type": "parallel-box",
+          "label": "Rising Ocean Lift",
+          "side": "center",
+          "position": [0.15, 0, 0.1],
+          "width": 1.85,
+          "height": 1.45,
+          "depth": 0.88,
+          "strutLength": 0.92,
+          "color": "#1C7B94",
+          "accentColor": "#FDDEBE"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-whale-s4",
+          "name": "Little Whale",
+          "side": "center",
+          "position": [-0.05, 0.72, 0.28],
+          "scale": 1.06,
+          "initialState": "idle",
+          "attachedMechanismId": "s4-box-rise",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/whale-takes-a-breath/whale-up.mp4",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/whale-takes-a-breath/whale-up-action.mp4",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        },
+        {
+          "id": "char-fish-s4",
+          "name": "Orange Fish",
+          "side": "left",
+          "position": [-1.62, 0.42, 0.68],
+          "scale": 0.86,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/whale-takes-a-breath/fish-deep.mp4",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/whale-takes-a-breath/fish-deep-action.mp4",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s4-up",
+          "label": "Sunlit Ocean Lift",
+          "spokenWord": "up",
+          "side": "right",
+          "position": [1.58, 0.86, 0.32],
+          "audioTrackId": "word-up",
+          "linkedMechanismId": "s4-box-rise"
+        },
+        {
+          "id": "hs-s4-swims",
+          "label": "Deep-Sea Fish",
+          "spokenWord": "swims",
+          "side": "left",
+          "position": [-1.62, 0.62, 0.68],
+          "audioTrackId": "word-swims",
+          "linkedCharacterId": "char-fish-s4"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s4-sent-1",
+          "text": "Little Whale swims up, up, up!",
+          "audioTrackId": "en4",
+          "words": [
+            {
+              "word": "Little",
+              "startMs": 0,
+              "endMs": 450,
+              "audioTrackId": "word-little",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "Whale",
+              "startMs": 450,
+              "endMs": 873,
+              "audioTrackId": "word-whale",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "swims",
+              "startMs": 873,
+              "endMs": 1450,
+              "audioTrackId": "word-swims",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "up,",
+              "startMs": 1450,
+              "endMs": 2460,
+              "audioTrackId": "word-up",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "up,",
+              "startMs": 2460,
+              "endMs": 3380,
+              "audioTrackId": "word-up",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "up!",
+              "startMs": 3380,
+              "endMs": 3930,
+              "audioTrackId": "word-up",
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en4",
+          "role": "narration",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 11180,
+          "durationMs": 3930,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-4",
+          "role": "narration",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 56269,
+          "durationMs": 4520,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-little",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 24675,
+          "durationMs": 874,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-whale",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 25669,
+          "durationMs": 854,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-swims",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 31947,
+          "durationMs": 994,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-up",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 37601,
+          "durationMs": 674,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4180,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s4-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s4-sent-1"
+          },
+          {
+            "id": "s4-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en4"
+          },
+          {
+            "id": "s4-cue-char",
+            "atMs": 550,
+            "action": "set-character-state",
+            "characterId": "char-whale-s4",
+            "state": "action"
+          },
+          {
+            "id": "s4-cue-mech",
+            "atMs": 1350,
+            "action": "trigger-mechanism",
+            "mechanismId": "s4-box-rise",
+            "targetProgress": 1,
+            "durationMs": 950
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s4",
+        "kind": "tap-hotspot",
+        "promptText": "Help Whale swim up, up, up!",
+        "promptAudioTrackId": "prompt-4",
+        "targetIds": ["hs-s4-up"],
+        "successMessage": "Up, up, up to the sun!",
+        "hintText": "Tap the sunlit ocean lift to raise Little Whale!"
+      }
+    },
+    {
+      "index": 4,
+      "id": "misty-spout",
+      "title": "5. Big Misty Spout",
+      "leftPageColor": "#EEF7FC",
+      "rightPageColor": "#EAF5FB",
+      "lightingMood": "morning",
+      "sceneLayers": [
+        {
+          "id": "s5-open-sky",
+          "name": "Bright Ocean Sky and Waves",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.6,
+          "fallbackColor": "#60A7E5"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s5-vfold-spout",
+          "type": "v-fold",
+          "label": "Misty Spout V-Fold",
+          "side": "center",
+          "position": [0.35, 0, -0.05],
+          "rotationYDeg": 0,
+          "foldAngleDeg": 92,
+          "creaseOffset": 0,
+          "width": 1.65,
+          "height": 1.58,
+          "depth": 0.92,
+          "anchor": [0.35, -0.05],
+          "color": "#EADCC3",
+          "accentColor": "#60A7E5"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-whale-s5",
+          "name": "Little Whale",
+          "side": "center",
+          "position": [-0.55, 0.42, 0.42],
+          "scale": 1.1,
+          "initialState": "idle",
+          "attachedMechanismId": "s5-vfold-spout",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/whale-takes-a-breath/whale-surface.mp4",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/whale-takes-a-breath/whale-surface-action.mp4",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s5-air",
+          "label": "Whale Blowholes Spout",
+          "spokenWord": "air",
+          "side": "center",
+          "position": [0.48, 1.32, 0.12],
+          "audioTrackId": "word-air",
+          "linkedMechanismId": "s5-vfold-spout"
+        },
+        {
+          "id": "hs-s5-whoosh",
+          "label": "Cream Sky Cloud",
+          "spokenWord": "whoosh",
+          "side": "left",
+          "position": [-1.82, 1.55, -0.45],
+          "audioTrackId": "word-whoosh"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s5-sent-1",
+          "text": "Whoosh! Air rushes out through his blowholes!",
+          "audioTrackId": "en5",
+          "words": [
+            {
+              "word": "Whoosh!",
+              "startMs": 0,
+              "endMs": 1395,
+              "audioTrackId": "word-whoosh",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "Air",
+              "startMs": 1395,
+              "endMs": 1895,
+              "audioTrackId": "word-air",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "rushes",
+              "startMs": 1895,
+              "endMs": 2375,
+              "audioTrackId": "word-rushes",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "out",
+              "startMs": 2375,
+              "endMs": 2889,
+              "audioTrackId": "word-out",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "through",
+              "startMs": 2889,
+              "endMs": 3039,
+              "audioTrackId": "word-through",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "his",
+              "startMs": 3039,
+              "endMs": 3631,
+              "audioTrackId": "word-his",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "blowholes!",
+              "startMs": 3631,
+              "endMs": 4365,
+              "audioTrackId": "word-blowholes",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en5",
+          "role": "narration",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 15230,
+          "durationMs": 4365,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-5",
+          "role": "narration",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 60909,
+          "durationMs": 2320,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-whoosh",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 38395,
+          "durationMs": 864,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-air",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 39379,
+          "durationMs": 664,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-rushes",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 40163,
+          "durationMs": 894,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-out",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 41177,
+          "durationMs": 694,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-through",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 34749,
+          "durationMs": 894,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-his",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 41991,
+          "durationMs": 674,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-blowholes",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 42785,
+          "durationMs": 1024,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4620,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s5-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s5-sent-1"
+          },
+          {
+            "id": "s5-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en5"
+          },
+          {
+            "id": "s5-cue-mech",
+            "atMs": 450,
+            "action": "trigger-mechanism",
+            "mechanismId": "s5-vfold-spout",
+            "targetProgress": 1,
+            "durationMs": 820
+          },
+          {
+            "id": "s5-cue-char",
+            "atMs": 1350,
+            "action": "set-character-state",
+            "characterId": "char-whale-s5",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s5",
+        "kind": "tap-hotspot",
+        "promptText": "Tap Whale's head! Whoosh!",
+        "promptAudioTrackId": "prompt-5",
+        "targetIds": ["hs-s5-air"],
+        "successMessage": "Whoosh! What a big misty spout!",
+        "hintText": "Tap the misty blowholes right above Little Whale's head!"
+      }
+    },
+    {
+      "index": 5,
+      "id": "big-tail",
+      "title": "6. Big Breath and Tail",
+      "leftPageColor": "#ECF6FB",
+      "rightPageColor": "#E9F4FA",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "s6-sparkling-waves",
+          "name": "Sparkling Sunlit Waves",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.5,
+          "fallbackColor": "#024572"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s6-bridge-waves",
+          "type": "accordion-bridge",
+          "label": "Arching Ocean Waves",
+          "side": "center",
+          "position": [0, 0, 0.35],
+          "folds": 6,
+          "spanWidth": 2.95,
+          "bridgeDepth": 0.76,
+          "archHeight": 0.74,
+          "leftAnchor": [-1.45, 0.35],
+          "rightAnchor": [1.45, 0.35],
+          "color": "#024572",
+          "accentColor": "#FDDEBE"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-whale-s6",
+          "name": "Little Whale",
+          "side": "center",
+          "position": [0, 0.75, -0.05],
+          "scale": 1.12,
+          "initialState": "idle",
+          "attachedMechanismId": "s6-bridge-waves",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/whale-takes-a-breath/whale-tail.mp4",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/whale-takes-a-breath/whale-tail-action.mp4",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s6-breath",
+          "label": "Arching Ocean Waves",
+          "spokenWord": "breath",
+          "side": "right",
+          "position": [1.48, 0.58, 0.45],
+          "audioTrackId": "word-breath",
+          "linkedMechanismId": "s6-bridge-waves"
+        },
+        {
+          "id": "hs-s6-cloud",
+          "label": "Warm Ocean Cloud",
+          "spokenWord": "big",
+          "side": "left",
+          "position": [-1.82, 1.56, -0.45],
+          "audioTrackId": "word-big"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s6-sent-1",
+          "text": "A big breath in. Down he goes!",
+          "audioTrackId": "en6",
+          "words": [
+            {
+              "word": "A",
+              "startMs": 0,
+              "endMs": 251,
+              "audioTrackId": "word-a",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "big",
+              "startMs": 251,
+              "endMs": 685,
+              "audioTrackId": "word-big",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "breath",
+              "startMs": 685,
+              "endMs": 1265,
+              "audioTrackId": "word-breath",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "in.",
+              "startMs": 1265,
+              "endMs": 2415,
+              "audioTrackId": "word-in",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "Down",
+              "startMs": 2415,
+              "endMs": 3380,
+              "audioTrackId": "word-down",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "he",
+              "startMs": 3380,
+              "endMs": 3885,
+              "audioTrackId": "word-he",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "goes!",
+              "startMs": 3885,
+              "endMs": 4840,
+              "audioTrackId": "word-goes",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en6",
+          "role": "narration",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 19715,
+          "durationMs": 4840,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-6",
+          "role": "narration",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 63349,
+          "durationMs": 2840,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-a",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 28421,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-big",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 43929,
+          "durationMs": 624,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-breath",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 44673,
+          "durationMs": 574,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-in",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 45367,
+          "durationMs": 734,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-down",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 27567,
+          "durationMs": 734,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-he",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 46221,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-goes",
+          "role": "word-pronunciation",
+          "src": "/stage-books/whale-takes-a-breath/voice.mp3",
+          "startMs": 47045,
+          "durationMs": 804,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 5100,
+        "autoAdvanceOnComplete": false,
+        "cues": [
+          {
+            "id": "s6-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s6-sent-1"
+          },
+          {
+            "id": "s6-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en6"
+          },
+          {
+            "id": "s6-cue-mech",
+            "atMs": 1400,
+            "action": "trigger-mechanism",
+            "mechanismId": "s6-bridge-waves",
+            "targetProgress": 1,
+            "durationMs": 1000
+          },
+          {
+            "id": "s6-cue-char",
+            "atMs": 2100,
+            "action": "set-character-state",
+            "characterId": "char-whale-s6",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s6",
+        "kind": "pull-mechanism",
+        "promptText": "Wave the sea! Lift his tail!",
+        "promptAudioTrackId": "prompt-6",
+        "targetIds": ["s6-bridge-waves"],
+        "successMessage": "Big breath in! See you, Whale!",
+        "hintText": "Slide or tap the arching waves to lift his big tail!"
+      }
+    }
+  ]
+}

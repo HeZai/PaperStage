@@ -1,0 +1,285 @@
+{
+  "slug": "rabbit-on-the-wall",
+  "audio": "/stage-books/rabbit-on-the-wall/voice.mp3",
+  "sampleRate": 24000,
+  "durationMs": 89004,
+  "wordStarts": {
+    "en1": [
+      0,
+      1440,
+      1855,
+      2335,
+      2495
+    ],
+    "en2": [
+      0,
+      215,
+      1380,
+      2585,
+      2831,
+      2991
+    ],
+    "en3": [
+      0,
+      925,
+      1085,
+      1245,
+      2341,
+      3085
+    ],
+    "en4": [
+      0,
+      825,
+      985,
+      1155,
+      2220,
+      3008
+    ],
+    "en5": [
+      0,
+      1175,
+      1873,
+      2023,
+      2748
+    ],
+    "en6": [
+      0,
+      478,
+      994,
+      1208,
+      1358,
+      1905
+    ]
+  },
+  "clips": {
+    "en1": [
+      0,
+      3255
+    ],
+    "en2": [
+      3375,
+      3620
+    ],
+    "en3": [
+      7115,
+      3845
+    ],
+    "en4": [
+      11080,
+      3785
+    ],
+    "en5": [
+      14985,
+      3240
+    ],
+    "en6": [
+      18345,
+      2425
+    ],
+    "word-click": [
+      20890,
+      874
+    ],
+    "word-on": [
+      21884,
+      624
+    ],
+    "word-goes": [
+      22628,
+      804
+    ],
+    "word-the": [
+      23552,
+      704
+    ],
+    "word-lamp": [
+      24376,
+      854
+    ],
+    "word-a": [
+      25350,
+      704
+    ],
+    "word-rabbit": [
+      26174,
+      914
+    ],
+    "word-hops": [
+      27208,
+      724
+    ],
+    "word-onto": [
+      28052,
+      774
+    ],
+    "word-wall": [
+      28946,
+      794
+    ],
+    "word-closer": [
+      29860,
+      874
+    ],
+    "word-to": [
+      30854,
+      754
+    ],
+    "word-big": [
+      31728,
+      624
+    ],
+    "word-tiny": [
+      32472,
+      844
+    ],
+    "word-where": [
+      33436,
+      944
+    ],
+    "word-did": [
+      34500,
+      734
+    ],
+    "word-go": [
+      35354,
+      754
+    ],
+    "word-snuggles": [
+      36228,
+      1024
+    ],
+    "word-under": [
+      37372,
+      794
+    ],
+    "word-quilt": [
+      38286,
+      834
+    ],
+    "word-too": [
+      39240,
+      764
+    ],
+    "prompt-1": [
+      40124,
+      2380
+    ],
+    "prompt-2": [
+      42624,
+      2320
+    ],
+    "prompt-3": [
+      45064,
+      2710
+    ],
+    "prompt-4": [
+      47894,
+      2350
+    ],
+    "prompt-5": [
+      50364,
+      3440
+    ],
+    "prompt-6": [
+      53924,
+      2050
+    ],
+    "success-1": [
+      56094,
+      2610
+    ],
+    "success-2": [
+      58824,
+      3700
+    ],
+    "success-3": [
+      62644,
+      2700
+    ],
+    "success-4": [
+      65464,
+      2840
+    ],
+    "success-5": [
+      68424,
+      3160
+    ],
+    "success-6": [
+      71704,
+      2310
+    ],
+    "char-1": [
+      74134,
+      4620
+    ],
+    "char-2": [
+      78874,
+      5300
+    ],
+    "char-3": [
+      84294,
+      4590
+    ]
+  },
+  "texts": {
+    "click on goes the lamp": "en1",
+    "a rabbit hops onto the wall": "en2",
+    "closer to the lamp big rabbit": "en3",
+    "closer to the wall tiny rabbit": "en4",
+    "click where did rabbit go": "en5",
+    "rabbit snuggles under the quilt too": "en6",
+    "click": "word-click",
+    "on": "word-on",
+    "goes": "word-goes",
+    "the": "word-the",
+    "lamp": "word-lamp",
+    "a": "word-a",
+    "rabbit": "word-rabbit",
+    "hops": "word-hops",
+    "onto": "word-onto",
+    "wall": "word-wall",
+    "closer": "word-closer",
+    "to": "word-to",
+    "big": "word-big",
+    "tiny": "word-tiny",
+    "where": "word-where",
+    "did": "word-did",
+    "go": "word-go",
+    "snuggles": "word-snuggles",
+    "under": "word-under",
+    "quilt": "word-quilt",
+    "too": "word-too",
+    "pull the lamp chain click": "prompt-1",
+    "tap the wall to make rabbit": "prompt-2",
+    "slide the hand closer to the lamp": "prompt-3",
+    "turn to bring hand to the wall": "prompt-4",
+    "click off the lamp where's rabbit": "prompt-5",
+    "tuck under the starry quilt": "prompt-6",
+    "click warm light on the wall": "success-1",
+    "hop hop a shadow rabbit": "success-2",
+    "whoa a giant big rabbit": "success-3",
+    "aww a tiny little rabbit": "success-4",
+    "click moonlight shines outside": "success-5",
+    "night-night little shadow rabbit": "success-6",
+    "look at my hand watch rabbit hop on the wall": "char-1",
+    "closer to the lamp so big closer to the wall so tiny": "char-2",
+    "good night little shadow rabbit come under my quilt": "char-3"
+  },
+  "dialogues": [
+    {
+      "id": "char-1",
+      "speaker": "Girl",
+      "text": "Look at my hand! Watch Rabbit hop on the wall!"
+    },
+    {
+      "id": "char-2",
+      "speaker": "Girl",
+      "text": "Closer to the lamp, so big! Closer to the wall, so tiny!"
+    },
+    {
+      "id": "char-3",
+      "speaker": "Girl",
+      "text": "Good night, little shadow rabbit. Come under my quilt!"
+    }
+  ]
+}

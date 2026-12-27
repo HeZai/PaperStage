@@ -44,6 +44,24 @@ const worker = chunks.find((c) => c.fileName.endsWith('.js') && c.fileName.inclu
 if (!script || !sheet || !worker || script.imports.length || script.dynamicImports.length)
   throw new Error('Expected one standalone client script, a printing worker and one stylesheet.');
 
+const argsCli = process.argv.slice(2);
+const includeAllStageBooks = argsCli.includes('--all');
+const requestedStageBooks = argsCli
+  .filter((arg) => arg.startsWith('--book='))
+  .flatMap((arg) => arg.slice('--book='.length).split(','))
+  .map((s) => s.trim())
+  .filter(Boolean);
+const includeStageBooks = includeAllStageBooks
+  ? true
+  : requestedStageBooks.length > 0
+    ? requestedStageBooks
+    : false;
+
+const allowedJsonNames = new Set(['book.json', 'index.json', 'sfx.json', 'voice.json']);
+const { folders, catalog, stageCatalog, shouldIncludeFile } = stageAssets(resolve(root, 'public'), {
+  includeStageBooks,
+});
+
 const bundled = {};
 function add(path, bytes) {
   const type = types[extname(path)];
@@ -53,14 +71,17 @@ function add(path, bytes) {
 async function include(folder) {
   for (const entry of await readdir(resolve(root, 'public', folder), { withFileTypes: true })) {
     const path = folder + '/' + entry.name;
-    if (entry.isDirectory()) await include(path);
-    if (!entry.isFile() || !types[extname(path)]) continue;
-    if (path.endsWith('.json') && !['book.json', 'index.json'].includes(entry.name)) continue;
+    if (entry.isDirectory()) {
+      await include(path);
+      continue;
+    }
+    if (!entry.isFile() || !types[extname(path)] || !shouldIncludeFile(path)) continue;
+    if (path.endsWith('.json') && !allowedJsonNames.has(entry.name)) continue;
     add('/' + path, await readFile(resolve(root, 'public', path)));
   }
 }
-const { folders, catalog } = stageAssets(resolve(root, 'public'));
 add('/books/index.json', catalog);
+if (stageCatalog) add('/stage-books/index.json', stageCatalog);
 for (const folder of folders) await include(folder);
 // Vite can emit the fonts in either order. Keep the portable file reproducible.
 for (const asset of chunks

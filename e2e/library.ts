@@ -1,10 +1,11 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test as base, expect, type Page, type Locator } from '@playwright/test';
-import { parseBookManifest, type BookManifest, type SpreadSpec } from '@paperstage/schema';
+import { parseBookManifest, StageManifestSchema, type BookManifest, type SpreadSpec } from '@paperstage/schema';
 import { BUNDLED_BOOK_SLUG } from '../apps/web/src/data/bookLoader.ts';
 import { pipsHoneyPicnicManifest } from '../apps/web/src/data/pipsHoneyPicnic.ts';
 
 const root = 'apps/web/public/books';
+const stageRoot = 'apps/web/public/stage-books';
 const catalog = JSON.parse(readFileSync(`${root}/index.json`, 'utf8')) as {
   books: { summary?: unknown; slug: string; id: string; title: string; coverColor: string; manifestPath: string }[];
 };
@@ -14,6 +15,32 @@ catalog.books = catalog.books.filter((book) => !book.summary);
 if (!catalog.books.some((b) => b.slug === pipsHoneyPicnicManifest.id)) {
   const { id: slug, title, cover } = pipsHoneyPicnicManifest;
   catalog.books.push({ slug, id: slug, title, coverColor: cover.coverColor, manifestPath: '/books/' + slug + '/book.json' });
+}
+
+export interface StageBookCatalogEntry {
+  slug: string;
+  id: string;
+  title: string;
+  subtitle?: string;
+  coverColor: string;
+  manifestPath: string;
+  spreadCount?: number;
+}
+
+// 读取独立的纯英文 3D 机关书目录（apps/web/public/stage-books/index.json）
+export function readStageBooksCatalog(): StageBookCatalogEntry[] {
+  const indexPath = `${stageRoot}/index.json`;
+  if (!existsSync(indexPath)) return [];
+  const raw = JSON.parse(readFileSync(indexPath, 'utf8')) as { books?: StageBookCatalogEntry[] };
+  return Array.isArray(raw.books) ? raw.books : [];
+}
+
+export const stageBooks: StageBookCatalogEntry[] = readStageBooksCatalog();
+
+// 按 slug 读取并校验单本纯英文 3D 机关书 manifest
+export function loadStageBookManifest(slug: string): BookManifest {
+  const raw = JSON.parse(readFileSync(`${stageRoot}/${slug}/book.json`, 'utf8'));
+  return StageManifestSchema.parse(raw);
 }
 
 export interface Book {
@@ -178,5 +205,6 @@ export async function mode(page: Page, id: string) {
   await page.getByRole('button', { name: 'Reading modes' }).click();
   await page.getByTestId('mode-' + id).click();
 }
+// 禁止出现任何汉字、注音符号、中文全角标点、带声调拼音字母以及 pinyin 词条
 export const disallowedPrint =
-  /[\p{Script=Han}\p{Script=Bopomofo}\u0101\u00e1\u01ce\u00e0\u0113\u00e9\u011b\u00e8\u012b\u00ed\u01d0\u00ec\u014d\u00f3\u01d2\u00f2\u016b\u00fa\u01d4\u00f9\u01d6\u01d8\u01da\u01dc\u00fc]|\bpinyin\b/iu;
+  /[\p{Script=Han}\p{Script=Bopomofo}\u3000-\u303F\uFF00-\uFFEF\u0101\u00e1\u01ce\u00e0\u0113\u00e9\u011b\u00e8\u012b\u00ed\u01d0\u00ec\u014d\u00f3\u01d2\u00f2\u016b\u00fa\u01d4\u00f9\u01d6\u01d8\u01da\u01dc\u00fc]|\bpinyin\b/iu;

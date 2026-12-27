@@ -1,8 +1,9 @@
 import { chapterKey, repairEdition } from '../../data/chapter.ts';
-import type { BookManifest, MechanismSpec, SpreadSpec } from '@paperstage/schema';
+import type { BookManifest, MechanismSpec } from '@paperstage/schema';
 import type { Floor } from './paint.ts';
 import { adventure, adapted, woodlandCover, encore } from './adventure.ts';
 import { art, type Illustration, type Sheet } from './art.ts';
+import { getBookStageModule, type BookSceneRecipe } from './bookRegistry.ts';
 import { Diorama } from './diorama.ts';
 import { actor, bloom, environment } from './cast.ts';
 import { garden, stream, meadow } from './outdoors.ts';
@@ -45,13 +46,7 @@ function cover(set: Diorama) {
   bloom(set, 'buttercups', 1.83, 1.51, 0.69, true);
 }
 
-type Compose = (set: Diorama) => void;
-interface Recipe {
-  floor: Floor;
-  sheets: Sheet[];
-  build: Compose;
-  spread?: SpreadSpec;
-}
+type Recipe = BookSceneRecipe;
 type Kind = MechanismSpec['type'];
 const outdoor: Sheet[] = ['pipArt', 'grove', 'flowers', 'land'];
 const picnicSheets: Sheet[] = [...outdoor, 'picnic'];
@@ -120,8 +115,18 @@ const pipsScenes: Record<string, Recipe & { requires: Kind[] }> = {
   },
 };
 
-/** Match the story beat, not the ordinal. Abridged editions can omit or reorder scenes. */
+/** 优先匹配 bookRegistry 注册的定制 3D 机关书，未命中时回退至原有 Pip / Lumi / 通用场景规划 */
 export function plan(manifest: BookManifest, index: number): Recipe {
+  const registered = getBookStageModule(manifest.id);
+  if (registered) {
+    const custom = registered.planSpread(manifest, index);
+    return {
+      ...custom,
+      sheetUrls: custom.sheetUrls ?? registered.sheets,
+      atlas: custom.atlas ?? registered.atlas,
+      joints: custom.joints ?? registered.joints,
+    };
+  }
   const spread = manifest.spreads[index];
   const cast = (spread ?? manifest.spreads[0]!).characters;
   const fox = cast.some((c) => c.id.startsWith('char-lumi'));
@@ -171,6 +176,6 @@ export function plan(manifest: BookManifest, index: number): Recipe {
 }
 
 export function compose(set: Diorama, recipe: Recipe) {
-  environment(set);
+  if (!recipe.customEnvironment) environment(set);
   recipe.build(set);
 }

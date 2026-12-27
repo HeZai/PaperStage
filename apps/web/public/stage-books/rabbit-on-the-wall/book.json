@@ -1,0 +1,1572 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "rabbit-on-the-wall",
+  "title": "Rabbit on the Wall",
+  "subtitle": "A Shadow Play Pop-Up Story",
+  "author": "PaperStage Studio",
+  "illustrator": "Warm Pastel Shadow Atelier",
+  "locale": "en-US",
+  "englishLevel": {
+    "ortStage": 1,
+    "cefr": "Pre-A1",
+    "lexileRange": "BR-80L"
+  },
+  "targetAge": {
+    "min": 2,
+    "max": 3
+  },
+  "theme": {
+    "aesthetic": "warm-pastel-shadow-play",
+    "backgroundHex": "#FAF3E4",
+    "paperHex": "#FBF4E6",
+    "primaryAccentHex": "#DB934D",
+    "secondaryAccentHex": "#2C6067",
+    "inkHex": "#3C2E24"
+  },
+  "supportedModes": [
+    "auto-read",
+    "point-and-read",
+    "interactive-task"
+  ],
+  "cover": {
+    "title": "Rabbit on the Wall",
+    "subtitle": "A Shadow Play Pop-Up Story",
+    "coverColor": "#C98643",
+    "spineColor": "#7C4B20",
+    "foilColor": "#FFF6E2",
+    "ctaLabel": "Open Book"
+  },
+  "spreads": [
+    {
+      "index": 0,
+      "id": "lamp-click",
+      "title": "1. Lamp Click",
+      "leftPageColor": "#E9D9BE",
+      "rightPageColor": "#F2DFC0",
+      "lightingMood": "sunset",
+      "sceneLayers": [
+        {
+          "id": "s1-bedroom-wall",
+          "name": "Warm Glow Bedroom Wall",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "fallbackColor": "#3F618F"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s1-pull-lamp",
+          "type": "pull-tab",
+          "label": "Flower Lamp Pull Chain",
+          "side": "right",
+          "position": [1.55, 0, 0.32],
+          "rotationYDeg": 0,
+          "direction": "down",
+          "travelDistance": 0.62,
+          "tabWidth": 0.56,
+          "tabHeight": 0.56,
+          "color": "#F2C266",
+          "accentColor": "#C77634"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-girl-s1",
+          "name": "Girl",
+          "side": "left",
+          "position": [-1.45, 0, 0.56],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/rabbit-on-the-wall/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/rabbit-on-the-wall/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1800,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s1-lamp",
+          "label": "Flower Lamp",
+          "spokenWord": "lamp",
+          "side": "right",
+          "position": [1.55, 0.92, 0.25],
+          "hitRadius": 0.45,
+          "audioTrackId": "word-lamp",
+          "linkedMechanismId": "s1-pull-lamp"
+        },
+        {
+          "id": "hs-s1-quilt",
+          "label": "Starry Quilt",
+          "spokenWord": "quilt",
+          "side": "center",
+          "position": [-0.05, 0.42, 0.96],
+          "hitRadius": 0.45,
+          "audioTrackId": "word-quilt"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s1-sent-1",
+          "text": "Click! On goes the lamp!",
+          "audioTrackId": "en1",
+          "words": [
+            {
+              "word": "Click!",
+              "startMs": 0,
+              "endMs": 1440,
+              "audioTrackId": "word-click",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "On",
+              "startMs": 1440,
+              "endMs": 1855,
+              "audioTrackId": "word-on",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "goes",
+              "startMs": 1855,
+              "endMs": 2335,
+              "audioTrackId": "word-goes",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "the",
+              "startMs": 2335,
+              "endMs": 2495,
+              "audioTrackId": "word-the",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "lamp!",
+              "startMs": 2495,
+              "endMs": 3255,
+              "audioTrackId": "word-lamp",
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en1",
+          "role": "narration",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 0,
+          "durationMs": 3255,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-1",
+          "role": "narration",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 40124,
+          "durationMs": 2380,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-click",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 20890,
+          "durationMs": 874,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-on",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 21884,
+          "durationMs": 624,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-goes",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 22628,
+          "durationMs": 804,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-the",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 23552,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-lamp",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 24376,
+          "durationMs": 854,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-quilt",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 38286,
+          "durationMs": 834,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3955,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s1-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s1-sent-1"
+          },
+          {
+            "id": "s1-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en1"
+          },
+          {
+            "id": "s1-cue-mech",
+            "atMs": 220,
+            "action": "trigger-mechanism",
+            "mechanismId": "s1-pull-lamp",
+            "targetProgress": 1,
+            "durationMs": 680
+          },
+          {
+            "id": "s1-cue-char",
+            "atMs": 920,
+            "action": "set-character-state",
+            "characterId": "char-girl-s1",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s1",
+        "mode": "interactive-task",
+        "kind": "pull-mechanism",
+        "promptText": "Pull the lamp chain! Click!",
+        "promptAudioTrackId": "prompt-1",
+        "targetIds": [
+          "s1-pull-lamp"
+        ],
+        "successMessage": "Click! Warm light on the wall!",
+        "hintText": "Pull the golden lamp chain down on the right!"
+      }
+    },
+    {
+      "index": 1,
+      "id": "shadow-hop",
+      "title": "2. Shadow Hop",
+      "leftPageColor": "#F8DFB4",
+      "rightPageColor": "#F9E2B8",
+      "lightingMood": "morning",
+      "sceneLayers": [
+        {
+          "id": "s2-shadow-wall",
+          "name": "Amber Spotlight Wall",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "fallbackColor": "#F8B962"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s2-vfold-shadow",
+          "type": "v-fold",
+          "label": "Shadow Rabbit Pop-Up",
+          "side": "right",
+          "position": [1.25, 0, -0.78],
+          "rotationYDeg": 0,
+          "foldAngleDeg": 86,
+          "creaseOffset": 0,
+          "width": 1.55,
+          "height": 1.58,
+          "depth": 0.72,
+          "anchor": [1.25, -0.78],
+          "color": "#FAC776",
+          "accentColor": "#6B513D"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-girl-s2",
+          "name": "Girl",
+          "side": "center",
+          "position": [-0.25, 0, 0.82],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/rabbit-on-the-wall/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/rabbit-on-the-wall/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1800,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s2-rabbit",
+          "label": "Shadow Rabbit",
+          "spokenWord": "rabbit",
+          "side": "right",
+          "position": [1.25, 1.12, -0.78],
+          "hitRadius": 0.5,
+          "audioTrackId": "word-rabbit",
+          "linkedMechanismId": "s2-vfold-shadow"
+        },
+        {
+          "id": "hs-s2-lamp",
+          "label": "Bedside Lamp",
+          "spokenWord": "lamp",
+          "side": "left",
+          "position": [-1.75, 0.92, 0.22],
+          "hitRadius": 0.45,
+          "audioTrackId": "word-lamp"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s2-sent-1",
+          "text": "A rabbit hops onto the wall.",
+          "audioTrackId": "en2",
+          "words": [
+            {
+              "word": "A",
+              "startMs": 0,
+              "endMs": 215,
+              "audioTrackId": "word-a",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "rabbit",
+              "startMs": 215,
+              "endMs": 1380,
+              "audioTrackId": "word-rabbit",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "hops",
+              "startMs": 1380,
+              "endMs": 2585,
+              "audioTrackId": "word-hops",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "onto",
+              "startMs": 2585,
+              "endMs": 2831,
+              "audioTrackId": "word-onto",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "the",
+              "startMs": 2831,
+              "endMs": 2991,
+              "audioTrackId": "word-the",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "wall.",
+              "startMs": 2991,
+              "endMs": 3620,
+              "audioTrackId": "word-wall",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en2",
+          "role": "narration",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 3375,
+          "durationMs": 3620,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-2",
+          "role": "narration",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 42624,
+          "durationMs": 2320,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-a",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 25350,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-rabbit",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 26174,
+          "durationMs": 914,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-hops",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 27208,
+          "durationMs": 724,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-onto",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 28052,
+          "durationMs": 774,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-the",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 23552,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-wall",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 28946,
+          "durationMs": 794,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-lamp",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 24376,
+          "durationMs": 854,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4320,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s2-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s2-sent-1"
+          },
+          {
+            "id": "s2-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en2"
+          },
+          {
+            "id": "s2-cue-mech",
+            "atMs": 320,
+            "action": "trigger-mechanism",
+            "mechanismId": "s2-vfold-shadow",
+            "targetProgress": 1,
+            "durationMs": 680
+          },
+          {
+            "id": "s2-cue-char",
+            "atMs": 1050,
+            "action": "set-character-state",
+            "characterId": "char-girl-s2",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s2",
+        "mode": "interactive-task",
+        "kind": "tap-hotspot",
+        "promptText": "Tap the wall to make Rabbit!",
+        "promptAudioTrackId": "prompt-2",
+        "targetIds": [
+          "hs-s2-rabbit"
+        ],
+        "successMessage": "Hop, hop! A shadow rabbit!",
+        "hintText": "Tap the warm golden wall on the right!"
+      }
+    },
+    {
+      "index": 2,
+      "id": "big-rabbit",
+      "title": "3. Big Rabbit",
+      "leftPageColor": "#F8DDA9",
+      "rightPageColor": "#F9E2B6",
+      "lightingMood": "morning",
+      "sceneLayers": [
+        {
+          "id": "s3-big-wall",
+          "name": "Giant Shadow Wall",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "fallbackColor": "#FAC776"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s3-pull-closer-lamp",
+          "type": "pull-tab",
+          "label": "Closer to Lamp Slider",
+          "side": "center",
+          "position": [0.22, 0, 0.76],
+          "rotationYDeg": 0,
+          "direction": "left",
+          "travelDistance": 0.9,
+          "tabWidth": 0.68,
+          "tabHeight": 0.52,
+          "color": "#F2C266",
+          "accentColor": "#DB934D"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-girl-s3",
+          "name": "Girl",
+          "side": "right",
+          "position": [1.62, 0, 0.62],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/rabbit-on-the-wall/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/rabbit-on-the-wall/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1800,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s3-big",
+          "label": "Big Shadow Hand",
+          "spokenWord": "big",
+          "side": "center",
+          "position": [0.22, 0.45, 0.76],
+          "hitRadius": 0.48,
+          "audioTrackId": "word-big",
+          "linkedMechanismId": "s3-pull-closer-lamp"
+        },
+        {
+          "id": "hs-s3-lamp",
+          "label": "Warm Lamp",
+          "spokenWord": "lamp",
+          "side": "left",
+          "position": [-1.85, 1.05, 0.18],
+          "hitRadius": 0.45,
+          "audioTrackId": "word-lamp"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s3-sent-1",
+          "text": "Closer to the lamp. Big rabbit!",
+          "audioTrackId": "en3",
+          "words": [
+            {
+              "word": "Closer",
+              "startMs": 0,
+              "endMs": 925,
+              "audioTrackId": "word-closer",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "to",
+              "startMs": 925,
+              "endMs": 1085,
+              "audioTrackId": "word-to",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "the",
+              "startMs": 1085,
+              "endMs": 1245,
+              "audioTrackId": "word-the",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "lamp.",
+              "startMs": 1245,
+              "endMs": 2341,
+              "audioTrackId": "word-lamp",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "Big",
+              "startMs": 2341,
+              "endMs": 3085,
+              "audioTrackId": "word-big",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "rabbit!",
+              "startMs": 3085,
+              "endMs": 3845,
+              "audioTrackId": "word-rabbit",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en3",
+          "role": "narration",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 7115,
+          "durationMs": 3845,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-3",
+          "role": "narration",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 45064,
+          "durationMs": 2710,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-closer",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 29860,
+          "durationMs": 874,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-to",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 30854,
+          "durationMs": 754,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-the",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 23552,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-lamp",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 24376,
+          "durationMs": 854,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-big",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 31728,
+          "durationMs": 624,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-rabbit",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 26174,
+          "durationMs": 914,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4545,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s3-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s3-sent-1"
+          },
+          {
+            "id": "s3-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en3"
+          },
+          {
+            "id": "s3-cue-mech",
+            "atMs": 920,
+            "action": "trigger-mechanism",
+            "mechanismId": "s3-pull-closer-lamp",
+            "targetProgress": 1,
+            "durationMs": 760
+          },
+          {
+            "id": "s3-cue-char",
+            "atMs": 2280,
+            "action": "set-character-state",
+            "characterId": "char-girl-s3",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s3",
+        "mode": "interactive-task",
+        "kind": "pull-mechanism",
+        "promptText": "Slide the hand closer to the lamp!",
+        "promptAudioTrackId": "prompt-3",
+        "targetIds": [
+          "s3-pull-closer-lamp"
+        ],
+        "successMessage": "Whoa! A giant big rabbit!",
+        "hintText": "Slide the golden tab left toward the glowing lamp!"
+      }
+    },
+    {
+      "index": 3,
+      "id": "tiny-rabbit",
+      "title": "4. Tiny Rabbit",
+      "leftPageColor": "#F7DFB3",
+      "rightPageColor": "#F9E4BC",
+      "lightingMood": "morning",
+      "sceneLayers": [
+        {
+          "id": "s4-tiny-wall",
+          "name": "Close-Up Cream Wall",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "fallbackColor": "#F8B962"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s4-wheel-zoom",
+          "type": "wheel",
+          "label": "Shadow Focus Wheel",
+          "side": "right",
+          "position": [1.62, 0, -0.18],
+          "rotationYDeg": 0,
+          "radius": 0.72,
+          "segments": 4,
+          "initialAngleDeg": 0,
+          "stepAngleDeg": 90,
+          "pivot": [1.62, -0.18],
+          "color": "#F2C266",
+          "accentColor": "#2C6067"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-girl-s4",
+          "name": "Girl",
+          "side": "left",
+          "position": [-1.62, 0, 0.64],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/rabbit-on-the-wall/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/rabbit-on-the-wall/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1800,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s4-tiny",
+          "label": "Tiny Shadow Wheel",
+          "spokenWord": "tiny",
+          "side": "right",
+          "position": [1.62, 0.92, -0.1],
+          "hitRadius": 0.5,
+          "audioTrackId": "word-tiny",
+          "linkedMechanismId": "s4-wheel-zoom"
+        },
+        {
+          "id": "hs-s4-wall",
+          "label": "Warm Wall",
+          "spokenWord": "wall",
+          "side": "center",
+          "position": [-0.05, 1.12, -0.58],
+          "hitRadius": 0.45,
+          "audioTrackId": "word-wall"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s4-sent-1",
+          "text": "Closer to the wall. Tiny rabbit!",
+          "audioTrackId": "en4",
+          "words": [
+            {
+              "word": "Closer",
+              "startMs": 0,
+              "endMs": 825,
+              "audioTrackId": "word-closer",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "to",
+              "startMs": 825,
+              "endMs": 985,
+              "audioTrackId": "word-to",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "the",
+              "startMs": 985,
+              "endMs": 1155,
+              "audioTrackId": "word-the",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "wall.",
+              "startMs": 1155,
+              "endMs": 2220,
+              "audioTrackId": "word-wall",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "Tiny",
+              "startMs": 2220,
+              "endMs": 3008,
+              "audioTrackId": "word-tiny",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "rabbit!",
+              "startMs": 3008,
+              "endMs": 3785,
+              "audioTrackId": "word-rabbit",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en4",
+          "role": "narration",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 11080,
+          "durationMs": 3785,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-4",
+          "role": "narration",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 47894,
+          "durationMs": 2350,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-closer",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 29860,
+          "durationMs": 874,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-to",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 30854,
+          "durationMs": 754,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-the",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 23552,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-wall",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 28946,
+          "durationMs": 794,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-tiny",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 32472,
+          "durationMs": 844,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-rabbit",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 26174,
+          "durationMs": 914,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4485,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s4-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s4-sent-1"
+          },
+          {
+            "id": "s4-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en4"
+          },
+          {
+            "id": "s4-cue-mech",
+            "atMs": 1050,
+            "action": "trigger-mechanism",
+            "mechanismId": "s4-wheel-zoom",
+            "targetProgress": 1,
+            "durationMs": 760
+          },
+          {
+            "id": "s4-cue-char",
+            "atMs": 2220,
+            "action": "set-character-state",
+            "characterId": "char-girl-s4",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s4",
+        "mode": "interactive-task",
+        "kind": "spin-wheel",
+        "promptText": "Turn to bring hand to the wall!",
+        "promptAudioTrackId": "prompt-4",
+        "targetIds": [
+          "s4-wheel-zoom"
+        ],
+        "successMessage": "Aww! A tiny little rabbit!",
+        "hintText": "Turn the golden wheel on the right!"
+      }
+    },
+    {
+      "index": 4,
+      "id": "moonlit-wall",
+      "title": "5. Moonlit Wall",
+      "leftPageColor": "#C9D4E2",
+      "rightPageColor": "#D5DFEA",
+      "lightingMood": "sunset",
+      "sceneLayers": [
+        {
+          "id": "s5-moon-wall",
+          "name": "Blue Moonlit Bedroom Wall",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "fallbackColor": "#4F6B94"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s5-flap-lamp-off",
+          "type": "flap",
+          "label": "Lamp Off Moon Flap",
+          "side": "right",
+          "position": [1.62, 0, 0.18],
+          "rotationYDeg": 0,
+          "hingeEdge": "top",
+          "width": 1.35,
+          "height": 1.15,
+          "maxOpenAngleDeg": 145,
+          "color": "#3F618F",
+          "accentColor": "#F2C266",
+          "revealText": "Moonlight shines outside!"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-girl-s5",
+          "name": "Girl",
+          "side": "left",
+          "position": [-1.48, 0, 0.62],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/rabbit-on-the-wall/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/rabbit-on-the-wall/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1800,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s5-lamp-off",
+          "label": "Lamp Switch",
+          "spokenWord": "where",
+          "side": "right",
+          "position": [1.62, 0.96, 0.18],
+          "hitRadius": 0.48,
+          "audioTrackId": "word-where",
+          "linkedMechanismId": "s5-flap-lamp-off"
+        },
+        {
+          "id": "hs-s5-wall",
+          "label": "Moonlit Wall",
+          "spokenWord": "wall",
+          "side": "center",
+          "position": [0.05, 1.12, -0.68],
+          "hitRadius": 0.45,
+          "audioTrackId": "word-wall"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s5-sent-1",
+          "text": "Click! Where did Rabbit go?",
+          "audioTrackId": "en5",
+          "words": [
+            {
+              "word": "Click!",
+              "startMs": 0,
+              "endMs": 1175,
+              "audioTrackId": "word-click",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "Where",
+              "startMs": 1175,
+              "endMs": 1873,
+              "audioTrackId": "word-where",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "did",
+              "startMs": 1873,
+              "endMs": 2023,
+              "audioTrackId": "word-did",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "Rabbit",
+              "startMs": 2023,
+              "endMs": 2748,
+              "audioTrackId": "word-rabbit",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "go?",
+              "startMs": 2748,
+              "endMs": 3240,
+              "audioTrackId": "word-go",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en5",
+          "role": "narration",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 14985,
+          "durationMs": 3240,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-5",
+          "role": "narration",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 50364,
+          "durationMs": 3440,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-click",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 20890,
+          "durationMs": 874,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-where",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 33436,
+          "durationMs": 944,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-did",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 34500,
+          "durationMs": 734,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-rabbit",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 26174,
+          "durationMs": 914,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-go",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 35354,
+          "durationMs": 754,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-wall",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 28946,
+          "durationMs": 794,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3940,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s5-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s5-sent-1"
+          },
+          {
+            "id": "s5-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en5"
+          },
+          {
+            "id": "s5-cue-mech",
+            "atMs": 260,
+            "action": "trigger-mechanism",
+            "mechanismId": "s5-flap-lamp-off",
+            "targetProgress": 1,
+            "durationMs": 680
+          },
+          {
+            "id": "s5-cue-char",
+            "atMs": 1200,
+            "action": "set-character-state",
+            "characterId": "char-girl-s5",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s5",
+        "mode": "interactive-task",
+        "kind": "tap-hotspot",
+        "promptText": "Click off the lamp! Where's Rabbit?",
+        "promptAudioTrackId": "prompt-5",
+        "targetIds": [
+          "hs-s5-lamp-off"
+        ],
+        "successMessage": "Click! Moonlight shines outside!",
+        "hintText": "Tap the bedside lamp on the right to switch it off!"
+      }
+    },
+    {
+      "index": 5,
+      "id": "quilt-snuggle",
+      "title": "6. Quilt Snuggle",
+      "leftPageColor": "#C4D1E0",
+      "rightPageColor": "#CDD9E7",
+      "lightingMood": "sunset",
+      "sceneLayers": [
+        {
+          "id": "s6-bedtime-wall",
+          "name": "Starry Bedtime Bedroom",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "fallbackColor": "#3F618F"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s6-box-quilt",
+          "type": "parallel-box",
+          "label": "Teal Starry Quilt",
+          "side": "center",
+          "position": [0.05, 0, 0.78],
+          "rotationYDeg": 0,
+          "width": 2.35,
+          "height": 1.18,
+          "depth": 0.92,
+          "strutLength": 0.85,
+          "offsetX": 0,
+          "offsetZ": 0,
+          "color": "#2C6067",
+          "accentColor": "#F2C266"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-girl-s6",
+          "name": "Girl",
+          "side": "left",
+          "position": [-1.48, 0, 0.34],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/rabbit-on-the-wall/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/rabbit-on-the-wall/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1800,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s6-quilt",
+          "label": "Starry Quilt",
+          "spokenWord": "quilt",
+          "side": "center",
+          "position": [0.05, 0.56, 0.78],
+          "hitRadius": 0.52,
+          "audioTrackId": "word-quilt",
+          "linkedMechanismId": "s6-box-quilt"
+        },
+        {
+          "id": "hs-s6-rabbit",
+          "label": "Rabbit Hand",
+          "spokenWord": "rabbit",
+          "side": "right",
+          "position": [1.56, 0.78, 0.62],
+          "hitRadius": 0.45,
+          "audioTrackId": "word-rabbit"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s6-sent-1",
+          "text": "Rabbit snuggles under the quilt, too!",
+          "audioTrackId": "en6",
+          "words": [
+            {
+              "word": "Rabbit",
+              "startMs": 0,
+              "endMs": 478,
+              "audioTrackId": "word-rabbit",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "snuggles",
+              "startMs": 478,
+              "endMs": 994,
+              "audioTrackId": "word-snuggles",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "under",
+              "startMs": 994,
+              "endMs": 1208,
+              "audioTrackId": "word-under",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "the",
+              "startMs": 1208,
+              "endMs": 1358,
+              "audioTrackId": "word-the",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "quilt,",
+              "startMs": 1358,
+              "endMs": 1905,
+              "audioTrackId": "word-quilt",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "too!",
+              "startMs": 1905,
+              "endMs": 2425,
+              "audioTrackId": "word-too",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en6",
+          "role": "narration",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 18345,
+          "durationMs": 2425,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-6",
+          "role": "narration",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 53924,
+          "durationMs": 2050,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-rabbit",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 26174,
+          "durationMs": 914,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-snuggles",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 36228,
+          "durationMs": 1024,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-under",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 37372,
+          "durationMs": 794,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-the",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 23552,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-quilt",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 38286,
+          "durationMs": 834,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-too",
+          "role": "word-pronunciation",
+          "src": "/stage-books/rabbit-on-the-wall/voice.mp3",
+          "startMs": 39240,
+          "durationMs": 764,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3425,
+        "autoAdvanceOnComplete": false,
+        "cues": [
+          {
+            "id": "s6-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s6-sent-1"
+          },
+          {
+            "id": "s6-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en6"
+          },
+          {
+            "id": "s6-cue-mech",
+            "atMs": 480,
+            "action": "trigger-mechanism",
+            "mechanismId": "s6-box-quilt",
+            "targetProgress": 1,
+            "durationMs": 760
+          },
+          {
+            "id": "s6-cue-char",
+            "atMs": 1350,
+            "action": "set-character-state",
+            "characterId": "char-girl-s6",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s6",
+        "mode": "interactive-task",
+        "kind": "tap-hotspot",
+        "promptText": "Tuck under the starry quilt!",
+        "promptAudioTrackId": "prompt-6",
+        "targetIds": [
+          "hs-s6-quilt"
+        ],
+        "successMessage": "Night-night, little shadow rabbit!",
+        "hintText": "Tap the teal starry quilt to tuck in!"
+      }
+    }
+  ]
+}

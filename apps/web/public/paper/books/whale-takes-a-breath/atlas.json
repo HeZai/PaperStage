@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "whale-takes-a-breath",
+  "sheets": {
+    "sheet-1": {
+      "path": "/paper/books/whale-takes-a-breath/sheet-1.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 404822,
+      "webpQuality": 86
+    }
+  },
+  "sprites": {
+    "whale-dive": {
+      "sheet": "sheet-1",
+      "x": 62,
+      "y": 20,
+      "w": 275,
+      "h": 314,
+      "bounds": [
+        62,
+        20,
+        337,
+        334
+      ],
+      "aspect": 0.8758,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "whale-swim": {
+      "sheet": "sheet-1",
+      "x": 399,
+      "y": 54,
+      "w": 359,
+      "h": 246,
+      "bounds": [
+        399,
+        54,
+        758,
+        300
+      ],
+      "aspect": 1.4593,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "whale-up": {
+      "sheet": "sheet-1",
+      "x": 811,
+      "y": 20,
+      "w": 292,
+      "h": 314,
+      "bounds": [
+        811,
+        20,
+        1103,
+        334
+      ],
+      "aspect": 0.9299,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "whale-surface": {
+      "sheet": "sheet-1",
+      "x": 1157,
+      "y": 52,
+      "w": 359,
+      "h": 249,
+      "bounds": [
+        1157,
+        52,
+        1516,
+        301
+      ],
+      "aspect": 1.4418,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "whale-tail": {
+      "sheet": "sheet-1",
+      "x": 45,
+      "y": 354,
+      "w": 309,
+      "h": 314,
+      "bounds": [
+        45,
+        354,
+        354,
+        668
+      ],
+      "aspect": 0.9841,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "fish-school": {
+      "sheet": "sheet-1",
+      "x": 399,
+      "y": 355,
+      "w": 359,
+      "h": 311,
+      "bounds": [
+        399,
+        355,
+        758,
+        666
+      ],
+      "aspect": 1.1543,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "fish-closeup": {
+      "sheet": "sheet-1",
+      "x": 778,
+      "y": 391,
+      "w": 359,
+      "h": 239,
+      "bounds": [
+        778,
+        391,
+        1137,
+        630
+      ],
+      "aspect": 1.5021,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "fish-gill": {
+      "sheet": "sheet-1",
+      "x": 1176,
+      "y": 354,
+      "w": 321,
+      "h": 314,
+      "bounds": [
+        1176,
+        354,
+        1497,
+        668
+      ],
+      "aspect": 1.0223,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "spout-mist": {
+      "sheet": "sheet-1",
+      "x": 49,
+      "y": 688,
+      "w": 301,
+      "h": 314,
+      "bounds": [
+        49,
+        688,
+        350,
+        1002
+      ],
+      "aspect": 0.9586,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "wave-crest": {
+      "sheet": "sheet-1",
+      "x": 399,
+      "y": 744,
+      "w": 359,
+      "h": 201,
+      "bounds": [
+        399,
+        744,
+        758,
+        945
+      ],
+      "aspect": 1.7861,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "coral-kelp": {
+      "sheet": "sheet-1",
+      "x": 829,
+      "y": 688,
+      "w": 256,
+      "h": 314,
+      "bounds": [
+        829,
+        688,
+        1085,
+        1002
+      ],
+      "aspect": 0.8153,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "sun-cloud": {
+      "sheet": "sheet-1",
+      "x": 1157,
+      "y": 740,
+      "w": 359,
+      "h": 209,
+      "bounds": [
+        1157,
+        740,
+        1516,
+        949
+      ],
+      "aspect": 1.7177,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    }
+  }
+}

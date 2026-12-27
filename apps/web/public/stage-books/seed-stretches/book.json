@@ -1,0 +1,862 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "seed-stretches",
+  "title": "A Seed Stretches",
+  "subtitle": "A Garden Sprout Pop-Up Story",
+  "author": "PaperStage Studio",
+  "illustrator": "Naturalist Soil Atelier",
+  "locale": "en-US",
+  "englishLevel": {
+    "ortStage": 1,
+    "cefr": "Pre-A1",
+    "lexileRange": "BR-80L"
+  },
+  "targetAge": {
+    "min": 2,
+    "max": 3
+  },
+  "theme": {
+    "aesthetic": "naturalist-cutaway-soil",
+    "backgroundHex": "#F5ECD8",
+    "paperHex": "#F8F0DD",
+    "primaryAccentHex": "#A2B355",
+    "secondaryAccentHex": "#774121",
+    "inkHex": "#33190E"
+  },
+  "supportedModes": [
+    "auto-read",
+    "point-and-read",
+    "interactive-task"
+  ],
+  "cover": {
+    "title": "A Seed Stretches",
+    "subtitle": "A Garden Sprout Pop-Up Story",
+    "coverColor": "#7D5A36",
+    "spineColor": "#4D321B",
+    "foilColor": "#FFF8E4",
+    "ctaLabel": "Open Book"
+  },
+  "spreads": [
+    {
+      "index": 0,
+      "id": "cozy-soil",
+      "title": "1. Cozy Soil",
+      "leftPageColor": "#F7EEDB",
+      "rightPageColor": "#F4E8D2",
+      "lightingMood": "forest",
+      "sceneLayers": [
+        {
+          "id": "s1-soil-cutaway",
+          "name": "Warm Soil Cutaway Wall",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.35,
+          "fallbackColor": "#774121"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s1-flap-soil",
+          "type": "flap",
+          "label": "Soil Window Flap",
+          "side": "center",
+          "position": [0, 0, 0.34],
+          "hingeEdge": "left",
+          "width": 2.45,
+          "height": 1.62,
+          "maxOpenAngleDeg": 140,
+          "color": "#774121",
+          "accentColor": "#A2B355",
+          "revealText": "A striped seed sleeps inside!"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-ladybug-s1",
+          "name": "Garden Ladybug",
+          "side": "right",
+          "position": [1.85, 0.92, 0.28],
+          "scale": 0.92,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/seed-stretches/ladybug-idle.mp4",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/seed-stretches/ladybug-action.mp4",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s1-soil-flap",
+          "label": "Cozy Soil Window",
+          "spokenWord": "soil",
+          "side": "center",
+          "position": [0.15, 0.72, 0.36],
+          "audioTrackId": "word-soil",
+          "linkedMechanismId": "s1-flap-soil"
+        },
+        {
+          "id": "hs-s1-seed",
+          "label": "Striped Seed",
+          "spokenWord": "seed",
+          "side": "center",
+          "position": [0.12, 0.76, -0.22],
+          "audioTrackId": "word-seed"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s1-sent-1",
+          "text": "A seed sleeps in the soil.",
+          "audioTrackId": "en1",
+          "words": [
+            { "word": "A", "startMs": 0, "endMs": 755, "audioTrackId": "word-a", "isTargetVocabulary": false },
+            { "word": "seed", "startMs": 755, "endMs": 1978, "audioTrackId": "word-seed", "isTargetVocabulary": true },
+            { "word": "sleeps", "startMs": 1978, "endMs": 2802, "audioTrackId": "word-sleeps", "isTargetVocabulary": false },
+            { "word": "in", "startMs": 2802, "endMs": 3122, "audioTrackId": "word-in", "isTargetVocabulary": false },
+            { "word": "the", "startMs": 3122, "endMs": 3328, "audioTrackId": "word-the", "isTargetVocabulary": false },
+            { "word": "soil.", "startMs": 3328, "endMs": 4052, "audioTrackId": "word-soil", "isTargetVocabulary": false }
+          ]
+        }
+      ],
+      "audioTracks": [
+        { "id": "en1", "role": "narration", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 0, "durationMs": 4052, "volume": 1, "loop": false },
+        { "id": "prompt-1", "role": "narration", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 40965, "durationMs": 1880, "volume": 1, "loop": false },
+        { "id": "word-a", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 21037, "durationMs": 704, "volume": 1, "loop": false },
+        { "id": "word-seed", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 21861, "durationMs": 874, "volume": 1, "loop": false },
+        { "id": "word-sleeps", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 22855, "durationMs": 894, "volume": 1, "loop": false },
+        { "id": "word-in", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 23869, "durationMs": 734, "volume": 1, "loop": false },
+        { "id": "word-the", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 24723, "durationMs": 704, "volume": 1, "loop": false },
+        { "id": "word-soil", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 25547, "durationMs": 824, "volume": 1, "loop": false }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4280,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          { "id": "s1-cue-hl", "atMs": 0, "action": "highlight-sentence", "sentenceId": "s1-sent-1" },
+          { "id": "s1-cue-vo", "atMs": 0, "action": "play-audio", "audioTrackId": "en1" },
+          { "id": "s1-cue-flap", "atMs": 800, "action": "trigger-mechanism", "mechanismId": "s1-flap-soil", "targetProgress": 1, "durationMs": 760 },
+          { "id": "s1-cue-bug", "atMs": 1950, "action": "set-character-state", "characterId": "char-ladybug-s1", "state": "action" }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s1",
+        "kind": "tap-hotspot",
+        "promptText": "Peek into the cozy soil!",
+        "promptAudioTrackId": "prompt-1",
+        "targetIds": ["hs-s1-soil-flap"],
+        "successMessage": "Shh! A striped seed sleeps inside!",
+        "hintText": "Tap the soil flap in the middle to peek inside!"
+      }
+    },
+    {
+      "index": 1,
+      "id": "spring-rain",
+      "title": "2. Spring Rain",
+      "leftPageColor": "#F3ECE0",
+      "rightPageColor": "#EEE5D5",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "s2-rain-sky",
+          "name": "Spring Rain Cutaway",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.45,
+          "fallbackColor": "#8EBBD8"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s2-pull-rain",
+          "type": "pull-tab",
+          "label": "Spring Rain Pull-Tab",
+          "side": "right",
+          "position": [1.82, 0.9, 0.45],
+          "direction": "down",
+          "travelDistance": 0.95,
+          "tabWidth": 0.58,
+          "tabHeight": 0.54,
+          "color": "#6BA7CC",
+          "accentColor": "#4E2B17"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-snail-s2",
+          "name": "Garden Snail",
+          "side": "left",
+          "position": [-1.52, 0.98, 0.26],
+          "scale": 0.94,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/seed-stretches/snail-idle.mp4",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/seed-stretches/snail-crawl.mp4",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s2-rain-tab",
+          "label": "Rain Drop Slider",
+          "spokenWord": "rain",
+          "side": "right",
+          "position": [1.82, 0.95, 0.48],
+          "audioTrackId": "word-rain",
+          "linkedMechanismId": "s2-pull-rain"
+        },
+        {
+          "id": "hs-s2-cloud",
+          "label": "Rain Cloud",
+          "spokenWord": "rain",
+          "side": "center",
+          "position": [-0.1, 1.72, -0.35],
+          "audioTrackId": "word-rain"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s2-sent-1",
+          "text": "Rain soaks into the soil.",
+          "audioTrackId": "en2",
+          "words": [
+            { "word": "Rain", "startMs": 0, "endMs": 970, "audioTrackId": "word-rain", "isTargetVocabulary": true },
+            { "word": "soaks", "startMs": 970, "endMs": 1840, "audioTrackId": "word-soaks", "isTargetVocabulary": false },
+            { "word": "into", "startMs": 1840, "endMs": 2320, "audioTrackId": "word-into", "isTargetVocabulary": false },
+            { "word": "the", "startMs": 2320, "endMs": 2503, "audioTrackId": "word-the", "isTargetVocabulary": false },
+            { "word": "soil.", "startMs": 2503, "endMs": 3220, "audioTrackId": "word-soil", "isTargetVocabulary": false }
+          ]
+        }
+      ],
+      "audioTracks": [
+        { "id": "en2", "role": "narration", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 4172, "durationMs": 3220, "volume": 1, "loop": false },
+        { "id": "prompt-2", "role": "narration", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 42965, "durationMs": 2420, "volume": 1, "loop": false },
+        { "id": "word-rain", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 26491, "durationMs": 754, "volume": 1, "loop": false },
+        { "id": "word-soaks", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 27365, "durationMs": 914, "volume": 1, "loop": false },
+        { "id": "word-into", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 28399, "durationMs": 794, "volume": 1, "loop": false },
+        { "id": "word-the", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 24723, "durationMs": 704, "volume": 1, "loop": false },
+        { "id": "word-soil", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 25547, "durationMs": 824, "volume": 1, "loop": false }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3440,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          { "id": "s2-cue-hl", "atMs": 0, "action": "highlight-sentence", "sentenceId": "s2-sent-1" },
+          { "id": "s2-cue-vo", "atMs": 0, "action": "play-audio", "audioTrackId": "en2" },
+          { "id": "s2-cue-pull", "atMs": 480, "action": "trigger-mechanism", "mechanismId": "s2-pull-rain", "targetProgress": 1, "durationMs": 820 },
+          { "id": "s2-cue-snail", "atMs": 1400, "action": "set-character-state", "characterId": "char-snail-s2", "state": "action" }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s2",
+        "kind": "pull-mechanism",
+        "promptText": "Pull the rain into the soil!",
+        "promptAudioTrackId": "prompt-2",
+        "targetIds": ["s2-pull-rain"],
+        "successMessage": "Drip, drop! Cool rain wakes the seed!",
+        "hintText": "Pull down the blue rain slider on the right!"
+      }
+    },
+    {
+      "index": 2,
+      "id": "seed-split",
+      "title": "3. Seed Coat Splits",
+      "leftPageColor": "#F4E8D4",
+      "rightPageColor": "#F0E2CB",
+      "lightingMood": "forest",
+      "sceneLayers": [
+        {
+          "id": "s3-macro-earth",
+          "name": "Macro Moist Earth Cavern",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.4,
+          "fallbackColor": "#4E2B17"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s3-vfold-coat",
+          "type": "v-fold",
+          "label": "Striped Seed Coat",
+          "side": "center",
+          "position": [0, 0.25, 0.12],
+          "rotationYDeg": 0,
+          "foldAngleDeg": 92,
+          "creaseOffset": 0,
+          "width": 2.2,
+          "height": 1.48,
+          "depth": 0.96,
+          "anchor": [0, 0.12],
+          "color": "#977B6B",
+          "accentColor": "#DBBD60"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-ladybug-s3",
+          "name": "Garden Ladybug",
+          "side": "left",
+          "position": [-1.88, 1.32, -0.15],
+          "scale": 0.86,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/seed-stretches/ladybug-idle.mp4",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/seed-stretches/ladybug-action.mp4",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        },
+        {
+          "id": "char-snail-s3",
+          "name": "Garden Snail",
+          "side": "right",
+          "position": [1.88, 1.28, -0.12],
+          "scale": 0.88,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/seed-stretches/snail-idle.mp4",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/seed-stretches/snail-crawl.mp4",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s3-coat",
+          "label": "Striped Seed Coat",
+          "spokenWord": "coat",
+          "side": "center",
+          "position": [0, 0.78, 0.24],
+          "audioTrackId": "word-coat",
+          "linkedMechanismId": "s3-vfold-coat"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s3-sent-1",
+          "text": "Pop! The seed coat splits!",
+          "audioTrackId": "en3",
+          "words": [
+            { "word": "Pop!", "startMs": 0, "endMs": 1155, "audioTrackId": "word-pop", "isTargetVocabulary": false },
+            { "word": "The", "startMs": 1155, "endMs": 1386, "audioTrackId": "word-the", "isTargetVocabulary": false },
+            { "word": "seed", "startMs": 1386, "endMs": 1875, "audioTrackId": "word-seed", "isTargetVocabulary": false },
+            { "word": "coat", "startMs": 1875, "endMs": 2370, "audioTrackId": "word-coat", "isTargetVocabulary": true },
+            { "word": "splits!", "startMs": 2370, "endMs": 3290, "audioTrackId": "word-splits", "isTargetVocabulary": false }
+          ]
+        }
+      ],
+      "audioTracks": [
+        { "id": "en3", "role": "narration", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 7512, "durationMs": 3290, "volume": 1, "loop": false },
+        { "id": "prompt-3", "role": "narration", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 45505, "durationMs": 2210, "volume": 1, "loop": false },
+        { "id": "word-pop", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 29313, "durationMs": 254, "volume": 1, "loop": false },
+        { "id": "word-the", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 24723, "durationMs": 704, "volume": 1, "loop": false },
+        { "id": "word-seed", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 21861, "durationMs": 874, "volume": 1, "loop": false },
+        { "id": "word-coat", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 29687, "durationMs": 704, "volume": 1, "loop": false },
+        { "id": "word-splits", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 30511, "durationMs": 924, "volume": 1, "loop": false }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3510,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          { "id": "s3-cue-hl", "atMs": 0, "action": "highlight-sentence", "sentenceId": "s3-sent-1" },
+          { "id": "s3-cue-vo", "atMs": 0, "action": "play-audio", "audioTrackId": "en3" },
+          { "id": "s3-cue-pop", "atMs": 1400, "action": "trigger-mechanism", "mechanismId": "s3-vfold-coat", "targetProgress": 1, "durationMs": 680 },
+          { "id": "s3-cue-bug", "atMs": 2200, "action": "set-character-state", "characterId": "char-ladybug-s3", "state": "action" }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s3",
+        "kind": "tap-hotspot",
+        "promptText": "Tap the seed coat! Pop!",
+        "promptAudioTrackId": "prompt-3",
+        "targetIds": ["hs-s3-coat"],
+        "successMessage": "Pop! The striped seed coat splits!",
+        "hintText": "Tap the striped seed shell right in the center!"
+      }
+    },
+    {
+      "index": 3,
+      "id": "root-down",
+      "title": "4. Little Root Down",
+      "leftPageColor": "#F3E7D2",
+      "rightPageColor": "#EFE1C8",
+      "lightingMood": "forest",
+      "sceneLayers": [
+        {
+          "id": "s4-deep-earth",
+          "name": "Deep Pebble Soil Wall",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.45,
+          "fallbackColor": "#4E2B17"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s4-accordion-root",
+          "type": "accordion-bridge",
+          "label": "Growing Ivory Root",
+          "side": "center",
+          "position": [0, 0.85, 0.14],
+          "folds": 4,
+          "spanWidth": 1.65,
+          "bridgeDepth": 0.56,
+          "archHeight": 1.35,
+          "leftAnchor": [-0.32, 0.14],
+          "rightAnchor": [0.32, 0.14],
+          "color": "#EAE9E6",
+          "accentColor": "#CBA892"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-snail-s4",
+          "name": "Garden Snail",
+          "side": "right",
+          "position": [1.85, 1.42, -0.08],
+          "scale": 0.9,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/seed-stretches/snail-idle.mp4",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/seed-stretches/snail-crawl.mp4",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s4-root",
+          "label": "Little Ivory Root",
+          "spokenWord": "root",
+          "side": "center",
+          "position": [0, 0.72, 0.18],
+          "audioTrackId": "word-root",
+          "linkedMechanismId": "s4-accordion-root"
+        },
+        {
+          "id": "hs-s4-pebble",
+          "label": "Warm Earth Pebbles",
+          "spokenWord": "down",
+          "side": "left",
+          "position": [-1.82, 0.68, 0.34],
+          "audioTrackId": "word-down"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s4-sent-1",
+          "text": "A little root grows down.",
+          "audioTrackId": "en4",
+          "words": [
+            { "word": "A", "startMs": 0, "endMs": 331, "audioTrackId": "word-a", "isTargetVocabulary": false },
+            { "word": "little", "startMs": 331, "endMs": 868, "audioTrackId": "word-little", "isTargetVocabulary": false },
+            { "word": "root", "startMs": 868, "endMs": 1750, "audioTrackId": "word-root", "isTargetVocabulary": true },
+            { "word": "grows", "startMs": 1750, "endMs": 2378, "audioTrackId": "word-grows", "isTargetVocabulary": false },
+            { "word": "down.", "startMs": 2378, "endMs": 3170, "audioTrackId": "word-down", "isTargetVocabulary": false }
+          ]
+        }
+      ],
+      "audioTracks": [
+        { "id": "en4", "role": "narration", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 10922, "durationMs": 3170, "volume": 1, "loop": false },
+        { "id": "prompt-4", "role": "narration", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 47835, "durationMs": 2420, "volume": 1, "loop": false },
+        { "id": "word-a", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 21037, "durationMs": 704, "volume": 1, "loop": false },
+        { "id": "word-little", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 31555, "durationMs": 874, "volume": 1, "loop": false },
+        { "id": "word-root", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 32549, "durationMs": 784, "volume": 1, "loop": false },
+        { "id": "word-grows", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 33453, "durationMs": 834, "volume": 1, "loop": false },
+        { "id": "word-down", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 34407, "durationMs": 734, "volume": 1, "loop": false }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3390,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          { "id": "s4-cue-hl", "atMs": 0, "action": "highlight-sentence", "sentenceId": "s4-sent-1" },
+          { "id": "s4-cue-vo", "atMs": 0, "action": "play-audio", "audioTrackId": "en4" },
+          { "id": "s4-cue-root", "atMs": 820, "action": "trigger-mechanism", "mechanismId": "s4-accordion-root", "targetProgress": 1, "durationMs": 840 },
+          { "id": "s4-cue-snail", "atMs": 1900, "action": "set-character-state", "characterId": "char-snail-s4", "state": "action" }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s4",
+        "kind": "pull-mechanism",
+        "promptText": "Help the little root grow down!",
+        "promptAudioTrackId": "prompt-4",
+        "targetIds": ["s4-accordion-root"],
+        "successMessage": "Down, down! Strong roots hold tight!",
+        "hintText": "Tap or stretch the little white root downward!"
+      }
+    },
+    {
+      "index": 4,
+      "id": "shoot-up",
+      "title": "5. Little Shoot Up",
+      "leftPageColor": "#F7F0DE",
+      "rightPageColor": "#F4EBD5",
+      "lightingMood": "morning",
+      "sceneLayers": [
+        {
+          "id": "s5-surface-break",
+          "name": "Garden Surface Cutaway",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.45,
+          "fallbackColor": "#A1D3F2"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s5-box-shoot",
+          "type": "parallel-box",
+          "label": "Green Sprout Lift",
+          "side": "center",
+          "position": [0, 0.45, 0.16],
+          "width": 1.68,
+          "height": 1.56,
+          "depth": 0.88,
+          "strutLength": 0.92,
+          "color": "#A2B355",
+          "accentColor": "#774121"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-ladybug-s5",
+          "name": "Garden Ladybug",
+          "side": "left",
+          "position": [-1.85, 0.85, 0.32],
+          "scale": 0.92,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/seed-stretches/ladybug-idle.mp4",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/seed-stretches/ladybug-action.mp4",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        },
+        {
+          "id": "char-snail-s5",
+          "name": "Garden Snail",
+          "side": "right",
+          "position": [1.85, 0.84, 0.34],
+          "scale": 0.92,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/seed-stretches/snail-idle.mp4",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/seed-stretches/snail-crawl.mp4",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s5-shoot",
+          "label": "Little Green Shoot",
+          "spokenWord": "shoot",
+          "side": "center",
+          "position": [0, 0.88, 0.2],
+          "audioTrackId": "word-shoot",
+          "linkedMechanismId": "s5-box-shoot"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s5-sent-1",
+          "text": "A little shoot grows up.",
+          "audioTrackId": "en5",
+          "words": [
+            { "word": "A", "startMs": 0, "endMs": 248, "audioTrackId": "word-a", "isTargetVocabulary": false },
+            { "word": "little", "startMs": 248, "endMs": 671, "audioTrackId": "word-little", "isTargetVocabulary": false },
+            { "word": "shoot", "startMs": 671, "endMs": 1780, "audioTrackId": "word-shoot", "isTargetVocabulary": true },
+            { "word": "grows", "startMs": 1780, "endMs": 2665, "audioTrackId": "word-grows", "isTargetVocabulary": false },
+            { "word": "up.", "startMs": 2665, "endMs": 3215, "audioTrackId": "word-up", "isTargetVocabulary": false }
+          ]
+        }
+      ],
+      "audioTracks": [
+        { "id": "en5", "role": "narration", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 14212, "durationMs": 3215, "volume": 1, "loop": false },
+        { "id": "prompt-5", "role": "narration", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 50375, "durationMs": 3920, "volume": 1, "loop": false },
+        { "id": "word-a", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 21037, "durationMs": 704, "volume": 1, "loop": false },
+        { "id": "word-little", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 31555, "durationMs": 874, "volume": 1, "loop": false },
+        { "id": "word-shoot", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 35261, "durationMs": 1074, "volume": 1, "loop": false },
+        { "id": "word-grows", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 33453, "durationMs": 834, "volume": 1, "loop": false },
+        { "id": "word-up", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 36455, "durationMs": 674, "volume": 1, "loop": false }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3435,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          { "id": "s5-cue-hl", "atMs": 0, "action": "highlight-sentence", "sentenceId": "s5-sent-1" },
+          { "id": "s5-cue-vo", "atMs": 0, "action": "play-audio", "audioTrackId": "en5" },
+          { "id": "s5-cue-shoot", "atMs": 680, "action": "trigger-mechanism", "mechanismId": "s5-box-shoot", "targetProgress": 1, "durationMs": 780 },
+          { "id": "s5-cue-bug", "atMs": 1750, "action": "set-character-state", "characterId": "char-ladybug-s5", "state": "action" }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s5",
+        "kind": "tap-hotspot",
+        "promptText": "Push the green shoot up, up!",
+        "promptAudioTrackId": "prompt-5",
+        "targetIds": ["hs-s5-shoot"],
+        "successMessage": "Up it pops through the soil!",
+        "hintText": "Tap the soil mound in the middle to lift the shoot!"
+      }
+    },
+    {
+      "index": 5,
+      "id": "hello-sun",
+      "title": "6. Hello, Sun!",
+      "leftPageColor": "#FCF6E4",
+      "rightPageColor": "#FAF2D8",
+      "lightingMood": "morning",
+      "sceneLayers": [
+        {
+          "id": "s6-sunny-garden",
+          "name": "Golden Sunlit Garden",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.5,
+          "fallbackColor": "#A1D3F2"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s6-wheel-sun",
+          "type": "wheel",
+          "label": "Golden Sun Wheel",
+          "side": "right",
+          "position": [1.56, 1.38, -0.95],
+          "radius": 0.92,
+          "segments": 4,
+          "initialAngleDeg": 0,
+          "stepAngleDeg": 90,
+          "pivot": [1.56, -0.95],
+          "color": "#DBBD60",
+          "accentColor": "#F2B705"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-ladybug-s6",
+          "name": "Garden Ladybug",
+          "side": "left",
+          "position": [-1.85, 0.72, 0.42],
+          "scale": 0.95,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/seed-stretches/ladybug-idle.mp4",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/seed-stretches/ladybug-action.mp4",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        },
+        {
+          "id": "char-snail-s6",
+          "name": "Garden Snail",
+          "side": "right",
+          "position": [1.68, 0.52, 0.65],
+          "scale": 0.92,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/seed-stretches/snail-idle.mp4",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/seed-stretches/snail-crawl.mp4",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s6-sun",
+          "label": "Warm Golden Sun",
+          "spokenWord": "sun",
+          "side": "right",
+          "position": [1.56, 1.56, -0.88],
+          "audioTrackId": "word-sun",
+          "linkedMechanismId": "s6-wheel-sun"
+        },
+        {
+          "id": "hs-s6-seedling",
+          "label": "Stretching Seedling",
+          "spokenWord": "stretch",
+          "side": "center",
+          "position": [-0.16, 0.85, 0.22],
+          "audioTrackId": "word-stretch"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s6-sent-1",
+          "text": "A big stretch. Hello, sun!",
+          "audioTrackId": "en6",
+          "words": [
+            { "word": "A", "startMs": 0, "endMs": 273, "audioTrackId": "word-a", "isTargetVocabulary": false },
+            { "word": "big", "startMs": 273, "endMs": 743, "audioTrackId": "word-big", "isTargetVocabulary": false },
+            { "word": "stretch.", "startMs": 743, "endMs": 1735, "audioTrackId": "word-stretch", "isTargetVocabulary": false },
+            { "word": "Hello,", "startMs": 1735, "endMs": 2630, "audioTrackId": "word-hello", "isTargetVocabulary": false },
+            { "word": "sun!", "startMs": 2630, "endMs": 3370, "audioTrackId": "word-sun", "isTargetVocabulary": true }
+          ]
+        }
+      ],
+      "audioTracks": [
+        { "id": "en6", "role": "narration", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 17547, "durationMs": 3370, "volume": 1, "loop": false },
+        { "id": "prompt-6", "role": "narration", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 54415, "durationMs": 2880, "volume": 1, "loop": false },
+        { "id": "word-a", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 21037, "durationMs": 704, "volume": 1, "loop": false },
+        { "id": "word-big", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 37249, "durationMs": 624, "volume": 1, "loop": false },
+        { "id": "word-stretch", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 37993, "durationMs": 1054, "volume": 1, "loop": false },
+        { "id": "word-hello", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 39167, "durationMs": 664, "volume": 1, "loop": false },
+        { "id": "word-sun", "role": "word-pronunciation", "src": "/stage-books/seed-stretches/voice.mp3", "startMs": 39951, "durationMs": 894, "volume": 1, "loop": false }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3590,
+        "autoAdvanceOnComplete": false,
+        "cues": [
+          { "id": "s6-cue-hl", "atMs": 0, "action": "highlight-sentence", "sentenceId": "s6-sent-1" },
+          { "id": "s6-cue-vo", "atMs": 0, "action": "play-audio", "audioTrackId": "en6" },
+          { "id": "s6-cue-sun", "atMs": 740, "action": "trigger-mechanism", "mechanismId": "s6-wheel-sun", "targetProgress": 1, "durationMs": 860 },
+          { "id": "s6-cue-bug", "atMs": 1800, "action": "set-character-state", "characterId": "char-ladybug-s6", "state": "action" }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s6",
+        "kind": "spin-wheel",
+        "promptText": "Turn the sun! Stretch, little leaves!",
+        "promptAudioTrackId": "prompt-6",
+        "targetIds": ["s6-wheel-sun"],
+        "successMessage": "Big stretch! Hello, warm sunshine!",
+        "hintText": "Spin the golden sun wheel at the top right!"
+      }
+    }
+  ]
+}

@@ -8,14 +8,62 @@ import {
   type BookshelfBookItem,
 } from '../data/bookLoader.ts';
 import { pipsHoneyPicnicManifest } from '../data/pipsHoneyPicnic.ts';
-import { getAudioMixer } from '../engine/audio/index.ts';
+import { clearVoiceBank, getAudioMixer, loadVoiceBank } from '../engine/audio/index.ts';
 import { clamp01 } from '../engine/pageCurve.ts';
+import { getBookStageModule } from '../engine/paper/bookRegistry.ts';
 import {
   evaluateInteractiveTaskInteraction,
   resolveTaskHintTargets,
+  setActiveDialogueBook,
   type TaskInteractionEvent,
 } from '../engine/readingModes/index.ts';
 import type { TimelineRunnerStatus } from '../engine/timeline/index.ts';
+
+/** 读取当前书在 bookRegistry 中的专属 BGM 地址（Pip 无外部 BGM，返回 undefined） */
+function bookBgmUrl(bookId: string): string | undefined {
+  return getBookStageModule(bookId)?.audio?.bgmUrl;
+}
+
+/** 同步当前书的专属 SFX/语音雪碧图与角色对话上下文（切回 Pip 时自动清空，保持 Pip 原行为不变） */
+function syncBookMediaContext(bookId: string): void {
+  const mixer = getAudioMixer();
+  const mod = getBookStageModule(bookId);
+  if (mod) {
+    setActiveDialogueBook(mod.slug);
+    if (mod.audio) {
+      void mixer.loadSfxBank(mod.slug, mod.audio.sfxManifestUrl, mod.audio.sfxUrl);
+      void loadVoiceBank(mod.slug, mod.audio.voiceManifestUrl, mod.audio.voiceUrl);
+    } else {
+      mixer.clearSfxBank();
+      clearVoiceBank();
+    }
+  } else {
+    setActiveDialogueBook(null);
+    mixer.clearSfxBank();
+    clearVoiceBank();
+  }
+}
+
+/** 启动当前书对应的 BGM（Pip 不传参走原合成器，10 本新书传入专属 bgmUrl） */
+function playBookBgm(bookId: string): void {
+  const mixer = getAudioMixer();
+  const bgmUrl = bookBgmUrl(bookId);
+  if (bgmUrl) mixer.startBgm(bgmUrl);
+  else mixer.startBgm();
+}
+
+/** 在 HTTP 页面中将当前选中的书同步到 `?book=<slug>`，便于分享链接与刷新保持 */
+function syncBookUrlParam(slug: string): void {
+  if (typeof window === 'undefined' || !window.location.protocol.startsWith('http')) return;
+  try {
+    const url = new URL(window.location.href);
+    if (slug === BUNDLED_BOOK_SLUG) url.searchParams.delete('book');
+    else url.searchParams.set('book', slug);
+    window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+  } catch {
+    // 忽略受限上下文中的历史记录异常
+  }
+}
 
 interface CameraFocusRequest {
   target: [number, number, number];
@@ -197,7 +245,12 @@ export const useReaderStore = create<ReaderStore>((set, get) => ({
     if (unlocked) set({ audioUnlocked: true });
     if (get().isBookOpen && !get().isMuted) {
       mixer.playSfx('unfold');
-      mixer.startBgm();
+      playBookBgm(get().manifest.id);
+      const audioCfg = getBookStageModule(get().manifest.id)?.audio;
+      if (audioCfg) {
+        void mixer.loadAudioBuffer(audioCfg.sfxUrl);
+        void mixer.loadAudioBuffer(audioCfg.voiceUrl);
+      }
     }
   },
 
@@ -242,10 +295,13 @@ export const useReaderStore = create<ReaderStore>((set, get) => ({
     if (get().activeBookSlug === slug || get().isLoadingBook) return;
     set({ isLoadingBook: true, failedBook: null });
     try {
-      const nextManifest = await loadBookManifestBySlug(slug);
+      const item = get().availableBooks.find((b) => b.slug === slug);
+      const nextManifest = await loadBookManifestBySlug(slug, globalThis.fetch, item?.manifestPath);
       const mixer = getAudioMixer();
       mixer.cancelSpeech();
       mixer.stopBgm();
+      syncBookMediaContext(nextManifest.id);
+      syncBookUrlParam(slug);
 
       set({
         manifest: nextManifest,
@@ -331,7 +387,14 @@ export const useReaderStore = create<ReaderStore>((set, get) => ({
     else if (get().isBookOpen) {
       void mixer.unlock().then((ok) => {
         if (ok) set({ audioUnlocked: true });
-        if (get().isBookOpen && !get().isMuted) mixer.startBgm();
+        if (get().isBookOpen && !get().isMuted) {
+          playBookBgm(get().manifest.id);
+          const audioCfg = getBookStageModule(get().manifest.id)?.audio;
+          if (audioCfg) {
+            void mixer.loadAudioBuffer(audioCfg.sfxUrl);
+            void mixer.loadAudioBuffer(audioCfg.voiceUrl);
+          }
+        }
       });
     }
     set({ isMuted: muted });
@@ -542,7 +605,7 @@ export const useReaderStore = create<ReaderStore>((set, get) => ({
       set({ isBookOpen: false });
     } else if (!s.isBookOpen && s.coverOpenProgress === 1) {
       set({ isBookOpen: true, finished: false });
-      if (!s.isMuted) getAudioMixer().startBgm();
+      if (!s.isMuted) playBookBgm(s.manifest.id);
     }
   },
 

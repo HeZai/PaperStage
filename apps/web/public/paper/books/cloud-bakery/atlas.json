@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "cloud-bakery",
+  "sheets": {
+    "sheet-1": {
+      "path": "/paper/books/cloud-bakery/sheet-1.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 335302,
+      "webpQuality": 86
+    }
+  },
+  "sprites": {
+    "bunny-wave": {
+      "sheet": "sheet-1",
+      "x": 88,
+      "y": 20,
+      "w": 222,
+      "h": 314,
+      "bounds": [
+        88,
+        20,
+        310,
+        334
+      ],
+      "aspect": 0.707,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "bunny-knead": {
+      "sheet": "sheet-1",
+      "x": 456,
+      "y": 20,
+      "w": 244,
+      "h": 314,
+      "bounds": [
+        456,
+        20,
+        700,
+        334
+      ],
+      "aspect": 0.7771,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "bunny-amazed": {
+      "sheet": "sheet-1",
+      "x": 855,
+      "y": 20,
+      "w": 204,
+      "h": 314,
+      "bounds": [
+        855,
+        20,
+        1059,
+        334
+      ],
+      "aspect": 0.6497,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "bunny-mitts": {
+      "sheet": "sheet-1",
+      "x": 1215,
+      "y": 20,
+      "w": 242,
+      "h": 314,
+      "bounds": [
+        1215,
+        20,
+        1457,
+        334
+      ],
+      "aspect": 0.7707,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "cloud-dough": {
+      "sheet": "sheet-1",
+      "x": 20,
+      "y": 361,
+      "w": 359,
+      "h": 300,
+      "bounds": [
+        20,
+        361,
+        379,
+        661
+      ],
+      "aspect": 1.1967,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "blue-bowl": {
+      "sheet": "sheet-1",
+      "x": 399,
+      "y": 398,
+      "w": 359,
+      "h": 226,
+      "bounds": [
+        399,
+        398,
+        758,
+        624
+      ],
+      "aspect": 1.5885,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "dough-tower": {
+      "sheet": "sheet-1",
+      "x": 801,
+      "y": 354,
+      "w": 313,
+      "h": 314,
+      "bounds": [
+        801,
+        354,
+        1114,
+        668
+      ],
+      "aspect": 0.9968,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "oven-brick": {
+      "sheet": "sheet-1",
+      "x": 1195,
+      "y": 354,
+      "w": 282,
+      "h": 314,
+      "bounds": [
+        1195,
+        354,
+        1477,
+        668
+      ],
+      "aspect": 0.8981,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "cloud-bun": {
+      "sheet": "sheet-1",
+      "x": 20,
+      "y": 732,
+      "w": 359,
+      "h": 226,
+      "bounds": [
+        20,
+        732,
+        379,
+        958
+      ],
+      "aspect": 1.5885,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "bun-tray": {
+      "sheet": "sheet-1",
+      "x": 399,
+      "y": 752,
+      "w": 359,
+      "h": 186,
+      "bounds": [
+        399,
+        752,
+        758,
+        938
+      ],
+      "aspect": 1.9301,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "bluebird": {
+      "sheet": "sheet-1",
+      "x": 778,
+      "y": 697,
+      "w": 359,
+      "h": 296,
+      "bounds": [
+        778,
+        697,
+        1137,
+        993
+      ],
+      "aspect": 1.2128,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "bakery-flowers": {
+      "sheet": "sheet-1",
+      "x": 1157,
+      "y": 731,
+      "w": 359,
+      "h": 227,
+      "bounds": [
+        1157,
+        731,
+        1516,
+        958
+      ],
+      "aspect": 1.5815,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    }
+  }
+}

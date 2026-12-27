@@ -100,14 +100,40 @@ export function evaluateInteractiveTaskInteraction(
 
 export interface CharacterDialogueCue {
   line: string;
-  sfx: SfxPreset;
+  sfx: SfxPreset | (string & {});
+}
+
+export type DialogueResolver = (
+  character: CharacterSpec,
+  spread: SpreadSpec,
+  bookSlug: string | null,
+) => CharacterDialogueCue | undefined;
+
+let activeDialogueBookSlug: string | null = null;
+let externalDialogueResolver: DialogueResolver | null = null;
+
+/** 记录当前 3D 机关书的 slug，使点读角色对话无需修改调用签名即可命中对应书籍模块 */
+export function setActiveDialogueBook(slug: string | null): void {
+  activeDialogueBookSlug = slug;
+}
+
+/** 由 /stage/ 场景注册表注入角色对话解析器，保持本模块对 Three.js 零静态依赖（不污染主书架打包） */
+export function registerDialogueResolver(resolver: DialogueResolver | null): void {
+  externalDialogueResolver = resolver;
 }
 
 /**
- * Returns warm, age-appropriate (5–7yo, ORT Stage 2) English dialogue & SFX for a character tap
- * in `point-and-read` mode.
+ * 返回点读模式下点击角色的纯英文对话与音效 ID。
+ * 优先查询 bookRegistry 注入的按书角色台词，未命中时回退至既有 Pip / Momo / Buzzy 台词表。
  */
-export function getCharacterDialogue(character: CharacterSpec, spread: SpreadSpec): CharacterDialogueCue {
+export function getCharacterDialogue(
+  character: CharacterSpec,
+  spread: SpreadSpec,
+  bookSlug?: string,
+): CharacterDialogueCue {
+  const resolved = externalDialogueResolver?.(character, spread, bookSlug ?? activeDialogueBookSlug);
+  if (resolved) return resolved;
+
   // Shorter editions keep a chapter's name but assign a different page number.
   const beat = chapterKey(spread);
   const lower = `${character.id} ${character.name}`.toLowerCase();

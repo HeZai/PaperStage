@@ -1,0 +1,1424 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "spoon-in-the-bath",
+  "title": "A Bath for Little Spoon",
+  "subtitle": "A Bubbly Pop-Up Story",
+  "author": "PaperStage Studio",
+  "illustrator": "Warm Kitchen Paper Atelier",
+  "locale": "en-US",
+  "englishLevel": {
+    "ortStage": 1,
+    "cefr": "Pre-A1",
+    "lexileRange": "BR-80L"
+  },
+  "targetAge": {
+    "min": 2,
+    "max": 3
+  },
+  "theme": {
+    "aesthetic": "cozy-mint-kitchen",
+    "backgroundHex": "#F5EFE4",
+    "paperHex": "#FBF6EC",
+    "primaryAccentHex": "#F2741C",
+    "secondaryAccentHex": "#88A17B",
+    "inkHex": "#3C3028"
+  },
+  "supportedModes": [
+    "auto-read",
+    "point-and-read",
+    "interactive-task"
+  ],
+  "cover": {
+    "title": "A Bath for Little Spoon",
+    "subtitle": "Tap Open Book to play in the cozy kitchen",
+    "coverColor": "#7FA28B",
+    "spineColor": "#516B5A",
+    "foilColor": "#FFF8EB",
+    "ctaLabel": "Open Book"
+  },
+  "spreads": [
+    {
+      "index": 0,
+      "id": "hello-spoon",
+      "title": "1. Hello, Little Spoon",
+      "leftPageColor": "#F9EEDB",
+      "rightPageColor": "#F7EBD5",
+      "lightingMood": "morning",
+      "sceneLayers": [
+        {
+          "id": "s1-kitchen-wall",
+          "name": "Mint-Green Kitchen Window",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.2,
+          "fallbackColor": "#88A17B"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s1-vfold-placemat",
+          "type": "v-fold",
+          "label": "Little Spoon",
+          "side": "right",
+          "position": [0.58, 0, 0.45],
+          "rotationYDeg": 0,
+          "foldAngleDeg": 88,
+          "creaseOffset": 0,
+          "width": 1.35,
+          "height": 1.85,
+          "depth": 0.92,
+          "anchor": [0.58, 0.45],
+          "color": "#536F96",
+          "accentColor": "#F2741C",
+          "materialPreset": "cardstock"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-toddler-s1",
+          "name": "Toddler",
+          "side": "left",
+          "position": [-1.25, 0, 0.2],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/spoon-in-the-bath/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/spoon-in-the-bath/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s1-spoon",
+          "label": "Little Spoon",
+          "spokenWord": "spoon",
+          "side": "right",
+          "position": [0.58, 0.85, 0.45],
+          "hitRadius": 0.55,
+          "audioTrackId": "word-spoon",
+          "linkedMechanismId": "s1-vfold-placemat"
+        },
+        {
+          "id": "hs-s1-plate",
+          "label": "Kitchen Plate",
+          "spokenWord": "hello",
+          "side": "right",
+          "position": [1.88, 0.65, -0.18],
+          "hitRadius": 0.48,
+          "audioTrackId": "word-hello"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s1-sent-1",
+          "text": "Hello, little spoon!",
+          "audioTrackId": "en1",
+          "words": [
+            {
+              "word": "Hello,",
+              "startMs": 0,
+              "endMs": 974,
+              "audioTrackId": "word-hello",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "little",
+              "startMs": 974,
+              "endMs": 1725,
+              "audioTrackId": "word-little",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "spoon!",
+              "startMs": 1725,
+              "endMs": 2610,
+              "audioTrackId": "word-spoon",
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en1",
+          "role": "narration",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 0,
+          "durationMs": 2610,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-1",
+          "role": "narration",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 38273,
+          "durationMs": 2290,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-hello",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 19065,
+          "durationMs": 664,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-little",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 19849,
+          "durationMs": 874,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-spoon",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 20843,
+          "durationMs": 884,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3010,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s1-cue-1",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s1-sent-1"
+          },
+          {
+            "id": "s1-cue-2",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en1"
+          },
+          {
+            "id": "s1-cue-3",
+            "atMs": 420,
+            "action": "set-character-state",
+            "characterId": "char-toddler-s1",
+            "state": "action"
+          },
+          {
+            "id": "s1-action-1",
+            "atMs": 1150,
+            "action": "trigger-mechanism",
+            "mechanismId": "s1-vfold-placemat",
+            "targetProgress": 1,
+            "durationMs": 720
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s1",
+        "kind": "tap-hotspot",
+        "promptText": "Say hello to Little Spoon!",
+        "promptAudioTrackId": "prompt-1",
+        "targetIds": ["hs-s1-spoon"],
+        "successMessage": "Hello, shiny little spoon!",
+        "hintText": "Tap Little Spoon on the checkered placemat!"
+      }
+    },
+    {
+      "index": 1,
+      "id": "pumpkin-soup",
+      "title": "2. Pumpkin Soup",
+      "leftPageColor": "#F9EEDB",
+      "rightPageColor": "#F8EBD4",
+      "lightingMood": "morning",
+      "sceneLayers": [
+        {
+          "id": "s2-soup-wall",
+          "name": "Warm Soup Kitchen Shelf",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.2,
+          "fallbackColor": "#94A584"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s2-pull-soup",
+          "type": "pull-tab",
+          "label": "Pumpkin Soup Scoop",
+          "side": "right",
+          "position": [1.72, 0, 0.56],
+          "direction": "up",
+          "travelDistance": 1.05,
+          "tabWidth": 0.62,
+          "tabHeight": 0.54,
+          "color": "#EA9407",
+          "accentColor": "#F2741C"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-toddler-s2",
+          "name": "Toddler",
+          "side": "left",
+          "position": [-1.72, 0, 0.14],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/spoon-in-the-bath/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/spoon-in-the-bath/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s2-soup",
+          "label": "Golden Pumpkin Soup",
+          "spokenWord": "soup",
+          "side": "right",
+          "position": [1.72, 0.85, 0.56],
+          "hitRadius": 0.55,
+          "audioTrackId": "word-soup",
+          "linkedMechanismId": "s2-pull-soup"
+        },
+        {
+          "id": "hs-s2-bowl",
+          "label": "Blue Soup Bowl",
+          "spokenWord": "pumpkin",
+          "side": "center",
+          "position": [-0.08, 0.58, 0.52],
+          "hitRadius": 0.52,
+          "audioTrackId": "word-pumpkin"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s2-sent-1",
+          "text": "A scoop of pumpkin soup. Yum!",
+          "audioTrackId": "en2",
+          "words": [
+            {
+              "word": "A",
+              "startMs": 0,
+              "endMs": 265,
+              "audioTrackId": "word-a",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "scoop",
+              "startMs": 265,
+              "endMs": 745,
+              "audioTrackId": "word-scoop",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "of",
+              "startMs": 745,
+              "endMs": 1040,
+              "audioTrackId": "word-of",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "pumpkin",
+              "startMs": 1040,
+              "endMs": 1705,
+              "audioTrackId": "word-pumpkin",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "soup.",
+              "startMs": 1705,
+              "endMs": 3010,
+              "audioTrackId": "word-soup",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "Yum!",
+              "startMs": 3010,
+              "endMs": 3730,
+              "audioTrackId": "word-yum",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en2",
+          "role": "narration",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 2730,
+          "durationMs": 3730,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-2",
+          "role": "narration",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 40683,
+          "durationMs": 1730,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-a",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 21847,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-scoop",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 22671,
+          "durationMs": 934,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-of",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 23725,
+          "durationMs": 594,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-pumpkin",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 24439,
+          "durationMs": 894,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-soup",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 25453,
+          "durationMs": 604,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-yum",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 26177,
+          "durationMs": 654,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4130,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s2-cue-1",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s2-sent-1"
+          },
+          {
+            "id": "s2-cue-2",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en2"
+          },
+          {
+            "id": "s2-action-1",
+            "atMs": 720,
+            "action": "trigger-mechanism",
+            "mechanismId": "s2-pull-soup",
+            "targetProgress": 1,
+            "durationMs": 900
+          },
+          {
+            "id": "s2-cue-3",
+            "atMs": 2650,
+            "action": "set-character-state",
+            "characterId": "char-toddler-s2",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s2",
+        "kind": "pull-mechanism",
+        "promptText": "Pull up a scoop of soup!",
+        "promptAudioTrackId": "prompt-2",
+        "targetIds": ["s2-pull-soup"],
+        "successMessage": "Yum! Warm golden pumpkin soup!",
+        "hintText": "Pull the golden tab on the right to lift a scoop of soup!"
+      }
+    },
+    {
+      "index": 2,
+      "id": "strawberry-yogurt",
+      "title": "3. Creamy Yogurt",
+      "leftPageColor": "#FAF0E2",
+      "rightPageColor": "#F9EDDC",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "s3-snack-wall",
+          "name": "Sunny Snack Corner",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.2,
+          "fallbackColor": "#F9E8CB"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s3-flap-lid",
+          "type": "flap",
+          "label": "Strawberry Yogurt Cup",
+          "side": "center",
+          "position": [0.16, 0, 0.36],
+          "hingeEdge": "left",
+          "width": 1.38,
+          "height": 0.96,
+          "maxOpenAngleDeg": 148,
+          "color": "#F6B4B8",
+          "accentColor": "#E25858",
+          "revealText": "Creamy white yogurt!"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-toddler-s3",
+          "name": "Toddler",
+          "side": "right",
+          "position": [1.72, 0, 0.14],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/spoon-in-the-bath/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/spoon-in-the-bath/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s3-yogurt",
+          "label": "Strawberry Yogurt Cup",
+          "spokenWord": "yogurt",
+          "side": "center",
+          "position": [0.16, 0.92, 0.36],
+          "hitRadius": 0.55,
+          "audioTrackId": "word-yogurt",
+          "linkedMechanismId": "s3-flap-lid"
+        },
+        {
+          "id": "hs-s3-strawberry",
+          "label": "Sweet Strawberry",
+          "spokenWord": "yum",
+          "side": "left",
+          "position": [-1.48, 0.56, 0.58],
+          "hitRadius": 0.5,
+          "audioTrackId": "word-yum"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s3-sent-1",
+          "text": "A scoop of yogurt. Yum!",
+          "audioTrackId": "en3",
+          "words": [
+            {
+              "word": "A",
+              "startMs": 0,
+              "endMs": 251,
+              "audioTrackId": "word-a",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "scoop",
+              "startMs": 251,
+              "endMs": 731,
+              "audioTrackId": "word-scoop",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "of",
+              "startMs": 731,
+              "endMs": 915,
+              "audioTrackId": "word-of",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "yogurt.",
+              "startMs": 915,
+              "endMs": 2425,
+              "audioTrackId": "word-yogurt",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "Yum!",
+              "startMs": 2425,
+              "endMs": 3210,
+              "audioTrackId": "word-yum",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en3",
+          "role": "narration",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 6580,
+          "durationMs": 3210,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-3",
+          "role": "narration",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 42533,
+          "durationMs": 2410,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-a",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 21847,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-scoop",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 22671,
+          "durationMs": 934,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-of",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 23725,
+          "durationMs": 594,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-yogurt",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 26951,
+          "durationMs": 864,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-yum",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 26177,
+          "durationMs": 654,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3610,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s3-cue-1",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s3-sent-1"
+          },
+          {
+            "id": "s3-cue-2",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en3"
+          },
+          {
+            "id": "s3-action-1",
+            "atMs": 550,
+            "action": "trigger-mechanism",
+            "mechanismId": "s3-flap-lid",
+            "targetProgress": 1,
+            "durationMs": 820
+          },
+          {
+            "id": "s3-cue-3",
+            "atMs": 2050,
+            "action": "set-character-state",
+            "characterId": "char-toddler-s3",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s3",
+        "kind": "tap-hotspot",
+        "promptText": "Open the yogurt cup! Yum!",
+        "promptAudioTrackId": "prompt-3",
+        "targetIds": ["hs-s3-yogurt"],
+        "successMessage": "Creamy yogurt! So yummy!",
+        "hintText": "Lift the strawberry lid on the yogurt cup!"
+      }
+    },
+    {
+      "index": 3,
+      "id": "bubble-bath",
+      "title": "4. Bubble Bath",
+      "leftPageColor": "#EDF4EE",
+      "rightPageColor": "#EBF3EE",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "s4-sink-tiles",
+          "name": "Mint Kitchen Sink Tiles",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.2,
+          "fallbackColor": "#88A17B"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s4-box-bubbles",
+          "type": "parallel-box",
+          "label": "Soapy Bubble Bath",
+          "side": "center",
+          "position": [0.58, 0, 0.42],
+          "width": 2.4,
+          "height": 1.38,
+          "depth": 0.95,
+          "strutLength": 0.92,
+          "color": "#F4EAE5",
+          "accentColor": "#88A17B"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-spoon-s4",
+          "name": "Little Spoon",
+          "side": "left",
+          "position": [-1.22, 0, 0.44],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/spoon-in-the-bath/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/spoon-in-the-bath/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s4-bath",
+          "label": "Soapy Bubble Bath",
+          "spokenWord": "bath",
+          "side": "center",
+          "position": [0.58, 0.78, 0.42],
+          "hitRadius": 0.56,
+          "audioTrackId": "word-bath",
+          "linkedMechanismId": "s4-box-bubbles"
+        },
+        {
+          "id": "hs-s4-faucet",
+          "label": "Kitchen Sink Tap",
+          "spokenWord": "mess",
+          "side": "right",
+          "position": [1.92, 1.12, 0.14],
+          "hitRadius": 0.48,
+          "audioTrackId": "word-mess"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s4-sent-1",
+          "text": "What a mess! Bath time!",
+          "audioTrackId": "en4",
+          "words": [
+            {
+              "word": "What",
+              "startMs": 0,
+              "endMs": 575,
+              "audioTrackId": "word-what",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "a",
+              "startMs": 575,
+              "endMs": 838,
+              "audioTrackId": "word-a",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "mess!",
+              "startMs": 838,
+              "endMs": 1815,
+              "audioTrackId": "word-mess",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "Bath",
+              "startMs": 1815,
+              "endMs": 2688,
+              "audioTrackId": "word-bath",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "time!",
+              "startMs": 2688,
+              "endMs": 3305,
+              "audioTrackId": "word-time",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en4",
+          "role": "narration",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 9910,
+          "durationMs": 3305,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-4",
+          "role": "narration",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 45063,
+          "durationMs": 2340,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-what",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 27935,
+          "durationMs": 784,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-a",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 21847,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-mess",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 28839,
+          "durationMs": 774,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-bath",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 29733,
+          "durationMs": 454,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-time",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 30307,
+          "durationMs": 754,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3705,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s4-cue-1",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s4-sent-1"
+          },
+          {
+            "id": "s4-cue-2",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en4"
+          },
+          {
+            "id": "s4-cue-3",
+            "atMs": 820,
+            "action": "set-character-state",
+            "characterId": "char-spoon-s4",
+            "state": "action"
+          },
+          {
+            "id": "s4-action-1",
+            "atMs": 1480,
+            "action": "trigger-mechanism",
+            "mechanismId": "s4-box-bubbles",
+            "targetProgress": 1,
+            "durationMs": 860
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s4",
+        "kind": "tap-hotspot",
+        "promptText": "Jump into the soapy bath!",
+        "promptAudioTrackId": "prompt-4",
+        "targetIds": ["hs-s4-bath"],
+        "successMessage": "Splash! A fluffy bubble hat!",
+        "hintText": "Tap the soapy bubbles in the sink!"
+      }
+    },
+    {
+      "index": 4,
+      "id": "sponge-rinse",
+      "title": "5. Scrub and Rinse",
+      "leftPageColor": "#EBF5F5",
+      "rightPageColor": "#E7F2F2",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "s5-rinse-wall",
+          "name": "Sparkling Sink Splashback",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.2,
+          "fallbackColor": "#B5D7DC"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s5-wheel-sponge",
+          "type": "wheel",
+          "label": "Yellow Bath Sponge",
+          "side": "center",
+          "position": [0.24, 0, 0.56],
+          "radius": 0.92,
+          "segments": 6,
+          "initialAngleDeg": 0,
+          "stepAngleDeg": 60,
+          "pivot": [0.24, 0.56],
+          "color": "#F6B930",
+          "accentColor": "#7BBCE0"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-spoon-s5",
+          "name": "Little Spoon",
+          "side": "left",
+          "position": [-1.34, 0, 0.28],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/spoon-in-the-bath/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/spoon-in-the-bath/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s5-scrub",
+          "label": "Yellow Bath Sponge",
+          "spokenWord": "scrub",
+          "side": "center",
+          "position": [0.24, 0.88, 0.56],
+          "hitRadius": 0.56,
+          "audioTrackId": "word-scrub",
+          "linkedMechanismId": "s5-wheel-sponge"
+        },
+        {
+          "id": "hs-s5-faucet",
+          "label": "Clear Water Faucet",
+          "spokenWord": "rinse",
+          "side": "right",
+          "position": [1.7, 1.3, -0.18],
+          "hitRadius": 0.5,
+          "audioTrackId": "word-rinse"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s5-sent-1",
+          "text": "Scrub, scrub. Rinse, rinse.",
+          "audioTrackId": "en5",
+          "words": [
+            {
+              "word": "Scrub,",
+              "startMs": 0,
+              "endMs": 765,
+              "audioTrackId": "word-scrub",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "scrub.",
+              "startMs": 765,
+              "endMs": 1735,
+              "audioTrackId": "word-scrub",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "Rinse,",
+              "startMs": 1735,
+              "endMs": 2354,
+              "audioTrackId": "word-rinse",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "rinse.",
+              "startMs": 2354,
+              "endMs": 3070,
+              "audioTrackId": "word-rinse",
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en5",
+          "role": "narration",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 13335,
+          "durationMs": 3070,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-5",
+          "role": "narration",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 47523,
+          "durationMs": 2760,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-scrub",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 31181,
+          "durationMs": 804,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-rinse",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 32105,
+          "durationMs": 814,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3470,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s5-cue-1",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s5-sent-1"
+          },
+          {
+            "id": "s5-cue-2",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en5"
+          },
+          {
+            "id": "s5-action-1",
+            "atMs": 320,
+            "action": "trigger-mechanism",
+            "mechanismId": "s5-wheel-sponge",
+            "targetProgress": 1,
+            "durationMs": 1150
+          },
+          {
+            "id": "s5-cue-3",
+            "atMs": 1720,
+            "action": "set-character-state",
+            "characterId": "char-spoon-s5",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s5",
+        "kind": "spin-wheel",
+        "promptText": "Spin the sponge! Scrub, scrub!",
+        "promptAudioTrackId": "prompt-5",
+        "targetIds": ["s5-wheel-sponge"],
+        "successMessage": "Rinse, rinse! Clean and bright!",
+        "hintText": "Spin or tap the yellow sponge wheel to scrub Little Spoon!"
+      }
+    },
+    {
+      "index": 5,
+      "id": "shiny-mirror",
+      "title": "6. Shiny Mirror",
+      "leftPageColor": "#FAF3E4",
+      "rightPageColor": "#F9EFDC",
+      "lightingMood": "morning",
+      "sceneLayers": [
+        {
+          "id": "s6-sunny-wall",
+          "name": "Sunlit Kitchen Counter",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.2,
+          "fallbackColor": "#F9E8CB"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s6-flap-mist",
+          "type": "flap",
+          "label": "Shiny Mirror Spoon",
+          "side": "center",
+          "position": [0.08, 0, 0.22],
+          "hingeEdge": "top",
+          "width": 1.38,
+          "height": 1.44,
+          "maxOpenAngleDeg": 152,
+          "color": "#F4EAE5",
+          "accentColor": "#F6B930",
+          "revealText": "Peek-a-boo! I see my face!"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-toddler-s6",
+          "name": "Toddler",
+          "side": "left",
+          "position": [-1.62, 0, 0.34],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/spoon-in-the-bath/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/spoon-in-the-bath/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s6-face",
+          "label": "Shiny Mirror Spoon",
+          "spokenWord": "face",
+          "side": "center",
+          "position": [0.08, 1.36, 0.22],
+          "hitRadius": 0.56,
+          "audioTrackId": "word-face",
+          "linkedMechanismId": "s6-flap-mist"
+        },
+        {
+          "id": "hs-s6-shiny",
+          "label": "Clean Bath Sponge",
+          "spokenWord": "shiny",
+          "side": "right",
+          "position": [1.66, 0.56, 0.66],
+          "hitRadius": 0.48,
+          "audioTrackId": "word-shiny"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s6-sent-1",
+          "text": "So shiny! I see my face!",
+          "audioTrackId": "en6",
+          "words": [
+            {
+              "word": "So",
+              "startMs": 0,
+              "endMs": 350,
+              "audioTrackId": "word-so",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "shiny!",
+              "startMs": 350,
+              "endMs": 1085,
+              "audioTrackId": "word-shiny",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "I",
+              "startMs": 1085,
+              "endMs": 1235,
+              "audioTrackId": "word-i",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "see",
+              "startMs": 1235,
+              "endMs": 1583,
+              "audioTrackId": "word-see",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "my",
+              "startMs": 1583,
+              "endMs": 1766,
+              "audioTrackId": "word-my",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "face!",
+              "startMs": 1766,
+              "endMs": 2420,
+              "audioTrackId": "word-face",
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en6",
+          "role": "narration",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 16525,
+          "durationMs": 2420,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-6",
+          "role": "narration",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 50403,
+          "durationMs": 2930,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-so",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 33039,
+          "durationMs": 774,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-shiny",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 33933,
+          "durationMs": 894,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-i",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 34947,
+          "durationMs": 734,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-see",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 35801,
+          "durationMs": 754,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-my",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 36675,
+          "durationMs": 644,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-face",
+          "role": "word-pronunciation",
+          "src": "/stage-books/spoon-in-the-bath/voice.mp3",
+          "startMs": 37439,
+          "durationMs": 714,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 2820,
+        "autoAdvanceOnComplete": false,
+        "cues": [
+          {
+            "id": "s6-cue-1",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s6-sent-1"
+          },
+          {
+            "id": "s6-cue-2",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en6"
+          },
+          {
+            "id": "s6-action-1",
+            "atMs": 420,
+            "action": "trigger-mechanism",
+            "mechanismId": "s6-flap-mist",
+            "targetProgress": 1,
+            "durationMs": 850
+          },
+          {
+            "id": "s6-cue-3",
+            "atMs": 1480,
+            "action": "set-character-state",
+            "characterId": "char-toddler-s6",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s6",
+        "kind": "tap-hotspot",
+        "promptText": "Tap the shiny spoon! Who's there?",
+        "promptAudioTrackId": "prompt-6",
+        "targetIds": ["hs-s6-face"],
+        "successMessage": "Peek-a-boo! I see my happy face!",
+        "hintText": "Tap the misty shiny spoon in the middle!"
+      }
+    }
+  ]
+}

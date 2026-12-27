@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "elephant-boots",
+  "sheets": {
+    "sheet-1": {
+      "path": "/paper/books/elephant-boots/sheet-1.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 330722,
+      "webpQuality": 86
+    }
+  },
+  "sprites": {
+    "elephant-sit": {
+      "sheet": "sheet-1",
+      "x": 54,
+      "y": 20,
+      "w": 290,
+      "h": 314,
+      "bounds": [
+        54,
+        20,
+        344,
+        334
+      ],
+      "aspect": 0.9236,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "elephant-puzzled": {
+      "sheet": "sheet-1",
+      "x": 436,
+      "y": 20,
+      "w": 285,
+      "h": 314,
+      "bounds": [
+        436,
+        20,
+        721,
+        334
+      ],
+      "aspect": 0.9076,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "elephant-listen": {
+      "sheet": "sheet-1",
+      "x": 823,
+      "y": 20,
+      "w": 268,
+      "h": 314,
+      "bounds": [
+        823,
+        20,
+        1091,
+        334
+      ],
+      "aspect": 0.8535,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "elephant-jump": {
+      "sheet": "sheet-1",
+      "x": 1200,
+      "y": 20,
+      "w": 273,
+      "h": 314,
+      "bounds": [
+        1200,
+        20,
+        1473,
+        334
+      ],
+      "aspect": 0.8694,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "boot-yellow": {
+      "sheet": "sheet-1",
+      "x": 79,
+      "y": 354,
+      "w": 240,
+      "h": 314,
+      "bounds": [
+        79,
+        354,
+        319,
+        668
+      ],
+      "aspect": 0.7643,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "boot-tilted": {
+      "sheet": "sheet-1",
+      "x": 421,
+      "y": 354,
+      "w": 314,
+      "h": 314,
+      "bounds": [
+        421,
+        354,
+        735,
+        668
+      ],
+      "aspect": 1.0,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "frog-peek": {
+      "sheet": "sheet-1",
+      "x": 800,
+      "y": 354,
+      "w": 315,
+      "h": 314,
+      "bounds": [
+        800,
+        354,
+        1115,
+        668
+      ],
+      "aspect": 1.0032,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "frog-leap": {
+      "sheet": "sheet-1",
+      "x": 1173,
+      "y": 354,
+      "w": 327,
+      "h": 314,
+      "bounds": [
+        1173,
+        354,
+        1500,
+        668
+      ],
+      "aspect": 1.0414,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "red-door": {
+      "sheet": "sheet-1",
+      "x": 112,
+      "y": 688,
+      "w": 175,
+      "h": 314,
+      "bounds": [
+        112,
+        688,
+        287,
+        1002
+      ],
+      "aspect": 0.5573,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "hydrangea-bush": {
+      "sheet": "sheet-1",
+      "x": 437,
+      "y": 688,
+      "w": 282,
+      "h": 314,
+      "bounds": [
+        437,
+        688,
+        719,
+        1002
+      ],
+      "aspect": 0.8981,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "purple-pot": {
+      "sheet": "sheet-1",
+      "x": 836,
+      "y": 688,
+      "w": 242,
+      "h": 314,
+      "bounds": [
+        836,
+        688,
+        1078,
+        1002
+      ],
+      "aspect": 0.7707,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "puddle-splash": {
+      "sheet": "sheet-1",
+      "x": 1157,
+      "y": 726,
+      "w": 359,
+      "h": 238,
+      "bounds": [
+        1157,
+        726,
+        1516,
+        964
+      ],
+      "aspect": 1.5084,
+      "mainComponentRatio": 0.9702,
+      "components": 4
+    }
+  }
+}

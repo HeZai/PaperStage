@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "spoon-in-the-bath",
+  "sheets": {
+    "sheet-1": {
+      "path": "/paper/books/spoon-in-the-bath/sheet-1.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 314476,
+      "webpQuality": 86
+    }
+  },
+  "sprites": {
+    "spoon-happy": {
+      "sheet": "sheet-1",
+      "x": 155,
+      "y": 20,
+      "w": 88,
+      "h": 314,
+      "bounds": [
+        155,
+        20,
+        243,
+        334
+      ],
+      "aspect": 0.2803,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "spoon-messy": {
+      "sheet": "sheet-1",
+      "x": 424,
+      "y": 20,
+      "w": 309,
+      "h": 314,
+      "bounds": [
+        424,
+        20,
+        733,
+        334
+      ],
+      "aspect": 0.9841,
+      "mainComponentRatio": 0.9928,
+      "components": 2
+    },
+    "spoon-mirror": {
+      "sheet": "sheet-1",
+      "x": 893,
+      "y": 20,
+      "w": 128,
+      "h": 314,
+      "bounds": [
+        893,
+        20,
+        1021,
+        334
+      ],
+      "aspect": 0.4076,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "toddler-wave": {
+      "sheet": "sheet-1",
+      "x": 1192,
+      "y": 20,
+      "w": 289,
+      "h": 314,
+      "bounds": [
+        1192,
+        20,
+        1481,
+        334
+      ],
+      "aspect": 0.9204,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "toddler-yum": {
+      "sheet": "sheet-1",
+      "x": 60,
+      "y": 354,
+      "w": 279,
+      "h": 314,
+      "bounds": [
+        60,
+        354,
+        339,
+        668
+      ],
+      "aspect": 0.8885,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "pumpkin-bowl": {
+      "sheet": "sheet-1",
+      "x": 399,
+      "y": 373,
+      "w": 359,
+      "h": 275,
+      "bounds": [
+        399,
+        373,
+        758,
+        648
+      ],
+      "aspect": 1.3055,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "soup-scoop": {
+      "sheet": "sheet-1",
+      "x": 778,
+      "y": 369,
+      "w": 359,
+      "h": 283,
+      "bounds": [
+        778,
+        369,
+        1137,
+        652
+      ],
+      "aspect": 1.2686,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "yogurt-cup": {
+      "sheet": "sheet-1",
+      "x": 1179,
+      "y": 354,
+      "w": 315,
+      "h": 314,
+      "bounds": [
+        1179,
+        354,
+        1494,
+        668
+      ],
+      "aspect": 1.0032,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "strawberry": {
+      "sheet": "sheet-1",
+      "x": 78,
+      "y": 688,
+      "w": 243,
+      "h": 314,
+      "bounds": [
+        78,
+        688,
+        321,
+        1002
+      ],
+      "aspect": 0.7739,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "bubble-mound": {
+      "sheet": "sheet-1",
+      "x": 399,
+      "y": 704,
+      "w": 359,
+      "h": 282,
+      "bounds": [
+        399,
+        704,
+        758,
+        986
+      ],
+      "aspect": 1.273,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "yellow-sponge": {
+      "sheet": "sheet-1",
+      "x": 778,
+      "y": 689,
+      "w": 359,
+      "h": 311,
+      "bounds": [
+        778,
+        689,
+        1137,
+        1000
+      ],
+      "aspect": 1.1543,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "kitchen-faucet": {
+      "sheet": "sheet-1",
+      "x": 1222,
+      "y": 688,
+      "w": 228,
+      "h": 314,
+      "bounds": [
+        1222,
+        688,
+        1450,
+        1002
+      ],
+      "aspect": 0.7261,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    }
+  }
+}

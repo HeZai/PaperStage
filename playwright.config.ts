@@ -3,9 +3,12 @@ import { defineConfig } from '@playwright/test';
 
 const port = Number(process.env.E2E_PORT || 4174);
 const baseURL = `http://127.0.0.1:${port}`;
+// 按优先级探测浏览器可执行文件：显式环境变量 -> CHROME_EXECUTABLE -> 本机 Chromium / Chrome
+const chromeFromEnv = process.env.CHROME_EXECUTABLE;
 const executablePath =
   process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
-  (!process.env.CI && existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined);
+  (chromeFromEnv && existsSync(chromeFromEnv) ? chromeFromEnv : undefined) ||
+  (!process.env.CI ? ['/usr/bin/chromium', '/usr/bin/google-chrome'].find(existsSync) : undefined);
 
 export default defineConfig({
   testDir: './e2e',

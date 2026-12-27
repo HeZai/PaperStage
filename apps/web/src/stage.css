@@ -821,7 +821,10 @@ h1 span {
   border-radius: 30px;
   border: 2px solid #ebd3aa;
   padding: 0;
-  width: min(90vw, 680px);
+  width: min(94vw, 880px);
+  max-height: 86dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   color: var(--ink);
   background: #fffaed;
   box-shadow:
@@ -829,7 +832,7 @@ h1 span {
     0 20px 40px #522b1a38;
 }
 .bookshelf section {
-  padding: 26px 26px 42px;
+  padding: 24px 24px 36px;
 }
 .bookshelf::backdrop {
   background: #38210555;
@@ -841,8 +844,8 @@ h1 span {
 }
 .bookshelf .close {
   position: absolute;
-  top: 22px;
-  right: 20px;
+  top: 20px;
+  right: 18px;
   display: grid;
   place-content: center;
   border-radius: 50%;
@@ -851,18 +854,19 @@ h1 span {
   height: 44px;
 }
 .collection {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 24px;
-  padding-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+  justify-items: center;
+  gap: 20px 16px;
+  padding-top: 22px;
 }
 .binding {
-  width: 158px;
+  width: 100%;
+  max-width: 162px;
   aspect-ratio: 3/4;
   display: flex;
   align-items: center;
-  justify-content: space-around;
+  justify-content: space-between;
   flex-direction: column;
   position: relative;
   border-radius: 5px 15px 15px 5px;
@@ -873,31 +877,42 @@ h1 span {
     0 4px #ffebc8,
     0 6px #8c5321,
     0 10px 14px #53321540;
-  padding: 16px 10px 8px 16px;
+  padding: 16px 10px 10px 16px;
   transition: transform 0.2s;
+}
+.binding[data-tone='dark'] {
+  color: #fff9ec;
+  text-shadow: 0 1px 2px #1a120a66;
 }
 .binding:hover {
   transform: translateY(-4px) rotate(-2deg);
 }
 .binding > span {
-  font: 400 21px/1.08 var(--book-font);
+  font: 400 18px/1.12 var(--book-font);
   text-align: center;
   overflow-wrap: anywhere;
 }
 .binding > svg {
-  width: 64px;
-  height: 64px;
+  width: 48px;
+  height: 48px;
   color: #fffaed;
+  opacity: 0.92;
+}
+.binding-meta {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  opacity: 0.88;
 }
 .mini-pip {
-  width: 87px;
-  height: 107px;
+  width: 78px;
+  height: 96px;
   background: url('/paper/pipArt.webp') no-repeat left center/200% 100%;
 }
 .chosen {
   position: absolute;
-  top: -12px;
-  right: -10px;
+  top: -10px;
+  right: -8px;
   display: grid;
   place-content: center;
   width: 34px;

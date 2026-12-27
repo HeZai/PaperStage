@@ -1,0 +1,1510 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "leaf-boat-ahoy",
+  "title": "All Aboard the Leaf Boat!",
+  "subtitle": "A Lotus Pond Pop-Up Story",
+  "author": "PaperStage Studio",
+  "illustrator": "Jade Pond Atelier",
+  "locale": "en-US",
+  "englishLevel": {
+    "ortStage": 1,
+    "cefr": "Pre-A1",
+    "lexileRange": "BR-120L"
+  },
+  "targetAge": {
+    "min": 2,
+    "max": 3
+  },
+  "theme": {
+    "aesthetic": "jade-pond-macro",
+    "backgroundHex": "#F4F6EC",
+    "paperHex": "#FAF8EE",
+    "primaryAccentHex": "#B82B25",
+    "secondaryAccentHex": "#33614F",
+    "inkHex": "#202A25"
+  },
+  "supportedModes": [
+    "auto-read",
+    "point-and-read",
+    "interactive-task"
+  ],
+  "cover": {
+    "title": "All Aboard the Leaf Boat!",
+    "subtitle": "Tap Open Book to sail across the jade pond",
+    "coverColor": "#4A7E66",
+    "spineColor": "#26493B",
+    "foilColor": "#F6F4E4",
+    "ctaLabel": "Open Book"
+  },
+  "spreads": [
+    {
+      "index": 0,
+      "id": "leaf-hop",
+      "title": "1. Hop Aboard",
+      "leftPageColor": "#EDF3E8",
+      "rightPageColor": "#E7F0E4",
+      "lightingMood": "morning",
+      "sceneLayers": [
+        {
+          "id": "s1-pond-bank",
+          "name": "Mossy Pond Bank",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "fallbackColor": "#537F71"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s1-vfold-leaf",
+          "type": "v-fold",
+          "label": "Green Leaf Boat",
+          "side": "right",
+          "position": [0.82, 0, 0.48],
+          "rotationYDeg": 0,
+          "foldAngleDeg": 88,
+          "creaseOffset": 0,
+          "width": 2.38,
+          "height": 1.1,
+          "depth": 0.92,
+          "anchor": [0.82, 0.48],
+          "color": "#748B11",
+          "accentColor": "#90BA38"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-ant-s1",
+          "name": "Little Ant",
+          "side": "left",
+          "position": [-1.42, 0, 0.48],
+          "scale": 1,
+          "initialState": "idle",
+          "attachedMechanismId": "s1-vfold-leaf",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/leaf-boat-ahoy/ant-idle.mp4",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/leaf-boat-ahoy/ant-hop.mp4",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s1-leaf",
+          "label": "Green Leaf Boat",
+          "spokenWord": "leaf",
+          "side": "right",
+          "position": [0.82, 0.45, 0.48],
+          "audioTrackId": "word-leaf",
+          "linkedMechanismId": "s1-vfold-leaf"
+        },
+        {
+          "id": "hs-s1-pebble",
+          "label": "Mossy Pebble",
+          "spokenWord": "hops",
+          "side": "left",
+          "position": [-1.85, 0.35, 0.62],
+          "audioTrackId": "word-hops"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s1-sent-1",
+          "text": "Ant hops onto a leaf.",
+          "audioTrackId": "en1",
+          "words": [
+            {
+              "word": "Ant",
+              "startMs": 0,
+              "endMs": 1205,
+              "audioTrackId": "word-ant",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "hops",
+              "startMs": 1205,
+              "endMs": 1664,
+              "audioTrackId": "word-hops",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "onto",
+              "startMs": 1664,
+              "endMs": 2135,
+              "audioTrackId": "word-onto",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "a",
+              "startMs": 2135,
+              "endMs": 2304,
+              "audioTrackId": "word-a",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "leaf.",
+              "startMs": 2304,
+              "endMs": 2785,
+              "audioTrackId": "word-leaf",
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en1",
+          "role": "narration",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 0,
+          "durationMs": 2785,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-1",
+          "role": "narration",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 43275,
+          "durationMs": 2720,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-ant",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 20625,
+          "durationMs": 744,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-hops",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 21489,
+          "durationMs": 724,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-onto",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 22333,
+          "durationMs": 774,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-a",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 23227,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-leaf",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 24051,
+          "durationMs": 464,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3000,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s1-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s1-sent-1"
+          },
+          {
+            "id": "s1-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en1"
+          },
+          {
+            "id": "s1-cue-ant",
+            "atMs": 420,
+            "action": "set-character-state",
+            "characterId": "char-ant-s1",
+            "state": "action"
+          },
+          {
+            "id": "s1-cue-mech",
+            "atMs": 1200,
+            "action": "trigger-mechanism",
+            "mechanismId": "s1-vfold-leaf",
+            "targetProgress": 1,
+            "durationMs": 720
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s1",
+        "kind": "tap-hotspot",
+        "promptText": "Tap the green leaf! Hop aboard!",
+        "promptAudioTrackId": "prompt-1",
+        "targetIds": [
+          "hs-s1-leaf"
+        ],
+        "successMessage": "Boing! Ant is on the leaf boat!",
+        "hintText": "Tap the curved green leaf boat on the right!"
+      }
+    },
+    {
+      "index": 1,
+      "id": "sail-lotus",
+      "title": "2. Sail to the Lotus",
+      "leftPageColor": "#EAF2E8",
+      "rightPageColor": "#E3EFE4",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "s2-rippling-pond",
+          "name": "Rippling Jade Pond",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.88,
+          "fallbackColor": "#537F71"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s2-pull-sail",
+          "type": "pull-tab",
+          "label": "Sailing Leaf Slider",
+          "side": "center",
+          "position": [-0.35, 0, 1.18],
+          "direction": "right",
+          "travelDistance": 1.38,
+          "tabWidth": 0.72,
+          "tabHeight": 0.48,
+          "color": "#90BA38",
+          "accentColor": "#F0B437"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-ant-s2",
+          "name": "Little Ant",
+          "side": "left",
+          "position": [-1.35, 0, 0.28],
+          "scale": 1,
+          "initialState": "idle",
+          "attachedMechanismId": "s2-pull-sail",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/leaf-boat-ahoy/ant-sail.mp4",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/leaf-boat-ahoy/ant-sail-go.mp4",
+              "fps": 24,
+              "durationMs": 1500,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s2-sail",
+          "label": "Leaf Boat",
+          "spokenWord": "boat",
+          "side": "center",
+          "position": [-0.35, 0.35, 1.18],
+          "audioTrackId": "word-boat",
+          "linkedMechanismId": "s2-pull-sail"
+        },
+        {
+          "id": "hs-s2-lotus",
+          "label": "Pink Lotus Bud",
+          "spokenWord": "lotus",
+          "side": "right",
+          "position": [1.86, 1.12, -0.25],
+          "audioTrackId": "word-lotus"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s2-sent-1",
+          "text": "Let's go see the lotus!",
+          "audioTrackId": "en2",
+          "words": [
+            {
+              "word": "Let's",
+              "startMs": 0,
+              "endMs": 705,
+              "audioTrackId": "word-let's",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "go",
+              "startMs": 705,
+              "endMs": 1486,
+              "audioTrackId": "word-go",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "see",
+              "startMs": 1486,
+              "endMs": 1966,
+              "audioTrackId": "word-see",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "the",
+              "startMs": 1966,
+              "endMs": 2195,
+              "audioTrackId": "word-the",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "lotus!",
+              "startMs": 2195,
+              "endMs": 3155,
+              "audioTrackId": "word-lotus",
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en2",
+          "role": "narration",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 2905,
+          "durationMs": 3155,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-2",
+          "role": "narration",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 46115,
+          "durationMs": 2430,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-let's",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 24635,
+          "durationMs": 874,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-go",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 25629,
+          "durationMs": 754,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-see",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 26503,
+          "durationMs": 754,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-the",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 27377,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-lotus",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 28201,
+          "durationMs": 1014,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-boat",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 33211,
+          "durationMs": 764,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3360,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s2-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s2-sent-1"
+          },
+          {
+            "id": "s2-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en2"
+          },
+          {
+            "id": "s2-cue-ant",
+            "atMs": 550,
+            "action": "set-character-state",
+            "characterId": "char-ant-s2",
+            "state": "action"
+          },
+          {
+            "id": "s2-cue-mech",
+            "atMs": 1180,
+            "action": "trigger-mechanism",
+            "mechanismId": "s2-pull-sail",
+            "targetProgress": 1,
+            "durationMs": 860
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s2",
+        "kind": "pull-mechanism",
+        "promptText": "Slide the leaf boat to sail!",
+        "promptAudioTrackId": "prompt-2",
+        "targetIds": [
+          "s2-pull-sail"
+        ],
+        "successMessage": "Ahoy! Off to see the pink lotus!",
+        "hintText": "Slide the green pond tab to sail toward the pink lotus!"
+      }
+    },
+    {
+      "index": 2,
+      "id": "still-mirror",
+      "title": "3. Still Mirror Pond",
+      "leftPageColor": "#E6EFEA",
+      "rightPageColor": "#E1ECE7",
+      "lightingMood": "forest",
+      "sceneLayers": [
+        {
+          "id": "s3-mirror-water",
+          "name": "Mirror-Still Jade Water",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.86,
+          "fallbackColor": "#33614F"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s3-flap-mirror",
+          "type": "flap",
+          "label": "Still Water Mirror Flap",
+          "side": "center",
+          "position": [-0.32, 0, 0.96],
+          "hingeEdge": "left",
+          "width": 1.68,
+          "height": 0.98,
+          "maxOpenAngleDeg": 155,
+          "color": "#537F71",
+          "accentColor": "#B82B25",
+          "revealText": "Look! An upside-down red cap!"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-ant-s3",
+          "name": "Little Ant",
+          "side": "left",
+          "position": [-0.32, 0, -0.18],
+          "scale": 1,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/leaf-boat-ahoy/ant-still.mp4",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/leaf-boat-ahoy/ant-peek.mp4",
+              "fps": 24,
+              "durationMs": 1500,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s3-mirror",
+          "label": "Still Pond Mirror",
+          "spokenWord": "wind",
+          "side": "center",
+          "position": [-0.32, 0.35, 0.88],
+          "audioTrackId": "word-wind",
+          "linkedMechanismId": "s3-flap-mirror"
+        },
+        {
+          "id": "hs-s3-twig",
+          "label": "Floating Twig",
+          "spokenWord": "twig",
+          "side": "right",
+          "position": [1.82, 0.45, 0.34],
+          "audioTrackId": "word-twig"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s3-sent-1",
+          "text": "The wind stops. So does the boat.",
+          "audioTrackId": "en3",
+          "words": [
+            {
+              "word": "The",
+              "startMs": 0,
+              "endMs": 305,
+              "audioTrackId": "word-the",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "wind",
+              "startMs": 305,
+              "endMs": 911,
+              "audioTrackId": "word-wind",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "stops.",
+              "startMs": 911,
+              "endMs": 2345,
+              "audioTrackId": "word-stops",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "So",
+              "startMs": 2345,
+              "endMs": 2968,
+              "audioTrackId": "word-so",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "does",
+              "startMs": 2968,
+              "endMs": 3518,
+              "audioTrackId": "word-does",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "the",
+              "startMs": 3518,
+              "endMs": 3711,
+              "audioTrackId": "word-the",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "boat.",
+              "startMs": 3711,
+              "endMs": 4335,
+              "audioTrackId": "word-boat",
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en3",
+          "role": "narration",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 6180,
+          "durationMs": 4335,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-3",
+          "role": "narration",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 48665,
+          "durationMs": 2000,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-the",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 27377,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-wind",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 29335,
+          "durationMs": 774,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-stops",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 30229,
+          "durationMs": 1084,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-so",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 31433,
+          "durationMs": 774,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-does",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 32327,
+          "durationMs": 764,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-boat",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 33211,
+          "durationMs": 764,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-twig",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 34095,
+          "durationMs": 794,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4540,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s3-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s3-sent-1"
+          },
+          {
+            "id": "s3-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en3"
+          },
+          {
+            "id": "s3-cue-ant",
+            "atMs": 860,
+            "action": "set-character-state",
+            "characterId": "char-ant-s3",
+            "state": "action"
+          },
+          {
+            "id": "s3-cue-mech",
+            "atMs": 2250,
+            "action": "trigger-mechanism",
+            "mechanismId": "s3-flap-mirror",
+            "targetProgress": 1,
+            "durationMs": 760
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s3",
+        "kind": "tap-hotspot",
+        "promptText": "Look in the still water!",
+        "promptAudioTrackId": "prompt-3",
+        "targetIds": [
+          "hs-s3-mirror"
+        ],
+        "successMessage": "Look! An upside-down red cap!",
+        "hintText": "Tap the mirror water window below the leaf boat!"
+      }
+    },
+    {
+      "index": 3,
+      "id": "twig-paddle",
+      "title": "4. A Fine Twig Paddle",
+      "leftPageColor": "#EBF3E8",
+      "rightPageColor": "#E5EFE2",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "s4-twig-pond",
+          "name": "Sunlit Twig Pond",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.86,
+          "fallbackColor": "#537F71"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s4-box-twig",
+          "type": "parallel-box",
+          "label": "Twig Paddle Lifter",
+          "side": "right",
+          "position": [1.34, 0, 0.56],
+          "width": 1.38,
+          "height": 1.48,
+          "depth": 0.76,
+          "strutLength": 0.85,
+          "color": "#906E43",
+          "accentColor": "#748B11"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-ant-s4",
+          "name": "Little Ant",
+          "side": "center",
+          "position": [-0.32, 0, 0.14],
+          "scale": 1,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/leaf-boat-ahoy/ant-lift.mp4",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/leaf-boat-ahoy/ant-lift-up.mp4",
+              "fps": 24,
+              "durationMs": 1500,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s4-twig",
+          "label": "Twig Paddle",
+          "spokenWord": "twig",
+          "side": "right",
+          "position": [1.34, 0.56, 0.56],
+          "audioTrackId": "word-twig",
+          "linkedMechanismId": "s4-box-twig"
+        },
+        {
+          "id": "hs-s4-pad",
+          "label": "Green Lily Pad",
+          "spokenWord": "leaf",
+          "side": "left",
+          "position": [-1.88, 0.42, 0.56],
+          "audioTrackId": "word-leaf"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s4-sent-1",
+          "text": "A twig makes a fine paddle!",
+          "audioTrackId": "en4",
+          "words": [
+            {
+              "word": "A",
+              "startMs": 0,
+              "endMs": 355,
+              "audioTrackId": "word-a",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "twig",
+              "startMs": 355,
+              "endMs": 1315,
+              "audioTrackId": "word-twig",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "makes",
+              "startMs": 1315,
+              "endMs": 1805,
+              "audioTrackId": "word-makes",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "a",
+              "startMs": 1805,
+              "endMs": 2105,
+              "audioTrackId": "word-a",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "fine",
+              "startMs": 2105,
+              "endMs": 2755,
+              "audioTrackId": "word-fine",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "paddle!",
+              "startMs": 2755,
+              "endMs": 3705,
+              "audioTrackId": "word-paddle",
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en4",
+          "role": "narration",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 10635,
+          "durationMs": 3705,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-4",
+          "role": "narration",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 50785,
+          "durationMs": 2070,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-a",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 23227,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-twig",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 34095,
+          "durationMs": 794,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-makes",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 35009,
+          "durationMs": 904,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-fine",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 36033,
+          "durationMs": 874,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-paddle",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 37027,
+          "durationMs": 804,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-leaf",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 24051,
+          "durationMs": 464,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3910,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s4-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s4-sent-1"
+          },
+          {
+            "id": "s4-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en4"
+          },
+          {
+            "id": "s4-cue-ant",
+            "atMs": 450,
+            "action": "set-character-state",
+            "characterId": "char-ant-s4",
+            "state": "action"
+          },
+          {
+            "id": "s4-cue-mech",
+            "atMs": 1350,
+            "action": "trigger-mechanism",
+            "mechanismId": "s4-box-twig",
+            "targetProgress": 1,
+            "durationMs": 780
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s4",
+        "kind": "tap-hotspot",
+        "promptText": "Lift up the twig paddle!",
+        "promptAudioTrackId": "prompt-4",
+        "targetIds": [
+          "hs-s4-twig"
+        ],
+        "successMessage": "Hooray! A fine twig paddle!",
+        "hintText": "Tap the floating brown twig on the right!"
+      }
+    },
+    {
+      "index": 4,
+      "id": "row-ripples",
+      "title": "5. Paddle Left and Right",
+      "leftPageColor": "#EBF4EB",
+      "rightPageColor": "#E3F0E6",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "s5-wake-pond",
+          "name": "Rippling Wake Pond",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.86,
+          "fallbackColor": "#537F71"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s5-wheel-paddle",
+          "type": "wheel",
+          "label": "Paddle Crank Wheel",
+          "side": "right",
+          "position": [1.66, 0, 0.36],
+          "radius": 0.86,
+          "segments": 6,
+          "initialAngleDeg": 0,
+          "stepAngleDeg": 60,
+          "pivot": [1.66, 0.36],
+          "color": "#537F71",
+          "accentColor": "#F0B437"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-ant-s5",
+          "name": "Little Ant",
+          "side": "left",
+          "position": [-0.46, 0, 0.22],
+          "scale": 1,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/leaf-boat-ahoy/ant-paddle.mp4",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/leaf-boat-ahoy/ant-row.mp4",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s5-wheel",
+          "label": "Paddle Crank Wheel",
+          "spokenWord": "paddle",
+          "side": "right",
+          "position": [1.66, 0.88, 0.36],
+          "audioTrackId": "word-paddle",
+          "linkedMechanismId": "s5-wheel-paddle"
+        },
+        {
+          "id": "hs-s5-boat",
+          "label": "Rippling Leaf Boat",
+          "spokenWord": "boat",
+          "side": "left",
+          "position": [-1.72, 0.48, 0.64],
+          "audioTrackId": "word-boat"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s5-sent-1",
+          "text": "Paddle left. Paddle right.",
+          "audioTrackId": "en5",
+          "words": [
+            {
+              "word": "Paddle",
+              "startMs": 0,
+              "endMs": 540,
+              "audioTrackId": "word-paddle",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "left.",
+              "startMs": 540,
+              "endMs": 1560,
+              "audioTrackId": "word-left",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "Paddle",
+              "startMs": 1560,
+              "endMs": 2003,
+              "audioTrackId": "word-paddle",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "right.",
+              "startMs": 2003,
+              "endMs": 2640,
+              "audioTrackId": "word-right",
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en5",
+          "role": "narration",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 14460,
+          "durationMs": 2640,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-5",
+          "role": "narration",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 52975,
+          "durationMs": 2910,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-paddle",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 37027,
+          "durationMs": 804,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-left",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 37951,
+          "durationMs": 844,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-right",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 38915,
+          "durationMs": 864,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-boat",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 33211,
+          "durationMs": 764,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 2840,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "s5-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s5-sent-1"
+          },
+          {
+            "id": "s5-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en5"
+          },
+          {
+            "id": "s5-cue-ant",
+            "atMs": 320,
+            "action": "set-character-state",
+            "characterId": "char-ant-s5",
+            "state": "action"
+          },
+          {
+            "id": "s5-cue-mech",
+            "atMs": 780,
+            "action": "trigger-mechanism",
+            "mechanismId": "s5-wheel-paddle",
+            "targetProgress": 1,
+            "durationMs": 840
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s5",
+        "kind": "spin-wheel",
+        "promptText": "Spin to paddle left and right!",
+        "promptAudioTrackId": "prompt-5",
+        "targetIds": [
+          "s5-wheel-paddle"
+        ],
+        "successMessage": "Row, row! Look at the ripples!",
+        "hintText": "Turn or tap the paddle wheel on the right!"
+      }
+    },
+    {
+      "index": 5,
+      "id": "lotus-bloom",
+      "title": "6. The Giant Lotus Blooms",
+      "leftPageColor": "#F4F3E8",
+      "rightPageColor": "#F7F0EA",
+      "lightingMood": "morning",
+      "sceneLayers": [
+        {
+          "id": "s6-giant-lotus",
+          "name": "Blooming Giant Lotus Pond",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.88,
+          "fallbackColor": "#537F71"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "s6-bridge-lotus",
+          "type": "accordion-bridge",
+          "label": "Giant Pink Lotus Petals",
+          "side": "center",
+          "position": [0.22, 0, -0.25],
+          "folds": 8,
+          "spanWidth": 3.2,
+          "bridgeDepth": 0.9,
+          "archHeight": 1.65,
+          "leftAnchor": [-1.38, -0.25],
+          "rightAnchor": [1.82, -0.25],
+          "color": "#EE8494",
+          "accentColor": "#F0B437"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-ant-s6",
+          "name": "Little Ant",
+          "side": "left",
+          "position": [-1.52, 0, 0.88],
+          "scale": 1,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/leaf-boat-ahoy/ant-cheer.mp4",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/leaf-boat-ahoy/ant-hurray.mp4",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-s6-flower",
+          "label": "Giant Pink Lotus",
+          "spokenWord": "flower",
+          "side": "right",
+          "position": [1.46, 0.82, 0.12],
+          "audioTrackId": "word-flower",
+          "linkedMechanismId": "s6-bridge-lotus"
+        },
+        {
+          "id": "hs-s6-pod",
+          "label": "Golden Lotus Pod",
+          "spokenWord": "lotus",
+          "side": "center",
+          "position": [0.22, 1.56, -0.18],
+          "audioTrackId": "word-lotus"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s6-sent-1",
+          "text": "We're here! The flower opens!",
+          "audioTrackId": "en6",
+          "words": [
+            {
+              "word": "We're",
+              "startMs": 0,
+              "endMs": 441,
+              "audioTrackId": "word-we're",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "here!",
+              "startMs": 441,
+              "endMs": 1325,
+              "audioTrackId": "word-here",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "The",
+              "startMs": 1325,
+              "endMs": 1585,
+              "audioTrackId": "word-the",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "flower",
+              "startMs": 1585,
+              "endMs": 2305,
+              "audioTrackId": "word-flower",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "opens!",
+              "startMs": 2305,
+              "endMs": 3285,
+              "audioTrackId": "word-opens",
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en6",
+          "role": "narration",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 17220,
+          "durationMs": 3285,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-6",
+          "role": "narration",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 56005,
+          "durationMs": 2250,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-we're",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 39899,
+          "durationMs": 864,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-here",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 40883,
+          "durationMs": 384,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-the",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 27377,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-flower",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 41387,
+          "durationMs": 804,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-opens",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 42311,
+          "durationMs": 844,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-lotus",
+          "role": "word-pronunciation",
+          "src": "/stage-books/leaf-boat-ahoy/voice.mp3",
+          "startMs": 28201,
+          "durationMs": 1014,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3500,
+        "autoAdvanceOnComplete": false,
+        "cues": [
+          {
+            "id": "s6-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "s6-sent-1"
+          },
+          {
+            "id": "s6-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en6"
+          },
+          {
+            "id": "s6-cue-mech",
+            "atMs": 1220,
+            "action": "trigger-mechanism",
+            "mechanismId": "s6-bridge-lotus",
+            "targetProgress": 1,
+            "durationMs": 920
+          },
+          {
+            "id": "s6-cue-ant",
+            "atMs": 1820,
+            "action": "set-character-state",
+            "characterId": "char-ant-s6",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-s6",
+        "kind": "pull-mechanism",
+        "promptText": "Open the giant pink lotus!",
+        "promptAudioTrackId": "prompt-6",
+        "targetIds": [
+          "s6-bridge-lotus"
+        ],
+        "successMessage": "Ta-da! The big lotus blooms!",
+        "hintText": "Tap or pull the pink lotus petals to bloom!"
+      }
+    }
+  ]
+}
