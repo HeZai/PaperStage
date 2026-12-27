@@ -1,8 +1,12 @@
 import { PrintRun, type Job } from './printRun.ts';
 const press = new PrintRun();
-self.onmessage = async ({ data }: MessageEvent<Job | 'cancel'>) => {
+self.onmessage = async ({ data }: MessageEvent<Job | 'cancel' | { sheets: Record<string, Blob> }>) => {
   if (data === 'cancel') {
     press.cancel();
+    return;
+  }
+  if ('sheets' in data) {
+    press.embedded = data.sheets;
     return;
   }
   try {

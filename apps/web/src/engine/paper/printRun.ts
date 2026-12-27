@@ -68,8 +68,10 @@ function cutFace(key: string, print: Print, rim: number, limit: number, duplex: 
   return { key, image: bitmap(canvas), die: dieCut(path, duplex) };
 }
 
-async function read(sheet: Sheet, signal: AbortSignal): Promise<PaperImage> {
-  const response = await fetch(sheetPath(sheet), { signal });
+async function read(sheet: Sheet, signal: AbortSignal, embedded?: Record<string, Blob>): Promise<PaperImage> {
+  const path = sheetPath(sheet);
+  if (embedded?.[path]) return createImageBitmap(embedded[path]);
+  const response = await fetch(path, { signal });
   if (!response.ok) throw new Error('Missing illustration ' + sheet);
   const file = await response.blob();
   if (typeof document === 'undefined') return createImageBitmap(file);
@@ -86,6 +88,7 @@ async function read(sheet: Sheet, signal: AbortSignal): Promise<PaperImage> {
 }
 
 export class PrintRun {
+  embedded?: Record<string, Blob>;
   private sheets = new Map<Sheet, Promise<PaperImage>>();
   private job?: AbortController;
   cancel() {
@@ -123,7 +126,7 @@ export class PrintRun {
       recipe.sheets.map(async (name) => {
         let pending = this.sheets.get(name);
         if (!pending) {
-          pending = read(name, signal);
+          pending = read(name, signal, this.embedded);
           this.sheets.set(name, pending);
         }
         try {

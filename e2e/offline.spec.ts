@@ -45,6 +45,7 @@ test('@regression a single offline file retains all nine scenes, taps, voice cli
   await page.getByTestId('open-book-button').tap();
   for (const [index, s] of bundled.manifest.spreads.entries()) {
     await current(page, s.id);
+    await expect(stage(page)).toHaveAttribute('data-press', 'worker');
     await doTask(page, s);
     await expect(page.locator('.stars')).toHaveText(String(index + 1));
     await page.getByTestId('read-sentence-button').tap();

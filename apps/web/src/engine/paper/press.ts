@@ -32,6 +32,12 @@ export class Press {
         // The portable edition bundles the worker as an IIFE. A classic
         // blob worker also runs in a file document with an opaque origin.
         this.worker = new Worker(url, { type: url.startsWith('blob:') ? 'classic' : 'module' });
+        if (url.startsWith('blob:')) {
+          const { __paperStageSheets } = globalThis as typeof globalThis & {
+            __paperStageSheets?: Record<string, Blob>;
+          };
+          if (__paperStageSheets) this.worker.postMessage({ sheets: __paperStageSheets });
+        }
         this.worker.onmessage = (e: MessageEvent<PrintedScene | { index: number; error: string }>) =>
           this.complete(e.data);
         this.worker.onerror = (e) => {

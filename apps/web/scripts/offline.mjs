@@ -69,18 +69,21 @@ for (const asset of chunks
   add('/' + asset.fileName, asset.source);
 }
 
-// Generate the mapping once. Structured-cloning the artwork on every turn
-// would defeat the sliding window, so the worker receives object URLs only.
+// The document owns its object URLs. A worker started from file: can have a
+// different opaque origin, so send its immutable illustration blobs once.
 function install(data, workerPath, workerText, css) {
   const resources = Object.create(null);
+  const sheets = Object.create(null);
   for (const [path, [mime, base64]] of Object.entries(data)) {
     const raw = atob(base64);
     const bytes = new Uint8Array(raw.length);
     for (let i = 0; i < bytes.length; i++) bytes[i] = raw.charCodeAt(i);
-    resources[path] = URL.createObjectURL(new Blob([bytes], { type: mime }));
+    const file = new Blob([bytes], { type: mime });
+    resources[path] = URL.createObjectURL(file);
+    if (path.startsWith('/paper/')) sheets[path] = file;
   }
-  const header = 'globalThis.__paperStageAssets=' + JSON.stringify(resources) + ';\n';
-  resources[workerPath] = URL.createObjectURL(new Blob([header, workerText], { type: 'text/javascript' }));
+  globalThis.__paperStageSheets = sheets;
+  resources[workerPath] = URL.createObjectURL(new Blob([workerText], { type: 'text/javascript' }));
   globalThis.__paperStageAssets = resources;
   const style = document.createElement('style');
   style.textContent = css.replace(/url\(["']?(\/[^)'"]+)["']?\)/g, (_, path) => {
