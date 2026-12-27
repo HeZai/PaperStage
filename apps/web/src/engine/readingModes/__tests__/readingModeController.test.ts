@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { pipsHoneyPicnicManifest } from '../../../data/pipsHoneyPicnic.ts';
-import {
-  evaluateInteractiveTaskInteraction,
-  getCharacterDialogue,
-} from '../readingModeController.ts';
+import { evaluateInteractiveTaskInteraction, getCharacterDialogue } from '../readingModeController.ts';
 
 describe('ReadingModeController (Point-and-Read & Interactive Tasks)', () => {
   const spread1 = pipsHoneyPicnicManifest.spreads[0]!;
@@ -92,6 +89,14 @@ describe('ReadingModeController (Point-and-Read & Interactive Tasks)', () => {
     expect(wheelSuccess.outcome).toBe('success');
   });
 
+  it('follows links in the manifest even when the wording changes', () => {
+    const task = { ...spread7.interactiveTask!, targetIds: ['hs-s7-momo'], promptText: 'Tap Pip!' };
+    const tap = (characterId: string) =>
+      evaluateInteractiveTaskInteraction(task, { kind: 'tap-character', characterId }, spread7);
+    expect(tap('char-momo-s7').outcome).toBe('success');
+    expect(tap('char-pip-s7').outcome).toBe('hint');
+  });
+
   it('returns zero-frustration golden hint targets on wrong tap without punishing the child', () => {
     const wrongTap = evaluateInteractiveTaskInteraction(
       spread1.interactiveTask,
@@ -106,5 +111,20 @@ describe('ReadingModeController (Point-and-Read & Interactive Tasks)', () => {
     expect(wrongTap.hintTargetIds).toContain('hs-s1-window');
     expect(wrongTap.hintTargetIds).toContain('s1-flap-window');
     expect(wrongTap.message.length).toBeGreaterThan(0);
+  });
+});
+
+describe('Vocabulary hunt', () => {
+  const s = pipsHoneyPicnicManifest.spreads[0]!;
+  const task = { ...s.interactiveTask!, kind: 'find-word' as const, targetIds: ['sun'] };
+  const tap = (word: string, completed = false) =>
+    evaluateInteractiveTaskInteraction(task, { kind: 'tap-word', word }, s, completed);
+  it('uses complete words without edge punctuation, case or repeated rewards', () => {
+    expect(tap('sunny!').outcome).toBe('hint');
+    expect(tap('Sun.').outcome).toBe('success');
+    expect(tap('SUN', true).outcome).toBe('ignored');
+    expect(
+      evaluateInteractiveTaskInteraction(s.interactiveTask, { kind: 'tap-word', word: 'morning' }, s).outcome,
+    ).toBe('ignored');
   });
 });

@@ -1,16 +1,13 @@
-import type {
-  CharacterSpec,
-  InteractiveTaskSpec,
-  MechanismSpec,
-  SpreadSpec,
-} from '@paperstage/schema';
+import type { CharacterSpec, InteractiveTaskSpec, MechanismSpec, SpreadSpec } from '@paperstage/schema';
+import { wordKey } from '@paperstage/schema';
+import { chapterKey } from '../../data/chapter.ts';
 import type { SfxPreset } from '../audio/audioMixer.ts';
 
 export type TaskInteractionEvent =
+  | { kind: 'tap-word'; word: string }
   | {
       kind: 'tap-hotspot';
       hotspotId: string;
-      linkedMechanismId?: string;
       linkedCharacterId?: string;
     }
   | {
@@ -46,10 +43,7 @@ export const MECHANISM_COMPLETION_THRESHOLDS: Record<MechanismSpec['type'], numb
  * Resolves all IDs (hotspots + linked mechanisms/characters) that should glow as hints
  * for a given InteractiveTaskSpec.
  */
-export function resolveTaskHintTargets(
-  task: InteractiveTaskSpec,
-  spread: SpreadSpec,
-): string[] {
+export function resolveTaskHintTargets(task: InteractiveTaskSpec, spread: SpreadSpec): string[] {
   const targets = new Set<string>(task.targetIds);
 
   for (const hs of spread.hotspots) {
@@ -64,99 +58,44 @@ export function resolveTaskHintTargets(
   return Array.from(targets);
 }
 
-/**
- * Evaluates a child's interaction in `interactive-task` mode.
- * - Matches target hotspots, characters, OR interactive mechanisms pushed past threshold.
- * - Wrong taps NEVER punish: returns `outcome: 'hint'` with golden hint target IDs & prompt replay cue.
- */
+/** Ignore edge punctuation, but preserve apostrophes inside a word. */
+export function wordMatchesTarget(word: string, ids: string[]) {
+  const key = wordKey(word);
+  return !!key && ids.some((id) => wordKey(id) === key);
+}
+
+/** Only the declared targets and their linked pieces can earn a star. */
 export function evaluateInteractiveTaskInteraction(
   task: InteractiveTaskSpec | undefined,
   event: TaskInteractionEvent,
   spread: SpreadSpec,
   alreadyCompleted = false,
 ): TaskEvaluationResult {
-  if (!task || alreadyCompleted) {
-    return { outcome: 'ignored', hintTargetIds: [], message: '' };
+  const ignored: TaskEvaluationResult = { outcome: 'ignored', hintTargetIds: [], message: '' };
+  if (!task || alreadyCompleted) return ignored;
+  const targets = resolveTaskHintTargets(task, spread);
+  let matched = false;
+  switch (event.kind) {
+    case 'tap-word':
+      if (task.kind !== 'find-word') return ignored;
+      matched = wordMatchesTarget(event.word, task.targetIds);
+      break;
+    case 'tap-hotspot':
+      matched =
+        targets.includes(event.hotspotId) ||
+        (!!event.linkedCharacterId && task.targetIds.includes(event.linkedCharacterId));
+      break;
+    case 'tap-character':
+      matched = targets.includes(event.characterId);
+      break;
+    case 'mechanism-progress':
+      matched = targets.includes(event.mechanismId);
+      if (matched && event.progress < MECHANISM_COMPLETION_THRESHOLDS[event.mechanismType]) return ignored;
+      break;
   }
-
-  const targetSet = new Set(task.targetIds);
-  const hintTargetIds = resolveTaskHintTargets(task, spread);
-
-  // Also allow matching any linked mechanism/hotspot of the task's targets
-  const acceptedSet = new Set<string>(hintTargetIds);
-
-  if (event.kind === 'tap-hotspot') {
-    const matched =
-      targetSet.has(event.hotspotId) ||
-      acceptedSet.has(event.hotspotId) ||
-      (event.linkedMechanismId ? targetSet.has(event.linkedMechanismId) : false) ||
-      (event.linkedCharacterId ? targetSet.has(event.linkedCharacterId) : false);
-
-    if (matched) {
-      return {
-        outcome: 'success',
-        hintTargetIds: [],
-        message: task.successMessage,
-      };
-    }
-
-    return {
-      outcome: 'hint',
-      hintTargetIds,
-      message: task.hintText ?? `Almost! Look for the golden glow: ${task.promptText}`,
-    };
-  }
-
-  if (event.kind === 'tap-character') {
-    // Spread 5 prompt specifically invites tapping Pip or Momo by the bridge
-    const promptLower = task.promptText.toLowerCase();
-    const charSpec = spread.characters.find((c) => c.id === event.characterId);
-    const charNameFirst = charSpec?.name.split(' ')[0]?.toLowerCase() ?? '';
-    const promptMentionsChar =
-      task.kind === 'tap-hotspot' &&
-      charNameFirst.length > 0 &&
-      promptLower.includes(`tap ${charNameFirst}`) ||
-      (task.kind === 'tap-hotspot' &&
-        charNameFirst.length > 0 &&
-        promptLower.includes(`or ${charNameFirst}`));
-
-    if (targetSet.has(event.characterId) || acceptedSet.has(event.characterId) || promptMentionsChar) {
-      return {
-        outcome: 'success',
-        hintTargetIds: [],
-        message: task.successMessage,
-      };
-    }
-
-    return {
-      outcome: 'hint',
-      hintTargetIds,
-      message: task.hintText ?? `Good try! Follow the golden glow: ${task.promptText}`,
-    };
-  }
-
-  // Mechanism manipulation (flap, pull-tab, wheel)
-  const threshold = MECHANISM_COMPLETION_THRESHOLDS[event.mechanismType] ?? 0.6;
-  const isTargetMechanism =
-    targetSet.has(event.mechanismId) || acceptedSet.has(event.mechanismId);
-
-  if (isTargetMechanism) {
-    if (event.progress >= threshold) {
-      return {
-        outcome: 'success',
-        hintTargetIds: [],
-        message: task.successMessage,
-      };
-    }
-    // Still dragging toward threshold — don't interrupt with a wrong-tap hint
-    return { outcome: 'ignored', hintTargetIds: [], message: '' };
-  }
-
-  return {
-    outcome: 'hint',
-    hintTargetIds,
-    message: task.hintText ?? `Try the glowing spot! ${task.promptText}`,
-  };
+  return matched
+    ? { outcome: 'success', hintTargetIds: [], message: task.successMessage }
+    : { outcome: 'hint', hintTargetIds: targets, message: task.hintText ?? task.promptText };
 }
 
 export interface CharacterDialogueCue {
@@ -168,57 +107,63 @@ export interface CharacterDialogueCue {
  * Returns warm, age-appropriate (5–7yo, ORT Stage 2) English dialogue & SFX for a character tap
  * in `point-and-read` mode.
  */
-export function getCharacterDialogue(
-  character: CharacterSpec,
-  spread: SpreadSpec,
-): CharacterDialogueCue {
+export function getCharacterDialogue(character: CharacterSpec, spread: SpreadSpec): CharacterDialogueCue {
+  // Shorter editions keep a chapter's name but assign a different page number.
+  const beat = chapterKey(spread);
   const lower = `${character.id} ${character.name}`.toLowerCase();
 
   if (lower.includes('momo') || lower.includes('cat')) {
-    const lines: Record<number, string> = {
-      1: 'Meow! Look at the shiny red apple!',
-      2: 'Hee-hee! Where did all the honey go?',
-      3: 'Look! Let us follow the little bee!',
-      4: 'Hop, hop! Watch me leap across the brook!',
-      5: 'Peek-a-boo! Is Buzzy in the yellow flower?',
-      6: 'Climb on my shoulders, Pip! Up we go!',
-      7: 'Hooray! Let us share our sweet honey picnic!',
-      8: 'Hee-hee! Pip, you have honey on your nose!',
+    const lines: Record<string, string> = {
+      'pack-the-basket': 'Meow! Look at the shiny red apple!',
+      'empty-jar': 'Hee-hee! Where did all the honey go?',
+      'follow-the-bee': 'Look! Let us follow the little bee!',
+      'across-the-stream': 'Hop, hop! Watch me leap across the brook!',
+      'hide-and-seek': 'Peek-a-boo! Is Buzzy in the yellow flower?',
+      'too-high': 'Climb on my shoulders, Pip! Up we go!',
+      'picnic-feast': 'Hooray! Let us share our sweet honey picnic!',
+      'sweet-good-night': 'Hee-hee! Pip, you have honey on your nose!',
     };
     return {
-      line: lines[spread.index] ?? 'Meow! Hello, my friend!',
+      line: lines[beat] ?? 'Meow! Hello, my friend!',
       sfx: 'giggle',
     };
   }
 
   if (lower.includes('buzzy') || lower.includes('bee')) {
-    const lines: Record<number, string> = {
-      0: 'Buzz, buzz! Good morning, Pip! Look at the sun!',
-      3: 'Buzz! Follow me through the blooming garden gate!',
-      5: 'Peek-a-boo! You found me in the yellow flower!',
-      6: 'Buzz, buzz! Sweet golden honey is up in the tree!',
-      7: 'Buzz, buzz! Happy to share my sweet honey!',
+    const lines: Record<string, string> = {
+      'wake-up': 'Buzz, buzz! Good morning, Pip! Look at the sun!',
+      'follow-the-bee': 'Buzz! Follow me through the blooming garden gate!',
+      'hide-and-seek': 'Peek-a-boo! You found me in the yellow flower!',
+      'too-high': 'Buzz, buzz! Sweet golden honey is up in the tree!',
+      'picnic-feast': 'Buzz, buzz! Happy to share my sweet honey!',
     };
     return {
-      line: lines[spread.index] ?? 'Buzz, buzz! What a sunny day!',
+      line: lines[beat] ?? 'Buzz, buzz! What a sunny day!',
+      sfx: 'hop',
+    };
+  }
+
+  if (!lower.includes('pip') && !lower.includes('bear')) {
+    return {
+      line: spread.sentences[spread.characters.indexOf(character)]?.text ?? spread.sentences[0]!.text,
       sfx: 'hop',
     };
   }
 
   // Pip the Bear
-  const pipLines: Record<number, string> = {
-    0: 'Good morning! Look at the bright morning sun!',
-    1: 'I have an apple and some warm bread!',
-    2: 'Oh no! The honey jar is empty!',
-    3: 'Look! A little bee! Let us follow the bee!',
-    4: 'Jump, jump! Over the babbling brook!',
-    5: 'Where is the bee? Let us check the flowers!',
-    6: 'Uh-oh, too high! Thank you for helping, Momo!',
-    7: 'Thank you, bee! Yum, yum! Sweet honey!',
-    8: 'Yum, yum! Good night, warm golden sun!',
+  const pipLines: Record<string, string> = {
+    'wake-up': 'Good morning! Look at the bright morning sun!',
+    'pack-the-basket': 'I have an apple and some warm bread!',
+    'empty-jar': 'Oh no! The honey jar is empty!',
+    'follow-the-bee': 'Look! A little bee! Let us follow the bee!',
+    'across-the-stream': 'Jump, jump! Over the babbling brook!',
+    'hide-and-seek': 'Where is the bee? Let us check the flowers!',
+    'too-high': 'Uh-oh, too high! Thank you for helping, Momo!',
+    'picnic-feast': 'Thank you, bee! Yum, yum! Sweet honey!',
+    'sweet-good-night': 'Yum, yum! Good night, warm golden sun!',
   };
   return {
-    line: pipLines[spread.index] ?? 'Hello! Let us read together!',
-    sfx: spread.index === 1 || spread.index === 7 ? 'munch' : 'hop',
+    line: pipLines[beat] ?? 'Hello! Let us read together!',
+    sfx: beat === 'pack-the-basket' || beat === 'picnic-feast' ? 'munch' : 'hop',
   };
 }

@@ -1,81 +1,54 @@
-import { BookOpen, Sparkles } from 'lucide-react';
+import { BookOpen, ArrowRight } from 'lucide-react';
 import { useReaderStore } from '../store/useReaderStore.ts';
+
+function Sprig() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 51 22" fill="currentColor">
+      <path
+        d="M48 14C32 15 13 11 3 6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path d="M17 10C9 11 4 9 1 3 8 3 14 5 17 10ZM28 13Q17 13 16 1 25 3 28 13ZM40 14Q30 14 30 5 38 6 40 14ZM26 13Q18 21 11 17 16 12 26 13ZM41 14Q33 24 25 20 30 14 41 14Z" />
+    </svg>
+  );
+}
 
 export function CoverOverlay() {
   const manifest = useReaderStore((s) => s.manifest);
-  const availableBooks = useReaderStore((s) => s.availableBooks);
-  const activeBookSlug = useReaderStore((s) => s.activeBookSlug);
-  const isLoadingBook = useReaderStore((s) => s.isLoadingBook);
-  const selectBook = useReaderStore((s) => s.selectBook);
-  const isBookOpen = useReaderStore((s) => s.isBookOpen);
+  const hidden = useReaderStore((s) => s.isBookOpen && s.coverOpenProgress > 0.18);
   const openBook = useReaderStore((s) => s.openBook);
-
-  if (isBookOpen) {
-    return null;
-  }
-
+  const closing = useReaderStore((s) => s.coverOpenProgress > 0);
+  const loading = useReaderStore((s) => s.isLoadingBook);
+  if (hidden) return null;
   return (
-    <div
-      className="absolute inset-0 z-20 flex items-center justify-center p-6 pointer-events-none"
-      data-testid="cover-overlay"
-    >
-      <div className="pointer-events-auto flex max-w-md flex-col items-center rounded-3xl bg-[#FFFAF0]/92 px-8 py-7 text-center shadow-xl border-2 border-[#E7D3B3] backdrop-blur-md">
-        <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#F5E4C8] px-3.5 py-1 text-xs font-bold text-[#9C5C24]">
-          <Sparkles className="h-3.5 w-3.5" />
-          <span>3D Pop-Up Picture Book · ORT Stage {manifest.englishLevel.ortStage}</span>
+    <div className="cover" data-testid="cover-overlay">
+      <div className="lettering">
+        <div className="kicker">
+          <Sprig /> A Pop-Up Story <Sprig />
         </div>
-
-        <h2 className="text-3xl font-black tracking-tight text-[#4A382B] md:text-4xl">
-          {manifest.cover.title}
-        </h2>
-
-        {manifest.cover.subtitle && (
-          <p className="mt-2 text-sm font-medium text-[#7C6655] md:text-base">
-            {manifest.cover.subtitle}
-          </p>
-        )}
-
-        <p className="mt-1 text-xs font-semibold text-[#9A816B]">
-          By {manifest.author} · {manifest.spreads.length} Pop-Up Spreads
-        </p>
-
-        {availableBooks.length > 1 && (
-          <div
-            className="mt-4 flex flex-wrap items-center justify-center gap-1.5"
-            data-testid="bookshelf-selector"
-          >
-            {availableBooks.map((book) => {
-              const selected = book.slug === activeBookSlug;
-              return (
-                <button
-                  key={book.slug}
-                  type="button"
-                  disabled={isLoadingBook}
-                  onClick={() => void selectBook(book.slug)}
-                  className={`rounded-full px-3 py-1 text-xs font-bold transition cursor-pointer ${
-                    selected
-                      ? 'bg-[#6F9272] text-[#FFFDF9] shadow-xs'
-                      : 'bg-[#F3E7D3] text-[#6E5643] hover:bg-[#EAD8BA]'
-                  }`}
-                >
-                  {book.source === 'generated' ? `AI: ${book.title}` : `Demo: ${book.title}`}
-                </button>
-              );
-            })}
-          </div>
-        )}
-
-        <button
-          type="button"
-          onClick={() => void openBook()}
-          disabled={isLoadingBook}
-          className="mt-6 flex min-h-[56px] items-center justify-center gap-2.5 rounded-2xl bg-[#E5954E] px-8 py-3.5 text-lg font-extrabold text-[#FFFDF9] shadow-md transition hover:bg-[#D4823B] active:scale-95 focus:outline-none focus:ring-4 focus:ring-[#E5954E]/40 cursor-pointer disabled:opacity-60"
-          data-testid="open-book-button"
-        >
-          <BookOpen className="h-5 w-5" />
-          <span>{isLoadingBook ? 'Loading Book...' : manifest.cover.ctaLabel}</span>
-        </button>
+        <h1 aria-label={manifest.title}>
+          {manifest.id === 'pips-honey-picnic' ? (
+            <>
+              Pip’s <span>Honey</span> Picnic
+            </>
+          ) : (
+            manifest.title
+          )}
+        </h1>
       </div>
+      <button
+        type="button"
+        className="open"
+        data-testid="open-book-button"
+        onClick={() => void openBook()}
+        disabled={loading || closing}
+      >
+        <BookOpen strokeWidth={2.5} /> {loading ? 'Loading…' : manifest.cover.ctaLabel}{' '}
+        <ArrowRight strokeWidth={2.7} />
+      </button>
     </div>
   );
 }

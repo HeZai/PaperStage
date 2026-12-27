@@ -1,0 +1,474 @@
+{
+  "exploration": {
+    "open the window": [
+      0,
+      1.91
+    ],
+    "find the red apple": [
+      1.91,
+      2.23
+    ],
+    "tap the honey jar": [
+      4.14,
+      2.24
+    ],
+    "pull the tab to go out": [
+      6.38,
+      2.49
+    ],
+    "tap the big stone": [
+      8.87,
+      2.34
+    ],
+    "find the yellow flower": [
+      11.21,
+      2.41
+    ],
+    "tap momo to help pip": [
+      13.62,
+      2.64
+    ],
+    "give the honey to pip": [
+      16.26,
+      2.53
+    ],
+    "turn the sun to say good night": [
+      18.79,
+      3.21
+    ],
+    "good morning warm sunshine pours in": [
+      22,
+      3.62
+    ],
+    "crunchy red apple into the picnic basket": [
+      25.62,
+      3.7
+    ],
+    "uh-oh the jar is empty let us find sweet honey": [
+      29.32,
+      5.25
+    ],
+    "out through the blooming garden gate": [
+      34.57,
+      3.52
+    ],
+    "splash hop safe across the sparkling stream": [
+      38.09,
+      4.23
+    ],
+    "peek-a-boo you found shy buzzy bee": [
+      42.32,
+      3.95
+    ],
+    "wobble wobble teamwork reaches the golden honey": [
+      46.27,
+      4.36
+    ],
+    "munch munch sharing sweet honey is the best": [
+      50.63,
+      4.45
+    ],
+    "sweet dreams pip good night golden sun": [
+      55.08,
+      4.44
+    ]
+  },
+  "words": {
+    "good": [
+      0,
+      1.12
+    ],
+    "morning": [
+      1.12,
+      1.12
+    ],
+    "pip": [
+      2.24,
+      1.12
+    ],
+    "look": [
+      3.36,
+      1.12
+    ],
+    "at": [
+      4.48,
+      1.19
+    ],
+    "the": [
+      5.67,
+      1.12
+    ],
+    "sun": [
+      6.79,
+      1.12
+    ],
+    "i": [
+      7.91,
+      1.12
+    ],
+    "have": [
+      9.03,
+      1.12
+    ],
+    "an": [
+      10.15,
+      1.12
+    ],
+    "apple": [
+      11.27,
+      1.12
+    ],
+    "some": [
+      12.39,
+      1.19
+    ],
+    "bread": [
+      13.58,
+      1.12
+    ],
+    "oh": [
+      14.7,
+      1.12
+    ],
+    "no": [
+      15.82,
+      1.12
+    ],
+    "where": [
+      16.94,
+      1.19
+    ],
+    "is": [
+      18.13,
+      1.19
+    ],
+    "honey": [
+      19.32,
+      1.19
+    ],
+    "a": [
+      20.51,
+      1.19
+    ],
+    "little": [
+      21.7,
+      1.12
+    ],
+    "bee": [
+      22.82,
+      1.12
+    ],
+    "follow": [
+      23.94,
+      1.12
+    ],
+    "jump": [
+      25.06,
+      1.12
+    ],
+    "hop": [
+      26.18,
+      1.12
+    ],
+    "momo": [
+      27.3,
+      1.12
+    ],
+    "it": [
+      28.42,
+      1.19
+    ],
+    "in": [
+      29.61,
+      1.12
+    ],
+    "flower": [
+      30.73,
+      1.19
+    ],
+    "up": [
+      31.92,
+      1.12
+    ],
+    "tree": [
+      33.04,
+      1.12
+    ],
+    "uh-oh": [
+      34.16,
+      1.12
+    ],
+    "too": [
+      35.28,
+      1.12
+    ],
+    "high": [
+      36.4,
+      1.12
+    ],
+    "thank": [
+      37.52,
+      1.12
+    ],
+    "you": [
+      38.64,
+      1.19
+    ],
+    "let's": [
+      39.83,
+      1.12
+    ],
+    "share": [
+      40.95,
+      1.12
+    ],
+    "yum": [
+      42.07,
+      1.12
+    ],
+    "happy": [
+      43.19,
+      1.19
+    ],
+    "night": [
+      44.38,
+      1.12
+    ]
+  },
+  "pip": {
+    "good morning look at the bright morning sun": [
+      0.0,
+      3.73
+    ],
+    "i have an apple and some warm bread": [
+      3.73,
+      3.48
+    ],
+    "oh no the honey jar is empty": [
+      7.21,
+      3.68
+    ],
+    "look a little bee let us follow the bee": [
+      10.89,
+      4.38
+    ],
+    "jump jump over the babbling brook": [
+      15.27,
+      3.38
+    ],
+    "where is the bee let us check the flowers": [
+      18.65,
+      3.93
+    ],
+    "uh-oh too high thank you for helping momo": [
+      22.58,
+      4.23
+    ],
+    "thank you bee yum yum sweet honey": [
+      26.81,
+      3.95
+    ],
+    "yum yum good night warm golden sun": [
+      30.76,
+      4.23
+    ]
+  },
+  "momo": {
+    "meow look at the shiny red apple": [
+      0.0,
+      3.33
+    ],
+    "hee-hee where did all the honey go": [
+      3.33,
+      3.5
+    ],
+    "look let us follow the little bee": [
+      6.83,
+      3.26
+    ],
+    "hop hop watch me leap across the brook": [
+      10.09,
+      3.88
+    ],
+    "peek-a-boo is buzzy in the yellow flower": [
+      13.97,
+      3.9
+    ],
+    "climb on my shoulders pip up we go": [
+      17.87,
+      3.69
+    ],
+    "hooray let us share our sweet honey picnic": [
+      21.56,
+      3.73
+    ],
+    "hee-hee pip you have honey on your nose": [
+      25.29,
+      4.01
+    ]
+  },
+  "buzzy": {
+    "buzz buzz good morning pip look at the sun": [
+      0.0,
+      3.8215
+    ],
+    "buzz follow me through the blooming garden gate": [
+      3.8215,
+      3.875
+    ],
+    "peek-a-boo you found me in the yellow flower": [
+      7.6965,
+      3.8215
+    ],
+    "buzz buzz sweet golden honey is up in the tree": [
+      11.5179,
+      4.2768
+    ],
+    "buzz buzz happy to share my sweet honey": [
+      15.7947,
+      3.5715
+    ]
+  },
+  "objects": {
+    "window": [
+      0.0,
+      1.25
+    ],
+    "surprised": [
+      1.25,
+      1.47
+    ],
+    "garden": [
+      2.72,
+      1.25
+    ],
+    "stone": [
+      3.97,
+      1.18
+    ],
+    "bridge": [
+      5.15,
+      1.25
+    ],
+    "petal": [
+      6.4,
+      1.18
+    ],
+    "help": [
+      7.58,
+      1.18
+    ],
+    "bed": [
+      8.76,
+      1.18
+    ],
+    "kitchen cupboards": [
+      9.94,
+      1.89
+    ],
+    "shelf": [
+      11.83,
+      1.18
+    ],
+    "garden gate": [
+      13.01,
+      1.61
+    ],
+    "stream": [
+      14.62,
+      1.25
+    ],
+    "meadow": [
+      15.87,
+      1.25
+    ],
+    "climb": [
+      17.12,
+      1.18
+    ],
+    "flags": [
+      18.3,
+      1.18
+    ],
+    "hills": [
+      19.48,
+      1.18
+    ],
+    "alarm clock": [
+      20.66,
+      1.61
+    ],
+    "flowers": [
+      22.27,
+      1.32
+    ],
+    "picnic basket": [
+      23.59,
+      1.76
+    ],
+    "loaf of bread": [
+      25.35,
+      1.76
+    ],
+    "water lily": [
+      27.11,
+      1.54
+    ],
+    "blue butterfly": [
+      28.65,
+      1.83
+    ],
+    "ladybug": [
+      30.48,
+      1.32
+    ],
+    "empty honey jar": [
+      31.8,
+      1.89
+    ],
+    "fresh bread": [
+      33.69,
+      1.61
+    ],
+    "the cottage": [
+      35.3,
+      1.61
+    ],
+    "honey pot": [
+      36.91,
+      1.47
+    ],
+    "moon": [
+      38.38,
+      1.18
+    ],
+    "apple tree": [
+      39.56,
+      1.54
+    ],
+    "oak tree": [
+      41.1,
+      1.39
+    ],
+    "beehive": [
+      42.49,
+      1.32
+    ],
+    "mushrooms": [
+      43.81,
+      1.47
+    ],
+    "daisies": [
+      45.28,
+      1.32
+    ],
+    "poppies": [
+      46.6,
+      1.32
+    ],
+    "uh-oh the jar is empty let us find honey": [
+      47.92,
+      5.15
+    ]
+  }
+}

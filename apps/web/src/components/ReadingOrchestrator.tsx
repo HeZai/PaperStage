@@ -1,298 +1,152 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { getAudioMixer } from '../engine/audio/index.ts';
-import { SpreadTimelineRunner } from '../engine/timeline/index.ts';
+import { voiceClip, wordTrack } from '../engine/audio/voice.ts';
+import { Narration } from '../engine/timeline/narration.ts';
+import { programFor } from '../engine/timeline/program.ts';
 import { useReaderStore } from '../store/useReaderStore.ts';
 
-/**
- * Headless React orchestrator bridging `SpreadTimelineRunner`, `AudioMixer`,
- * and `useReaderStore` across all 3 reading modes (`auto-read`, `point-and-read`, `interactive-task`).
- */
 export function ReadingOrchestrator() {
-  const manifest = useReaderStore((s) => s.manifest);
-  const isBookOpen = useReaderStore((s) => s.isBookOpen);
-  const coverOpenProgress = useReaderStore((s) => s.coverOpenProgress);
-  const currentSpreadIndex = useReaderStore((s) => s.currentSpreadIndex);
-  const turnActive = useReaderStore((s) => s.turnState.active);
-  const readingMode = useReaderStore((s) => s.readingMode);
-  const autoReadPaused = useReaderStore((s) => s.autoReadPaused);
-  const replayToken = useReaderStore((s) => s.replayToken);
-  const sentencePlaybackRequest = useReaderStore((s) => s.sentencePlaybackRequest);
-  const wordPlaybackRequest = useReaderStore((s) => s.wordPlaybackRequest);
-  const promptReplayToken = useReaderStore((s) => s.promptReplayToken);
-  const activeFloatingBadge = useReaderStore((s) => s.activeFloatingBadge);
+  const spread = useReaderStore((s) => s.manifest.spreads[s.currentSpreadIndex]!);
+  const offline = useReaderStore(
+    (s) => s.availableBooks.find((b) => b.slug === s.activeBookSlug)?.offlineFallback ?? false,
+  );
+  const mode = useReaderStore((s) => s.readingMode);
+  const holding = useReaderStore((s) => s.turnState.active || !!s.activeMechanismDragId);
+  // Keep an auto-reading clock while holding the leaf. A committed turn gets
+  // a new clock through the new spread, a cancelled one resumes the old take.
+  const ready = useReaderStore(
+    (s) =>
+      s.isBookOpen && s.coverOpenProgress === 1 && (s.readingMode === 'auto-read' || !s.turnState.active),
+  );
+  const paused = useReaderStore((s) => s.autoReadPaused);
+  const muted = useReaderStore((s) => s.isMuted);
+  const replay = useReaderStore((s) => s.replayToken);
+  const request = useReaderStore((s) => s.sentencePlaybackRequest);
+  const promptReplay = useReaderStore((s) => s.promptReplayToken);
+  const word = useReaderStore((s) => s.wordPlaybackRequest);
+  const badge = useReaderStore((s) => s.activeFloatingBadge);
+  const feedback = useReaderStore((s) => s.taskStateBySpread[spread.id]);
+  const auto = mode === 'auto-read';
+  const program = useMemo(() => programFor(spread, offline), [spread, offline]);
+  const clock = useMemo(() => new Narration(program, auto), [program, auto]);
+  const waiting = useRef(false);
+  const task = mode === 'interactive-task' ? spread.interactiveTask : undefined;
 
-  const setKaraokeState = useReaderStore((s) => s.setKaraokeState);
-  const setTimelineStatus = useReaderStore((s) => s.setTimelineStatus);
-  const focusCameraOn = useReaderStore((s) => s.focusCameraOn);
-  const triggerCharacterState = useReaderStore((s) => s.triggerCharacterState);
-  const triggerStorySequence = useReaderStore((s) => s.triggerStorySequence);
-  const setMechanismProgress = useReaderStore((s) => s.setMechanismProgress);
-  const startNextTurn = useReaderStore((s) => s.startNextTurn);
-  const clearFloatingBadge = useReaderStore((s) => s.clearFloatingBadge);
-
-  const runnerRef = useRef<SpreadTimelineRunner | null>(null);
-  const rafRef = useRef<number | null>(null);
-  const lastTimeRef = useRef<number>(0);
-
-  if (!runnerRef.current) {
-    runnerRef.current = new SpreadTimelineRunner();
-  }
-
-  // Keep runner callbacks wired to latest store actions
   useEffect(() => {
-    const runner = runnerRef.current!;
-    runner.setCallbacks({
-      onWordChange: (sentenceId, wordIndex) => {
-        setKaraokeState(sentenceId, wordIndex);
-      },
-      onStatusChange: (status) => {
-        setTimelineStatus(status);
-      },
-      onCue: (cue) => {
-        const state = useReaderStore.getState();
-        const spread = state.manifest.spreads[state.currentSpreadIndex];
-        if (!spread) return;
-
-        if (cue.action === 'set-character-state') {
-          if (cue.state === 'story-sequence') {
-            triggerStorySequence(spread.index);
-          } else {
-            triggerCharacterState(spread.index, cue.characterId, cue.state);
-          }
-        } else if (cue.action === 'trigger-mechanism') {
-          setMechanismProgress(cue.mechanismId, cue.targetProgress);
-        }
-      },
-      onAutoAdvance: () => {
-        const state = useReaderStore.getState();
-        if (
-          state.isBookOpen &&
-          state.readingMode === 'auto-read' &&
-          !state.autoReadPaused &&
-          !state.turnState.active &&
-          state.currentSpreadIndex < state.manifest.spreads.length - 1
-        ) {
-          startNextTurn();
-        }
-      },
-    });
-  }, [
-    setKaraokeState,
-    setMechanismProgress,
-    setTimelineStatus,
-    startNextTurn,
-    triggerCharacterState,
-    triggerStorySequence,
-  ]);
-
-  // Drive SpreadTimelineRunner with requestAnimationFrame
-  useEffect(() => {
-    const runner = runnerRef.current!;
-    lastTimeRef.current = performance.now();
-
-    const tick = (now: number) => {
-      const dtMs = Math.min(now - lastTimeRef.current, 100);
-      lastTimeRef.current = now;
-      runner.step(dtMs);
-      rafRef.current = requestAnimationFrame(tick);
+    const mixer = getAudioMixer();
+    const visibility = () => {
+      const state = useReaderStore.getState();
+      mixer.setHidden(document.hidden);
+      if (!document.hidden && state.isBookOpen && !state.isMuted && state.audioUnlocked) mixer.startBgm();
     };
-
-    rafRef.current = requestAnimationFrame(tick);
-    return () => {
-      if (rafRef.current !== null) {
-        cancelAnimationFrame(rafRef.current);
-        rafRef.current = null;
-      }
-    };
+    visibility();
+    document.addEventListener('visibilitychange', visibility);
+    return () => document.removeEventListener('visibilitychange', visibility);
   }, []);
 
-  // Auto-Read mode lifecycle: wait for spread unfold -> camera push-in -> narration + karaoke -> 1.5s pause -> auto-turn
   useEffect(() => {
-    const runner = runnerRef.current!;
+    if (!ready) return;
     const mixer = getAudioMixer();
-
-    if (!isBookOpen || turnActive || coverOpenProgress < 0.92) {
-      runner.stop();
-      return;
-    }
-
-    const spread = manifest.spreads[currentSpreadIndex];
-    if (!spread) return;
-
-    if (readingMode === 'auto-read') {
-      const hasNextSpread = currentSpreadIndex < manifest.spreads.length - 1;
-      runner.load(spread, {
-        repeatAfterMePauseMs: 1500,
-        autoAdvance: hasNextSpread,
-      });
-
-      const startTimer = setTimeout(() => {
-        const latest = useReaderStore.getState();
-        if (
-          !latest.isBookOpen ||
-          latest.readingMode !== 'auto-read' ||
-          latest.turnState.active ||
-          latest.currentSpreadIndex !== currentSpreadIndex
+    const version = mixer.speechVersion;
+    // Decode while the reader takes in the newly unfolded scene.
+    const take = auto
+      ? program.lines[0]?.url
+      : task
+        ? voiceClip(task.promptText, program.prompt)?.url
+        : undefined;
+    if (take && !mixer.isMuted()) void mixer.loadAudioBuffer(take);
+    if (auto) useReaderStore.getState().rewindMechanisms();
+    const timer = window.setTimeout(
+      () => {
+        const s = useReaderStore.getState();
+        if (auto) {
+          if (s.autoReadPaused || s.turnState.active || s.activeMechanismDragId || document.hidden)
+            waiting.current = true;
+          else clock.play();
+        } else if (
+          task &&
+          !document.hidden &&
+          !s.taskStateBySpread[spread.id]?.completed &&
+          !s.promptReplayToken &&
+          !s.sentencePlaybackRequest &&
+          !s.wordPlaybackRequest &&
+          mixer.speechVersion === version &&
+          !s.activeMechanismDragId
         ) {
-          return;
+          void mixer.playSpeech({ url: program.prompt, text: task.promptText, rate: 0.92 });
         }
-
-        // Gentle camera push-in toward primary character or center stage
-        const leadChar = spread.characters[0];
-        if (leadChar) {
-          focusCameraOn({
-            target: [leadChar.position[0] * 0.45, 0.45, leadChar.position[2] * 0.45],
-            zoomFactor: 0.84,
-            holdSeconds: Math.max(2.8, spread.autoPlayTimeline.totalDurationMs / 1000),
-          });
-        }
-
-        const primarySentence = spread.sentences[0];
-        const narrationTrack = spread.audioTracks.find((t) => t.role === 'narration');
-
-        if (!latest.autoReadPaused) {
-          runner.play();
-          if (primarySentence) {
-            void mixer.playSpeech({
-              url: narrationTrack?.src,
-              text: primarySentence.text,
-              durationMs: spread.autoPlayTimeline.totalDurationMs,
-              rate: 0.94,
-            });
-          }
-        }
-      }, 320);
-
-      return () => {
-        clearTimeout(startTimer);
-        runner.stop();
-        mixer.cancelSpeech();
-      };
-    }
-
-    // Interactive Task mode: announce the English task prompt when arriving on a spread
-    if (readingMode === 'interactive-task') {
-      runner.stop();
-      const task = spread.interactiveTask;
-      if (!task) return;
-
-      const promptTimer = setTimeout(() => {
-        const latest = useReaderStore.getState();
-        if (
-          !latest.isBookOpen ||
-          latest.readingMode !== 'interactive-task' ||
-          latest.turnState.active ||
-          latest.currentSpreadIndex !== currentSpreadIndex
-        ) {
-          return;
-        }
-        const promptTrack = task.promptAudioTrackId
-          ? spread.audioTracks.find((t) => t.id === task.promptAudioTrackId)
-          : undefined;
-        void mixer.playSpeech({
-          url: promptTrack?.src,
-          text: task.promptText,
-          rate: 0.92,
-        });
-      }, 280);
-
-      return () => {
-        clearTimeout(promptTimer);
-        mixer.cancelSpeech();
-      };
-    }
-
-    // Point-and-Read mode: wait for child taps
-    runner.stop();
-    return () => {
-      runner.stop();
-    };
-  }, [
-    coverOpenProgress >= 0.92,
-    currentSpreadIndex,
-    focusCameraOn,
-    isBookOpen,
-    manifest.spreads,
-    readingMode,
-    replayToken,
-    turnActive,
-  ]);
-
-  // Sync Play/Pause toggle in Auto-Read mode
-  useEffect(() => {
-    if (readingMode !== 'auto-read' || !isBookOpen) return;
-    const runner = runnerRef.current!;
-    const mixer = getAudioMixer();
-
-    if (autoReadPaused) {
-      runner.pause();
-      mixer.cancelSpeech();
-    } else {
-      const snap = runner.getSnapshot();
-      if (snap.status === 'paused') {
-        runner.resume();
+      },
+      auto ? 320 : 280,
+    );
+    const visibility = () => {
+      const state = useReaderStore.getState();
+      if (document.hidden) clock.pause();
+      else if (!state.autoReadPaused && !state.turnState.active && (!auto || !state.activeMechanismDragId)) {
+        if (waiting.current) {
+          waiting.current = false;
+          clock.play();
+        } else clock.resume();
       }
-    }
-  }, [autoReadPaused, isBookOpen, readingMode]);
+    };
+    document.addEventListener('visibilitychange', visibility);
+    return () => {
+      waiting.current = false;
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', visibility);
+      clock.stop();
+    };
+  }, [auto, clock, program, ready, replay, spread, task]);
 
-  // Handle full-sentence playback requests from BottomBar
   useEffect(() => {
-    if (!sentencePlaybackRequest || !isBookOpen) return;
-    const spread = manifest.spreads[currentSpreadIndex];
-    const sentence = spread?.sentences.find((s) => s.id === sentencePlaybackRequest.sentenceId);
-    if (!sentence) return;
+    if (!auto || !ready) return;
+    if (paused || holding || document.hidden) clock.pause();
+    else if (waiting.current) {
+      waiting.current = false;
+      clock.play();
+    } else clock.resume();
+  }, [auto, clock, paused, ready, holding]);
 
-    const runner = runnerRef.current!;
-    const mixer = getAudioMixer();
-    const narrationTrack = spread?.audioTracks.find((t) => t.role === 'narration');
-
-    runner.playSentence(sentence);
-    void mixer.playSpeech({
-      url: narrationTrack?.src,
-      text: sentence.text,
-      durationMs: (sentence.words.at(-1)?.endMs ?? 2400) + 120,
-      rate: 0.92,
-    });
-  }, [currentSpreadIndex, isBookOpen, manifest.spreads, sentencePlaybackRequest]);
-
-  // Handle slow single-word repeat-aloud requests from BottomBar
   useEffect(() => {
-    if (!wordPlaybackRequest || !isBookOpen) return;
+    if (ready && !muted) clock.unmute();
+  }, [clock, ready, muted]);
+
+  useEffect(() => {
+    if (!auto && ready && request) clock.play();
+  }, [auto, clock, ready, request]);
+
+  useEffect(() => {
+    if (!ready || !word) return;
+    if (!auto) clock.stop();
     const mixer = getAudioMixer();
-    const cleanWord = wordPlaybackRequest.word.replace(/[.,!?;:"']/g, '');
     mixer.playSfx('tap-pop');
-    void mixer.playSpeech({
-      text: cleanWord,
-      rate: 0.76,
-    });
-  }, [isBookOpen, wordPlaybackRequest]);
+    const text = word.word.replace(/^[^a-z]+|[^a-z]+$/gi, '');
+    void mixer.playSpeech({ text, url: wordTrack(spread, text, offline), rate: 0.76 });
+  }, [auto, clock, ready, word, spread, offline]);
 
-  // Handle Interactive Task "Replay Prompt" requests
   useEffect(() => {
-    if (promptReplayToken === 0 || !isBookOpen) return;
-    const spread = manifest.spreads[currentSpreadIndex];
-    const task = spread?.interactiveTask;
-    if (!task) return;
+    if (!ready || !task || !promptReplay) return;
+    clock.stop();
+    void getAudioMixer().playSpeech({ url: program.prompt, text: task.promptText, rate: 0.92 });
+  }, [clock, program, ready, promptReplay, task]);
 
-    const mixer = getAudioMixer();
-    const promptTrack = task.promptAudioTrackId
-      ? spread.audioTracks.find((t) => t.id === task.promptAudioTrackId)
-      : undefined;
-    void mixer.playSpeech({
-      url: promptTrack?.src,
-      text: task.promptText,
-      rate: 0.9,
-    });
-  }, [currentSpreadIndex, isBookOpen, manifest.spreads, promptReplayToken]);
-
-  // Auto-dismiss floating vocabulary / dialogue pill after 3.2 seconds
   useEffect(() => {
-    if (!activeFloatingBadge) return;
-    const timer = setTimeout(() => {
-      clearFloatingBadge();
-    }, 3200);
+    // Only a new piece or reward interrupts the story. Hiding an old label
+    // while starting a sentence must leave the new playback alone.
+    if (!auto && badge) clock.stop(false);
+  }, [auto, clock, badge]);
+
+  useEffect(() => {
+    if (!auto && feedback) clock.stop(false);
+  }, [auto, clock, feedback]);
+
+  useEffect(() => {
+    if (!badge) return;
+    const duration = voiceClip(badge.title)?.duration ?? 2.85;
+    const timer = setTimeout(
+      useReaderStore.getState().clearFloatingBadge,
+      Math.max(3000, (duration + 0.33) * 1000),
+    );
     return () => clearTimeout(timer);
-  }, [activeFloatingBadge, clearFloatingBadge]);
-
+  }, [badge]);
   return null;
 }

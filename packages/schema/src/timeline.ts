@@ -7,7 +7,6 @@ export const WordTimestampSchema = z
     word: z.string().min(1),
     startMs: z.number().int().nonnegative(),
     endMs: z.number().int().positive(),
-    phonetic: z.string().optional(),
     isTargetVocabulary: z.boolean().default(false),
   })
   .superRefine((val, ctx) => {
@@ -24,7 +23,6 @@ export type WordTimestamp = z.infer<typeof WordTimestampSchema>;
 export const SentenceSpecSchema = z.object({
   id: z.string().min(1),
   text: z.string().min(1),
-  translation: z.string().optional(),
   audioTrackId: z.string().min(1).optional(),
   words: z.array(WordTimestampSchema).min(1),
 });

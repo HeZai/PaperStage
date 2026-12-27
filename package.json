@@ -9,13 +9,22 @@
   ],
   "scripts": {
     "dev": "npm run dev --workspace=@paperstage/web",
-    "build": "npm run build --workspace=@paperstage/web",
+    "build": "npm run build --workspace=@paperstage/web && npm run build:offline",
     "preview": "npm run preview --workspace=@paperstage/web",
-    "typecheck": "npm run typecheck --workspaces",
+    "build:offline": "node apps/web/scripts/offline.mjs",
+    "typecheck": "npm run typecheck --workspaces && tsc -p e2e",
     "test": "npm run test --workspaces",
-    "generate:book": "npm run generate:book --workspace=@paperstage/pipeline --"
+    "generate:book": "npm run generate:book --workspace=@paperstage/pipeline --",
+    "test:e2e": "npm run build && playwright test",
+    "test:regression": "npm test && npm run build && playwright test --grep @regression",
+    "test:all": "npm run typecheck && npm test && npm run test:e2e"
   },
   "engines": {
     "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/pngjs": "^6.0.5",
+    "pngjs": "^7.0.0"
   }
 }

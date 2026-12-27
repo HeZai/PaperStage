@@ -1,0 +1,124 @@
+// Bundle the reader as a portable document. No local server, CDN, fetch
+// interception or relaxed file access policy is needed to read this edition.
+import { build } from 'vite';
+import react from '@vitejs/plugin-react';
+import { readFile, mkdir, readdir, writeFile } from 'node:fs/promises';
+import { dirname, extname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const dest = resolve(root, '../../dist/PaperStage.html');
+const types = {
+  '.svg': 'image/svg+xml',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
+  '.mp3': 'audio/mpeg',
+  '.wav': 'audio/wav',
+  '.ogg': 'audio/ogg',
+  '.json': 'application/json',
+};
+
+const result = await build({
+  root,
+  configFile: false,
+  plugins: [react()],
+  build: {
+    target: 'es2022',
+    write: false,
+    copyPublicDir: false,
+    modulePreload: false,
+    assetsInlineLimit: 0,
+    cssCodeSplit: false,
+    chunkSizeWarningLimit: 1500,
+    rollupOptions: {
+      input: resolve(root, 'src/main.tsx'),
+      output: { inlineDynamicImports: true, format: 'iife' },
+    },
+  },
+});
+const chunks = result.output;
+const script = chunks.find((c) => c.type === 'chunk' && c.isEntry);
+const sheet = chunks.find((c) => c.fileName.endsWith('.css'));
+const worker = chunks.find((c) => c.fileName.endsWith('.js') && c.fileName.includes('press.worker'));
+if (!script || !sheet || !worker || script.imports.length || script.dynamicImports.length)
+  throw new Error('Expected one standalone client script, a printing worker and one stylesheet.');
+
+const bundled = {};
+function add(path, bytes) {
+  const type = types[extname(path)];
+  if (type) bundled[path] = [type, Buffer.from(bytes).toString('base64')];
+}
+
+async function include(folder) {
+  for (const entry of await readdir(resolve(root, 'public', folder), { withFileTypes: true })) {
+    const path = folder + '/' + entry.name;
+    if (entry.isDirectory()) await include(path);
+    if (!entry.isFile() || !types[extname(path)]) continue;
+    if (path.endsWith('.json') && !['book.json', 'index.json'].includes(entry.name)) continue;
+    add('/' + path, await readFile(resolve(root, 'public', path)));
+  }
+}
+for (const folder of ['paper', 'voice', 'books', 'stills']) await include(folder);
+// Vite can emit the fonts in either order. Keep the portable file reproducible.
+for (const asset of chunks
+  .filter((c) => c.type === 'asset')
+  .sort((a, b) => a.fileName.localeCompare(b.fileName))) {
+  add('/' + asset.fileName, asset.source);
+}
+
+// Generate the mapping once. Structured-cloning the artwork on every turn
+// would defeat the sliding window, so the worker receives object URLs only.
+function install(data, workerPath, workerText, css) {
+  const resources = Object.create(null);
+  for (const [path, [mime, base64]] of Object.entries(data)) {
+    const raw = atob(base64);
+    const bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < bytes.length; i++) bytes[i] = raw.charCodeAt(i);
+    resources[path] = URL.createObjectURL(new Blob([bytes], { type: mime }));
+  }
+  const header = 'globalThis.__paperStageAssets=' + JSON.stringify(resources) + ';\n';
+  resources[workerPath] = URL.createObjectURL(new Blob([header, workerText], { type: 'text/javascript' }));
+  globalThis.__paperStageAssets = resources;
+  const style = document.createElement('style');
+  style.textContent = css.replace(/url\(["']?(\/[^)'"]+)["']?\)/g, (_, path) => {
+    if (!resources[path]) throw new Error('Missing embedded file ' + path);
+    return 'url("' + resources[path] + '")';
+  });
+  document.head.append(style);
+}
+
+const libraries = [
+  '@fontsource-variable/nunito',
+  '@fontsource/caprasimo',
+  'three',
+  'react',
+  'react-dom',
+  'scheduler',
+  'lucide-react',
+  'zod',
+  'zustand',
+];
+const credits = await Promise.all(
+  libraries.map(async (name) => {
+    const text = await readFile(resolve(root, '../../node_modules', name, 'LICENSE'), 'utf8');
+    return name + '\n' + text;
+  }),
+);
+const html = await readFile(resolve(root, 'index.html'), 'utf8');
+const args = [bundled, '/' + worker.fileName, String(worker.source), String(sheet.source)];
+const setup = '(' + install.toString() + ')(...' + JSON.stringify(args) + ');';
+const inline = (code) => '<script>' + code.replace(/<\/script/gi, '<\\/script') + '</script>';
+const single = html
+  .replace(/\s*<link rel="preload"[^>]+>/, '')
+  .replace(/<script type="module"[^>]*><\/script>/, () =>
+    [
+      inline(setup),
+      inline(script.code),
+      '<script type="text/plain" id="third-party-notices">' +
+        credits.join('\n\n').replace(/<\/script/gi, '<\\/script') +
+        '</script>',
+    ].join('\n'),
+  );
+await mkdir(dirname(dest), { recursive: true });
+await writeFile(dest, single);
+console.log('Wrote', dest, '(' + Math.ceil(Buffer.byteLength(single) / 1024) + ' KiB)');

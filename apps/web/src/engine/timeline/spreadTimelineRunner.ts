@@ -1,15 +1,6 @@
-import type {
-  SentenceSpec,
-  SpreadSpec,
-  TimelineCue,
-} from '@paperstage/schema';
+import type { SentenceSpec, SpreadSpec, TimelineCue } from '@paperstage/schema';
 
-export type TimelineRunnerStatus =
-  | 'idle'
-  | 'playing'
-  | 'paused'
-  | 'waiting-repeat'
-  | 'completed';
+export type TimelineRunnerStatus = 'idle' | 'playing' | 'paused' | 'waiting-repeat' | 'completed';
 
 export interface TimelineRunnerSnapshot {
   status: TimelineRunnerStatus;
@@ -64,12 +55,11 @@ export function resolveActiveWordIndex(
  * Deterministic `SpreadTimelineRunner`:
  * - Driven by each spread's `autoPlayTimeline` cues and `sentences` word timestamps
  * - Computes active sentence & word index in real time for warm honey-gold karaoke highlighting
- * - Supports play, pause, resume, replay, standalone sentence playback,
+ * - Supports play, pause, resume, replay,
  *   ~1.5s repeat-after-me pause, and automatic spread advance
  */
 export class SpreadTimelineRunner {
   private spread: SpreadSpec | null = null;
-  private standaloneSentence: SentenceSpec | null = null;
   private status: TimelineRunnerStatus = 'idle';
   private elapsedMs = 0;
   private totalDurationMs = 0;
@@ -81,48 +71,22 @@ export class SpreadTimelineRunner {
   private repeatAfterMePauseMs = 1500;
   private repeatRemainingMs = 0;
   private autoAdvance = false;
-  private callbacks: TimelineRunnerCallbacks;
-
-  constructor(callbacks: TimelineRunnerCallbacks = {}) {
-    this.callbacks = callbacks;
-  }
-
-  setCallbacks(callbacks: TimelineRunnerCallbacks): void {
-    this.callbacks = callbacks;
-  }
+  constructor(private readonly callbacks: TimelineRunnerCallbacks = {}) {}
 
   load(spread: SpreadSpec, options: LoadSpreadOptions = {}): void {
     this.spread = spread;
-    this.standaloneSentence = null;
     this.repeatAfterMePauseMs = Math.max(0, options.repeatAfterMePauseMs ?? 1500);
     this.autoAdvance = options.autoAdvance ?? spread.autoPlayTimeline.autoAdvanceOnComplete;
     this.totalDurationMs = this.computeSpreadTotalDuration(spread);
     this.resetInternalState('idle');
   }
 
-  /** Loads and starts karaoke playback for a single sentence (e.g. in point-and-read mode). */
-  playSentence(sentence: SentenceSpec): void {
-    this.spread = null;
-    this.standaloneSentence = sentence;
-    this.autoAdvance = false;
-    this.repeatAfterMePauseMs = 0;
-    const lastWordEnd = sentence.words.at(-1)?.endMs ?? 1200;
-    this.totalDurationMs = lastWordEnd + 120;
-    this.resetInternalState('playing');
-    this.activeSentenceId = sentence.id;
-    this.sentenceStartMs = 0;
-    this.updateActiveWord();
-  }
-
   play(): void {
-    if (!this.spread && !this.standaloneSentence) return;
-    if (this.status === 'completed' || this.status === 'idle') {
+    if (!this.spread) return;
+    if (this.status === 'paused') this.resume();
+    else if (this.status === 'completed' || this.status === 'idle') {
       this.resetInternalState('playing');
       this.step(0);
-      return;
-    }
-    if (this.status === 'paused') {
-      this.setStatus('playing');
     }
   }
 
@@ -133,22 +97,7 @@ export class SpreadTimelineRunner {
   }
 
   resume(): void {
-    if (this.status === 'paused') {
-      if (this.repeatRemainingMs > 0) {
-        this.setStatus('waiting-repeat');
-      } else {
-        this.setStatus('playing');
-      }
-    }
-  }
-
-  replay(): void {
-    if (!this.spread && !this.standaloneSentence) return;
-    this.resetInternalState('playing');
-    if (this.standaloneSentence) {
-      this.activeSentenceId = this.standaloneSentence.id;
-    }
-    this.step(0);
+    if (this.status === 'paused') this.setStatus(this.repeatRemainingMs > 0 ? 'waiting-repeat' : 'playing');
   }
 
   stop(): void {
@@ -162,37 +111,31 @@ export class SpreadTimelineRunner {
     if (this.status === 'playing') {
       this.elapsedMs += dt;
 
-      if (this.spread) {
-        this.fireDueCues();
-      }
-
+      this.fireDueCues();
       this.updateActiveWord();
 
       if (this.elapsedMs >= this.totalDurationMs) {
         this.elapsedMs = this.totalDurationMs;
         this.setWordState(this.activeSentenceId, null);
 
-        if (this.spread && this.repeatAfterMePauseMs > 0) {
+        if (this.repeatAfterMePauseMs > 0) {
           this.repeatRemainingMs = this.repeatAfterMePauseMs;
           this.setStatus('waiting-repeat');
         } else {
-          this.setStatus('completed');
-          if (this.autoAdvance) {
-            this.callbacks.onAutoAdvance?.();
-          }
+          this.complete();
         }
       }
     } else if (this.status === 'waiting-repeat') {
       this.repeatRemainingMs = Math.max(0, this.repeatRemainingMs - dt);
-      if (this.repeatRemainingMs <= 0) {
-        this.setStatus('completed');
-        if (this.autoAdvance) {
-          this.callbacks.onAutoAdvance?.();
-        }
-      }
+      if (this.repeatRemainingMs === 0) this.complete();
     }
 
     return this.getSnapshot();
+  }
+
+  private complete() {
+    this.setStatus('completed');
+    if (this.autoAdvance) this.callbacks.onAutoAdvance?.();
   }
 
   getSnapshot(): TimelineRunnerSnapshot {
@@ -220,13 +163,7 @@ export class SpreadTimelineRunner {
     this.sentenceStartMs = 0;
     this.repeatRemainingMs = 0;
     this.firedCueIds.clear();
-    const prevSentence = this.activeSentenceId;
-    const prevWord = this.activeWordIndex;
-    this.activeSentenceId = null;
-    this.activeWordIndex = null;
-    if (prevSentence !== null || prevWord !== null) {
-      this.callbacks.onWordChange?.(null, null);
-    }
+    this.setWordState(null, null);
     this.setStatus(nextStatus);
   }
 
@@ -252,7 +189,7 @@ export class SpreadTimelineRunner {
       if (this.elapsedMs >= cue.atMs) {
         this.firedCueIds.add(cue.id);
         if (cue.action === 'highlight-sentence') {
-          this.activeSentenceId = cue.sentenceId;
+          this.setWordState(cue.sentenceId, null);
           this.sentenceStartMs = cue.atMs;
         }
         this.callbacks.onCue?.(cue);
@@ -261,17 +198,9 @@ export class SpreadTimelineRunner {
   }
 
   private updateActiveWord(): void {
-    let sentence: SentenceSpec | undefined;
-    if (this.standaloneSentence) {
-      sentence = this.standaloneSentence;
-    } else if (this.spread) {
-      const targetId = this.activeSentenceId ?? this.spread.sentences[0]?.id ?? null;
-      sentence = this.spread.sentences.find((s) => s.id === targetId);
-      if (sentence && !this.activeSentenceId) {
-        this.activeSentenceId = sentence.id;
-      }
-    }
-
+    const sentence = this.activeSentenceId
+      ? this.spread?.sentences.find((s) => s.id === this.activeSentenceId)
+      : this.spread?.sentences[0];
     const localMs = this.elapsedMs - this.sentenceStartMs;
     const wordIdx = resolveActiveWordIndex(sentence, localMs);
     this.setWordState(sentence?.id ?? null, wordIdx);

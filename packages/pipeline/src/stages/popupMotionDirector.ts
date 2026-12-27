@@ -423,6 +423,21 @@ export function runPopupMotionDirector(
       );
     }
 
+    // Paired flaps have separate hinges and must not share a progress value.
+    const flap = mechanisms.find(m => m.type === 'flap');
+    if(flap) {
+      const panels=draft.hotspots.filter(h=>h.linkedMechanismHint==='flap');
+      panels.forEach((panel,i)=>{
+        if(i===0)return;
+        mechanisms.push({...flap,id:`s${num}-flap-${i+1}`,label:panel.label,side:panel.side,
+          hingeEdge:panel.side==='left'?'right':'left',position:panel.position});
+      });
+    }
+    if(draft.id.endsWith('-too-high')) {
+      const slider=mechanisms.find(m=>m.type==='pull-tab');
+      if(slider) slider.direction='up';
+    }
+
     const characters: CharacterSpec[] = draft.characterIds.map((baseCharId, cIdx) => {
       const anchor = characterLookup.get(baseCharId) ?? storyBible.characters[0]!;
       const spreadCharId = `${anchor.id}-s${num}`;
@@ -494,8 +509,11 @@ export function runPopupMotionDirector(
     });
 
     const charIdsInSpread = new Set(characters.map((c) => c.id));
+    let flapIndex=0;
     const hotspots: HotspotSpec[] = draft.hotspots.map((hs) => {
-      const matchingMech = hs.linkedMechanismHint
+      const matchingMech = hs.linkedMechanismHint==='flap'
+        ? mechanisms.filter(m=>m.type==='flap')[flapIndex++]
+        : hs.linkedMechanismHint
         ? mechanisms.find((m) => m.type === hs.linkedMechanismHint)
         : undefined;
       const validCharId =

@@ -2,6 +2,14 @@ import { z } from 'zod';
 import { AssetRefSchema, ColorHexSchema, ReadingModeSchema } from './common.ts';
 import { SpreadSpecSchema } from './spread.ts';
 
+/** The validator and reader agree on case, edge punctuation and apostrophes. */
+export function wordKey(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/’/g, "'")
+    .replace(/^[^a-z]+|[^a-z]+$/g, '');
+}
+
 export const TargetAgeSchema = z
   .object({
     min: z.number().int().min(2).max(12),
@@ -58,11 +66,10 @@ export const BookManifestSchema = z
     englishLevel: EnglishLevelSchema,
     targetAge: TargetAgeSchema,
     theme: BookThemeSchema,
-    supportedModes: z.array(ReadingModeSchema).min(1).default([
-      'auto-read',
-      'point-and-read',
-      'interactive-task',
-    ]),
+    supportedModes: z
+      .array(ReadingModeSchema)
+      .min(1)
+      .default(['auto-read', 'point-and-read', 'interactive-task']),
     cover: CoverSpecSchema,
     spreads: z.array(SpreadSpecSchema).min(1),
   })
@@ -84,6 +91,26 @@ export const BookManifestSchema = z
         });
       }
       seenIds.add(spread.id);
+
+      const parts = new Set(
+        [...spread.mechanisms, ...spread.characters, ...spread.hotspots].map((part) => part.id),
+      );
+      const task = spread.interactiveTask;
+      if (task) {
+        const words =
+          task.kind === 'find-word'
+            ? new Set(spread.sentences.flatMap((s) => s.words.map((w) => wordKey(w.word))).filter(Boolean))
+            : undefined;
+        task.targetIds.forEach((id, j) => {
+          const reachable = words ? words.has(wordKey(id)) : parts.has(id);
+          if (!reachable)
+            ctx.addIssue({
+              code: z.ZodIssueCode.custom,
+              path: ['spreads', i, 'interactiveTask', 'targetIds', j],
+              message: 'No interactive target "' + id + '" on ' + spread.id,
+            });
+        });
+      }
     });
   });
 

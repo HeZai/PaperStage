@@ -1,59 +1,73 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { Bookshelf } from './components/Bookshelf.tsx';
+import type { Graphics } from './engine/paper/display.ts';
+import { GraphicsNotice } from './components/GraphicsNotice.tsx';
+import { StaticSpread } from './components/StaticSpread.tsx';
 import { BookStage } from './components/BookStage.tsx';
 import { BottomBar } from './components/BottomBar.tsx';
 import { CoverOverlay } from './components/CoverOverlay.tsx';
 import { InteractiveTaskBanner } from './components/InteractiveTaskBanner.tsx';
 import { ReadingOrchestrator } from './components/ReadingOrchestrator.tsx';
 import { TopBar } from './components/TopBar.tsx';
-import { useReaderStore } from './store/useReaderStore.ts';
+import { isTurning, useReaderStore } from './store/useReaderStore.ts';
 
 export function App() {
+  const [graphics, report] = useState<Graphics>('accelerated');
+  const title = useReaderStore((s) => s.manifest.title);
+  useEffect(() => {
+    document.title = 'PaperStage — ' + title;
+  }, [title]);
   const isBookOpen = useReaderStore((s) => s.isBookOpen);
-  const openBook = useReaderStore((s) => s.openBook);
+  const turning = useReaderStore(isTurning);
+  const opening = useReaderStore((s) => s.coverOpenProgress < 1);
   const loadBookshelf = useReaderStore((s) => s.loadBookshelf);
-  const startNextTurn = useReaderStore((s) => s.startNextTurn);
-  const startPrevTurn = useReaderStore((s) => s.startPrevTurn);
-
+  const [shelf, setShelf] = useState(false);
   useEffect(() => {
     void loadBookshelf();
   }, [loadBookshelf]);
-
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (shelf || e.altKey || e.metaKey || e.ctrlKey) return;
+      const s = useReaderStore.getState();
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        if (!isBookOpen) {
-          void openBook();
-        } else {
-          startNextTurn();
-        }
-      } else if (e.key === 'ArrowLeft') {
+        if (!s.isBookOpen) void s.openBook();
+        else s.startNextTurn();
+      } else if (e.key === 'ArrowLeft' && s.isBookOpen) {
         e.preventDefault();
-        if (isBookOpen) {
-          startPrevTurn();
-        }
-      } else if (e.key === ' ' && !isBookOpen) {
+        s.startPrevTurn();
+      } else if (e.key === ' ' && !s.isBookOpen && !(e.target instanceof HTMLButtonElement)) {
         e.preventDefault();
-        void openBook();
+        void s.openBook();
       }
     };
-
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isBookOpen, openBook, startNextTurn, startPrevTurn]);
+  }, [shelf]);
 
   return (
-    <div className="safe-area-frame flex h-[100dvh] w-full flex-col gap-2.5 overflow-hidden bg-[#FAF5EB]">
-      <ReadingOrchestrator />
-      <TopBar />
-
-      <main className="relative min-h-0 flex-1 overflow-hidden rounded-3xl border border-[#E7D7BC] bg-[#FAF5EB] shadow-inner">
-        <BookStage />
-        <InteractiveTaskBanner />
+    <>
+      <GraphicsNotice key={graphics} mode={graphics} />
+      <main
+        data-graphics={graphics}
+        data-opening={opening || undefined}
+        data-turning={turning || undefined}
+        className={isBookOpen ? 'reader opened' : 'reader'}
+      >
+        <ReadingOrchestrator />
+        <div className="frame-slot" aria-hidden="true" />
+        <div className="frame-slot opened" aria-hidden="true" />
+        {graphics === 'static' ? <StaticSpread /> : <BookStage onGraphics={report} />}
+        <TopBar shelf={() => setShelf(true)} />
         <CoverOverlay />
+        {shelf && <Bookshelf onClose={() => setShelf(false)} />}
+        {isBookOpen && (
+          <>
+            <InteractiveTaskBanner />
+            <BottomBar />
+          </>
+        )}
       </main>
-
-      <BottomBar />
-    </div>
+    </>
   );
 }

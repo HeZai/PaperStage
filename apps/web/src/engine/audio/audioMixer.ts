@@ -1,16 +1,24 @@
+import { resource } from '../../data/resources.ts';
+import { voiceClip } from './voice.ts';
 import { getSharedAudioContext, unlockWebAudio } from '../audioUnlock.ts';
+
+// Offsets, durations, level and speed for the dry paper and prop sounds.
+// One short buffer keeps wheel ticks and flap edges responsive on touch screens.
+const foleyUrl = '/voice/paper.mp3';
+const foley = {
+  edge: [0, 0.471, 0.18, 1.22],
+  'page-turn': [0.471, 0.572, 0.29, 1.04],
+  land: [1.043, 0.397, 0.48, 1.06],
+  unfold: [1.44, 0.569, 0.33, 1.11],
+  slide: [2.009, 0.526, 0.34, 0.96],
+  tick: [2.535, 0.3, 0.31, 0.94],
+  splash: [2.835, 1.37, 0.35, 1.16],
+  clink: [4.205, 0.62, 0.35, 1.06],
+} as const;
 
 export type AudioBusName = 'bgm' | 'speech' | 'sfx';
 
-export type SfxPreset =
-  | 'page-turn'
-  | 'unfold'
-  | 'tap-pop'
-  | 'munch'
-  | 'hop'
-  | 'giggle'
-  | 'sparkle'
-  | 'hint';
+export type SfxPreset = keyof typeof foley | 'tap-pop' | 'munch' | 'hop' | 'giggle' | 'sparkle' | 'hint';
 
 export interface PlaySpeechOptions {
   /** Optional static audio URL (MP3/WAV/OGG from OpenAI audio pipeline) */
@@ -21,6 +29,8 @@ export interface PlaySpeechOptions {
   rate?: number;
   /** Expected duration in ms for deterministic offline/CI fallback timing */
   durationMs?: number;
+  /** Seek into a recording when a paused page resumes. */
+  offsetMs?: number;
   /** Volume multiplier [0..1] */
   volume?: number;
   /** Called when speech playback begins */
@@ -54,10 +64,7 @@ export function dbToGain(db: number): number {
  * Estimates natural child-friendly English speech duration in milliseconds.
  */
 export function estimateSpeechDurationMs(text: string, rate = 0.96): number {
-  const words = text
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean).length;
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
   const safeRate = Math.max(0.5, Math.min(1.6, rate));
   if (words <= 1) {
     return Math.round(720 / safeRate);
@@ -93,6 +100,7 @@ export class AudioMixer {
   private readonly fetcher?: typeof fetch;
 
   private muted = false;
+  private hidden = false;
   private ducked = false;
   private currentBgmGain: number;
   private activeSpeechCount = 0;
@@ -104,7 +112,9 @@ export class AudioMixer {
   private bgmStepIndex = 0;
 
   private readonly bufferCache = new Map<string, AudioBuffer>();
-  private readonly failedUrlCache = new Set<string>();
+  private readonly inFlight = new Map<string, Promise<AudioBuffer | null>>();
+  private readonly retryAfter = new Map<string, number>();
+  private cacheGeneration = 0;
 
   constructor(options: AudioMixerOptions = {}) {
     const rawDuck = options.duckDb ?? 11;
@@ -135,7 +145,7 @@ export class AudioMixer {
       const speech = ctx.createGain();
       const sfx = ctx.createGain();
 
-      master.gain.value = this.muted ? 0 : 1;
+      master.gain.value = this.muted || this.hidden ? 0 : 1;
       bgm.gain.value = this.ducked ? this.getDuckedBgmGain() : this.baseGains.bgm;
       speech.gain.value = this.baseGains.speech;
       sfx.gain.value = this.baseGains.sfx;
@@ -162,6 +172,7 @@ export class AudioMixer {
     if (shared) {
       this.attachAudioContext(shared);
     }
+    if (unlocked && !this.muted) void this.loadAudioBuffer(foleyUrl);
     return unlocked;
   }
 
@@ -173,10 +184,6 @@ export class AudioMixer {
         this.attachAudioContext(shared);
       }
     }
-  }
-
-  getAudioContext(): AudioContext | null {
-    return this.ctx;
   }
 
   getBusNode(bus: AudioBusName): GainNode | null {
@@ -191,10 +198,6 @@ export class AudioMixer {
     return this.duckDb;
   }
 
-  getBaseBgmGain(): number {
-    return this.baseGains.bgm;
-  }
-
   getDuckedBgmGain(): number {
     return this.baseGains.bgm * dbToGain(-this.duckDb);
   }
@@ -205,6 +208,10 @@ export class AudioMixer {
 
   isDucked(): boolean {
     return this.ducked;
+  }
+
+  get speechVersion() {
+    return this.speechCounter;
   }
 
   isMuted(): boolean {
@@ -218,6 +225,7 @@ export class AudioMixer {
   /** Mutes or unmutes all 3 buses via the master GainNode. */
   setMuted(muted: boolean): void {
     this.muted = muted;
+    if (muted) this.cancelSpeech();
     if (this.muted && typeof window !== 'undefined' && 'speechSynthesis' in window) {
       try {
         window.speechSynthesis.cancel();
@@ -226,9 +234,24 @@ export class AudioMixer {
       }
     }
 
+    this.updateMasterGain();
+  }
+
+  /** Silence an inactive tab without changing the reader's mute preference. */
+  setHidden(hidden: boolean): void {
+    if (this.hidden === hidden) return;
+    this.hidden = hidden;
+    if (hidden) {
+      this.stopBgm();
+      this.cancelSpeech();
+    }
+    this.updateMasterGain();
+  }
+
+  private updateMasterGain(): void {
     if (this.masterGain && this.ctx) {
       const now = this.ctx.currentTime ?? 0;
-      const target = this.muted ? 0 : 1;
+      const target = this.muted || this.hidden ? 0 : 1;
       try {
         this.masterGain.gain.cancelScheduledValues?.(now);
         this.masterGain.gain.setValueAtTime?.(this.masterGain.gain.value, now);
@@ -277,7 +300,7 @@ export class AudioMixer {
   /** Starts gentle warm music-box pentatonic BGM loop on the `bgm` bus. */
   startBgm(): void {
     this.syncSharedContext();
-    if (this.bgmRunning) return;
+    if (this.bgmRunning || this.hidden || this.muted) return;
     this.bgmRunning = true;
 
     // Gentle C-major pentatonic music-box notes (Hz)
@@ -327,10 +350,25 @@ export class AudioMixer {
    * Returns null gracefully on network errors, non-audio responses, or decode failures.
    */
   async loadAudioBuffer(url: string): Promise<AudioBuffer | null> {
-    if (!url || this.failedUrlCache.has(url)) return null;
+    if (!url || (this.retryAfter.get(url) ?? 0) > Date.now()) return null;
+    this.retryAfter.delete(url);
     const cached = this.bufferCache.get(url);
-    if (cached) return cached;
+    if (cached) {
+      this.bufferCache.delete(url);
+      this.bufferCache.set(url, cached);
+      return cached;
+    }
+    const pending = this.inFlight.get(url);
+    if (pending) return pending;
+    const generation = this.cacheGeneration;
+    const request = this.decode(url, generation).finally(() => {
+      if (this.inFlight.get(url) === request) this.inFlight.delete(url);
+    });
+    this.inFlight.set(url, request);
+    return request;
+  }
 
+  private async decode(url: string, generation: number): Promise<AudioBuffer | null> {
     this.syncSharedContext();
     if (!this.ctx || typeof this.ctx.decodeAudioData !== 'function') {
       return null;
@@ -339,28 +377,41 @@ export class AudioMixer {
     const fetchFn = this.fetcher ?? (typeof fetch !== 'undefined' ? fetch : undefined);
     if (!fetchFn) return null;
 
+    const unavailable = () => {
+      if (this.cacheGeneration === generation) {
+        // Back off briefly when offline. Reopening a spread later can recover.
+        if (this.retryAfter.size >= 32) this.retryAfter.delete(this.retryAfter.keys().next().value!);
+        this.retryAfter.set(url, Date.now() + 2500);
+      }
+      return null;
+    };
+    // A stalled download must not hold the book indefinitely. Use the same
+    // fallback as a missing file, and allow a later replay to try again.
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 4000);
     try {
-      const response = await fetchFn(url);
-      if (!response.ok) {
-        this.failedUrlCache.add(url);
-        return null;
+      const response = await fetchFn(resource(url), { signal: controller.signal });
+      if (!response.ok || response.headers?.get?.('content-type')?.includes('text/html'))
+        return unavailable();
+      const data = await response.arrayBuffer();
+      if (!data?.byteLength) return unavailable();
+      const decoded = await this.ctx.decodeAudioData(data);
+      if (generation !== this.cacheGeneration) return null;
+      // Keep the small shared word/prompt banks and a handful of recent pages.
+      if (this.bufferCache.size >= 8) {
+        for (const key of this.bufferCache.keys()) {
+          if (key !== foleyUrl) {
+            this.bufferCache.delete(key);
+            break;
+          }
+        }
       }
-      const contentType = response.headers?.get?.('content-type') ?? '';
-      if (contentType && contentType.includes('text/html')) {
-        this.failedUrlCache.add(url);
-        return null;
-      }
-      const arrayBuffer = await response.arrayBuffer();
-      if (!arrayBuffer || arrayBuffer.byteLength === 0) {
-        this.failedUrlCache.add(url);
-        return null;
-      }
-      const decoded = await this.ctx.decodeAudioData(arrayBuffer.slice(0));
       this.bufferCache.set(url, decoded);
       return decoded;
     } catch {
-      this.failedUrlCache.add(url);
-      return null;
+      return unavailable();
+    } finally {
+      clearTimeout(timeout);
     }
   }
 
@@ -373,15 +424,16 @@ export class AudioMixer {
     this.syncSharedContext();
     this.cancelSpeech();
 
+    if (this.hidden) return { usedFallback: false, durationMs: 0 };
     const speechId = ++this.speechCounter;
     const rate = options.rate ?? 0.96;
-    const estimatedDurationMs =
-      options.durationMs ?? estimateSpeechDurationMs(options.text, rate);
+    const estimatedDurationMs = options.durationMs ?? estimateSpeechDurationMs(options.text, rate);
 
     let cancelled = false;
     let finished = false;
     let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
     let activeSource: AudioBufferSourceNode | null = null;
+    let activeGain: GainNode | null = null;
 
     const finalize = (wasCancelled: boolean) => {
       if (finished) return;
@@ -393,8 +445,22 @@ export class AudioMixer {
       if (activeSource) {
         try {
           activeSource.onended = null;
-          activeSource.stop();
-          activeSource.disconnect();
+          if (wasCancelled && activeGain && this.ctx?.state === 'running') {
+            const t = this.ctx.currentTime;
+            const source = activeSource,
+              gain = activeGain;
+            gain.gain.cancelScheduledValues(t);
+            gain.gain.setValueAtTime(gain.gain.value, t);
+            gain.gain.linearRampToValueAtTime(0, t + 0.016);
+            source.onended = () => {
+              source.disconnect();
+              gain.disconnect();
+            };
+            source.stop(t + 0.02);
+          } else {
+            activeSource.disconnect();
+            activeGain?.disconnect();
+          }
         } catch {
           // Already stopped
         }
@@ -433,8 +499,9 @@ export class AudioMixer {
     options.onStart?.();
 
     // 1) Try real audio URL if provided and Web Audio is available
-    if (options.url && this.ctx && this.buses.speech) {
-      const buffer = await this.loadAudioBuffer(options.url);
+    const clip = voiceClip(options.text, options.url);
+    if (!this.muted && clip && this.ctx && this.buses.speech) {
+      const buffer = await this.loadAudioBuffer(clip.url);
       if (cancelled) {
         return { usedFallback: false, durationMs: 0 };
       }
@@ -442,16 +509,28 @@ export class AudioMixer {
         try {
           const source = this.ctx.createBufferSource();
           source.buffer = buffer;
-          source.playbackRate.value = rate;
+          const seek = Math.max(0, (options.offsetMs ?? 0) / 1000);
+          const length = Math.max(
+            0,
+            Math.min(buffer.duration - clip.offset, clip.duration ?? Infinity) - seek,
+          );
+          // Recorded voices already have their intended pacing and pitch.
+          source.playbackRate.value = 1;
           const gainNode = this.ctx.createGain();
+          activeGain = gainNode;
           gainNode.gain.value = options.volume ?? 1;
+          if (seek > 0) {
+            const now = this.ctx.currentTime;
+            gainNode.gain.setValueAtTime(0, now);
+            gainNode.gain.linearRampToValueAtTime(options.volume ?? 1, now + 0.014);
+          }
           source.connect(gainNode);
           gainNode.connect(this.buses.speech);
           activeSource = source;
 
-          const durationMs = Math.round((buffer.duration * 1000) / Math.max(0.5, rate));
+          const durationMs = Math.round(length * 1000);
           source.onended = () => finalize(false);
-          source.start(0);
+          source.start(0, clip.offset + seek, length);
           return { usedFallback: false, durationMs };
         } catch {
           // Fall through to synthesis fallback
@@ -464,9 +543,14 @@ export class AudioMixer {
     }
 
     // 2) Graceful offline fallback: subtle warm voice-cue tone + Web Speech API (if available) + deterministic timer
-    this.playSoftSpeechCueTone();
+    if (!this.muted) this.playSoftSpeechCueTone();
 
-    if (!this.muted && typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+    if (
+      !this.muted &&
+      typeof window !== 'undefined' &&
+      'speechSynthesis' in window &&
+      typeof SpeechSynthesisUtterance !== 'undefined'
+    ) {
       try {
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(options.text);
@@ -507,15 +591,48 @@ export class AudioMixer {
     }
   }
 
-  /** Plays a tactile procedural Web Audio SFX preset on the `sfx` bus. */
-  playSfx(preset: SfxPreset): void {
+  /** Play a short prop sound on the effects bus. Never wait for a network
+   * request once the gesture has started, or its sound could arrive late. */
+  playSfx(preset: SfxPreset, levelScale = 1): void {
     this.syncSharedContext();
-    if (this.muted || !this.ctx || !this.buses.sfx) return;
+    if (this.hidden || this.muted || !this.ctx || !this.buses.sfx) return;
     if (this.ctx.state === 'suspended') return;
 
     try {
       const now = this.ctx.currentTime;
+      if (Object.hasOwn(foley, preset)) {
+        const buffer = this.bufferCache.get(foleyUrl);
+        if (buffer) {
+          const [at, length, level, rate] = foley[preset as keyof typeof foley];
+          const sample = this.ctx.createBufferSource(),
+            volume = this.ctx.createGain();
+          sample.buffer = buffer;
+          sample.playbackRate.value = rate;
+          volume.gain.value = level * levelScale;
+          sample.connect(volume);
+          volume.connect(this.buses.sfx);
+          sample.onended = () => {
+            sample.disconnect();
+            volume.disconnect();
+          };
+          sample.start(now, at, length);
+          return;
+        }
+        void this.loadAudioBuffer(foleyUrl);
+      }
       switch (preset) {
+        case 'land':
+        case 'edge':
+        case 'slide':
+          this.synthNoiseBurst(now, 0.135, 640, 2160, 0.09);
+          break;
+        case 'clink':
+        case 'tick':
+          this.synthSweep(now, 980, 540, 0.06, 'sine', 0.1);
+          break;
+        case 'splash':
+          this.synthNoiseBurst(now, 0.24, 600, 2600, 0.11);
+          break;
         case 'page-turn':
           this.synthNoiseBurst(now, 0.24, 900, 2200, 0.22);
           break;
@@ -661,7 +778,9 @@ export class AudioMixer {
     this.stopBgm();
     this.cancelSpeech();
     this.bufferCache.clear();
-    this.failedUrlCache.clear();
+    this.retryAfter.clear();
+    this.inFlight.clear();
+    this.cacheGeneration++;
   }
 }
 

@@ -152,7 +152,8 @@ function buildPipsHoneyPicnicBible(
     },
   ];
 
-  const corePattern = 'the';
+  // The shortest arcs repeat the greeting or the bear's name on every page.
+  const corePattern = spreadCount === 2 ? 'Good' : spreadCount === 3 ? 'Pip' : 'the';
 
   const allNineSpreads: StorySpreadDraft[] = [
     {
@@ -429,6 +430,7 @@ function buildPipsHoneyPicnicBible(
           id: 'hs-s6-pink-flower',
           label: 'Pink Petal',
           spokenWord: 'petal',
+          linkedMechanismHint: 'flap',
           side: 'left',
           position: [-1.35, 0.35, 0.35],
         },
@@ -607,20 +609,24 @@ function buildPipsHoneyPicnicBible(
     const sampledIndices = Array.from({ length: targetCount }, (_, i) =>
       Math.round((i * (allNineSpreads.length - 1)) / (targetCount - 1)),
     );
+    // Hide & Seek supplies two repetitions of the target article before sunset.
+    if (targetCount === 5) sampledIndices[3] = 5;
     if (targetCount >= 6 && !sampledIndices.includes(4)) {
       sampledIndices[Math.floor(targetCount / 2)] = 4;
     }
     selectedSpreads = sampledIndices.map((sourceIdx, i) => {
       const source = structuredClone(allNineSpreads[sourceIdx]!);
       const newNum = i + 1;
+      const rename = (id:string)=>id.replace(/(^|-)s\d+(?=-|$)/,(_,prefix:string)=>prefix+'s'+newNum);
       source.index = i;
+      source.title=source.title.replace(/^\d+\./,newNum+'.');
+      source.hotspots=source.hotspots.map(h=>({...h,id:rename(h.id),linkedCharacterId:h.linkedCharacterId?rename(h.linkedCharacterId):undefined}));
+      source.sentences=source.sentences.map(sentence=>({...sentence,id:rename(sentence.id)}));
       source.id = `spread-${newNum}-${source.id.split('-').slice(2).join('-')}`;
       source.interactiveTask = {
         ...source.interactiveTask,
         id: `task-s${newNum}`,
-        targetIds: source.interactiveTask.targetIds.map((tid) =>
-          tid.replace(/^s\d+-mech-/, `s${newNum}-mech-`),
-        ),
+        targetIds: source.interactiveTask.targetIds.map(rename),
       };
       return source;
     });

@@ -1,3 +1,5 @@
+import { resource } from './resources.ts';
+import { repairEdition } from './chapter.ts';
 import { parseBookManifest, type BookManifest } from '@paperstage/schema';
 import { pipsHoneyPicnicManifest } from './pipsHoneyPicnic.ts';
 
@@ -12,6 +14,7 @@ export interface BookshelfBookItem {
   spreadCount: number;
   coverColor: string;
   manifestPath?: string;
+  offlineFallback?: boolean;
   source: 'bundled' | 'generated';
 }
 
@@ -38,7 +41,7 @@ export async function fetchBookshelfCatalog(
   fetchImpl: typeof fetch = globalThis.fetch,
 ): Promise<BookshelfBookItem[]> {
   try {
-    const response = await fetchImpl('/books/index.json');
+    const response = await fetchImpl(resource('/books/index.json'));
     if (!response.ok) {
       return [BUNDLED_BOOK_ITEM];
     }
@@ -75,10 +78,12 @@ export async function loadBookManifestBySlug(
     return pipsHoneyPicnicManifest;
   }
 
-  const response = await fetchImpl(`/books/${encodeURIComponent(slug)}/book.json`);
+  const response = await fetchImpl(resource(`/books/${encodeURIComponent(slug)}/book.json`));
   if (!response.ok) {
     throw new Error(`Failed to load book manifest for "${slug}" (${response.status})`);
   }
   const raw = await response.json();
-  return parseBookManifest(raw);
+  // Read-time compatibility also covers the narration clock and rewind controls.
+  const book = parseBookManifest(raw);
+  return { ...book, spreads: book.spreads.map((spread) => repairEdition(spread)) };
 }
