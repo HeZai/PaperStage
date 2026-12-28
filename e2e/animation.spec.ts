@@ -63,15 +63,23 @@ for (const { index, beats } of poses) {
     }
     await page.mouse.move(-5, -5);
     await page.clock.pauseAt(new Date('2025-01-02T00:00:00Z'));
-    await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.evaluate(
-      () =>
-        new Promise<void>((resolve) => {
-          const q = matchMedia('(prefers-reduced-motion: reduce)');
-          if (!q.matches) resolve();
-          else q.addEventListener('change', () => resolve(), { once: true });
-        }),
-    );
+    // 必须在 emulateMedia 之前挂载监听：emulateMedia 会同步更新 matches，但异步派发 change 事件；
+    // 按标准派发顺序，后创建的 MediaQueryList 收到 change 时，Theatre 自身的 resetClock() 必然已执行并排入首帧 rAF。
+    const reducedMotion = await page.evaluateHandle(() => {
+      const q = matchMedia('(prefers-reduced-motion: reduce)');
+      const done = !q.matches
+        ? Promise.resolve()
+        : new Promise<void>((resolve) => {
+            q.addEventListener('change', () => resolve(), { once: true });
+          });
+      return { q, done };
+    });
+    try {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await reducedMotion.evaluate(({ done }) => done);
+    } finally {
+      await reducedMotion.dispose();
+    }
     await page.clock.runFor(32);
     if (index < 0) {
       await touch(page, part(page, 'pip'));
