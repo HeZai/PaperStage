@@ -8,7 +8,9 @@ const scene = '.scene-host';
 const canvas = scene + ' canvas';
 const reader = (page: Page) => page.locator('.reader');
 
-test.use({ serviceWorkers: 'block', viewport: { width: 1180, height: 820 } });
+// Continuous trace screenshots compete with SwiftShader during live timing.
+// Playwright still captures the failed frame and the explicit sample data.
+test.use({ serviceWorkers: 'block', viewport: { width: 1180, height: 820 }, trace: 'off' });
 test.describe.configure({ timeout: 120_000 });
 
 async function expectPrint(page: Page, phase: string, n = 1) {
@@ -343,65 +345,59 @@ test('a library stage link opens a working volume on small screens @regression',
   await expect(page.locator(field)).toHaveAttribute('data-state', 'success');
 });
 
-test.describe('Live pop-up frame pacing', () => {
-  // Continuous screenshots compete with SwiftShader. Sample real animation
-  // frames, without a mock clock or simulated renderer name.
-  test.use({ trace: 'off' });
-
-  test('both paper responses and a bound turn keep moving @regression', async ({ page }, info) => {
-    for (const [slug, width, height] of [
-      ['bear-borrows-the-moon', 390, 844],
-      ['the-last-ferry', 1180, 820],
-    ] as const) {
-      await page.setViewportSize({ width, height });
-      await page.goto('/#read/' + slug);
-      await expect(reader(page)).toHaveAttribute('data-book', slug);
-      await expectPrint(page, 'ready');
-      const driver = await reader(page).getAttribute('data-graphics');
-      expect(['accelerated', 'software']).toContain(driver);
-      if (driver === 'software') await page.locator('.graphics-close').click();
-      await page.evaluate(() => document.fonts.ready);
-      const series = await page.evaluate(async () => {
-        const host = document.querySelector<HTMLElement>('.scene-host')!;
-        const surface = host.querySelector('canvas')!;
-        async function run(button: string, phase: 'playing' | 'opening', id: string) {
-          const times: number[] = [];
-          const start = performance.now();
-          document.querySelector<HTMLButtonElement>(button)!.click();
-          while (performance.now() - start < 15000) {
-            const now = await new Promise<number>((resolve) => requestAnimationFrame(resolve));
-            if (!surface.isConnected) throw Error('Canvas replaced during motion');
-            if (host.dataset.scene !== id) continue;
-            if (host.dataset.phase === phase) times.push(now);
-            if (times.length && host.dataset.phase === 'ready') {
-              times.push(now);
-              const intervals = times.slice(1).map((t, i) => t - times[i]!).sort((a, b) => a - b);
-              const ms = now - times[0]!;
-              return {
-                button, frames: intervals.length, ms, fps: 1000 * intervals.length / ms,
-                p95: intervals[Math.floor(.95 * intervals.length)]!,
-              };
-            }
+test('both paper responses and a bound turn keep moving @regression', async ({ page }, info) => {
+  for (const [slug, width, height] of [
+    ['bear-borrows-the-moon', 390, 844],
+    ['the-last-ferry', 1180, 820],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/#read/' + slug);
+    await expect(reader(page)).toHaveAttribute('data-book', slug);
+    await expectPrint(page, 'ready');
+    const driver = await reader(page).getAttribute('data-graphics');
+    expect(['accelerated', 'software']).toContain(driver);
+    if (driver === 'software') await page.locator('.graphics-close').click();
+    await page.evaluate(() => document.fonts.ready);
+    const series = await page.evaluate(async () => {
+      const host = document.querySelector<HTMLElement>('.scene-host')!;
+      const surface = host.querySelector('canvas')!;
+      async function run(button: string, phase: 'playing' | 'opening', id: string) {
+        const times: number[] = [];
+        const start = performance.now();
+        document.querySelector<HTMLButtonElement>(button)!.click();
+        while (performance.now() - start < 15000) {
+          const now = await new Promise<number>((resolve) => requestAnimationFrame(resolve));
+          if (!surface.isConnected) throw Error('Canvas replaced during motion');
+          if (host.dataset.scene !== id) continue;
+          if (host.dataset.phase === phase) times.push(now);
+          if (times.length && host.dataset.phase === 'ready') {
+            times.push(now);
+            const intervals = times.slice(1).map((t, i) => t - times[i]!).sort((a, b) => a - b);
+            const ms = now - times[0]!;
+            return {
+              button, frames: intervals.length, ms, fps: 1000 * intervals.length / ms,
+              p95: intervals[Math.floor(.95 * intervals.length)]!,
+            };
           }
-          throw Error('Missing motion or stuck at ' + button + ' ' + JSON.stringify(host.dataset));
         }
-        return [
-          await run('.scene-partner', 'playing', 'page-1'),
-          await run('.next-page', 'opening', 'page-2'),
-          await run('.find-target', 'playing', 'page-2'),
-        ];
-      });
-      const report = { slug, width, height, driver, series };
-      console.log('Pop-up frames', JSON.stringify(report));
-      await info.attach(slug + '-frames', { body: JSON.stringify(report), contentType: 'application/json' });
-      const software = driver === 'software';
-      for (const sample of series) {
-        expect(sample.frames, sample.button).toBeGreaterThan(software ? 4 : 16);
-        expect(sample.fps, sample.button).toBeGreaterThan(software ? 6 : 20);
-        expect(sample.p95, sample.button).toBeLessThan(software ? 350 : 80);
+        throw Error('Missing motion or stuck at ' + button + ' ' + JSON.stringify(host.dataset));
       }
-      await page.locator('.reader-back').click();
-      await expect(page.locator('.books-grid')).toBeVisible();
+      return [
+        await run('.scene-partner', 'playing', 'page-1'),
+        await run('.next-page', 'opening', 'page-2'),
+        await run('.find-target', 'playing', 'page-2'),
+      ];
+    });
+    const report = { slug, width, height, driver, series };
+    console.log('Pop-up frames', JSON.stringify(report));
+    await info.attach(slug + '-frames', { body: JSON.stringify(report), contentType: 'application/json' });
+    const software = driver === 'software';
+    for (const sample of series) {
+      expect(sample.frames, sample.button).toBeGreaterThan(software ? 4 : 16);
+      expect(sample.fps, sample.button).toBeGreaterThan(software ? 6 : 20);
+      expect(sample.p95, sample.button).toBeLessThan(software ? 350 : 80);
     }
-  });
+    await page.locator('.reader-back').click();
+    await expect(page.locator('.books-grid')).toBeVisible();
+  }
 });
