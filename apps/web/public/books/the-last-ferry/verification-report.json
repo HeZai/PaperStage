@@ -2,11 +2,11 @@
   "schemaVersion": "1.0.0",
   "slug": "the-last-ferry",
   "bookId": "the-last-ferry",
-  "verifiedAt": "2026-12-29T22:17:44.675Z",
+  "verifiedAt": "2026-12-29T23:36:00.244Z",
   "passed": true,
   "browser": "Chromium 159.0.8154.58",
   "bookSha256": "b2b30bee3da75a1b5c51208e8503055a2905f89f0979d60f8bc8407430c32468",
-  "serviceWorkerSha256": "cf40c35f6ef66a103a6dfae6e5baa3477ea615d532a87e5f8fe56fc1b3b8455d",
+  "serviceWorkerSha256": "4a138cd4431f34464928eaa7ff89744c0c9a9da4f957cc5053ffae6006b0ca66",
   "ipadLandscapeCheck": {
     "viewport": {
       "width": 1180,

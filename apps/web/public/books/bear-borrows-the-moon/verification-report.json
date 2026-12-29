@@ -2,11 +2,11 @@
   "schemaVersion": "1.0.0",
   "slug": "bear-borrows-the-moon",
   "bookId": "bear-borrows-the-moon",
-  "verifiedAt": "2026-12-29T22:17:44.675Z",
+  "verifiedAt": "2026-12-29T23:36:00.244Z",
   "passed": true,
   "browser": "Chromium 159.0.8154.58",
   "bookSha256": "e4000bd24b5aaa6f7b1a22a4e0b3755c4ac42203b956898a4ae50152fc76b098",
-  "serviceWorkerSha256": "cf40c35f6ef66a103a6dfae6e5baa3477ea615d532a87e5f8fe56fc1b3b8455d",
+  "serviceWorkerSha256": "4a138cd4431f34464928eaa7ff89744c0c9a9da4f957cc5053ffae6006b0ca66",
   "ipadLandscapeCheck": {
     "viewport": {
       "width": 1180,

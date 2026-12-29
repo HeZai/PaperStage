@@ -2,11 +2,11 @@
   "schemaVersion": "1.0.0",
   "slug": "tiger-cubs-lion-dance",
   "bookId": "tiger-cubs-lion-dance",
-  "verifiedAt": "2026-12-29T22:17:44.675Z",
+  "verifiedAt": "2026-12-29T23:36:00.244Z",
   "passed": true,
   "browser": "Chromium 159.0.8154.58",
   "bookSha256": "dec0c152f5e5b175f9454a2f1025a077ea64698bad6d5d9837b33a17908e6811",
-  "serviceWorkerSha256": "cf40c35f6ef66a103a6dfae6e5baa3477ea615d532a87e5f8fe56fc1b3b8455d",
+  "serviceWorkerSha256": "4a138cd4431f34464928eaa7ff89744c0c9a9da4f957cc5053ffae6006b0ca66",
   "ipadLandscapeCheck": {
     "viewport": {
       "width": 1180,

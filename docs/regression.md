@@ -2,7 +2,7 @@
 
 **50 / 50 books passed** · 360 scenes · 720 interactive paper pieces · 360 foreground outlines · 6562 playable word positions
 
-Playwright tested the production build with Chromium 159.0.8154.58 on 2026-12-29T22:17:44.675Z. Touch emulation covered 1180 × 820 and 390 × 844 viewports, for 720 page visits. The phone used a Chinese browser locale to check that the interface stayed in English.
+Playwright tested the production build with Chromium 159.0.8154.58 on 2026-12-29T23:36:00.244Z. Touch emulation covered 1180 × 820 and 390 × 844 viewports, for 720 page visits. The phone used a Chinese browser locale to check that the interface stayed in English.
 
 This run disabled WebGL and requested reduced motion. It checks the graphics notice, the original paintings, the two interactive subjects on each page and the pull tabs. Every page has its own foreground outline in the book data. The memory figures in the JSON reports are estimates for a three-page window.
 
@@ -16,7 +16,7 @@ Recorded narration covers 354 pages. The other 6 pages use timed shared reading.
 
 Each SHA-256 digest covers the released manifest, the paintings in reading order, the book recording and its unique shared audio files sorted by path. The service worker identifies the release, including the app and its list of asset hashes.
 
-Service worker SHA-256 `cf40c35f6ef66a103a6dfae6e5baa3477ea615d532a87e5f8fe56fc1b3b8455d`
+Service worker SHA-256 `4a138cd4431f34464928eaa7ff89744c0c9a9da4f957cc5053ffae6006b0ca66`
 
 Run `npm run build && npm run test:books` to repeat the checks. Append `-- --report` to write these results and the per-book JSON reports after the full run passes.
 
