@@ -259,6 +259,20 @@ test('cancelled pulls, rapid replays and the visible opening after a turn @regre
   await expectPrint(page, 'ready');
   await expect(page.locator(subject)).toHaveAttribute('aria-pressed', 'true');
   expect(await pixels()).toBe(restingPixels);
+  // A slow driver misses every scheduled frame in the middle of the turn.
+  await forward();
+  await page.clock.fastForward(145);
+  await page.clock.fastForward(535);
+  await expectPrint(page, 'opening', 2);
+  expect(difference(await sample(), curl)).toBeLessThan(difference(curl, rising) * .5);
+  await click(subject);
+  await expect(page.locator(field)).toHaveAttribute('data-state', 'new');
+  await page.clock.fastForward(420);
+  await expectPrint(page, 'ready', 2);
+  await click('.previous-page');
+  await page.locator(field + ' img').evaluate((img: HTMLImageElement) => img.decode());
+  await page.clock.fastForward(1100);
+  await expectPrint(page, 'ready');
   await click('.switch-view');
   await page.clock.fastForward(1050);
   await expect(host).toHaveAttribute('data-view', 'close-up');

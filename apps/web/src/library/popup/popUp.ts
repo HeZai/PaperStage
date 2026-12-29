@@ -146,6 +146,7 @@ export class PopUp {
   private lastFlat?: THREE.Texture;
   private raisedBack?: THREE.Texture;
   private delay = 0;
+  private lastTurn = 0;
   private height = 1;
 
   constructor(cover: string, map: THREE.Texture) {
@@ -169,6 +170,7 @@ export class PopUp {
     this.turning = this.paper;
     this.backwards = backwards;
     this.delay = this.turning ? 475 : 0;
+    this.lastTurn = 0;
     this.paper = endpaper(flat.image as PaperImage, clue, reach);
     this.panel.material.map = map;
     this.volume.show(this.paper);
@@ -189,6 +191,10 @@ export class PopUp {
   }
 
   update(root: THREE.Group, elapsed: number, x: number, y: number) {
+    // If a slow frame skipped the middle of the curl, show the arched
+    // leaf once. Keep the original end time and skip completed turns.
+    if (this.turning && this.lastTurn < 240 && elapsed > 375 && elapsed < this.delay + 500) elapsed = 300;
+    this.lastTurn = elapsed;
     const turn = this.delay ? smoothstep(140, this.delay, elapsed) : 1;
     const folding = !!this.turning && elapsed < 140;
     if (this.turning) {

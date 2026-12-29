@@ -55,7 +55,7 @@ Run `npm run build`, then `npm run test:scenes`. This drives the production bund
 
 The test observes real touch input, drawing commands, the two distinct responses, return to the original pose, idle rendering, texture and geometry counts and context release. A failed comparison saves the changed frame in `dist/scene-failures`. A complete comparison writes `dist/scene-checks.json` with per-page metrics, book hashes and the service worker hash.
 
-Each run turns all 50 volumes both ways. During every turn it samples the outgoing fold, the curved leaf and the rising print at 75, 285 and 650 ms. It presses the tab during the fold, checks that the incoming page has received no action and compares each returning picture with the original resting frame. These checks cover the raised book in addition to the separate sheet tests for the flat layout.
+Each run turns all 50 volumes both ways. During every turn it samples the outgoing fold, the curved leaf and the rising print at 75, 285 and 650 ms. It presses the tab during the fold, checks that the incoming page has received no action and compares each returning picture with the original resting frame. A separate regression skips from 145 to 680 ms to check that a slow driver still draws the curved leaf once and finishes on time. These checks cover the raised book in addition to the separate sheet tests for the flat layout.
 
 For an intentional art change, regenerate and review only the affected books. The update command captures references. A separate comparison checks them.
 
