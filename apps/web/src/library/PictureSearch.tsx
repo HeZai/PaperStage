@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
-import { Hand, Lightbulb, RotateCcw, Star, X, ZoomIn } from 'lucide-react';
+import { BookOpen, Image, Hand, Lightbulb, RotateCcw, Star, X, ZoomIn } from 'lucide-react';
 import type { Discovery, SpreadSpec } from '@paperstage/schema';
 import { getGraphics, type Graphics } from '../engine/graphics.ts';
 import { picture } from '../data/resources.ts';
@@ -19,20 +19,21 @@ interface PictureChallenge {
 
 interface Props {
   spread: SpreadSpec;
+  cover: string;
   challenge: PictureChallenge;
   onGraphics: (mode: Graphics) => void;
 }
 
 type Part = 'main' | 'partner';
 
-function anchor({ x, y }: { x: number; y: number }) {
+function anchor({ x, y }: { x: number; y: number }, part = 0) {
   return {
-    left: 'clamp(22px, ' + x / 10 + '%, 100% - 22px)',
-    top: 'clamp(22px, ' + y / 10 + '%, 100% - 22px)',
+    left: 'clamp(22px, var(--x' + part + ', ' + x / 10 + '%), 100% - 22px)',
+    top: 'clamp(22px, var(--y' + part + ', ' + y / 10 + '%), 100% - 22px)',
   };
 }
 
-export function PictureSearch({ spread, challenge, onGraphics }: Props) {
+export function PictureSearch({ spread, challenge, onGraphics, cover }: Props) {
   const { clue, found, count, total, onFound, onOpen } = challenge;
   const asset = spread.sceneLayers[0]!.asset!;
   const [state, setState] = useState<'new' | 'hint' | 'guide' | 'success'>(found ? 'success' : 'new');
@@ -46,6 +47,7 @@ export function PictureSearch({ spread, challenge, onGraphics }: Props) {
   const tab = useRef<HTMLButtonElement>(null);
   const engine = useRef<Theatre | undefined>(undefined);
   const [ready, setReady] = useState(false);
+  const [raised, setRaised] = useState(true);
   const dragged = useRef(false);
   const drag = useRef<{ id: number; start: number; amount: number } | null>(null);
   const main = useMemo(() => grip(clue.cut), [clue]);
@@ -100,7 +102,7 @@ export function PictureSearch({ spread, challenge, onGraphics }: Props) {
     drag.current = null;
     tab.current?.style.removeProperty('--pull');
     zoom.current?.close();
-    engine.current?.clear();
+    engine.current?.clear(true);
     // The success flag can also change while playing the same scene.
   }, [spread]);
 
@@ -109,12 +111,12 @@ export function PictureSearch({ spread, challenge, onGraphics }: Props) {
     const stage = engine.current;
     if (!img || !stage || !ready || missing) return;
     const show = () => {
-      if (img.naturalWidth && !missing) stage.show(spread.id, img, clue);
+      if (img.naturalWidth && !missing) stage.show(spread.id, spread.index, img, clue, cover);
     };
     if (img.complete) show();
     else img.addEventListener('load', show, { once: true });
     return () => img.removeEventListener('load', show);
-  }, [spread, ready, missing, clue]);
+  }, [spread, ready, missing, clue, cover]);
 
   function play(part: Part) {
     onOpen();
@@ -148,6 +150,15 @@ export function PictureSearch({ spread, challenge, onGraphics }: Props) {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) * 1000 / rect.width;
     const y = (e.clientY - rect.top) * 1000 / rect.height;
+    if (host.current?.dataset.view === 'pop-up') {
+      if (!host.current.dataset.scene) return;
+      const part = engine.current?.pick(x, y);
+      if (part) play(part);
+      else if (button) play(button.classList.contains('find-target') ? 'main' : 'partner');
+      else if (success) play('main');
+      else help();
+      return;
+    }
     const first = distanceToCut(clue.cut, x, y);
     const second = distanceToCut(clue.layer, x, y);
     // The exact silhouette wins even if two 44px finger targets overlap.
@@ -169,7 +180,7 @@ export function PictureSearch({ spread, challenge, onGraphics }: Props) {
     else play('main');
   }
 
-  return <div className="picture-page">
+  return <div className="picture-page" data-raised={raised && ready && !missing}>
     <div className="art-frame">
       <div ref={field} className="page-art find-field" data-state={state} data-action={action}
         hidden={missing} onClick={touch}
@@ -182,7 +193,7 @@ export function PictureSearch({ spread, challenge, onGraphics }: Props) {
           draggable={false} onError={() => setMissing(true)} fetchPriority="high" />}
         <div className="scene-host" ref={host} aria-hidden="true" />
         {asset.src.endsWith('indigo-garden/page-6.webp') && <span className="flower-sign" aria-hidden="true" />}
-        <button type="button" style={anchor(partner)} className="scene-partner"
+        <button type="button" style={anchor(partner, 1)} className="scene-partner"
           aria-label={clue.partnerLabel} title={clue.partnerLabel} />
         <button type="button" style={anchor(main)} className="find-target"
           aria-label={clue.question} aria-pressed={success} />
@@ -211,7 +222,7 @@ export function PictureSearch({ spread, challenge, onGraphics }: Props) {
               const d = drag.current;
               if (!d || d.id !== e.pointerId) return;
               d.amount = Math.max(0, Math.min(1, (e.clientY - d.start) / 56));
-              e.currentTarget.style.setProperty('--pull', (d.amount * 24).toFixed(2) + 'px');
+              e.currentTarget.style.setProperty('--pull', (d.amount * 19).toFixed(2) + 'px');
               engine.current?.pull(d.amount);
             }}
             onPointerUp={(e) => { if (e.pointerId === drag.current?.id) release(false) }}
@@ -220,6 +231,15 @@ export function PictureSearch({ spread, challenge, onGraphics }: Props) {
             onClick={(e) => { if (!e.detail || !dragged.current) play('main') }}>
             <Hand size={17} />Pull
           </button>
+          {ready && <button type="button" className="switch-view"
+            title={raised ? 'Close-up view' : 'Pop-up view'} aria-label={raised ? 'Close-up view' : 'Pop-up view'}
+            onClick={() => {
+              engine.current?.setView(!raised);
+              setRaised(!raised);
+            }}>
+            {raised ? <Image size={19} /> : <BookOpen size={19} />}
+            <span>{raised ? 'Close-up' : 'Pop-up'}</span>
+          </button>}
           <button type="button" className="zoom-trigger" aria-label="Enlarge picture"
             onClick={() => { onOpen(); zoom.current?.showModal() }}><ZoomIn size={21} /></button>
         </div>

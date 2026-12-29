@@ -43,6 +43,8 @@ export function writeReports(books, version, serviceWorkerSha256) {
     const shared = wordBankPaths(book);
     assert.deepEqual(shared, Object.keys(voice.banks ?? {}).sort().map((id) => '/books/words/' + id + '.mp3'));
     const spreadCount = book.spreads.length;
+    const foregroundOutlines = new Set(book.guide.discoveries.map((d) => d.foreground.join(','))).size;
+    assert.equal(foregroundOutlines, spreadCount, 'Every scene needs its own foreground in ' + book.id);
     assert.ok(motion.passed && timeline.passed && motion.metrics.maxSlidingWindowGpuMb < 250);
     assert.equal(results.length, 2);
     for (const result of results) {
@@ -69,7 +71,9 @@ export function writeReports(books, version, serviceWorkerSha256) {
         sharedReadingPages: Object.keys(voice.readAlongMs ?? {}).length,
         wordGames: spreadCount, pictureGames: spreadCount, quizChoices: book.guide.quiz.choices.length,
       }),
-      passed('visual-asset-forge', { decodedCovers: 1, decodedIllustrations: tablet.spreadCountVerified }),
+      passed('visual-asset-forge', {
+        decodedCovers: 1, decodedIllustrations: tablet.spreadCountVerified, foregroundOutlines,
+      }),
       motion,
       { ...timeline, metrics: { ...timeline.metrics, clipsDecoded: tablet.clipsVerified,
         minRms: tablet.minRms, audioDurationMs: tablet.durationMs } },
@@ -92,22 +96,25 @@ export function writeReports(books, version, serviceWorkerSha256) {
   });
 
   const pages = books.reduce((sum, { book }) => sum + book.spreads.length, 0);
+  const foregrounds = reports.reduce((sum, r) => sum + r.stageQaSummary['visual-asset-forge'].metrics.foregroundOutlines, 0);
   const clips = reports.reduce((sum, r) => sum + r.mobileCheck.clipsVerified, 0);
   const words = reports.reduce((sum, r) => sum + r.stageQaSummary['story-pedagogy-author'].metrics.wordButtons, 0);
   const textOnly = reports.reduce((sum, r) => sum + r.stageQaSummary['story-pedagogy-author'].metrics.textOnlyWords, 0);
   const narrated = reports.reduce((sum, r) => sum + r.stageQaSummary['story-pedagogy-author'].metrics.englishNarrationPages, 0);
   const table = [
     '# Little Fox Library regression results', '',
-    '**50 / 50 books passed** · ' + pages + ' scenes · ' + (pages * 2) + ' paper pieces · ' +
-      words + ' playable word positions', '',
+    '**50 / 50 books passed** · ' + pages + ' scenes · ' + (pages * 2) + ' interactive paper pieces · ' +
+      foregrounds + ' foreground outlines · ' + words + ' playable word positions', '',
     'Playwright tested the production build with Chromium ' + version + ' on ' + verifiedAt + '. ' +
       'Touch emulation covered 1180 × 820 and 390 × 844 viewports, for ' + pages * 2 + ' page visits. ' +
       'The phone used a Chinese browser locale to check that the interface stayed in English.', '',
     'This run disabled WebGL and requested reduced motion. It checks the graphics notice, the original paintings, ' +
-      'the two interactive subjects on each page and the pull tabs. The memory figures in the JSON reports are ' +
-      'estimates for a three-page window.', '',
-    'Run `npm run test:scenes` to compare the Three.js scene on every page at rest and after activating ' +
-      'each paper piece. Run `npm run test:three:library` to check all ' + 2 * (pages - books.length) +
+      'the two interactive subjects on each page and the pull tabs. Every page has its own foreground ' +
+      'outline in the book data. The memory figures in the JSON reports are estimates for a three-page window.', '',
+    'The separate Three.js suite `npm run test:scenes` checks both the pop-up and close-up views of all ' +
+      books.length + ' books. It compares ' + (pages * 6).toLocaleString('en-US') + ' raster frames at rest and ' +
+      'after ' + (pages * 4).toLocaleString('en-US') + ' touches on the two interactive pieces. ' +
+      'Run `npm run test:three:library` to check all ' + 2 * (pages - books.length) +
       ' forward and reverse page turns in the offline web app.', '',
     'Each page included a touch on the supporting piece, a deliberate miss, two hints, a correct touch on the ' +
       'primary subject and a replay using the tab. Each book also included a keyboard retry. Tests checked the ' +
@@ -124,8 +131,8 @@ export function writeReports(books, version, serviceWorkerSha256) {
     'Service worker SHA-256 `' + serviceWorkerSha256 + '`', '',
     'Run `npm run build && npm run test:books` to repeat the checks. Append `-- --report` to write these ' +
       'results and the per-book JSON reports after the full run passes.', '',
-    '| # | Title and report | Level | Topic | Pages | Narrated | Word buttons | Text only | Clips | Tablet | Phone |',
-    '| ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+    '| # | Title and report | Level | Topic | Pages | Foregrounds | Narrated | Word buttons | Text only | Clips | Tablet | Phone |',
+    '| ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
   ];
   for (const [i, report] of reports.entries()) {
     const book = books[i].book;
@@ -135,6 +142,7 @@ export function writeReports(books, version, serviceWorkerSha256) {
     table.push('| ' + [
       i + 1, '[' + book.title + '](../' + file + ')', level.label + ' · ' + level.min + '–' + level.max,
       book.guide.topic, book.spreads.length,
+      report.stageQaSummary['visual-asset-forge'].metrics.foregroundOutlines,
       report.stageQaSummary['story-pedagogy-author'].metrics.englishNarrationPages,
       report.stageQaSummary['story-pedagogy-author'].metrics.wordButtons,
       report.stageQaSummary['story-pedagogy-author'].metrics.textOnlyWords, report.mobileCheck.clipsVerified,

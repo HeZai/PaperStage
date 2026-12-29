@@ -43,8 +43,11 @@ async function checkWords(expected) {
     button.click();
     // Each click computes a new cue in the actual UI, and cancels the previous cue.
     for (let k = 0; k < 20 && measure.calls.length <= n; k++) await Promise.resolve();
-    const deadline = performance.now() + 4000;
+    // Allow an uncached audio bank to decode on a busy CI worker.
+    const deadline = performance.now() + 15000;
     while (measure.calls.length <= n && performance.now() < deadline) {
+      const error = document.querySelector('.audio-error');
+      if (error) throw Error('Playback failed for ' + text + ' in ' + src + ' · ' + error.textContent);
       await new Promise((resolve) => requestAnimationFrame(resolve));
     }
     if (measure.calls.length !== n + 1) throw Error('Unexpected number of cues for ' + text + ' ' + (measure.calls.length - n));

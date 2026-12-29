@@ -43,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [pwa, web, offline, interactions, scenes, stage]
+        suite: [pwa, web, offline, interactions, scenes, stage, stage-level-1]
     env:
       CHROMIUM_PATH: /usr/bin/google-chrome
     steps:
@@ -94,11 +94,16 @@ jobs:
         if: matrix.suite == 'stage'
         env:
           PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
-        run: npx playwright test
+        run: npx playwright test --grep-invert 'Level-1 3D Pop-Up Book'
+      - name: Verify ten additional voiced pop-up editions
+        if: matrix.suite == 'stage-level-1'
+        env:
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: npx playwright test e2e/books/
       - name: Save pop-up failure traces
-        if: failure() && matrix.suite == 'stage'
+        if: failure() && startsWith(matrix.suite, 'stage')
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-results
+          name: playwright-results-${{ matrix.suite }}
           path: test-results/
           retention-days: 7

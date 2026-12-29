@@ -1,6 +1,8 @@
-# PaperStage
+# The PaperStage editions
 
-PaperStage is an English picture book with a working paper mechanism on every spread. The reader opens on *Pip’s Honey Picnic*, a nine-scene story about a bear, a kitten and a honeybee. The repository also contains an earlier export of the same story. Both editions have their own browser tests and share one bookshelf entry.
+[The main library](../README.md) has 50 English pop-ups. This guide covers the extra reader served at `/stage/`. Choose **Bookshelf** on its cover to open one of the ten narrated First stories adaptations or return to the main library. A library link without a separate stage adaptation opens the original pop-up.
+
+The stage reader opens on *Pip’s Honey Picnic*, a nine-scene story about a bear, a kitten and a honeybee. The repository also contains an earlier export of the same story. Both editions have their own browser tests and share one bookshelf entry.
 
 ## Run the reader
 
@@ -68,7 +70,7 @@ npx playwright install --with-deps chromium
 npm run test:all
 ```
 
-The full check runs strict TypeScript checks, Vitest, both production builds and Playwright. The browser tests serve the built reader on port 4174 by default. Use `E2E_PORT` to change it or `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to choose a specific Chromium build.
+This check runs strict TypeScript checks, Vitest, the production builds, Playwright, size checks and the library scene and reading suites. For the complete offline and interaction matrix see [CI](../.github/workflows/ci.yml). The browser tests serve the built reader on port 4174 by default. Use `E2E_PORT` to change it or `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to choose a specific Chromium build.
 
 | Command | Coverage |
 | --- | --- |

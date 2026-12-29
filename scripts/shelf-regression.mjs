@@ -10,6 +10,8 @@ import { catalogEntry, editions, root } from '../packages/pipeline/src/library.t
 const web = join(root, 'apps/web');
 const index = JSON.parse(readFileSync(join(web, 'dist/books/index.json'), 'utf8'));
 const books = index.books.filter((b) => b.summary).sort((a, b) => a.rank - b.rank);
+const stage = JSON.parse(readFileSync(join(web, 'dist/stage/stage-books/index.json'), 'utf8')).books;
+assert.equal(stage.length, 10);
 assert.deepEqual(books, editions().map(catalogEntry));
 assert.doesNotMatch(JSON.stringify(index), /\p{Script=Han}|pinyin/iu);
 const executablePath = process.env.CHROMIUM_PATH || ['/usr/bin/chromium', '/usr/bin/google-chrome'].find(existsSync);
@@ -27,6 +29,9 @@ async function checkJackets(page, viewport) {
   })));
   assert.deepEqual(cards, books.map(({ slug, title, coverSrc }) => ({ slug, title, src: coverSrc, action: 'Read ' + title })));
   assert.equal(await page.locator('.stage-link').getAttribute('href'), '/stage/');
+  const links = await page.locator('.stage-showcase a').evaluateAll((els) => els.map((el) =>
+    ({ title: el.textContent.trim(), href: el.getAttribute('href') })));
+  assert.deepEqual(links, stage.map(({ title, slug }) => ({ title, href: '/stage/?book=' + slug })));
   assert.doesNotMatch(await page.locator('.library').innerHTML(), /\p{Script=Han}|pinyin/iu);
   const widths = viewport.width < 600 ? [320, 360, 390, 414, 490, 600] : [601, 768, 801, 930, 931, 1041, 1161, 1280, 1440];
   const layoutErrors = [];
@@ -52,12 +57,12 @@ async function checkJackets(page, viewport) {
       const title = range.getBoundingClientRect();
       if (title.left < feature.left || title.top < feature.top || title.right > feature.right ||
           title.bottom > document.querySelector('#feature-open').getBoundingClientRect().top) bad.push('clipped banner title');
-      for (const el of document.querySelectorAll('.jacket-title, .volume-meta, .stage-link, .shelf-tools, .topic-strip button')) {
+      for (const el of document.querySelectorAll('.jacket-title, .volume-meta, .stage-link, .stage-pill, .shelf-tools, .topic-strip button')) {
         if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) {
           bad.push('clipped ' + el.tagName + '.' + el.className + ' ' + el.textContent);
         }
       }
-      for (const button of document.querySelectorAll('.volume-favorite, .topic-strip button, .layout-switch button, .select-shell, #feature-open, .stage-link')) {
+      for (const button of document.querySelectorAll('.volume-favorite, .topic-strip button, .layout-switch button, .select-shell, #feature-open, .stage-link, .stage-pill')) {
         const box = button.getBoundingClientRect();
         if (box.width < 43.5 || box.height < 43.5 || box.left < 0 || box.right > innerWidth + .5) bad.push(button.outerHTML.slice(0, 70));
       }
@@ -99,6 +104,10 @@ async function checkJackets(page, viewport) {
     }
   }
   assert.deepEqual(layoutErrors, [], 'Shelf layout regression');
+  if (process.env.SHELF_SCREENSHOTS) {
+    await page.locator('.stage-showcase').screenshot({ path: join(process.env.SHELF_SCREENSHOTS, 'stage-' + widths.at(-1) + '.png') });
+    await page.evaluate(() => window.scrollTo(0, 0));
+  }
   await page.setViewportSize(viewport);
   for (const [i, slug] of ['fox-above-the-clouds', 'bear-borrows-the-moon', 'leaf-boat-ahoy'].entries()) {
     await page.locator('.feature-dots button').nth(i).click();
@@ -158,6 +167,7 @@ async function checkFilters(page, viewport) {
   console.log('Checked', links.length, 'saved filter links at', viewport.width, 'px');
   await search.fill('nonexistent-title-98765');
   await page.locator('.shelf-empty').waitFor();
+  assert.equal(await page.locator('a[href^="/stage/"]').count(), 0, 'Stage links in search results');
   await verify([]);
   await page.locator('.shelf-empty button').click();
   await verify(books);
@@ -231,7 +241,7 @@ async function checkFilters(page, viewport) {
   assert.equal(await search.inputValue(), 'age 3 bear');
   assert.equal(await sort.inputValue(), 'shortest');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'book-bear-borrows-the-moon');
-  return { viewport, jacketWidths, links, searches, extraSearches, titleOrder: true, grades: 6, reset: true, restore: true };
+  return { viewport, jacketWidths, stageLinks: stage.length + 1, links, searches, extraSearches, titleOrder: true, grades: 6, reset: true, restore: true };
 }
 
 try {
@@ -242,6 +252,9 @@ try {
       reducedMotion: 'reduce', serviceWorkers: 'block' });
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
+    page.on('request', (req) => {
+      if (new URL(req.url()).pathname.startsWith('/stage/')) errors.push('Unexpected stage preload ' + req.url());
+    });
     page.on('response', (r) => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url()) });
     try {
       await page.goto(server.resolvedUrls.local[0], { waitUntil: 'domcontentloaded' });

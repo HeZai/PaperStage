@@ -8,6 +8,7 @@ import type { Profile } from './library.ts';
 import { BookQuiz, WordCard } from './ReadingActivities.tsx';
 import { useNarration } from './useNarration.ts';
 import { usePaperTurn } from './usePaperTurn.ts';
+import { picture } from '../data/resources.ts';
 import { SoundSettings } from './SoundSettings.tsx';
 import { soundscape } from './soundscape.ts';
 import { GraphicsNotice } from '../components/GraphicsNotice.tsx';
@@ -134,6 +135,17 @@ export default function PictureReader({ book, profile, save, mark, onExit, onFav
   const pageIndicator = (spread.index + 1) + ' / ' + total;
   const sharedReading = !spread.sentences[0]!.audioTrackId;
   const found = (profile.discoveries[book.id] ?? []).filter((page) => page < total);
+  // Warm only the next illustration. A decoded print lets the live
+  // book close and reopen without exposing an intermediate flat image.
+  useEffect(() => {
+    const next = book.spreads[index + 1]?.sceneLayers[0]?.asset?.src;
+    if (!next || !graphics || graphics === 'static') return;
+    const image = new Image();
+    image.fetchPriority = 'low';
+    image.src = picture(next);
+    void image.decode().catch(() => {});
+  }, [book, index, graphics]);
+
   const previous = useRef(index);
   useEffect(() => {
     if (previous.current === index) return;
@@ -198,7 +210,7 @@ export default function PictureReader({ book, profile, save, mark, onExit, onFav
               if (Math.abs(dx) > Math.max(52, Math.abs(dy) * 1.6)) move(index + (dx < 0 ? 1 : -1));
               swiping.current = null;
             }}>
-            <PictureSearch spread={spread} onGraphics={setGraphics} challenge={{
+            <PictureSearch spread={spread} cover={book.cover.coverColor} onGraphics={setGraphics} challenge={{
               clue: book.guide!.discoveries[index]!,
               found: found.includes(index), count: found.length, total, onOpen: stop,
               onFound: () => {

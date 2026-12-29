@@ -2,8 +2,9 @@ import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { createThreeTurn, type ThreeTurn } from './threeTurn.ts';
 import { captureLeaves, turnPainter, type Leaves } from './turnSurface.ts';
 
-function enabled() {
-  return !document.hidden && !matchMedia('(prefers-reduced-motion: reduce), (max-height: 580px)').matches;
+function enabled(book: HTMLElement) {
+  // Raised books turn their own leaves on the same 3D volume.
+  return !book.querySelector('.picture-page[data-raised=true]') && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce), (max-height: 580px)').matches;
 }
 
 /** A short-lived visual layer. A second turn, interruption or media query
@@ -16,7 +17,7 @@ export function usePaperTurn(index: number, total: number, setIndex: (value: num
     // Warm up shaders in spare time on two-page layouts. An immediate turn
     // still initialises synchronously, including browsers without idle callbacks.
     const idle = window.requestIdleCallback?.(() => {
-      if (renderer.current === undefined && enabled() && book.current && getComputedStyle(book.current).display === 'grid') {
+      if (renderer.current === undefined && book.current && enabled(book.current) && getComputedStyle(book.current).display === 'grid') {
         renderer.current = createThreeTurn(accelerated) ?? null;
       }
     });
@@ -30,7 +31,7 @@ export function usePaperTurn(index: number, total: number, setIndex: (value: num
 
   const turn = useCallback((next: number) => {
     pending.current = null;
-    if (next !== index && next < total && book.current && enabled()) {
+    if (next !== index && next < total && book.current && enabled(book.current)) {
       const from = captureLeaves(book.current, accelerated);
       if (from) pending.current = { from, backwards: next < index };
     }
@@ -41,7 +42,7 @@ export function usePaperTurn(index: number, total: number, setIndex: (value: num
     const canvas = layer.current;
     const old = pending.current;
     pending.current = null;
-    if (!canvas || !old || !book.current || !enabled()) return;
+    if (!canvas || !old || !book.current || !enabled(book.current)) return;
     const to = captureLeaves(book.current, accelerated);
     if (!to || Math.abs(to.height - old.from.height) > to.height * .25) return;
     if (renderer.current === undefined) renderer.current = createThreeTurn(accelerated) ?? null;

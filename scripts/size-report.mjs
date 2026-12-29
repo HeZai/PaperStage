@@ -165,9 +165,11 @@ const scripts = details.filter((e) => initial.has(e.path) && e.path.endsWith('.j
 for (const entry of details.filter((e) => e.path.endsWith('.json'))) {
   assert.ok(scripts.includes('sha256-' + Buffer.from(entry.sha256, 'hex').toString('base64')), 'No integrity check for ' + entry.path);
 }
+// The extra 80 KB of JSON covers the third, hand-traced scenic fold on
+// every plate. It shares the painting with the interactive pieces.
 const budgets = {
   initialGzip: 100_000, readerGzip: 35_000, theatreGzip: 140_000, workerGzip: 33_000,
-  bookData: 1_700_000, totalBytes: 80_000_000, totalGzip: 76_000_000,
+  bookData: 1_780_000, totalBytes: 80_000_000, totalGzip: 76_000_000,
 };
 for (const [key, size] of Object.entries({
   bookData: groups.bookData.bytes, initialGzip: groups.initial.gzip, readerGzip: groups.reader.gzip,

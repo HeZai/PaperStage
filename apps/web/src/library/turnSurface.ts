@@ -1,3 +1,4 @@
+import { flowerSign } from './flowerSign.ts';
 import type { ThreeTurn } from './threeTurn.ts';
 import { BOOK_PAGE_WIDTH, evaluateCurvedPagePoint } from '../engine/pageCurve.ts';
 
@@ -77,16 +78,7 @@ function leaf(page: HTMLElement, ratio: number) {
       if (sign) {
         const rect = sign.getBoundingClientRect();
         const w = sign.offsetWidth, h = sign.offsetHeight;
-        ctx.translate(rect.x + rect.width / 2 - box.x, rect.y + rect.height / 2 - box.y);
-        ctx.rotate(-Math.PI / 36);
-        ctx.fillStyle = '#605035';
-        ctx.fillRect(-w / 2, -h / 2, w, h);
-        for (const x of [-w / 3, 0, w / 3]) {
-          ctx.beginPath();
-          ctx.arc(x, 0, .23 * h, 0, Math.PI * 2);
-          ctx.fillStyle = '#ffda74';
-          ctx.fill();
-        }
+        flowerSign(ctx, rect.x + rect.width / 2 - box.x, rect.y + rect.height / 2 - box.y, w, h);
       }
       ctx.restore();
       for (const control of page.querySelectorAll<HTMLElement>('.pull-tab, .find-prompt button')) {

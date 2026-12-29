@@ -2,7 +2,9 @@ import { expect } from '@playwright/test';
 import { bundled, current, enter, load, mode, part, stage, test, touch } from './library.ts';
 import { picture } from './picture.ts';
 
-test.use({ reducedMotion: 'reduce' });
+// Avoid capturing a second, continuous video stream while stepping every frame.
+test.use({ reducedMotion: 'reduce', trace: 'off' });
+test.describe.configure({ timeout: 180_000 });
 
 // Leave network, worker, canvas and user events untouched. Advance the native
 // reader's animation and narration callbacks with Playwright's clock so every

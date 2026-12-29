@@ -2,8 +2,9 @@ import * as THREE from 'three/src/Three.Core.js';
 import type { Discovery } from '@paperstage/schema';
 import { context, pigment, surface } from '../../engine/paper/art.ts';
 import { dieCut, paperGeometry, paperInk } from '../../engine/paper/dieCut.ts';
+import { flowerSign } from '../flowerSign.ts';
 import { extent, grip } from '../discovery.ts';
-import { cameraDistance, pose, type Motion } from './motion.ts';
+import { cameraDistance, pose, response, type Motion } from './motion.ts';
 
 const paperWidth = 1000;
 const V = THREE.Vector3;
@@ -49,34 +50,57 @@ export function printSheet(image: HTMLImageElement, clue: Discovery) {
   const base = context(back), ink = context(front);
   base.drawImage(image, 0, 0);
   ink.drawImage(image, 0, 0);
+  if (image.parentElement?.querySelector('.flower-sign')) {
+    for (const c of [base, ink]) flowerSign(c, .88125 * w, .0992 * h, .0645 * w, .0374 * h);
+  }
   const loops = [outline(clue.cut), outline(clue.layer)] as const;
-  for (const loop of loops) {
+  // A tinted lining belongs to this painting, even inside a moving cut.
+  // Downsample once so a lifted figure cannot reveal another visible face.
+  const wash = surface(10, 8);
+  const tint = context(wash);
+  tint.imageSmoothingQuality = 'high';
+  tint.drawImage(front, 0, 0, 10, 8);
+  const near = outline(clue.foreground);
+  for (const loop of [...loops, near]) {
     const path = stamp(loop, w, h);
     base.save();
-    base.shadowOffsetX = 2;
-    base.shadowOffsetY = 4;
-    base.shadowBlur = 7;
-    base.shadowColor = 'rgba(32, 14, 4, .68)';
-    const board = base.createLinearGradient(0, 0, w * .45, h);
-    board.addColorStop(0, '#695342');
-    board.addColorStop(.45, '#a47c50');
-    board.addColorStop(1, '#dbb789');
-    base.fillStyle = board;
-    base.fill(path);
-    base.restore();
-    base.save();
-    base.clip(path);
-    base.strokeStyle = '#311e16a6';
-    base.lineWidth = 5;
-    base.stroke(path);
-    base.strokeStyle = '#fff3c65c';
-    base.setLineDash([3, 4]);
-    base.lineWidth = 1;
-    for (let y = 1; y < h; y += 6) {
-      base.beginPath();
-      base.moveTo(0, y);
-      base.lineTo(w, y - 26);
-      base.stroke();
+    if (loop !== near) {
+      base.shadowOffsetX = 2;
+      base.shadowOffsetY = 4;
+      base.shadowBlur = 7;
+      base.shadowColor = 'rgba(32, 14, 4, .68)';
+      const board = base.createLinearGradient(0, 0, w * .45, h);
+      board.addColorStop(0, '#695342');
+      board.addColorStop(.45, '#a47c50');
+      board.addColorStop(1, '#dbb789');
+      base.fillStyle = board;
+      base.fill(path);
+      base.restore();
+      base.save();
+      base.clip(path);
+      base.globalAlpha = .76;
+      base.drawImage(wash, 0, 0, w, h);
+      base.globalAlpha = 1;
+      base.strokeStyle = '#311e16a6';
+      base.lineWidth = 5;
+      base.stroke(path);
+      base.strokeStyle = '#fff3c630';
+      base.setLineDash([3, 4]);
+      base.lineWidth = 1;
+      for (let y = 1; y < h; y += 6) {
+        base.beginPath();
+        base.moveTo(0, y);
+        base.lineTo(w, y - 26);
+        base.stroke();
+      }
+    } else {
+      // The foreground is scenery printed over the matching landscape.
+      // Leave continuous pigment beneath the hinge, darkened by the fold.
+      base.shadowColor = '#241304ba';
+      base.shadowBlur = 8;
+      base.shadowOffsetY = 3;
+      base.fillStyle = '#251c1166';
+      base.fill(path);
     }
     base.restore();
     // Ink ends just before the knife edge, leaving a narrow fibre border.
@@ -84,7 +108,7 @@ export function printSheet(image: HTMLImageElement, clue: Discovery) {
     ink.clip(path);
     ink.lineJoin = 'round';
     ink.strokeStyle = '#fff0cfde';
-    ink.lineWidth = 3.5;
+    ink.lineWidth = loop === near ? 3.25 : 3.5;
     ink.stroke(path);
     ink.restore();
   }
@@ -97,7 +121,43 @@ export function printSheet(image: HTMLImageElement, clue: Discovery) {
     new Cut(loops[0], clue.cut, clue.motion, height, painting, true),
     new Cut(loops[1], clue.layer, clue.partner, height, painting, false),
   ] as const;
-  return { plate, parts, height };
+  const foreground = new Foreground(near, extent(clue.foreground), height, painting);
+  return { plate, parts, foreground, height, painting };
+}
+
+// A ridge, branch or low prop follows a separate fold. Bottom edges can
+// travel along the leaves. Side pieces hinge closer to the backdrop.
+export class Foreground {
+  readonly mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshLambertMaterial>;
+  private readonly foot: number;
+  private readonly onPage: boolean;
+  private readonly span: number;
+  readonly reach: number;
+
+  constructor(loop: THREE.Vector2[], box: ReturnType<typeof extent>, height: number, ink: THREE.Texture) {
+    const g = paperGeometry(dieCut(loop, false));
+    this.foot = height * (.5 - box.bottom / 1000);
+    this.onPage = box.bottom > 968;
+    this.span = height * box.height / 1000;
+    this.reach = this.onPage ? Math.min(175, this.span * .56) : 0;
+    g.translate(0, -.5 - this.foot / height, 0).scale(1000, height, 4.5);
+    this.mesh = new THREE.Mesh(g, paperInk(ink));
+  }
+
+  update(raised: boolean, open: number, progress: number) {
+    const responseDepth = response(progress).amount * open;
+    const ridge = raised && this.onPage;
+    const depth = 7 + (ridge ? this.reach : raised ? 90 : 40) * open + 24 * responseDepth;
+    const scale = 1 - depth / (raised ? 2750 : cameraDistance);
+    const offset = ridge ? -.027 * depth : raised ? .25 * depth : 0;
+    this.mesh.position.set(0, this.foot * (ridge ? 1 : scale) + offset, depth);
+    // The lower edge slides out across the book. Cut a little extra stock
+    // below the artwork to keep its skyline registered in the resting view.
+    const allowance = ridge ? .335 * this.reach * open / this.span : 0;
+    this.mesh.scale.set(scale, scale + allowance, 1);
+    this.mesh.rotation.x = ridge ? Math.min(.33, 55 / this.span) *
+      (Math.sin(Math.PI * open) + .63 * responseDepth) : 0;
+  }
 }
 
 /** A sliding paper tab with a mountain fold between its two ends. */
@@ -201,7 +261,7 @@ export class Cut {
     this.previous = this.current;
   }
 
-  update(open: number, progress: number, amplitude: number, idle: number, blend: number) {
+  update(open: number, progress: number, amplitude: number, idle: number, blend: number, raised = false) {
     const p = pose(this.motion, this.width, this.height, progress, amplitude * open);
     if (this.previous && blend < 1) {
       // Interpolate the motion before projecting the fold and contact shadow.
@@ -215,10 +275,13 @@ export class Cut {
     const opening = Math.sin(open * Math.PI);
     const lift = this.elevation * (open + opening * .42);
     const { x, y } = this.pivot;
-    const registration = 1 - (lift + this.depthCorrection * p.z) / cameraDistance;
+    // At the reading angle the lens is above the book. Register the raised
+    // ink to the image along the resting sightline, leaving some parallax.
+    const distance = raised ? 2750 : cameraDistance;
+    const registration = 1 - (lift + this.depthCorrection * p.z) / distance;
     const baseAngle = Math.min(.094, 24 / this.height) * open + Math.min(.49, 60 / this.height) * opening;
     const card = this.card;
-    const attached = 1 - (5 + lift + p.z) / cameraDistance;
+    const attached = 1 - (5 + lift + p.z) / distance;
     card.position.set(x * attached + p.x, y * attached + p.y + idle, 5 + lift + p.z);
     card.scale.set(registration, registration, 1);
     const pitch = (this.motion === 'swing' ? -1 : 1) * baseAngle + p.pitch;
@@ -237,7 +300,7 @@ export class Cut {
       const cy = m[1] * u + m[5] * v + m[13];
       const z = m[2] * u + m[6] * v + m[14];
       lowest = Math.min(lowest, z);
-      const r = 1 - z / cameraDistance;
+      const r = 1 - z / distance;
       left = Math.max(left, -500 * r - cx);
       right = Math.min(right, 500 * r - cx);
       bottom = Math.max(bottom, -.5 * this.paperHeight * r - cy);
@@ -250,7 +313,7 @@ export class Cut {
     const dx = left > right ? (left + right) / 2 : Math.min(right, Math.max(left, 0));
     const dy = bottom > top ? (bottom + top) / 2 : Math.min(top, Math.max(bottom, 0));
     card.position.x += dx;
-    card.position.y += dy;
+    card.position.y += dy + (raised ? (lift + .85 * p.z) * .238 : 0);
     card.position.z += Math.max(0, 6 - lowest);
     card.updateMatrix();
     this.tip.copy(this.attach).applyMatrix4(card.matrix);

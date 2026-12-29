@@ -82,8 +82,6 @@ const books = volumes.map((volume) => {
   assert.doesNotMatch(JSON.stringify(book), /\p{Script=Han}|pinyin|"translation"|cover\.webp/iu, book.id);
   assert.equal(book.spreads.length, book.guide.discoveries.length, 'Every page needs a scene');
   assert.equal(new Set(book.guide.discoveries.map((d) => d.question)).size, book.spreads.length, 'Repeated prompt in ' + book.id);
-  assert.equal(new Set(book.guide.discoveries.flatMap(({ cut, layer }) => [String(cut), String(layer)])).size,
-    book.spreads.length * 2, 'Repeated paper outline in ' + book.id);
   assert.deepEqual(JSON.parse(readFileSync(join(publicRoot, path), 'utf8')), book);
   checkAsset(path);
   checkAsset(book.cover.coverArt.src);
@@ -93,6 +91,9 @@ const books = volumes.map((volume) => {
   }
   return { book, voice, results: [] };
 });
+const scenes = books.flatMap(({ book }) => book.guide.discoveries);
+const outlines = scenes.flatMap(({ cut, layer, foreground }) => [cut, layer, foreground]);
+assert.equal(new Set(outlines.map(String)).size, 3 * scenes.length, 'Repeated paper outline in the library');
 
 const sizes = [{ width: 1180, height: 820 }, { width: 390, height: 844 }];
 const executablePath = CHROMIUM_PATH || ['/usr/bin/chromium', '/usr/bin/google-chrome'].find(existsSync);

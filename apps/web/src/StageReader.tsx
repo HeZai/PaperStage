@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import order from '../../../content/order.json' with { type: 'json' };
+import { findStageBookMeta } from './data/stageCatalog.ts';
 import { Bookshelf } from './components/Bookshelf.tsx';
 import type { Graphics } from './engine/paper/display.ts';
 import { GraphicsNotice } from './components/GraphicsNotice.tsx';
@@ -32,6 +34,12 @@ export function StageReader() {
       requested !== 'pips-honey-picnic' &&
       requested !== useReaderStore.getState().activeBookSlug
     ) {
+      // Every library title is a valid link, including those without a
+      // separate narrated stage edition. Keep embedded editions self-contained.
+      if (!('__paperStageAssets' in window) && order.includes(requested) && !findStageBookMeta(requested)) {
+        window.location.replace('../#read/' + requested);
+        return;
+      }
       void selectBook(requested);
     }
   }, [loadBookshelf, selectBook]);

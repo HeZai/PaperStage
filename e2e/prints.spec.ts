@@ -22,6 +22,7 @@ async function expectPrint(page: Page, phase: string, n = 1) {
 async function expectPictureMode(page: Page) {
   await expect(reader(page)).toHaveAttribute('data-graphics', 'static', { timeout: 30_000 });
   await expect(page.locator(canvas)).toHaveCount(0);
+  await expect(page.locator('.switch-view')).toHaveCount(0);
   const note = page.locator('.graphics-note');
   await expect(note).toContainText('Hardware acceleration is off or unavailable.');
   await expect(note).toContainText('Reading in picture mode.');
@@ -205,6 +206,57 @@ test('cancelled pulls, rapid replays and the visible opening after a turn @regre
   expect(change(next)).toBeLessThan(change(rest) * .45);
   await page.clock.fastForward(1700);
   await expectPrint(page, 'ready');
+  const host = page.locator(scene);
+  const original = await page.locator(canvas).elementHandle();
+  await expect(host).toHaveAttribute('data-view', 'pop-up');
+  const forward = async () => {
+    await click('.next-page');
+    await page.locator(field + ' img').evaluate((img: HTMLImageElement) => img.decode());
+  };
+  await forward();
+  // A bound page folds down. At mid-turn only the turning leaf is above
+  // the binding. Then the incoming scene folds up in the same GL context.
+  await page.clock.fastForward(75);
+  await expectPrint(page, 'opening', 2);
+  const folded = await sample();
+  await page.clock.fastForward(210);
+  const curl = await sample();
+  await expect(page.locator('.turn-surface')).toBeHidden();
+  await page.clock.fastForward(365);
+  const rising = await sample();
+  await page.clock.fastForward(450);
+  await expectPrint(page, 'ready', 2);
+  const opened = await sample();
+  const difference = (a: number[], b: number[]) => a.reduce((sum, g, i) => sum + Math.abs(g - b[i]!), 0);
+  expect(difference(folded, curl)).toBeGreaterThan(9000);
+  expect(difference(curl, rising)).toBeGreaterThan(9000);
+  expect(difference(rising, opened)).toBeGreaterThan(9000);
+  await click('.previous-page');
+  await page.locator(field + ' img').evaluate((img: HTMLImageElement) => img.decode());
+  await page.clock.fastForward(285);
+  await expectPrint(page, 'opening');
+  expect(difference(await sample(), curl)).toBeGreaterThan(9000);
+  await page.clock.fastForward(920);
+  await expectPrint(page, 'ready');
+  await expect(page.locator(subject)).toHaveAttribute('aria-pressed', 'true');
+  await click('.switch-view');
+  await page.clock.fastForward(1050);
+  await expect(host).toHaveAttribute('data-view', 'close-up');
+  const close = await sample();
+  expect(difference(rest, close)).toBeGreaterThan(9000);
+  // With the clock paused, a layout change must leave the old buffer intact.
+  const width = await page.locator(canvas).evaluate((el: HTMLCanvasElement) => el.width);
+  await page.setViewportSize({ width: 932, height: 730 });
+  await host.evaluate((el) => new Promise<void>((done) => {
+    const observer = new ResizeObserver(() => { observer.disconnect(); done() });
+    observer.observe(el);
+  }));
+  expect(difference(close, await sample())).toBe(0);
+  await page.clock.fastForward(34);
+  expect(await page.locator(canvas).evaluate((el: HTMLCanvasElement) => el.width)).toBeLessThan(width);
+  await page.setViewportSize({ width: 1180, height: 820 });
+  await page.clock.fastForward(34);
+  expect(await original!.evaluate((old) => old === document.querySelector('.scene-host canvas'))).toBe(true);
   await click('.next-page');
   await page.locator(field + ' img').evaluate((img: HTMLImageElement) => img.decode());
   await page.clock.fastForward(240);
@@ -218,4 +270,75 @@ test('cancelled pulls, rapid replays and the visible opening after a turn @regre
   await expectPrint(page, 'opening', 2);
   await page.clock.fastForward(950);
   await expectPrint(page, 'ready', 2);
+});
+
+test('an undecoded page holds the last pop-up without accepting taps on the old print @regression', async ({ page }) => {
+  await emulateGraphics(page, 'software');
+  let release!: () => void;
+  const pause = new Promise<void>((resolve) => { release = resolve });
+  await page.route('**/books/bear-borrows-the-moon/page-2.webp', async (route) => {
+    await pause;
+    await route.continue();
+  });
+  await page.goto(story);
+  await expectPrint(page, 'ready');
+  const host = page.locator(scene);
+  const initial = await page.locator(canvas).elementHandle();
+  await page.locator('.next-page').click();
+  await expect(page.locator('.spread')).toHaveAttribute('data-page', '2');
+  await expect(host).not.toHaveAttribute('data-scene', /.+/);
+  await expect(host).toHaveAttribute('data-view', 'pop-up');
+  await expect(page.locator(canvas)).toBeVisible();
+  await expect(page.locator(field + ' img')).toHaveCSS('opacity', '0');
+  await page.locator(subject).click();
+  await expect(page.locator(field)).toHaveAttribute('data-state', 'new');
+  release();
+  await expectPrint(page, 'ready', 2);
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowLeft');
+  await expectPrint(page, 'ready', 3);
+  expect(await initial!.evaluate((old) => old === document.querySelector('.scene-host canvas'))).toBe(true);
+  await expect(page.locator('.find-count')).toHaveText('0 / 6');
+  await page.locator(subject).click();
+  await expect(page.locator(field)).toHaveAttribute('data-state', 'success');
+});
+
+test('a library stage link opens a working volume on small screens @regression', async ({ page }) => {
+  await emulateGraphics(page, 'software');
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/stage/?book=the-last-ferry');
+  await expect(page).toHaveURL(/\/#read\/the-last-ferry$/);
+  await expectPrint(page, 'ready');
+  await page.locator('.graphics-close').click();
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, height] of [[320, 640], [667, 375], [390, 844]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+    const metrics = await page.evaluate(() => {
+      const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+      const bounds = box('.scene-host canvas');
+      const elements = ['.pull-tab', '.switch-view', '.zoom-trigger', '.find-target', '.scene-partner'];
+      return {
+        width: document.documentElement.scrollWidth, scene: bounds.width, right: bounds.right,
+        footer: box('.reading-footer').top,
+        controls: elements.map((s) => box(s).toJSON()),
+      };
+    });
+    expect(metrics.width).toBeLessThanOrEqual(width);
+    expect(metrics.right).toBeLessThanOrEqual(width + 1);
+    expect(metrics.scene).toBeGreaterThan(155);
+    for (const r of metrics.controls) {
+      expect(r.left).toBeGreaterThanOrEqual(-1);
+      expect(r.right).toBeLessThanOrEqual(width + 1);
+      expect(r.bottom).toBeLessThanOrEqual(metrics.footer + 1);
+      expect(Math.min(r.height, r.width)).toBeGreaterThanOrEqual(44);
+    }
+  }
+  await page.locator('.scene-partner').click();
+  await expect(page.locator(field)).toHaveAttribute('data-action', 'partner');
+  await expectPrint(page, 'ready');
+  await page.locator(subject).click();
+  await expect(page.locator(field)).toHaveAttribute('data-state', 'success');
 });

@@ -48,6 +48,7 @@ export const DiscoverySchema = z.object({
   partner: action,
   partnerLabel: z.string().trim().min(3).max(60),
   layer: contour,
+  foreground: contour,
   effect: z.enum([
     'star', 'firefly', 'splash', 'ripple', 'bubble', 'snow', 'petal', 'leaf', 'seed', 'heart',
     'note', 'steam', 'wind', 'light', 'rain', 'confetti', 'dust', 'feather', 'spark',

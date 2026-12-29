@@ -68,6 +68,18 @@ const click = (selector) => page.locator(selector).evaluate((button) => button.c
 const advance = (ms) => page.clock.fastForward(ms);
 const results = [];
 
+async function tapProjected(selector) {
+  const pos = await page.locator(selector).evaluate((target) => {
+    const box = target.getBoundingClientRect();
+    const x = Math.round(box.x + box.width / 2), y = Math.round(box.y + box.height / 2);
+    if (box.width < 44 || box.height < 44 || !target.parentElement.contains(document.elementFromPoint(x, y))) {
+      throw Error('Obscured grip ' + target.className);
+    }
+    return [x, y];
+  });
+  await page.touchscreen.tap(...pos);
+}
+
 async function tap(point) {
   const pos = await page.evaluate(({ x, y }) => {
     const field = document.querySelector('.find-field');
@@ -79,13 +91,13 @@ async function tap(point) {
   await page.touchscreen.tap(...pos);
 }
 
-async function capture(scene, part) {
-  const stats = await page.evaluate(({ scene, part, width, height }) => {
+async function capture(scene, part, view) {
+  const stats = await page.evaluate(({ scene, part, width, height, view }) => {
     const field = document.querySelector('.find-field'), host = field.querySelector('.scene-host');
     const canvas = host.querySelector('canvas');
     const probe = window.probe;
     const d = host.dataset;
-    if (!canvas || d.scene !== scene || canvas !== probe.gl.canvas) throw Error('Stale scene ' + JSON.stringify(d));
+    if (!canvas || d.view !== view || d.scene !== scene || canvas !== probe.gl.canvas) throw Error('Stale scene ' + JSON.stringify(d));
     if (part && (d.phase !== 'playing' || d.effect !== 'active' || field.dataset.action !== part)) {
       throw Error('Wrong response ' + JSON.stringify([part, d, field.dataset]));
     }
@@ -99,26 +111,41 @@ async function capture(scene, part) {
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(canvas, 0, 0, width, height);
     const pixels = ctx.getImageData(0, 0, width, height).data;
-    let min = 255, max = 0, changed = 0;
+    let min = 255, max = 0, changed = 0, opaque = 0;
     for (let i = 0; i < pixels.length; i += 4) {
-      if (pixels[i + 3] < 252) throw Error('Transparent hole in the backing');
+      if (pixels[i + 3] >= 252) opaque++;
       min = Math.min(pixels[i], min);
       max = Math.max(pixels[i], max);
       if (probe.rest && Math.abs(pixels[i] - probe.rest[i]) + Math.abs(pixels[i+1] - probe.rest[i+1]) +
         Math.abs(pixels[i+2] - probe.rest[i+2]) > 36) changed++;
+    }
+    // Corners around a real book are transparent. A full-bleed print has
+    // no holes, and the middle of the bound spread must be solid as well.
+    if (view === 'pop-up') {
+      if (opaque < width * height * .47 || opaque > width * height * .94) throw Error('Wrong page coverage ' + opaque);
+      for (let y = 16; y < height - 15; y++) for (let x = 28; x < width - 28; x++) {
+        if (pixels[(y * width + x) * 4 + 3] < 249) throw Error('Unprinted at ' + [x, y]);
+      }
+    } else if (opaque !== width * height) {
+      const first = pixels.findIndex((alpha, i) => i % 4 === 3 && alpha < 252) >> 2;
+      throw Error('Transparent backing ' + JSON.stringify({ opaque, x: first % width, y: Math.floor(first / width),
+        alpha: pixels[4 * first + 3], width: canvas.width, height: canvas.height, draws: probe.draws, d }));
     }
     const input = new Uint8ClampedArray(pixels);
     if (!part) probe.rest = input;
     const drawn = probe.draws;
     const instanced = probe.instanced;
     probe.draws = probe.instanced = 0;
-    return { action: field.dataset.state, drawn, instanced, textures: +d.textures, geometries: +d.geometries,
+    return { view, opaque, action: field.dataset.state, drawn, instanced, textures: +d.textures, geometries: +d.geometries,
       triangles: +d.triangles, calls: +d.draws, contrast: max - min, changed, image: c.toDataURL().split(',')[1] };
-  }, { scene, part, width, height });
+  }, { scene, part, width, height, view });
   assert.ok(stats.contrast > 24, 'Blank scene');
-  assert.ok(stats.drawn >= 5 && stats.calls >= 5 && stats.calls <= 10, 'Draws ' + JSON.stringify([stats.drawn, stats.calls]));
-  assert.ok(stats.textures === 4 && stats.geometries >= 5 && stats.geometries <= 10, 'Stale GPU resources');
-  assert.ok(stats.triangles >= 100 && stats.triangles < 12000);
+  const raised = view === 'pop-up';
+  assert.ok(stats.drawn >= 5 && stats.calls >= (raised ? 14 : 9) && stats.calls <= (raised ? 16 : 11), 'Draws ' + JSON.stringify([stats.drawn, stats.calls]));
+  assert.ok(stats.textures === 7 && stats.geometries >= 14 && stats.geometries <= 20,
+    'Stale GPU resources ' + JSON.stringify([stats.geometries, stats.textures]));
+  assert.ok(stats.triangles >= (raised ? 10500 : 100) && stats.triangles < (raised ? 23500 : 12000),
+    'Triangle count ' + stats.triangles);
   if (part) {
     assert.equal(stats.action, part === 'main' ? 'success' : 'new');
     assert.ok(stats.instanced > 0 && stats.changed >= 5, 'No visible paper response');
@@ -150,7 +177,7 @@ function compare(actual, expected, label) {
 async function exercise({ slug, spreadCount }) {
   const book = checkedBook(files.get('/books/' + slug + '/book.json').body, slug);
   const path = join(references, slug + '.png');
-  const sheet = new PNG({ width: 3 * width, height: spreadCount * height });
+  const sheet = new PNG({ width: 6 * width, height: spreadCount * height });
   const expected = values.update ? null : PNG.sync.read(readFileSync(path));
   if (expected) assert.deepEqual([expected.width, expected.height], [sheet.width, sheet.height]);
   await click('#book-' + slug);
@@ -179,24 +206,35 @@ async function exercise({ slug, spreadCount }) {
         return img.getAttribute('src');
       });
       assert.equal(src, spread.sceneLayers[0].asset.src);
-      await advance(1000);
-      const still = await capture(spread.id, null);
-      const idle = await page.evaluate(() => window.probe.draws);
-      await advance(160);
-      if (driver.quality === 'software') assert.equal(await page.evaluate(() => window.probe.draws), idle);
-      await tap(grip(clue.layer));
-      await advance(504);
-      const partner = await capture(spread.id, 'partner');
-      await advance(1100);
-      await tap(grip(clue.cut));
-      await advance(504);
-      const main = await capture(spread.id, 'main');
-      assert.ok(!main.frame.data.equals(partner.frame.data), 'Identical responses');
-      assert.equal(await page.locator('.find-message').textContent(), clue.feedback);
-      await advance(1100);
-      const reset = await capture(spread.id, null);
-      const drift = compare(reset.frame, still.frame, label + '-drift');
-      const frames = [still, main, partner].map(({ frame, stats }, col) => {
+      const pairs = [];
+      const drift = [];
+      for (const view of ['pop-up', 'close-up']) {
+        const raised = view === 'pop-up';
+        if (!raised) await click('.switch-view');
+        await advance(1200);
+        const still = await capture(spread.id, null, view);
+        const idle = await page.evaluate(() => window.probe.draws);
+        await advance(160);
+        if (driver.quality === 'software') assert.equal(await page.evaluate(() => window.probe.draws), idle);
+        if (raised) await tapProjected('.scene-partner');
+        else await tap(grip(clue.layer));
+        await advance(504);
+        const partner = await capture(spread.id, 'partner', view);
+        await advance(1100);
+        if (raised) await tapProjected('.find-target');
+        else await tap(grip(clue.cut));
+        await advance(504);
+        const main = await capture(spread.id, 'main', view);
+        assert.ok(!main.frame.data.equals(partner.frame.data), 'Identical responses');
+        assert.equal(await page.locator('.find-message').textContent(), clue.feedback);
+        await advance(1100);
+        const reset = await capture(spread.id, null, view);
+        drift.push(compare(reset.frame, still.frame, label + '-' + view + '-drift'));
+        pairs.push(still, main, partner);
+        if (raised) await click('.find-again');
+      }
+      await click('.switch-view');
+      const frames = pairs.map(({ frame, stats }, col) => {
         PNG.bitblt(frame, sheet, 0, 0, width, height, col * width, i * height);
         if (expected) {
           const ref = new PNG({ width, height });
@@ -240,10 +278,10 @@ try {
     writeFileSync(join(output, 'scene-checks.json'), JSON.stringify({
       browser: 'Chromium ' + browser.version(), verifiedAt: new Date().toISOString(),
       serviceWorkerSha256: files.get('/sw.js').sha256, viewport: env.viewport, results,
-      pages: pages.length, frames: pages.length * 3, interactions: pages.length * 2,
+      pages: pages.length, frames: pages.length * 6, interactions: pages.length * 4,
     }, null, 2) + '\n');
   }
-  console.log(values.update ? 'Captured' : 'Matched', pages.length * 3, 'WebGL reference frames');
+  console.log(values.update ? 'Captured' : 'Matched', pages.length * 6, 'WebGL reference frames');
 } finally {
   await browser.close();
   server.closeAllConnections();
