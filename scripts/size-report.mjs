@@ -16,10 +16,24 @@ const details = [];
 const hashes = new Map();
 const stage = [];
 const media = new Set(['.mp3', '.webp', '.png', '.woff2']);
-// Check the voiced stage editions and their metadata as well as the reading editions.
-const disallowedStagePrint =
+// Check reader copy and metadata in both catalogs, including escaped text.
+const disallowedPrint =
   /[\p{Script=Han}\p{Script=Bopomofo}\u3000-\u303F\uFF00-\uFFEF\u0101\u00e1\u01ce\u00e0\u0113\u00e9\u011b\u00e8\u012b\u00ed\u01d0\u00ec\u014d\u00f3\u01d2\u00f2\u016b\u00fa\u01d4\u00f9\u01d6\u01d8\u01da\u01dc\u00fc]|\bpinyin\b/iu;
 const sha = (buffer) => createHash('sha256').update(buffer).digest('hex');
+
+function verifyPrint(path, bytes) {
+  const suffix = extname(path);
+  if (!['.json', '.webmanifest', '.html', '.css', '.svg', '.js', '.txt'].includes(suffix)) return;
+  const text = bytes.toString('utf8');
+  if (suffix === '.js') {
+    // Leave double-escaped regex ranges intact and allow accented names in credits.
+    const decoded = text.replace(/(?<!\\)\\u([0-9a-f]{4})/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
+    assert.ok(!/[\p{Script=Han}\p{Script=Bopomofo}]|\bpinyin\b/iu.test(decoded), path);
+  } else {
+    const copy = suffix === '.json' || suffix === '.webmanifest' ? JSON.stringify(JSON.parse(text)) : text;
+    assert.ok(!disallowedPrint.test(copy), path);
+  }
+}
 
 function inspect(dir, prefix) {
   for (const entry of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name, 'en'))) {
@@ -29,23 +43,17 @@ function inspect(dir, prefix) {
       inspect(file, path);
       continue;
     }
+    assert.ok(entry.isFile() && !path.endsWith('.map'), path);
+    const bytes = readFileSync(file);
+    assert.ok(bytes.length > 0, path);
+    verifyPrint(path, bytes);
     if (path.startsWith('/stage/')) {
-      const bytes = readFileSync(file);
-      assert.ok(entry.isFile() && bytes.length > 0 && !path.endsWith('.map'), path);
-      // 对 stage-books 下的全部 JSON 执行纯英文静态扫描门禁（零中文、零拼音、零中文全角标点）
-      if (path.startsWith('/stage/stage-books/') && path.endsWith('.json')) {
-        const text = bytes.toString('utf8');
-        JSON.parse(text);
-        assert.doesNotMatch(text, disallowedStagePrint, 'Disallowed Chinese/pinyin text in ' + path);
-      }
       stage.push({ path, bytes: bytes.length, gzip: gzipSync(bytes, { level: 9 }).byteLength });
       continue;
     }
-    assert.ok(entry.isFile() && !/\.map$|\/pips-honey-picnic\/|verification-report/.test(path), path);
-    const bytes = readFileSync(file);
+    assert.doesNotMatch(path, /\/pips-honey-picnic\/|verification-report/);
     const suffix = extname(path);
     const sha256 = sha(bytes);
-    assert.ok(bytes.length > 0, path);
     if (media.has(suffix)) {
       const source = suffix === '.woff2'
         ? join(root, 'node_modules', path.includes('/nunito-')
@@ -59,7 +67,7 @@ function inspect(dir, prefix) {
       assert.doesNotMatch(bytes.toString('utf8'), /pips-honey-picnic|__BOOK_INTEGRITY__|__LIBRARY__|__EDITION__|sourceMappingURL=/, path);
     }
     if (path.startsWith('/books/') && suffix === '.json') {
-      assert.doesNotMatch(bytes.toString('utf8'), /[\p{Script=Han}\u3100-\u312f]|pinyin|"(?:zh|translation)"/iu, path);
+      assert.doesNotMatch(bytes.toString('utf8'), /"(?:zh|translation|phonetic)"/i, path);
       assert.ok(bytes.equals(expectedFile(path)), 'Release data differs from source: ' + path);
     }
     const gzip = gzipSync(bytes, { level: 9 }).byteLength;
