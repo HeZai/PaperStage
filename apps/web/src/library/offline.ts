@@ -204,8 +204,8 @@ export async function checkUpdate() {
   try {
     await registration.update();
     if (registration.waiting) assign({ update: true });
-    return registration.installing ? '正在准备新版，当前绘本可以继续阅读。' : '已检查更新。';
-  } catch { return '暂时无法检查更新，已保存的绘本仍可阅读。' }
+    return registration.installing ? 'An update is downloading. You can keep reading.' : 'Update check complete.';
+  } catch { return 'Could not check for updates. You can still read your saved books.' }
   finally { assign({ refreshing: false }) }
 }
 

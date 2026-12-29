@@ -41,7 +41,7 @@ function libraryRelease(): Plugin {
       for (const part of Object.values(bundle)) {
         if (part.type !== 'chunk') continue;
         const developmentOnly = Object.keys(part.modules).find((id) =>
-          /\/(?:node_modules\/(?:zod\/|@react-three\/|three\/(?:build|src\/renderers)\/)|src\/(?:StageReader\.tsx|data\/(?:bookLoader|pipsHoneyPicnic)\.ts))/.test(normalizePath(id)));
+          /\/(?:node_modules\/(?:zod\/|@react-three\/)|src\/(?:StageReader\.tsx|data\/(?:bookLoader|pipsHoneyPicnic)\.ts))/.test(normalizePath(id)));
         if (developmentOnly) this.error('Development module in library build: ' + developmentOnly);
       }
       for (const [path, source] of assets) {
@@ -61,6 +61,8 @@ export default defineConfig({
   },
   build: {
     copyPublicDir: false,
+    // The optional WebGL renderer has its own 140 KB gzip gate in test:size.
+    chunkSizeWarningLimit: 520,
     target: 'es2022',
     sourcemap: false,
   },

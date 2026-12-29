@@ -1,0 +1,133 @@
+{
+  "blurb": "Ben returns at nine sharp to finish his picture, but a whole rock is missing. Is the sea keeping time by a different clock?",
+  "cover": 1,
+  "quiz": {
+    "question": "How should Ben plan his next visit to see the pool?",
+    "choices": [
+      "Visit at nine every morning.",
+      "Choose the day with the bluest sky.",
+      "Ask an adult to check local tide times and visit the lookout near low tide."
+    ],
+    "answer": 2,
+    "explanation": "The water can be at different heights at the same hour on different days. Low tide gives Ben a better view from the lookout."
+  },
+  "pages": [
+    {
+      "question": "Look into the pool below the rail.",
+      "hint": "Find a bright patch of blue inside the ring of rock.",
+      "feedback": "The pool is just big enough to hold a piece of blue sky.",
+      "gloss": "a bar along the edge of a place to help keep people safe",
+      "motion": "pulse",
+      "cut": [620,663,665,634,724,629,794,609,847,643,900,651,930,689,964,714,945,769,896,789,830,814,783,789,758,757,699,743,660,720],
+      "partner": "nod",
+      "partnerLabel": "Have Ben nod over the railing.",
+      "layer": [265,469,280,406,323,374,325,337,361,349,384,320,439,337,478,320,493,363,535,406,539,446,512,489,501,526,520,549,493,611,461,637,399,609,384,586,310,580,270,554],
+      "effect": "ripple",
+      "at": [800,674]
+    },
+    {
+      "question": "Can you curl the green tentacles?",
+      "hint": "Find the animal that looks like a flower.",
+      "feedback": "A sea anemone! Its tentacles can catch a meal.",
+      "gloss": "long, flexible arms an animal uses to feel or catch food",
+      "motion": "twirl",
+      "cut": [181,420,238,374,194,343,274,329,213,271,274,269,249,237,326,257,274,194,338,214,332,149,396,211,398,131,445,197,485,123,509,183,570,149,555,206,632,183,604,237,683,223,655,271,715,254,666,326,732,337,683,369,753,411,694,429,753,491,706,483,747,563,691,543,711,626,666,580,653,643,611,600,623,680,572,609,547,711,515,649,491,717,466,669,460,729,428,654,396,709,387,646,349,700,338,637,311,677,311,589,270,623,279,563,217,563,247,514,191,480,232,440],
+      "partner": "sway",
+      "partnerLabel": "Set the red seaweed swaying.",
+      "layer": [0,397,43,443,47,377,83,440,126,371,162,386,128,469,204,463,113,534,177,543,126,580,200,603,232,603,262,640,272,686,206,657,221,740,151,700,196,769,123,749,98,777,47,794,0,811],
+      "effect": "bubble",
+      "at": [677,403]
+    },
+    {
+      "question": "Lift Ben’s sketchbook to compare it with the sea.",
+      "hint": "Find the unfinished green drawing in his hand.",
+      "feedback": "The picture is still here. The rock has vanished under the waves.",
+      "gloss": "went out of sight",
+      "motion": "rise",
+      "cut": [280,623,318,546,552,569,567,583,512,749,473,769,471,743,433,786,412,866,325,837,329,757,310,686],
+      "partner": "nod",
+      "partnerLabel": "Help Ben nod at the waves.",
+      "layer": [0,237,38,154,106,120,140,51,206,74,242,77,291,69,344,146,348,220,312,257,329,317,355,334,338,411,327,494,295,506,246,506,223,549,151,529,28,520,0,471],
+      "effect": "splash",
+      "at": [705,589]
+    },
+    {
+      "question": "Open Aunt May’s tide table.",
+      "hint": "Look for the blue wave drawn on the white pages.",
+      "feedback": "Low tide was near nine last time. Today it will come after noon.",
+      "gloss": "the regular rise and fall of the sea",
+      "motion": "unfold",
+      "cut": [333,551,359,526,454,523,488,531,626,517,648,529,692,851,667,866,588,869,546,843,510,854,486,886,384,897,363,880,357,800,395,771,399,711,450,717,418,683,348,663],
+      "partner": "sway",
+      "partnerLabel": "Tilt Ben’s head as he listens.",
+      "layer": [711,414,705,360,722,309,752,257,803,237,830,209,860,229,902,206,949,226,958,266,1000,306,1000,580,970,577,945,620,892,623,860,654,841,634,792,640,756,614,735,546,739,471],
+      "effect": "ripple",
+      "at": [529,726]
+    },
+    {
+      "question": "Explore the Moon’s pull on the sea.",
+      "hint": "Find the smaller silver world in the sky.",
+      "feedback": "Both the Moon and Sun pull on Earth. The shape of the shore matters too.",
+      "gloss": "the land where it meets the sea",
+      "motion": "glide",
+      "cut": [66,140,72,106,89,77,115,57,145,60,168,80,185,114,187,154,174,186,160,209,130,220,100,214,79,186],
+      "partner": "roll",
+      "partnerLabel": "Give Earth a little turn.",
+      "layer": [240,349,247,263,274,180,309,120,357,69,421,40,479,29,530,40,591,71,640,123,674,194,698,274,704,357,691,446,655,526,604,551,545,540,481,523,415,520,349,497,287,446,253,394],
+      "effect": "light",
+      "at": [211,263]
+    },
+    {
+      "question": "Bring the black rock up through the foam.",
+      "hint": "Look above the rail, beyond Ben’s picture.",
+      "feedback": "First a tip, then the long dark back. It looks almost like a whale!",
+      "gloss": "a mass of tiny bubbles on top of water",
+      "motion": "rise",
+      "cut": [550,83,586,77,654,103,713,123,771,143,822,166,881,194,913,226,856,223,826,229,771,214,730,226,682,209,633,220,594,206,573,154,554,131],
+      "partner": "twirl",
+      "partnerLabel": "Twirl Ben’s blue pencil.",
+      "layer": [363,700,372,689,435,749,463,734,482,746,482,774,497,809,501,857,452,920,384,860,401,806,416,774],
+      "effect": "splash",
+      "at": [703,211]
+    },
+    {
+      "question": "Train Ben’s binoculars on the tide pool.",
+      "hint": "Find the dark green tubes beside Ben’s eye.",
+      "feedback": "There are the green tentacles again, swaying in the shallow pool.",
+      "gloss": "two small telescopes joined together to make distant things look closer",
+      "motion": "nod",
+      "cut": [285,340,301,306,329,291,346,280,397,294,439,311,476,329,488,360,486,423,465,460,429,466,418,523,361,543,346,500,312,466,304,437,285,426],
+      "partner": "pulse",
+      "partnerLabel": "Make the tide pool sparkle.",
+      "layer": [592,594,639,554,684,546,735,517,790,534,847,557,894,589,911,620,879,660,798,677,756,737,694,709,677,677,616,674],
+      "effect": "ripple",
+      "at": [749,620]
+    },
+    {
+      "question": "What did Ben forget to draw?",
+      "hint": "Find the shiny dark shells beside the anemone.",
+      "feedback": "A whole cluster of shells! One more clue for Ben’s sketch.",
+      "gloss": "a group of things packed close together",
+      "motion": "rock",
+      "cut": [604,237,613,191,655,183,726,197,681,129,681,83,702,57,753,54,813,94,879,203,928,229,972,300,974,340,1000,337,1000,523,923,557,862,591,811,603,802,543,834,486,764,511,721,500,696,454,713,406,757,386,702,363,638,329],
+      "partner": "sway",
+      "partnerLabel": "Set the green anemone swaying.",
+      "layer": [55,394,109,377,81,314,134,326,117,254,189,294,166,217,232,254,200,183,272,249,268,154,309,214,319,166,349,249,383,169,396,251,440,191,445,271,500,257,481,329,581,320,523,374,598,434,530,451,626,503,538,506,617,569,545,560,604,640,517,594,543,711,481,634,479,771,438,706,417,769,383,717,370,797,323,751,311,803,283,717,255,766,236,674,179,746,185,657,138,691,162,594,91,646,128,569,64,574,102,506,60,471,113,426],
+      "effect": "bubble",
+      "at": [668,526]
+    },
+    {
+      "question": "Check the time on Ben’s watch.",
+      "hint": "Look for the little round face beside his drawing hand.",
+      "feedback": "Two o’clock, ten minutes after low tide. Ben writes down both times.",
+      "gloss": "wrote down information to remember it later",
+      "motion": "twirl",
+      "cut": [365,489,378,466,403,460,427,463,452,474,469,506,465,540,454,586,408,594,403,577,382,566,372,534],
+      "partner": "sway",
+      "partnerLabel": "Move Ben’s green pencil from side to side.",
+      "layer": [0,634,34,586,87,577,140,509,115,386,136,377,217,514,255,540,280,637,291,700,251,674,208,717,159,731,108,720,0,737],
+      "effect": "light",
+      "at": [423,503]
+    }
+  ]
+}

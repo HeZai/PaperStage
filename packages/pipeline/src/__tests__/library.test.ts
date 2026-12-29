@@ -44,7 +44,7 @@ function withWordBanks() {
   return { voice, first, second };
 }
 
-describe('小狐绘本馆', () => {
+describe('Little Fox Library', () => {
   it('contains all 50 titles, 360 spreads, five levels and every advertised topic', () => {
     const catalog = index.books.filter((entry) => entry.summary);
     expect(catalog).toHaveLength(50);
@@ -79,10 +79,10 @@ describe('小狐绘本馆', () => {
   it('only invalidates narration when the English text changes', () => {
     const volume = structuredClone(volumes[0]!);
     const first = volume.story.pages[0]!;
-    first[0] += '。';
-    const lines = volume.story.pages.map((page) => page[1]);
+    first[2] += '.';
+    const lines = volume.story.pages.map((page) => page[0]);
     expect(readVoiceIndex(volume).textHash).toBe(createHash('sha256').update(JSON.stringify(lines)).digest('hex'));
-    first[1] += ' A new sentence.';
+    first[0] += ' A new sentence.';
     expect(() => readVoiceIndex(volume)).toThrow(/recordings are out of date/);
   });
 
@@ -110,13 +110,15 @@ describe('小狐绘本馆', () => {
     const voice = readVoiceIndex(volume);
     const manifest = published(story.slug);
     const book = parseBookManifest(manifest);
-    // Rebuild from the manuscript, pinyin and timed narration, including the two pipeline QA gates.
+    // Rebuild from the manuscript, scene directions and timed narration, including the two pipeline QA gates.
     expect(manifest).toEqual(assembleEdition(volume, voice));
     expect(book.id).toBe(story.slug);
     expect(book.cover.coverArt!.src).toBe(row!.coverSrc);
     expect(book.spreads).toHaveLength(story.pages.length);
-    expect(book.guide!.quiz.choices[book.guide!.quiz.answer]).toBe(story.quiz[1][story.quiz[2]]);
-    expect(book.guide!.quiz.explanation).toBe(story.quiz[3]);
+    expect(book.guide!.quiz).toEqual(story.quiz);
+    expect(JSON.stringify(manifest)).not.toMatch(/[\p{Script=Han}\p{Script=Bopomofo}āǎēěīǐōǒūǔǖǘǚǜ]|pinyin|translation/iu);
+    expect(book.locale).toBe('en-US');
+    expect(book.cover.coverArt!.src).toBe('/books/' + story.slug + '/page-' + story.cover + '.webp');
     expect(book.guide!.discoveries).toEqual(volume.discoveries);
     expect(book.guide!.discoveries).toHaveLength(story.pages.length);
     expect(new Set(book.spreads.map((s) => s.mechanisms[0]!.type)).size).toBe(6);
@@ -124,7 +126,7 @@ describe('小狐绘本馆', () => {
     const pageIds = story.pages.map((_, i) => 'en' + (i + 1));
     expect(new Set(Object.keys(voice.wordStarts))).toEqual(new Set(pageIds.filter((id) => !voice.readAlongMs?.[id])));
     for (const [i, page] of book.spreads.entries()) {
-      const [zh, en, term, gloss, description] = story.pages[i]!;
+      const [en, term, gloss, description] = story.pages[i]!;
       expect(page.sceneLayers[0]!.asset).toMatchObject({
         src: '/books/' + story.slug + '/page-' + (i + 1) + '.webp', alt: description,
       });
@@ -155,10 +157,7 @@ describe('小狐绘本馆', () => {
       }
       expect(page.audioTracks.slice(readAlong === undefined ? 1 : 0).every((track) =>
         track.role === 'word-pronunciation' && /^word-.+/.test(track.id))).toBe(true);
-      expect(line.translation).toBe(zh);
       expect(line.words.map((w) => w.word).join(' ')).toBe(en);
-      expect(line.pinyin!.length).toBe(zh.match(/\p{Script=Han}/gu)!.length);
-      expect(line.pinyin!.every((syllable) => /^[a-züāáǎàōóǒòēéěèīíǐìūúǔùǖǘǚǜńňǹḿ]+$/u.test(syllable))).toBe(true);
       expect(page.hotspots[0]).toMatchObject({ spokenWord: term, label: gloss });
       expect(page.interactiveTask!.targetIds).toEqual([page.hotspots[0]!.id]);
       for (const w of line.words) {
@@ -323,7 +322,7 @@ describe('小狐绘本馆', () => {
     expect(target).not.toHaveProperty('audioTrackId');
     expect(page.hotspots[0]).not.toHaveProperty('audioTrackId');
     expect(page.interactiveTask!.targetIds).toContain(page.hotspots[0]!.id);
-    expect(page.interactiveTask!.hintText).not.toContain('听');
+    expect(page.interactiveTask!.hintText).not.toMatch(/listen/i);
     delete target.textOnly;
     expect(() => parseBookManifest(book)).toThrow();
     voice.silentWords = silent;
@@ -339,10 +338,12 @@ describe('小狐绘本馆', () => {
     ['an invalid bank name', (b) => { b.spreads[0]!.audioTracks[1]!.src = '/books/words/001.mp3' }],
     ['narration in a word bank', (b) => { b.spreads[0]!.audioTracks[0]!.src = '/books/words/01.mp3' }],
     ['a missing picture activity', (b) => { b.guide!.discoveries.pop() }],
-    ['a picture target off the page', (b) => { b.guide!.discoveries[0]!.bounds[2] = 1001 }],
-    ['an inverted picture target', (b) => { b.guide!.discoveries[0]!.bounds = [820, 65, 220, 638] }],
-    ['a full-page picture target', (b) => { b.guide!.discoveries[0]!.bounds = [0, 0, 1000, 1000] }],
-    ['misaligned pinyin', (b) => { b.spreads[0]!.sentences[0]!.pinyin!.pop() }],
+    ['a picture target off the page', (b) => { b.guide!.discoveries[0]!.cut[2] = 1001 }],
+    ['a tangled contour', (b) => { b.guide!.discoveries[0]!.cut = [0,0,800,900,800,200,0,880,0,500,0,150,0,13] }],
+    ['an unnamed second piece', (b) => { b.guide!.discoveries[0]!.partnerLabel = '  ' }],
+    ['a missing second piece', (b) => { b.guide!.discoveries[0]!.layer = [] }],
+    ['a broken coordinate pair', (b) => { b.guide!.discoveries[0]!.cut.pop() }],
+    ['an inappropriate language', (b) => { b.guide!.quiz.question = '读后想一想' }],
     ['a missing word recording', (b) => { b.spreads[0]!.audioTracks.pop() }],
     ['a word running past its narration', (b) => { b.spreads[0]!.sentences[0]!.words.at(-1)!.endMs = 999999 }],
     ['overlapping tracks', (b) => {

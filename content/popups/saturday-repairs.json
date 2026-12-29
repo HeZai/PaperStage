@@ -1,0 +1,133 @@
+{
+  "blurb": "Over the years, Grandpa has replaced every part of his old umbrella. Ning wonders what, if anything, is still the same.",
+  "cover": 8,
+  "quiz": {
+    "question": "What “old habit” does Ning write about on the repair ticket?",
+    "choices": [
+      "The umbrella leans toward the other person to keep them dry.",
+      "The frame bends every time it rains.",
+      "The new strap keeps breaking."
+    ],
+    "answer": 0,
+    "explanation": "Grandpa once leaned the umbrella toward Ning. Now she does the same for him."
+  },
+  "pages": [
+    {
+      "question": "Help the apprentice fill in a repair ticket.",
+      "hint": "Find the pencil in Ning’s hand near the open scissors.",
+      "feedback": "A dislocated jaw! That’s Ning’s diagnosis for scissors that won’t close.",
+      "gloss": "someone who learns a job by working with a skilled person",
+      "motion": "twirl",
+      "cut": [219, 814, 253, 749, 314, 729, 369, 714, 391, 706, 331, 583, 346, 571, 410, 706, 446, 723, 461, 763, 452, 789, 467, 843, 439, 811, 420, 846, 378, 846, 335, 834, 274, 837, 219, 834],
+      "partner": "flutter",
+      "partnerLabel": "Give the open scissors a wiggle.",
+      "layer": [456, 974, 503, 940, 654, 886, 673, 846, 724, 826, 775, 829, 798, 851, 783, 886, 828, 880, 866, 903, 875, 931, 860, 957, 803, 977, 756, 969, 701, 940, 639, 963, 522, 991],
+      "effect": "spark",
+      "at": [454, 846]
+    },
+    {
+      "question": "Find the part that needs mending.",
+      "hint": "Look for a frayed strip beside the gold buckle.",
+      "feedback": "The strap has torn, but Grandpa has held on to this umbrella for years.",
+      "gloss": "a narrow band used to hold or fasten something",
+      "motion": "swing",
+      "cut": [598, 483, 626, 426, 666, 434, 719, 477, 745, 534, 764, 606, 772, 711, 798, 803, 774, 834, 749, 734, 723, 723, 717, 654, 732, 603, 723, 537, 696, 529, 651, 500],
+      "partner": "nod",
+      "partnerLabel": "Make Grandpa nod at the torn strap.",
+      "layer": [123, 189, 151, 106, 217, 31, 306, 0, 381, 0, 438, 57, 487, 160, 517, 260, 534, 311, 509, 323, 509, 406, 457, 454, 411, 503, 349, 483, 277, 431, 226, 429, 177, 394, 143, 334],
+      "effect": "wind",
+      "at": [745, 694]
+    },
+    {
+      "question": "Tilt the umbrella cover up to the light.",
+      "hint": "Find the dark blue fabric stretched across the metal ribs.",
+      "feedback": "No pinholes! Grandpa put on a whole new cover when Dad started school.",
+      "gloss": "took something away and put another thing in its place",
+      "motion": "unfold",
+      "cut": [106, 77, 174, 0, 1000, 0, 1000, 760, 926, 783, 856, 829, 813, 874, 758, 840, 677, 817, 641, 820, 724, 329, 701, 323, 679, 337, 622, 369, 601, 414, 584, 494, 527, 620, 452, 694, 412, 669, 454, 626, 499, 589, 510, 543, 478, 423, 446, 377, 410, 280, 374, 240, 318, 223, 231, 231, 168, 297, 140, 291, 134, 94],
+      "partner": "nod",
+      "partnerLabel": "Help Ning tilt her head under the umbrella.",
+      "layer": [30, 460, 104, 420, 68, 391, 89, 326, 132, 294, 183, 317, 251, 240, 338, 243, 408, 291, 439, 389, 499, 506, 486, 574, 427, 617, 401, 674, 329, 686, 314, 651, 208, 697, 168, 737, 106, 706, 102, 623, 96, 666, 57, 637, 130, 486, 47, 529],
+      "effect": "light",
+      "at": [845, 540]
+    },
+    {
+      "question": "Rock the smooth wooden handle.",
+      "hint": "Find the curved hook above Grandpa’s palm.",
+      "feedback": "A split in the old handle meant this piece had to change too.",
+      "gloss": "the part you hold when you use or carry something",
+      "motion": "rock",
+      "cut": [709, 743, 743, 589, 758, 577, 781, 589, 752, 749, 764, 786, 798, 786, 824, 754, 826, 700, 811, 686, 811, 654, 837, 640, 866, 669, 875, 726, 854, 806, 817, 840, 758, 857, 720, 817],
+      "partner": "sway",
+      "partnerLabel": "Move Grandpa’s pointing hand.",
+      "layer": [497, 489, 586, 354, 641, 297, 690, 260, 756, 231, 792, 223, 798, 251, 718, 309, 743, 337, 754, 377, 735, 426, 703, 460, 637, 474, 558, 591, 533, 554],
+      "effect": "light",
+      "at": [773, 757]
+    },
+    {
+      "question": "Compare the new strap with the last scrap of old cloth.",
+      "hint": "Tap the strip with the round brass snap.",
+      "feedback": "Neat stitches and a shiny snap. Is it still the same umbrella?",
+      "gloss": "a small piece left over from something larger",
+      "motion": "rise",
+      "cut": [534, 577, 596, 554, 670, 526, 779, 503, 787, 560, 749, 569, 745, 597, 677, 614, 594, 640, 545, 657],
+      "partner": "flutter",
+      "partnerLabel": "Make the scrap of old cloth flutter.",
+      "layer": [366, 471, 398, 457, 419, 483, 443, 483, 449, 520, 462, 557, 443, 583, 434, 623, 411, 597, 400, 620, 379, 574, 364, 594, 360, 551, 370, 520],
+      "effect": "spark",
+      "at": [743, 549]
+    },
+    {
+      "question": "Pass the umbrella from Grandpa to Ning.",
+      "hint": "Find the folded blue umbrella between their hands.",
+      "feedback": "What better way to try a new strap than a walk in the rain?",
+      "gloss": "to try something and find out how well it works",
+      "motion": "right",
+      "cut": [363, 337, 378, 291, 418, 251, 463, 251, 495, 283, 510, 326, 501, 369, 476, 377, 463, 326, 437, 306, 414, 317, 401, 343, 420, 406, 442, 437, 454, 420, 493, 434, 499, 523, 527, 617, 571, 806, 516, 797, 546, 840, 510, 826, 429, 677, 476, 666, 480, 643, 461, 626, 418, 620, 372, 551, 355, 494, 376, 503, 361, 460, 386, 449],
+      "partner": "nod",
+      "partnerLabel": "Make Ning nod as she takes the umbrella.",
+      "layer": [699, 526, 730, 449, 728, 351, 775, 297, 839, 266, 926, 289, 953, 254, 1000, 243, 1000, 594, 962, 649, 883, 660, 843, 651, 807, 697, 775, 711, 762, 620, 713, 609],
+      "effect": "rain",
+      "at": [614, 311]
+    },
+    {
+      "question": "Lean the old umbrella over Ning.",
+      "hint": "Find the wide canopy keeping her satchel dry.",
+      "feedback": "There’s hardly a drop on her bag. Look at Grandpa’s wet shoulder!",
+      "gloss": "wet all the way through",
+      "motion": "rock",
+      "cut": [144, 109, 183, 63, 246, 0, 633, 0, 737, 66, 781, 149, 841, 360, 775, 354, 713, 377, 603, 306, 518, 283, 476, 263, 454, 157, 423, 109, 346, 66, 278, 103, 255, 177, 204, 126],
+      "partner": "bounce",
+      "partnerLabel": "Bounce Ning’s schoolbag.",
+      "layer": [550, 829, 561, 760, 586, 737, 618, 734, 641, 717, 654, 734, 705, 734, 739, 843, 732, 863, 741, 931, 726, 960, 665, 971, 580, 966, 552, 943],
+      "effect": "rain",
+      "at": [197, 323]
+    },
+    {
+      "question": "Move the umbrella toward Grandpa this time.",
+      "hint": "Tap the blue canopy high above Ning’s upstretched hand.",
+      "feedback": "Now Grandpa is dry. See how dark her left sleeve has become?",
+      "gloss": "the part of a shirt or coat that covers your arm",
+      "motion": "right",
+      "cut": [157, 197, 217, 89, 313, 0, 811, 0, 889, 66, 977, 229, 932, 249, 889, 289, 832, 226, 747, 186, 655, 234, 613, 317, 526, 291, 449, 306, 372, 274, 289, 271, 228, 220, 198, 191],
+      "partner": "nod",
+      "partnerLabel": "Help Grandpa nod to Ning in the rain.",
+      "layer": [615, 409, 621, 329, 647, 274, 694, 223, 747, 197, 800, 214, 866, 269, 887, 349, 881, 411, 855, 474, 804, 514, 764, 566, 709, 611, 651, 549, 621, 497],
+      "effect": "rain",
+      "at": [453, 397]
+    },
+    {
+      "question": "Add Ning’s final line to the ticket.",
+      "hint": "Find the white slip under Ning’s pencil.",
+      "feedback": "All new parts, yet the same old habit of keeping a loved one dry.",
+      "gloss": "something you do so often that it becomes almost automatic",
+      "motion": "unfold",
+      "cut": [132, 937, 178, 931, 234, 940, 257, 917, 314, 926, 365, 914, 408, 934, 452, 949, 406, 966, 310, 983, 219, 997, 174, 969],
+      "partner": "nod",
+      "partnerLabel": "Make Grandpa nod at the repair ticket.",
+      "layer": [287, 289, 329, 206, 382, 160, 439, 143, 490, 186, 520, 263, 541, 360, 524, 426, 484, 471, 437, 426, 391, 409, 372, 423, 338, 366],
+      "effect": "heart",
+      "at": [512, 631]
+    }
+  ]
+}

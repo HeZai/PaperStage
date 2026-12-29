@@ -29,31 +29,31 @@ export function OfflineShelf({ catalog, openBook }: { catalog: Volume[]; openBoo
   const reachable = online || data.local;
   const saving = state === 'saving' && reachable && !held;
   const waiting = !reachable || state === 'waiting';
-  const label = complete ? '全套已保存' : unsupported ? '当前无法离线保存'
-    : held ? '暂缓保存'
-    : state === 'paused' ? '已暂停保存' : state === 'quota' ? '设备空间不足'
-    : waiting ? '等待网络连接' : state === 'error' ? '有些内容没存好'
-    : saving ? '正在保存绘本' : '正在检查书架';
-  const tip = complete ? '插图、英文点读、配乐和游戏都已保存。现在断开网络，也能读完整套绘本。'
-    : held ? '已存好的绘本仍可离线阅读。更新后可以继续保存其他绘本。'
-    : unsupported ? '请在支持离线存储的浏览器中，通过 HTTPS 或本机地址打开。'
-    : state === 'quota' ? '请腾出一些设备空间，再继续保存。已存好的绘本仍可阅读。'
-    : state === 'paused' && data.local ? '本机书架已连接，可以直接阅读，也可以继续保存。'
-    : state === 'paused' ? '已存好的绘本可以离线阅读。联网时也可以直接打开其他绘本。'
-    : waiting ? '已存好的绘本可以继续读。联网后会接着保存。'
-    : state === 'error' ? '请检查网络和浏览器存储权限，再试一次。已存好的内容会保留。'
-    : '请保持书架打开，可以边读边保存。中途离开，下次打开会继续。';
+  const label = complete ? 'All books saved' : unsupported ? 'Offline reading unavailable'
+    : held ? 'Saving on hold'
+    : state === 'paused' ? 'Saving paused' : state === 'quota' ? 'Not enough storage'
+    : waiting ? 'Waiting for a connection' : state === 'error' ? 'Download interrupted'
+    : saving ? 'Saving books' : 'Checking your library';
+  const tip = complete ? 'All books, pictures, audio and activities are ready to enjoy offline.'
+    : held ? 'Your saved books are still available offline. You can save more after the update.'
+    : unsupported ? 'To save books, open the library over HTTPS or localhost in a browser with offline storage.'
+    : state === 'quota' ? 'Free up some space on this device to continue. You can still read your saved books.'
+    : state === 'paused' && data.local ? 'Your local library is connected. Read now or resume saving books.'
+    : state === 'paused' ? 'Saved books work offline. You can read the rest when connected.'
+    : waiting ? 'Keep reading your saved books. Downloads will resume when you reconnect.'
+    : state === 'error' ? 'Check your connection and browser storage permissions, then try again. Your saved books are safe.'
+    : 'Read while the library saves your books. If you leave, downloads resume on your next visit.';
   const Icon = complete ? CircleCheck : waiting || state === 'error' || state === 'quota' ? CloudOff : CloudDownload;
   const percent = complete ? 100 : total ? Math.min(99, Math.floor(100 * loaded / total)) : 0;
-  const count = available.length + ' / ' + catalog.length + ' 本';
+  const count = available.length + ' of ' + catalog.length + ' books';
   const closable = () => panel.current?.close();
   const canRetry = ['error', 'waiting', 'quota', 'paused'].includes(state) && reachable && !held;
   const ios = apple();
   return <>
     <button className="offline-button" type="button" data-state={state} data-count={available.length}
-      aria-label={'离线阅读与安装，' + label + '，' + count} title={label + ' · ' + count}
+      aria-label={'Offline reading and installation. ' + label + ', ' + count} title={label + ' · ' + count}
       aria-expanded={opened} aria-haspopup="dialog" onClick={() => { setOpened(true); setNotice('') }}>
-      <Icon size={20} aria-hidden="true" />离线
+      <Icon size={20} aria-hidden="true" /><span>Offline</span>
       {!complete && !unsupported && <span aria-hidden="true" className="saving-meter">
         <i style={{ width: percent + '%' }} />
       </span>}
@@ -63,40 +63,40 @@ export function OfflineShelf({ catalog, openBook }: { catalog: Volume[]; openBoo
         onClose={() => setOpened(false)} onClick={(e) => { if (e.target === panel.current) closable() }}>
         <div className="offline-content">
           <div className="offline-heading">
-            <h2 id="offline-title">离线阅读</h2>
-            <button type="button" className="offline-close" aria-label="关闭离线设置" onClick={closable}><X size={21} /></button>
+            <h2 id="offline-title">Offline reading</h2>
+            <button type="button" className="offline-close" aria-label="Close offline settings" onClick={closable}><X size={21} /></button>
           </div>
           <div className="saving-box">
             <div className="saving-title">
               <img alt="" src="/library/fox.webp" width="56" height="56" />
               <div>
                 <h3 role="status">{label}</h3>
-                <p>{unsupported ? '仍可在线阅读' : count + (total ? '　' + mb(loaded) + ' / ' + mb(total) + ' MB' : '')}</p>
+                <p>{unsupported ? 'You can still read online' : count + (total ? ' · ' + mb(loaded) + ' / ' + mb(total) + ' MB' : '')}</p>
               </div>
             </div>
-            {!unsupported && <progress aria-label="绘本保存进度" value={percent} max="100" />}
+            {!unsupported && <progress aria-label="Download progress" value={percent} max="100" />}
             <p>{tip}</p>
             {saving && <button className="offline-control" onClick={() => saveOffline(false)}>
-              <Pause size={16} />暂停保存
+              <Pause size={16} />Pause saving
             </button>}
             {canRetry && <button className="offline-control" onClick={() => saveOffline(true)}>
-              <Play size={16} />{state === 'paused' ? '继续保存' : '重新尝试'}
+              <Play size={16} />{state === 'paused' ? 'Resume saving' : 'Try again'}
             </button>}
             {complete && <div className="edition-check">
-              <span>{online ? '已联网' : '离线中'}</span>
+              <span>{online ? 'Online' : 'Offline'}</span>
               {online && !held && <button disabled={refreshing} type="button" onClick={async () => {
                 setNotice('');
                 const checked = await checkUpdate();
                 if (checked) setNotice(checked);
-              }}><RefreshCw size={15} />{refreshing ? '正在检查' : '检查更新'}</button>}
+              }}><RefreshCw size={15} />{refreshing ? 'Checking' : 'Check for updates'}</button>}
             </div>}
             {(held || updateFailed || notice) && <p role="status">{update
-              ? '新版已备好。关闭所有小狐绘本窗口，下次打开即可使用。'
-              : data.preparing ? '正在准备新版，当前绘本可以继续阅读。'
-              : updateFailed ? '新版尚未存好，仍可阅读当前版本。请稍后再检查更新。' : notice}</p>}
+              ? 'An update is ready. Close all Little Fox Library windows, then reopen the library.'
+              : data.preparing ? 'An update is downloading. You can keep reading.'
+              : updateFailed ? 'The update could not be saved. Keep reading this version and check again later.' : notice}</p>}
           </div>
           {!complete && !!available.length && <details className="saved-books">
-            <summary>可离线阅读的 {available.length} 本</summary>
+            <summary>{available.length} {available.length === 1 ? 'book' : 'books'} available offline</summary>
             <div>{catalog.filter((b) => available.includes(b.slug)).map((b) =>
               <button type="button" key={b.slug} onClick={() => { closable(); openBook(b.slug) }}>
                 <Check size={16} />{b.title}
@@ -104,17 +104,17 @@ export function OfflineShelf({ catalog, openBook }: { catalog: Volume[]; openBoo
           </details>}
           {!unsupported && <section className="install-box">
             <h3>{installed ? <Check size={18} /> : ios ? <Share size={18} /> : <Download size={18} />}
-              {installed ? '已在主屏幕打开' : '添加到主屏幕'}</h3>
-            {installed ? <p>收藏和阅读进度保存在这台设备上。</p> : <>
-              <p>{prompt ? '安装后，点小狐图标就能回到书架。'
-                : ios ? '在 Safari 里轻点“分享”，选择“添加到主屏幕”。从主屏幕首次打开时，请联网确认保存进度。'
-                : '打开浏览器菜单，选择“安装小狐绘本馆”或“添加到主屏幕”。如果菜单里没有此项，也能用浏览器离线阅读。'}</p>
+              {installed ? 'Opened from Home Screen' : 'Add to Home Screen'}</h3>
+            {installed ? <p>Your favorites and reading progress are saved on this device.</p> : <>
+              <p>{prompt ? 'Once installed, tap the fox icon to return to your library.'
+                : ios ? 'In Safari, tap Share, then Add to Home Screen. Open the app while online to check your downloads.'
+                : 'Choose Install or Add to Home Screen in your browser menu. You can also read offline in this browser.'}</p>
               {prompt && <button type="button" className="install-action" onClick={() => void install()}>
-                <Download size={18} />安装小狐绘本
+                <Download size={18} />Install Little Fox Library
               </button>}
             </>}
           </section>}
-          {!unsupported && <p className="offline-note">仅保存在当前设备。清除网站数据会移除绘本和阅读记录。</p>}
+          {!unsupported && <p className="offline-note">Books and reading history are saved on this device only. Clearing site data removes them.</p>}
         </div>
       </dialog>, document.body)}
   </>;

@@ -1,0 +1,133 @@
+{
+  "blurb": "The bridge opens tomorrow. After thirty years at the wheel, can Grandma still tell her ferry passengers, “See you tomorrow”?",
+  "cover": 1,
+  "quiz": {
+    "question": "Why does Luo invite Grandma to walk across the bridge?",
+    "choices": [
+      "He thinks walking is always faster than taking a boat.",
+      "He wants Uncle Zhou to give her a bus ticket.",
+      "He wants her to cross the river with her friends."
+    ],
+    "answer": 2,
+    "explanation": "Grandma has always had to steer. On the bridge she can walk in the middle of the group and join in the conversation."
+  },
+  "pages": [
+    {
+      "question": "Steer the ferry toward the new bridge.",
+      "hint": "Find the white boat leaving a trail of foam.",
+      "feedback": "The two banks are linked at last. One more crossing for Grandma.",
+      "gloss": "the strips of land along the sides of a river",
+      "motion": "glide",
+      "cut": [74,694,100,674,104,603,127,597,125,509,100,500,117,480,193,460,278,454,285,420,308,420,312,254,323,249,325,423,340,431,342,460,406,463,444,486,433,506,437,546,459,554,473,629,450,706,412,746,331,800,214,791,104,780],
+      "partner": "sway",
+      "partnerLabel": "Set the pink flowers by the dock swaying.",
+      "layer": [779,1000,813,940,781,851,805,849,798,783,837,763,854,786,860,749,887,751,875,683,900,643,934,646,951,691,977,631,958,589,983,549,1000,560,1000,1000],
+      "effect": "ripple",
+      "at": [467,729]
+    },
+    {
+      "question": "Find the passenger with a basket of tofu.",
+      "hint": "Look for a white cap above neat little cubes.",
+      "feedback": "Uncle Zhou has his usual window seat. No sign needed!",
+      "gloss": "present even though you cannot see it",
+      "motion": "nod",
+      "cut": [309,680,287,594,321,440,377,363,430,317,451,306,449,217,470,151,530,109,583,109,626,131,651,189,634,251,613,329,587,371,626,394,657,506,670,583,626,583,536,597,494,629,487,677,553,671,621,717,602,794,530,800,445,771,351,757],
+      "partner": "sway",
+      "partnerLabel": "Help the tailor sway as she sews.",
+      "layer": [689,600,674,537,700,434,757,371,781,354,745,314,751,271,791,217,845,186,891,191,936,240,953,294,932,357,894,414,947,463,977,540,1000,586,1000,669,977,654,936,583,889,591,843,663,802,740,791,649,768,626],
+      "effect": "light",
+      "at": [694,663]
+    },
+    {
+      "question": "Wave to the passengers at the dock.",
+      "hint": "Find Grandma’s open hand against the sky.",
+      "feedback": "“See you tomorrow!” The familiar words follow each friend ashore.",
+      "gloss": "someone who rides in a vehicle without driving or steering it",
+      "motion": "sway",
+      "cut": [329,654,350,551,393,471,423,466,493,351,510,340,524,326,522,229,539,223,546,269,563,183,577,180,577,223,597,177,609,189,597,240,618,209,628,229,611,271,635,254,637,274,601,343,558,394,563,446,522,531,459,603,367,683],
+      "partner": "right",
+      "partnerLabel": "Move Uncle Zhou along the dock.",
+      "layer": [592,560,633,471,682,431,669,369,696,337,735,340,754,371,752,437,786,466,820,543,805,620,783,629,786,771,756,791,758,869,762,911,724,911,711,863,701,937,665,943,645,803,618,754,635,629,605,611],
+      "effect": "wind",
+      "at": [620,229]
+    },
+    {
+      "question": "Who is making plans for tomorrow’s crossing?",
+      "hint": "Find Uncle Zhou in the white cap halfway along the row.",
+      "feedback": "He’ll take the bus. Will all these friends sit together again?",
+      "gloss": "a line of things or people placed side by side",
+      "motion": "nod",
+      "cut": [376,434,418,377,414,337,399,303,427,254,478,226,527,229,552,269,550,331,533,394,518,420,552,440,571,497,588,451,599,477,635,466,648,526,592,566,569,577,609,686,582,711,480,700,467,634,423,580,376,549],
+      "partner": "rock",
+      "partnerLabel": "Rock the laughing tailor in her seat.",
+      "layer": [584,580,643,551,658,511,645,460,607,463,637,431,607,406,609,346,626,300,667,271,715,289,752,334,760,394,743,429,788,469,820,529,851,546,862,589,919,663,943,726,739,723,713,646,614,643],
+      "effect": "dust",
+      "at": [592,431]
+    },
+    {
+      "question": "Turn the ferry’s wheel.",
+      "hint": "Find the wooden spokes below Grandma’s hands.",
+      "feedback": "Luo sees why Grandma has never taken a seat beside her friends.",
+      "gloss": "the round control used to steer a boat",
+      "motion": "roll",
+      "cut": [674,869,681,831,702,800,732,774,766,763,806,766,847,786,872,811,898,866,868,871,821,866,787,871,736,863,717,871],
+      "partner": "sway",
+      "partnerLabel": "Make Grandma sway at the wheel.",
+      "layer": [647,629,662,586,711,531,751,537,779,566,785,586,777,603,787,654,766,686,819,714,853,780,802,757,755,754,702,780,664,860,619,863,613,817,638,749,694,694,664,683],
+      "effect": "ripple",
+      "at": [438,894]
+    },
+    {
+      "question": "Lift Grandma’s cap as Luo speaks.",
+      "hint": "Look between her hands for the golden anchor.",
+      "feedback": "Luo has a plan for tomorrow. They can walk across together!",
+      "gloss": "an enclosed room on a boat",
+      "motion": "rise",
+      "cut": [594,643,594,603,622,557,667,520,724,503,777,506,839,526,881,566,896,611,887,649,834,634,809,654,837,674,809,706,726,714,620,729,611,706,631,677],
+      "partner": "nod",
+      "partnerLabel": "Have Luo nod at Grandma.",
+      "layer": [36,431,93,331,127,269,191,237,255,220,253,246,335,243,378,297,352,320,367,377,384,417,395,477,380,523,352,577,318,583,304,640,234,609,166,606,91,557,62,497],
+      "effect": "heart",
+      "at": [495,406]
+    },
+    {
+      "question": "Who wants a window seat on the bridge?",
+      "hint": "Find the laughing tailor with her hands together.",
+      "feedback": "The tailor makes everyone laugh. They’ll all meet at sunrise!",
+      "gloss": "the time in the morning when the sun first appears",
+      "motion": "bounce",
+      "cut": [51,743,66,597,117,497,153,466,91,454,72,397,102,331,125,257,172,211,229,191,289,223,318,291,331,371,318,417,378,449,414,517,439,683,429,786,331,777,329,726,297,717,276,780,72,771],
+      "partner": "nod",
+      "partnerLabel": "Make Luo’s head bob as he laughs.",
+      "layer": [732,391,752,314,798,286,826,249,862,260,896,283,962,371,966,431,941,489,890,520,875,560,847,580,796,577,764,543,728,506],
+      "effect": "note",
+      "at": [437,331]
+    },
+    {
+      "question": "Walk beside Grandma on the new bridge.",
+      "hint": "Look for the captain’s cap in the morning sunshine.",
+      "feedback": "No wheel to hold today. Grandma can walk with her friends.",
+      "gloss": "the first light of day",
+      "motion": "right",
+      "cut": [628,534,653,431,700,380,666,311,649,294,668,271,662,229,689,191,745,191,804,229,802,266,777,283,813,306,789,340,849,383,889,446,909,597,877,674,862,754,836,763,819,900,800,1000,698,1000,700,889,666,763,638,649],
+      "partner": "hop",
+      "partnerLabel": "Help Luo skip across the bridge.",
+      "layer": [421,614,430,557,466,477,504,454,472,386,479,326,517,289,570,277,602,306,600,354,613,397,581,429,585,460,619,489,628,566,636,663,647,737,628,774,619,789,591,754,604,860,587,1000,477,1000,462,917,470,794,453,789,428,766,434,669],
+      "effect": "light",
+      "at": [766,171]
+    },
+    {
+      "question": "Tip Grandma’s cap one last time.",
+      "hint": "Look for the gold anchor on the dark brim.",
+      "feedback": "One more goodbye and a promise. “See you tomorrow!”",
+      "gloss": "to go from one side to the other",
+      "motion": "twirl",
+      "cut": [40,354,51,280,106,169,176,66,248,29,306,26,348,49,378,123,403,126,433,143,442,209,459,237,382,169,333,171,236,229,172,317,134,383,91,423,59,414],
+      "partner": "rock",
+      "partnerLabel": "Rock the ferry at the dock.",
+      "layer": [715,703,728,654,747,654,743,603,843,591,864,606,873,520,896,529,885,549,877,551,879,611,945,640,947,709,977,711,994,749,979,789,860,797,771,757],
+      "effect": "ripple",
+      "at": [847,817]
+    }
+  ]
+}

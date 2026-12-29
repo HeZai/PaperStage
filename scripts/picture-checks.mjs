@@ -1,85 +1,138 @@
 import assert from 'node:assert/strict';
 
-// Compute points from the authored picture, independently of the position of the button.
-// Re-measure after each message because changing line counts can recenter the dialog.
-async function picturePoint(panel, bounds, miss = false) {
-  return panel.evaluate((el, { bounds: [l, t, r, b], miss }) => {
-    const image = el.querySelector('.find-field img');
-    const rect = image.getBoundingClientRect();
-    const target = el.querySelector('.find-target');
-    const area = target.getBoundingClientRect();
-    const fx = (l + r) / 2000;
-    const fy = (t + b) / 2000;
-    const x = rect.left + rect.width * (miss ? (fx < .5 ? .92 : .08) : fx);
-    const y = rect.top + rect.height * (miss ? (fy < .5 ? .92 : .08) : fy);
-    const hit = document.elementFromPoint(x, y);
-    if (hit !== (miss ? image.parentElement : target)) throw Error('Unexpected hit at picture coordinates ' + x + ',' + y);
-    if (rect.width < 200 || rect.height < 150 || rect.left < -.5 || rect.right > innerWidth + .5 ||
-        rect.top < -.5 || rect.bottom > innerHeight + .5 ||
-        Math.abs(rect.height / rect.width - image.naturalHeight / image.naturalWidth) > .001) {
-      throw Error('Search picture is distorted or does not fit');
+// Test finger coordinates against the published outlines. The bounding box
+// centre of a crescent or a scarf can fall outside the painted subject.
+async function picturePoint(panel, { cut, layer, step }) {
+  const field = panel.querySelector('.find-field');
+  const image = field.querySelector('img');
+  if (step === 'partner') await image.decode();
+  image.scrollIntoView({ behavior: 'instant', block: 'center' });
+  const rect = image.getBoundingClientRect();
+  if (rect.width < 200 || rect.height < 150 || rect.left < -.5 || rect.right > innerWidth + .5 ||
+      rect.top < -.5 || rect.bottom > innerHeight + .5 ||
+      Math.abs(rect.height - rect.width * image.naturalHeight / image.naturalWidth) > 1) {
+    throw Error('Illustration does not fit or is distorted: ' + JSON.stringify(rect));
+  }
+
+  const inside = (path, x, y) => {
+    const u = (x - rect.left) / rect.width * 1000;
+    const v = (y - rect.top) / rect.height * 1000;
+    let count = 0;
+    for (let i = 0; i < path.length; i += 2) {
+      const j = (i + 2) % path.length;
+      const dy = path[j + 1] - path[i + 1];
+      if ((path[i + 1] > v) !== (path[j + 1] > v) &&
+        path[i] + (v - path[i + 1]) * (path[j] - path[i]) / dy > u) count++;
     }
-    if (area.left < rect.left - .5 || area.right > rect.right + .5 ||
-        area.top < rect.top - .5 || area.bottom > rect.bottom + .5 ||
-        area.left > rect.left + l / 1000 * rect.width + .5 || area.right < rect.left + r / 1000 * rect.width - .5 ||
-        area.top > rect.top + t / 1000 * rect.height + .5 || area.bottom < rect.top + b / 1000 * rect.height - .5) {
-      throw Error('Active region outside the illustration or detached from the detail');
+    return count % 2;
+  };
+  const sizes = [...panel.querySelectorAll('button')].filter((button) => button.getClientRects().length).map((button) => {
+    const box = button.getBoundingClientRect();
+    if (box.left < -.5 || box.right > innerWidth + .5) throw Error('Offscreen control ' + button.className);
+    return Math.min(box.width, box.height);
+  });
+  function spot(selector, shape) {
+    const button = field.querySelector(selector);
+    const area = button.getBoundingClientRect();
+    if (area.left < rect.left - 1 || area.right > rect.right + 1 ||
+        area.top < rect.top - 1 || area.bottom > rect.bottom + 1) {
+      throw Error(selector + ' outside the illustration');
     }
-    const ring = el.querySelector('.find-ring')?.getBoundingClientRect();
-    if (ring && (Math.abs(ring.left - rect.left - l / 1000 * rect.width) > .5 ||
-        Math.abs(ring.right - rect.left - r / 1000 * rect.width) > .5 ||
-        Math.abs(ring.top - rect.top - t / 1000 * rect.height) > .5 ||
-        Math.abs(ring.bottom - rect.top - b / 1000 * rect.height) > .5)) {
-      throw Error('Hint circle misses the authored region');
-    }
-    const sizes = [...el.querySelectorAll('button')].map((control) => {
-      const box = control.getBoundingClientRect();
-      if (box.left < -.5 || box.right > innerWidth + .5 || box.top < -.5 || box.bottom > innerHeight + .5) {
-        throw Error('Search control off screen: ' + control.className);
+    // Find a touch point on the illustration that also falls inside the
+    // accessible control, even if it was nudged away from a page edge.
+    let point;
+    let nearest = Infinity;
+    const cx = (area.left + area.right) / 2;
+    const cy = (area.top + area.bottom) / 2;
+    for (let y = Math.ceil(area.top + 1); y < area.bottom - 1; y++) {
+      for (let x = Math.ceil(area.left + 1); x < area.right - 1; x++) {
+        let d = (cx - x) ** 2 + (cy - y) ** 2;
+        if (d >= nearest || !inside(shape, x, y)) continue;
+        // Prefer a point a few pixels inside the paint over a nearer edge.
+        for (const pad of [2, 1.5, 1]) {
+          if (!inside(shape, x + pad, y) || !inside(shape, x - pad, y) ||
+              !inside(shape, x, y + pad) || !inside(shape, x, y - pad)) d += 1000;
+        }
+        if (d < nearest) {
+          nearest = d;
+          point = { x, y };
+        }
       }
-      return Math.min(box.width, box.height);
-    });
-    return { x, y, minSize: Math.min(...sizes), targetSize: Math.min(area.width, area.height) };
-  }, { bounds, miss });
+    }
+    if (!point || !field.contains(document.elementFromPoint(point.x, point.y))) {
+      throw Error(selector + ' covered or detached from its painted subject');
+    }
+    return { ...point, size: Math.min(area.width, area.height) };
+  }
+  const main = spot('.find-target', cut);
+  const partner = spot('.scene-partner', layer);
+  let point = step === 'partner' ? partner : main;
+  if (step === 'miss') {
+    point = undefined;
+    for (let j = 1; j <= 8 && !point; j++) {
+      for (let i = 1; i <= 8 && !point; i++) {
+        const x = Math.round(rect.left + rect.width * i / 9);
+        const y = Math.round(rect.top + rect.height * j / 9);
+        const el = document.elementFromPoint(x, y);
+        if (!field.contains(el) || el.closest('button')) continue;
+        if ([main, partner].some((p) => Math.hypot(p.x - x, p.y - y) < 50)) continue;
+        if ([cut, layer].some((shape) => inside(shape, x, y) || inside(shape, x + 6, y) ||
+          inside(shape, x - 6, y) || inside(shape, x, y + 6) || inside(shape, x, y - 6))) continue;
+        point = { x, y };
+      }
+    }
+    if (!point) throw Error('No clear space between the paper pieces');
+  }
+  const ring = field.querySelector('.find-ring')?.getBoundingClientRect();
+  if (ring && (main.x < ring.left - 1 || main.x > ring.right + 1 || main.y < ring.top - 1 || main.y > ring.bottom + 1)) {
+    throw Error('Guide misses its subject');
+  }
+  const target = field.querySelector('.find-target');
+  return {
+    ...point, minSize: Math.min(...sizes), targetSize: Math.min(main.size, partner.size),
+    state: field.dataset.state, action: field.dataset.action,
+    message: panel.querySelector('.find-message').textContent,
+    count: panel.querySelector('.find-count').textContent,
+    secondary: panel.querySelector('.scene-partner').getAttribute('aria-label'),
+    labelled: target.getAttribute('aria-label'), pressed: target.getAttribute('aria-pressed'),
+    guide: !!ring && ring.width > 0 && ring.height > 0, playing: window.measure.playing.size,
+  };
 }
 
 export async function exercisePicture(page, clue, idx, total) {
-  const trigger = page.locator('.find-trigger');
-  const panel = page.locator('.find-panel[open]');
-  const count = panel.locator('.find-count');
+  const panel = page.locator('.picture-page');
   const field = panel.locator('.find-field');
   const message = panel.locator('.find-message');
-  assert.equal(await trigger.getAttribute('data-found'), 'false');
-  await trigger.tap();
-  await panel.locator('.find-field img').evaluate((el) => el.decode());
-  assert.equal(await panel.locator('.find-intro h2').textContent(), clue.question);
-  assert.equal(await panel.locator('.find-ring').count(), 0);
-  assert.equal(await count.textContent(), idx + ' / ' + total);
-  assert.equal(await field.getAttribute('data-state'), 'new');
-  assert.ok(await page.evaluate(() => {
-    const game = document.querySelector('.find-panel[open]');
-    return game.contains(document.activeElement) &&
-      document.querySelector('.page-art img').src === game.querySelector('img').src &&
-      window.measure.playing.size === 0;
-  }), 'A modal game must own focus, show the current illustration and stop narration');
-  const miss = await picturePoint(panel, clue.bounds, true);
-  await page.touchscreen.tap(miss.x, miss.y);
-  assert.equal(await field.getAttribute('data-state'), 'hint');
-  assert.equal(await message.textContent(), clue.hint);
-  assert.equal(await count.textContent(), idx + ' / ' + total);
-  assert.equal(await panel.locator('.find-ring').count(), 0);
+  const score = (n) => n + ' / ' + total;
+  let minSize = Infinity, targetSize = Infinity;
+  // Check the current state and calculate the next tap in one snapshot.
+  // A hint can change the height of a page and move both paper pieces.
+  async function touch(step, state, action, text) {
+    const p = await panel.evaluate(picturePoint, { cut: clue.cut, layer: clue.layer, step });
+    assert.equal(p.state, state);
+    assert.equal(p.message, text);
+    assert.equal(p.count, score(state === 'success' ? idx + 1 : idx));
+    assert.equal(p.labelled, clue.question);
+    assert.equal(p.secondary, clue.partnerLabel);
+    assert.equal(p.pressed, String(state === 'success'));
+    assert.equal(p.guide, state === 'guide');
+    if (action) assert.equal(p.action, action);
+    if (step === 'miss') assert.equal(p.playing, 0, 'Playing a scene should pause speech');
+    minSize = Math.min(minSize, p.minSize);
+    targetSize = Math.min(targetSize, p.targetSize);
+    if (step !== 'solved') await page.touchscreen.tap(p.x, p.y);
+  }
+  await touch('partner', 'new', undefined, clue.question);
+  await touch('miss', 'new', 'partner', clue.question);
+  const hint = await panel.evaluate((el) => [
+    el.querySelector('.find-field').dataset.state, el.querySelector('.find-message').textContent,
+    el.querySelector('.find-count').textContent, !!el.querySelector('.find-ring'),
+  ]);
+  assert.deepEqual(hint, ['hint', clue.hint, score(idx), false]);
   await panel.locator('.find-help').tap();
-  assert.equal(await field.getAttribute('data-state'), 'guide');
-  await panel.locator('.find-ring').waitFor();
-  const hit = await picturePoint(panel, clue.bounds);
-  await page.touchscreen.tap(hit.x, hit.y);
-  assert.equal(await message.textContent(), clue.feedback);
-  assert.equal(await field.getAttribute('data-state'), 'success');
-  assert.equal(await count.textContent(), (idx + 1) + ' / ' + total);
-  assert.equal(await panel.locator('.find-target').getAttribute('aria-pressed'), 'true');
-  const solved = await picturePoint(panel, clue.bounds);
-  const minSize = Math.min(hit.minSize, miss.minSize, solved.minSize);
-  assert.ok(minSize >= 43.99, 'Picture game control smaller than 44px: ' + minSize);
+  await touch('main', 'guide', undefined, clue.hint);
+  await touch('solved', 'success', 'main', clue.feedback);
+  assert.ok(minSize >= 43.99, 'Picture control smaller than 44px: ' + minSize);
   if (idx === 0) {
     await panel.locator('.find-again').tap();
     assert.equal(await field.getAttribute('data-state'), 'new');
@@ -88,10 +141,13 @@ export async function exercisePicture(page, clue, idx, total) {
     assert.equal(await message.textContent(), clue.hint);
     await panel.locator('.find-target').press('Enter');
     assert.equal(await message.textContent(), clue.feedback);
-    assert.equal(await count.textContent(), '1 / ' + total, 'Retry must not increment the score twice');
   }
-  await panel.locator('.primary-action').tap();
-  await panel.waitFor({ state: 'hidden' });
-  assert.equal(await trigger.getAttribute('data-found'), 'true');
-  return { minSize, targetSize: hit.targetSize };
+  await panel.locator('.find-again').tap();
+  await panel.locator('.pull-tab').tap();
+  const retry = await panel.evaluate((el) => [
+    el.querySelector('.find-field').dataset.state, el.querySelector('.find-field').dataset.action,
+    el.querySelector('.find-count').textContent,
+  ]);
+  assert.deepEqual(retry, ['success', 'main', score(idx + 1)], 'Retries must not increment the score twice');
+  return { minSize, targetSize };
 }

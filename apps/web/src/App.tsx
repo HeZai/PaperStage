@@ -13,8 +13,9 @@ const PictureReader = lazy(() => import('./library/PictureReader.tsx'));
 
 function Loading({ back }: { back?: () => void }) {
   return <div className="library-state" role="status">
-    <img src={picture('/library/fox.webp')} alt="" width="68" height="68" />正在翻开绘本…
-    {back && <button type="button" className="primary-action" onClick={back}>返回书架</button>}
+    <img src={picture('/library/fox.webp')} alt="" width="68" height="68" />
+    {back ? 'Opening the book…' : 'Opening the library…'}
+    {back && <button type="button" className="primary-action" onClick={back}>Back to library</button>}
   </div>;
 }
 
@@ -22,8 +23,8 @@ function Problem({ message, retry }: { message: string; retry: () => void }) {
   return <main className="library-state" role="alert">
     <img src={picture('/library/fox.webp')} alt="" width="68" height="68" />
     <p>{message}</p>
-    <button className="primary-action" onClick={retry}>重新加载</button>
-    <a href="#library">返回书架</a>
+    <button className="primary-action" onClick={retry}>Reload</button>
+    <a href="#library">Back to library</a>
   </main>;
 }
 
@@ -38,7 +39,7 @@ class ReaderBoundary extends Component<{ children: ReactNode }> {
   static getDerivedStateFromError() { return { failed: true } }
   override render() {
     if (!this.state.failed) return this.props.children;
-    return <Problem message="阅读器暂时没加载好，请检查网络或返回书架。" retry={() => location.reload()} />;
+    return <Problem message="The reader could not load. Check your connection and try again." retry={() => location.reload()} />;
   }
 }
 
@@ -118,9 +119,9 @@ export function App() {
 
   useEffect(() => {
     const name = slug && book?.id === slug ? book.title
-      : tab === 'history' ? '阅读记录'
-      : tab === 'favorites' ? '我的收藏' : '绘本馆';
-    document.title = name + ' · 小狐绘本';
+      : tab === 'history' ? 'History'
+      : tab === 'favorites' ? 'Favorites' : 'Books';
+    document.title = name + ' · Little Fox Library';
   }, [book, route, slug, tab]);
 
   useLayoutEffect(() => {
@@ -170,8 +171,8 @@ export function App() {
   }, []);
 
   if (slug) {
-    if (failed === slug) return <Problem message={navigator.onLine ? '这本绘本暂时没有打开，请再试一次。'
-      : '这本绘本还没存好，请联网后重试，或返回书架读已保存的绘本。'} retry={() => setRetry(retry + 1)} />;
+    if (failed === slug) return <Problem message={navigator.onLine ? 'This book could not open. Please try again.'
+      : 'This book is still downloading. Reconnect to try again or choose a saved book.'} retry={() => setRetry(retry + 1)} />;
     if (book?.id !== slug) return <Loading back={back} />;
     return (
       <ReaderBoundary key={slug}>
@@ -183,7 +184,7 @@ export function App() {
     );
   }
   if (!catalog) return <Loading />;
-  if (!catalog.length) return <Problem message="暂时没有读到书架，请检查网络。" retry={() => setRetry(retry + 1)} />;
+  if (!catalog.length) return <Problem message="The library could not load. Check your connection and try again." retry={() => setRetry(retry + 1)} />;
   return (
     <Bookshelf key={tab} tab={tab} catalog={catalog} profile={profile}
       onOpen={(id, origin) => navigate('#read/' + id, origin ?? 'book-' + id)}

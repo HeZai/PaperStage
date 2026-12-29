@@ -1,0 +1,94 @@
+{
+  "blurb": "A striped seed is waking up. Which way will it grow first?",
+  "cover": 6,
+  "quiz": {
+    "question": "What grows down from the seed first?",
+    "choices": [
+      "A flower",
+      "A leaf",
+      "A root"
+    ],
+    "answer": 2,
+    "explanation": "The little root grows down into the soil. Then a green shoot grows up."
+  },
+  "pages": [
+    {
+      "question": "Give the sleeping seed a gentle tap.",
+      "hint": "Look under the soil for black and white stripes.",
+      "feedback": "Shh! The seed is tucked in deep.",
+      "gloss": "a little case with a baby plant inside",
+      "motion": "breathe",
+      "cut": [345,691,342,650,351,589,371,541,399,503,439,473,484,452,541,443,582,445,623,457,665,480,694,501,705,524,699,557,680,594,641,647,579,710,539,742,489,766,428,756,385,731],
+      "partner": "left",
+      "partnerLabel": "Help the snail slide to the left.",
+      "layer": [779,153,791,146,810,179,803,155,808,142,820,144,822,172,831,197,839,202,855,172,886,153,917,158,943,188,953,223,950,265,941,278,964,313,902,299,857,299,824,278,803,232,798,193],
+      "effect": "dust",
+      "at": [342,536]
+    },
+    {
+      "question": "Shake rain off the big green leaf.",
+      "hint": "Look above the seed for one drop on a leaf tip.",
+      "feedback": "Drip, drop! Rain trickles down to the seed.",
+      "gloss": "drops of water that fall from clouds",
+      "motion": "sink",
+      "cut": [292,16,364,7,425,0,478,5,508,26,525,74,528,109,492,90,489,125,482,146,472,144,468,125,473,81,413,81,375,95,333,128,309,135,323,100,302,77,294,53],
+      "partner": "pulse",
+      "partnerLabel": "Make the wet seed gleam.",
+      "layer": [325,668,330,615,345,559,373,517,416,483,454,462,522,443,577,445,629,462,686,499,699,517,696,552,665,610,617,671,556,729,501,761,439,770,373,742,335,710],
+      "effect": "rain",
+      "at": [487,306]
+    },
+    {
+      "question": "Pop the seed coat open.",
+      "hint": "Tap the stripes above the little crack.",
+      "feedback": "Pop! A yellow tip peeks out.",
+      "gloss": "the skin that covers a seed",
+      "motion": "rise",
+      "cut": [0,0,314,0,366,32,440,106,489,160,554,231,622,322,660,382,691,442,703,484,698,505,677,481,651,447,615,424,568,391,522,377,454,313,383,340,345,326,287,336,181,308,117,294,0,287],
+      "partner": "sink",
+      "partnerLabel": "Lower the bottom half of the seed coat.",
+      "layer": [0,296,109,299,183,315,264,340,332,336,380,350,447,326,504,384,570,419,591,454,639,484,630,521,587,588,537,648,444,736,363,801,214,863,107,898,0,910],
+      "effect": "spark",
+      "at": [686,512]
+    },
+    {
+      "question": "Help the little root reach down.",
+      "hint": "Find the long white curl under the seed.",
+      "feedback": "Down it goes, deep into the soil.",
+      "gloss": "the part of a plant that takes in water from the soil",
+      "motion": "sink",
+      "cut": [541,410,563,384,594,368,634,387,660,426,674,477,675,525,665,581,649,613,604,685,585,725,565,796,575,843,582,894,575,914,563,850,553,824,530,861,503,921,511,884,539,833,547,792,560,720,584,669,630,590,644,537,642,488,634,461,610,438,615,412,589,405],
+      "partner": "rock",
+      "partnerLabel": "Rock the striped seed in the soil.",
+      "layer": [259,363,273,315,307,259,332,234,389,204,442,192,487,197,537,220,579,252,623,303,649,363,653,384,634,368,596,354,563,347,523,317,556,350,575,359,558,380,518,424,561,417,599,426,589,447,554,479,501,507,418,519,335,500,282,461,261,405],
+      "effect": "dust",
+      "at": [549,759]
+    },
+    {
+      "question": "Help the green shoot stretch up.",
+      "hint": "Find a green hook under the soil.",
+      "feedback": "Up, up! The shoot is almost in the sunshine.",
+      "gloss": "the first stem and leaves of a young plant",
+      "motion": "rise",
+      "cut": [527,292,530,237,547,197,572,169,606,158,641,162,670,190,682,239,680,309,663,385,646,464,629,508,592,568,570,543,596,490,599,473,589,457,592,415,611,383,636,309,637,253,625,227,613,232,592,269,544,327,532,320],
+      "partner": "rock",
+      "partnerLabel": "Give the seed coat a little wobble.",
+      "layer": [264,550,263,494,276,436,306,383,333,357,371,336,427,325,491,334,542,362,579,404,587,436,570,448,530,490,549,483,594,473,582,506,549,548,496,585,442,606,363,603,309,592,271,571],
+      "effect": "leaf",
+      "at": [656,151]
+    },
+    {
+      "question": "Let the two leaves open to the sun.",
+      "hint": "Find the little plant between two tiny visitors.",
+      "feedback": "Two green leaves catch the morning light!",
+      "gloss": "the bright star that gives us light and warmth",
+      "motion": "unfold",
+      "cut": [252,255,259,220,287,188,328,167,377,158,430,172,463,197,494,251,516,318,527,271,551,223,585,186,636,155,691,146,736,153,772,181,788,216,779,246,737,278,684,311,627,332,553,350,537,374,527,427,527,636,487,640,492,425,485,364,468,336,404,350,347,348,302,336,266,297],
+      "partner": "right",
+      "partnerLabel": "Help the ladybug crawl toward the sprout.",
+      "layer": [85,566,92,531,107,508,131,492,162,492,187,510,197,552,188,564,169,555,161,573,154,571,157,555,138,557,126,580,124,564,112,578,109,559],
+      "effect": "light",
+      "at": [758,160]
+    }
+  ]
+}

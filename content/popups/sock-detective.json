@@ -1,0 +1,94 @@
+{
+  "blurb": "One striped sock is missing from the laundry. Can Leo catch the clue that waves back?",
+  "cover": 6,
+  "quiz": {
+    "question": "Where did the second sock hide?",
+    "choices": [
+      "In Dad’s shirt sleeve",
+      "In a fold of the sheet",
+      "At the bottom of the basket"
+    ],
+    "answer": 0,
+    "explanation": "When Dad waved, Leo saw orange stripes peeking out of his sleeve."
+  },
+  "pages": [
+    {
+      "question": "Swing the lonely striped sock.",
+      "hint": "Look above the basket, in Leo’s raised hand.",
+      "feedback": "One orange sock. Now where could its partner be?",
+      "gloss": "a soft covering you wear on your foot",
+      "motion": "swing",
+      "cut": [693, 79, 710, 93, 720, 104, 737, 114, 751, 121, 775, 128, 779, 142, 762, 206, 762, 258, 791, 343, 803, 408, 796, 471, 777, 506, 741, 534, 706, 524, 689, 490, 694, 425, 693, 350, 680, 295, 679, 204],
+      "partner": "breathe",
+      "partnerLabel": "Bring the laundry basket closer.",
+      "layer": [358, 845, 364, 814, 373, 791, 392, 782, 406, 814, 423, 821, 434, 803, 459, 810, 475, 789, 482, 735, 546, 719, 725, 691, 853, 696, 962, 719, 1000, 738, 1000, 1000, 375, 1000, 373, 905],
+      "effect": "wind",
+      "at": [796, 427]
+    },
+    {
+      "question": "What’s in Leo’s open hand?",
+      "hint": "Look below his glasses for something small, blue and round.",
+      "feedback": "A button with four little holes. No orange stripes here!",
+      "gloss": "a small piece that slips through a hole to hold clothes closed",
+      "motion": "rise",
+      "cut": [238, 515, 276, 538, 309, 589, 371, 606, 418, 601, 447, 603, 465, 624, 487, 624, 525, 666, 568, 701, 584, 726, 582, 749, 554, 766, 530, 775, 475, 768, 437, 752, 406, 722, 382, 705, 288, 691, 211, 677, 207, 622],
+      "partner": "nod",
+      "partnerLabel": "Help Leo look down at the button.",
+      "layer": [302, 211, 325, 142, 389, 53, 423, 28, 478, 9, 520, 19, 547, 2, 604, 0, 677, 39, 722, 128, 753, 237, 741, 309, 706, 364, 691, 422, 693, 506, 663, 552, 634, 559, 598, 589, 558, 613, 508, 603, 458, 575, 423, 531, 408, 469, 401, 441, 361, 420, 342, 348, 318, 313],
+      "effect": "spark",
+      "at": [501, 708]
+    },
+    {
+      "question": "Shake the big white sheet.",
+      "hint": "Find the cloth Leo is holding with both hands.",
+      "feedback": "Flap! A red handkerchief lands right on his face.",
+      "gloss": "a big piece of cloth that covers a bed",
+      "motion": "flutter",
+      "cut": [0, 0, 577, 0, 560, 88, 511, 183, 440, 255, 380, 333, 339, 396, 316, 475, 292, 484, 275, 519, 278, 560, 309, 602, 335, 590, 371, 644, 425, 764, 409, 794, 413, 819, 440, 859, 468, 875, 484, 863, 584, 1000, 0, 1000],
+      "partner": "sink",
+      "partnerLabel": "Let the red handkerchief fall.",
+      "layer": [439, 410, 461, 384, 454, 329, 504, 285, 565, 208, 610, 160, 646, 139, 693, 130, 744, 139, 777, 218, 820, 282, 855, 347, 805, 433, 772, 514, 718, 495, 653, 428, 620, 396, 573, 403, 530, 426, 499, 521, 478, 521, 468, 472, 435, 435],
+      "effect": "wind",
+      "at": [380, 398]
+    },
+    {
+      "question": "Wave back to Dad in the doorway.",
+      "hint": "Look for the raised hand on the left.",
+      "feedback": "Dad is wearing his clean shirt. Could it be hiding a clue?",
+      "gloss": "details that help you solve a mystery",
+      "motion": "sway",
+      "cut": [126, 227, 174, 167, 181, 120, 183, 63, 193, 60, 199, 97, 211, 46, 221, 46, 218, 100, 235, 42, 247, 46, 238, 102, 252, 63, 263, 65, 245, 139, 269, 127, 273, 150, 245, 178, 211, 197, 171, 296, 147, 306, 126, 287],
+      "partner": "nod",
+      "partnerLabel": "Make Leo nod to Dad.",
+      "layer": [649, 405, 665, 356, 691, 347, 722, 296, 767, 255, 827, 236, 895, 248, 960, 289, 995, 363, 1000, 523, 979, 572, 933, 616, 895, 634, 850, 639, 812, 627, 810, 669, 784, 699, 729, 697, 724, 623, 696, 606, 703, 572, 691, 558, 672, 572, 655, 514, 658, 449, 648, 440],
+      "effect": "note",
+      "at": [263, 208]
+    },
+    {
+      "question": "Make Dad’s sleeve wave again.",
+      "hint": "Find the blue cuff with a button just below Dad’s wrist.",
+      "feedback": "There! A striped tip is waving from inside the sleeve.",
+      "gloss": "the part of a shirt that covers your arm",
+      "motion": "twirl",
+      "cut": [625, 601, 660, 566, 708, 541, 720, 404, 689, 369, 648, 288, 622, 232, 572, 190, 570, 167, 596, 144, 623, 144, 691, 206, 674, 0, 725, 0, 746, 100, 750, 0, 796, 0, 796, 90, 807, 0, 851, 0, 850, 104, 867, 0, 912, 0, 891, 142, 931, 53, 945, 44, 959, 70, 957, 102, 921, 204, 917, 285, 900, 350, 874, 401, 870, 524, 900, 534, 912, 555, 924, 722, 907, 754, 843, 800, 767, 821, 758, 803, 699, 798, 632, 773],
+      "partner": "rock",
+      "partnerLabel": "Give Dad’s head a playful tilt.",
+      "layer": [0, 181, 55, 116, 107, 79, 152, 21, 200, 0, 252, 9, 273, 23, 313, 16, 359, 37, 397, 93, 418, 174, 428, 251, 468, 329, 494, 413, 492, 615, 478, 715, 440, 770, 364, 787, 287, 773, 230, 742, 181, 687, 135, 687, 88, 664, 54, 599, 0, 522],
+      "effect": "spark",
+      "at": [812, 520]
+    },
+    {
+      "question": "Make the sock on the left say “Case closed!”",
+      "hint": "Look for the striped puppet right below Leo’s glasses.",
+      "feedback": "Two hands, two silly detectives, one mystery solved!",
+      "gloss": "the part of your body with fingers and a thumb",
+      "motion": "nod",
+      "cut": [126, 749, 159, 668, 178, 592, 204, 534, 242, 497, 261, 469, 285, 466, 304, 457, 320, 466, 325, 492, 349, 497, 361, 522, 349, 559, 333, 580, 344, 619, 330, 652, 297, 657, 275, 652, 256, 687, 240, 777, 218, 812, 199, 826, 155, 814, 131, 782],
+      "partner": "bounce",
+      "partnerLabel": "Bounce the striped sock on the right.",
+      "layer": [568, 476, 577, 455, 592, 445, 594, 413, 608, 401, 625, 404, 639, 397, 675, 404, 718, 422, 760, 476, 781, 548, 793, 622, 815, 715, 812, 742, 779, 775, 729, 780, 696, 754, 694, 675, 689, 619, 670, 594, 641, 622, 613, 626, 601, 608, 603, 568, 620, 538, 587, 515, 572, 497],
+      "effect": "confetti",
+      "at": [475, 671]
+    }
+  ]
+}

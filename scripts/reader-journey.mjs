@@ -57,8 +57,8 @@ export async function checkJourney(page, book, tablet) {
   await waitForPage(page, 2);
   await swipe(page, 110, 0);
   await waitForPage(page, 1);
-  const lang = tablet ? 'both' : 'en';
-  await page.locator('.reader-bar select').selectOption(lang);
+  assert.equal(await page.locator('.english p').textContent(), book.spreads[0].sentences[0].text);
+  assert.equal(await page.locator('ruby, rt, [lang|=zh]').count(), 0);
   await page.evaluate(() => { window.measure.calls.length = 0 });
   await page.locator('.play-book').click();
   const expected = [];
@@ -80,7 +80,7 @@ export async function checkJourney(page, book, tablet) {
   if (tablet) await checkTurns(page);
   await page.locator('.reader-back').click();
   await page.locator('.shelf-search').waitFor();
-  console.log('PASS · ' + book.title + ' · ' + lang + ' · continuous playback, swipes, restart and shelf position');
+  console.log('PASS · ' + book.title + ' · continuous playback, swipes, restart and shelf position');
 }
 
 async function checkRotatedShelf(page) {
@@ -109,16 +109,18 @@ async function checkTurns(page) {
   // Record presence synchronously so even a heavily loaded CI machine sees a short transition.
   const turn = async (direction, expected) => {
     const directionShown = await page.evaluate(async (direction) => {
-      const selector = '.turn-surface';
-      const old = document.querySelector(selector);
+      const oldPage = document.querySelector('.spread').dataset.page;
       const result = new Promise((resolve) => {
         const watcher = new MutationObserver(() => {
-          const fresh = document.querySelector(selector);
-          if (!fresh || fresh === old) return;
+          const spread = document.querySelector('.spread');
+          if (!spread || oldPage === spread.dataset.page) return;
+          const fresh = spread.querySelector('.turn-surface');
           watcher.disconnect();
           resolve(!fresh.hidden && fresh.width > 500 && fresh.height > 250 && fresh.dataset.turn);
         });
-        watcher.observe(document.querySelector('.reading-desk'), { childList: true, subtree: true });
+        watcher.observe(document.querySelector('.reading-desk'), {
+          childList: true, subtree: true, attributes: true, attributeFilter: ['data-page'],
+        });
       });
       document.querySelector('.' + direction + '-page').click();
       return result;
@@ -168,6 +170,9 @@ export async function checkRecovery(browser, base, book) {
     await page.locator('.next-page').click();
     await page.locator('.picture-retry button').click();
     await page.locator('.page-art img').evaluate((img) => img.decode());
+    await page.locator('.pull-tab').tap();
+    await page.locator('.find-field[data-state=success][data-action=main]').waitFor();
+    assert.equal(await page.locator('.find-message').textContent(), book.guide.discoveries[1].feedback);
     // Shared-reading pages have a silent timer. Interrupt a real word
     // recording on those pages, then retry it with the same control.
     const spread = book.spreads[1];
@@ -185,9 +190,9 @@ export async function checkRecovery(browser, base, book) {
     await waitForPage(page, 2);
     await page.locator('.reader-back').click();
     await page.locator('.volume-status').waitFor();
-    assert.equal(await page.locator('.volume-status').textContent(), '读到第 2 页');
+    assert.equal(await page.locator('.volume-status').textContent(), 'Page 2');
     assert.deepEqual(errors, []);
-    console.log('PASS · catalog, book, illustration and voice recover from interrupted requests');
+    console.log('PASS · catalog, book, interactive picture and voice recover from interrupted requests');
   } finally {
     await page.close();
   }

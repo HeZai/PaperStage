@@ -1,0 +1,94 @@
+{
+  "blurb": "The street is still dark when Dad opens the shop. Who will get the very first cup of hot soy milk?",
+  "cover": 6,
+  "quiz": {
+    "question": "What stays inside the cloth when Dad squeezes it?",
+    "choices": [
+      "Bean pulp",
+      "A bicycle bell",
+      "The first cup of soy milk"
+    ],
+    "answer": 0,
+    "explanation": "Drops of soy milk pass through tiny holes in the cloth, but the thicker bits of bean stay inside."
+  },
+  "pages": [
+    {
+      "question": "Help Dad roll up the blind.",
+      "hint": "Look for the bamboo above Dad’s hands.",
+      "feedback": "The blind goes up. The street is still blue with night.",
+      "gloss": "the time when the sun first appears in the morning",
+      "motion": "rise",
+      "cut": [618,206,632,135,651,46,710,0,1000,0,1000,72,896,116,893,65,884,42,851,44,822,72,832,130,756,167,737,165,748,137,713,139,686,174,682,211,622,234],
+      "partner": "nod",
+      "partnerLabel": "Have the little helper nod at Dad.",
+      "layer": [190,622,185,561,204,513,237,466,280,436,323,443,358,471,370,515,387,557,396,599,380,645,354,668,356,705,301,703,287,682,256,691,214,671],
+      "effect": "dust",
+      "at": [743,248]
+    },
+    {
+      "question": "Swirl the plump soybeans.",
+      "hint": "Look just below the surface of the water.",
+      "feedback": "Look how round they are! The beans soaked up water all night.",
+      "gloss": "small beans that can be made into soy milk",
+      "motion": "rock",
+      "cut": [22,893,48,838,102,789,176,745,256,712,364,682,461,696,508,687,623,705,715,731,763,766,748,800,803,875,807,912,755,942,675,965,475,979,332,970,223,954,119,933],
+      "partner": "breathe",
+      "partnerLabel": "Help the boy lean closer to the beans.",
+      "layer": [200,44,237,0,762,0,788,63,775,148,736,211,670,311,653,390,622,445,556,499,504,527,446,515,397,473,347,427,321,313,283,285,257,239,242,153,228,97],
+      "effect": "bubble",
+      "at": [630,775]
+    },
+    {
+      "question": "Pour water into the grinder.",
+      "hint": "Find the silver jug tipped on its side.",
+      "feedback": "In go the water and beans. The grinder starts to hum.",
+      "gloss": "the clear liquid that Dad pours from the jug",
+      "motion": "twirl",
+      "cut": [732,282,741,227,758,185,793,157,803,157,822,157,865,181,912,218,931,234,940,273,931,329,912,373,883,400,864,405,769,345,753,444,731,444,736,384,744,331,736,317],
+      "partner": "rise",
+      "partnerLabel": "Lift the bowl of soybeans.",
+      "layer": [282,664,306,667,349,678,409,657,458,650,496,667,513,690,509,734,494,803,463,850,421,868,383,863,344,833,316,782,287,771,273,738],
+      "effect": "splash",
+      "at": [750,431]
+    },
+    {
+      "question": "Squeeze the cloth over the pot.",
+      "hint": "Find the round bundle between Dad’s hands and the pot.",
+      "feedback": "The cloth holds the pulp. Drops of soy milk fall into the pot.",
+      "gloss": "a deep container for cooking food on a stove",
+      "motion": "sink",
+      "cut": [290,532,306,477,340,431,385,363,401,338,418,400,434,419,477,417,492,412,525,435,563,486,582,537,582,590,565,639,532,681,499,701,489,741,477,713,459,780,454,926,428,926,425,787,406,718,389,699,361,690,330,662,306,623,294,583],
+      "partner": "breathe",
+      "partnerLabel": "Bring Dad a little closer to the pot.",
+      "layer": [515,0,855,0,870,67,853,116,794,171,751,236,724,278,665,324,608,338,575,317,539,262,525,208,525,130,515,60],
+      "effect": "ripple",
+      "at": [491,896]
+    },
+    {
+      "question": "Can you find what made that ringing sound?",
+      "hint": "Look outside the shop for a pair of wheels.",
+      "feedback": "Ring, ring! A bicycle is waiting by the door.",
+      "gloss": "a little metal cup that makes a ringing sound",
+      "motion": "bounce",
+      "cut": [677,715,680,643,699,582,739,561,772,559,777,541,741,543,741,508,796,506,803,522,789,545,803,640,855,548,855,490,824,480,793,485,791,462,857,448,881,480,953,487,945,568,898,575,959,606,959,803,922,833,883,824,850,780,832,717,793,729,774,780,751,800,722,749,680,733],
+      "partner": "sway",
+      "partnerLabel": "Move Dad’s wooden spoon from side to side.",
+      "layer": [67,436,81,376,117,346,149,341,195,374,261,397,238,295,249,281,269,283,297,408,325,429,337,483,326,550,385,821,345,828,295,559,252,557,211,531,192,490,111,490,74,473],
+      "effect": "note",
+      "at": [846,452]
+    },
+    {
+      "question": "Offer Mom the first cup.",
+      "hint": "Look for the blue flowers on the little white cup.",
+      "feedback": "A warm cup for Mom after a whole night at work!",
+      "gloss": "a small container to drink from",
+      "motion": "rise",
+      "cut": [404,506,418,492,453,485,522,485,553,497,560,508,556,543,549,608,534,643,504,666,466,682,423,664,389,626,390,573,408,555],
+      "partner": "nod",
+      "partnerLabel": "Make Mom nod over her first cup.",
+      "layer": [78,302,67,220,112,160,149,155,157,97,185,67,230,63,259,16,311,0,466,0,515,53,551,74,570,158,560,213,525,278,504,313,487,350,442,397,415,445,373,436,344,418,302,452,257,420,238,327,187,271,136,292],
+      "effect": "steam",
+      "at": [491,439]
+    }
+  ]
+}

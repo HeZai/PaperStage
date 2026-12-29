@@ -1,11 +1,14 @@
-import { useRef, useState } from 'react';
-import { Check, ChevronRight, Lightbulb, RotateCcw, ScanSearch, Star, X } from 'lucide-react';
-import type { Discovery } from '@paperstage/schema';
-import { targetGeometry } from './discovery.ts';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { Hand, Lightbulb, RotateCcw, Star, X, ZoomIn } from 'lucide-react';
+import type { Discovery, SpreadSpec } from '@paperstage/schema';
+import { getGraphics, type Graphics } from '../engine/graphics.ts';
+import { picture } from '../data/resources.ts';
+import { distanceToCut, grip } from './discovery.ts';
 import { soundscape } from './soundscape.ts';
+import type { Theatre } from './popup/theatre.ts';
 import './picture-search.css';
 
-export interface PictureChallenge {
+interface PictureChallenge {
   clue: Discovery;
   found: boolean;
   count: number;
@@ -14,75 +17,229 @@ export interface PictureChallenge {
   onOpen: () => void;
 }
 
-export function PictureSearch({ clue, found, count, total, onFound, onOpen, source, alt }: PictureChallenge & {
-  source: string;
-  alt: string;
-}) {
-  const panel = useRef<HTMLDialogElement>(null);
-  const [state, setState] = useState<'new' | 'hint' | 'guide' | 'success'>('new');
-  const [open, setOpen] = useState(false);
+interface Props {
+  spread: SpreadSpec;
+  challenge: PictureChallenge;
+  onGraphics: (mode: Graphics) => void;
+}
+
+type Part = 'main' | 'partner';
+
+function anchor({ x, y }: { x: number; y: number }) {
+  return {
+    left: 'clamp(22px, ' + x / 10 + '%, 100% - 22px)',
+    top: 'clamp(22px, ' + y / 10 + '%, 100% - 22px)',
+  };
+}
+
+export function PictureSearch({ spread, challenge, onGraphics }: Props) {
+  const { clue, found, count, total, onFound, onOpen } = challenge;
+  const asset = spread.sceneLayers[0]!.asset!;
+  const [state, setState] = useState<'new' | 'hint' | 'guide' | 'success'>(found ? 'success' : 'new');
+  const [missing, setMissing] = useState(false);
+  const [action, setAction] = useState<Part>();
   const success = state === 'success';
-  const { tap, marker } = targetGeometry(clue.bounds);
-  function help() {
-    if (!success) setState(state === 'new' ? 'hint' : 'guide');
-  }
-  function win() {
-    if (success) return;
-    setState('success');
-    onFound();
-    soundscape.play('success');
+  const image = useRef<HTMLImageElement>(null);
+  const field = useRef<HTMLDivElement>(null);
+  const host = useRef<HTMLDivElement>(null);
+  const zoom = useRef<HTMLDialogElement>(null);
+  const tab = useRef<HTMLButtonElement>(null);
+  const engine = useRef<Theatre | undefined>(undefined);
+  const [ready, setReady] = useState(false);
+  const dragged = useRef(false);
+  const drag = useRef<{ id: number; start: number; amount: number } | null>(null);
+  const main = useMemo(() => grip(clue.cut), [clue]);
+  const partner = useMemo(() => grip(clue.layer), [clue]);
+  const src = picture(asset.src);
+
+  // Keep one WebGL context throughout a book. The print is visible and
+  // playable even while Three.js and the image are arriving independently.
+  useEffect(() => {
+    let stopped = false;
+    let context: ReturnType<typeof getGraphics>;
+    function fallback() {
+      if (stopped) return;
+      setReady(false);
+      context?.canvas.removeEventListener('webglcontextlost', fallback);
+      engine.current?.dispose();
+      engine.current = undefined;
+      if (context && !context.gl.isContextLost()) context.gl.getExtension('WEBGL_lose_context')?.loseContext();
+      context = undefined;
+      onGraphics('static');
+    }
+    async function start() {
+      if (stopped || !host.current) return;
+      context = getGraphics();
+      if (!context) { fallback(); return }
+      context.canvas.addEventListener('webglcontextlost', fallback);
+      onGraphics(context.software ? 'software' : 'accelerated');
+      const { Theatre } = await import('./popup/theatre.ts');
+      if (stopped || !context || context.gl.isContextLost() || !host.current) return;
+      engine.current = new Theatre(host.current, context, fallback);
+      setReady(true);
+    }
+    queueMicrotask(() => void start().catch(fallback));
+    return () => {
+      stopped = true;
+      context?.canvas.removeEventListener('webglcontextlost', fallback);
+      engine.current?.dispose();
+      if (context && !engine.current && !context.gl.isContextLost()) {
+        context.gl.getExtension('WEBGL_lose_context')?.loseContext();
+      }
+      engine.current = undefined;
+    };
+  }, [onGraphics]);
+
+  useLayoutEffect(() => {
+    setMissing(false);
+    setState(found ? 'success' : 'new');
+    setAction(undefined);
+    // A turn can finish while the tab still owns the pointer. Ignore the
+    // trailing click on the next print until a new pointer press begins.
+    if (drag.current) dragged.current = true;
+    drag.current = null;
+    tab.current?.style.removeProperty('--pull');
+    zoom.current?.close();
+    engine.current?.clear();
+    // The success flag can also change while playing the same scene.
+  }, [spread]);
+
+  useLayoutEffect(() => {
+    const img = image.current;
+    const stage = engine.current;
+    if (!img || !stage || !ready || missing) return;
+    const show = () => {
+      if (img.naturalWidth && !missing) stage.show(spread.id, img, clue);
+    };
+    if (img.complete) show();
+    else img.addEventListener('load', show, { once: true });
+    return () => img.removeEventListener('load', show);
+  }, [spread, ready, missing, clue]);
+
+  function play(part: Part) {
+    onOpen();
+    setAction(part);
+    engine.current?.play(part);
+    if (part === 'main') {
+      setState('success');
+      if (!found) onFound();
+      soundscape.play('success');
+    } else soundscape.play('heart');
+    // On a static page, leave a momentary tactile ring on the picture.
+    if (!engine.current && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      field.current?.querySelector(part === 'main' ? '.find-target' : '.scene-partner')
+        ?.animate([{ boxShadow: '0 0 0 1px #fff9ca', background: '#ffdf7670' },
+          { boxShadow: '0 0 0 14px #fff9ca00', background: 'transparent' }], { duration: 650 });
+    }
   }
 
-  return <>
-    <button type="button" className="find-trigger" aria-label={found ? '查看已找到的细节' : '看图找一找'}
-      aria-haspopup="dialog" data-found={found} onClick={() => {
-        onOpen();
-        setState(found ? 'success' : 'new');
-        setOpen(true);
-        panel.current?.showModal();
-      }}>
-      {found ? <Star size={18} fill="#F6BB35" /> : <ScanSearch size={19} />}
-      {found ? '找到了' : '找一找'}
-    </button>
-    <dialog ref={panel} className="find-panel" aria-labelledby="picture-question"
-      onClose={() => setOpen(false)} onClick={(e) => { if (e.target === panel.current) panel.current.close() }}>
-      {open && <div className="find-inner">
-        <div className="find-intro">
-          <div className="find-head">
-            <span><ScanSearch size={19} />看图找一找</span>
-            <span className="find-count" aria-label={'本书已找到 ' + count + ' 处，共 ' + total + ' 处'}>
-              <Star size={16} fill="#FBC857" />{count} / {total}
-            </span>
-          </div>
-          <h2 id="picture-question">{clue.question}</h2>
+  function help() {
+    onOpen();
+    setAction(undefined);
+    if (!success) setState(state === 'new' ? 'hint' : 'guide');
+  }
+
+  function touch(e: MouseEvent<HTMLDivElement>) {
+    const button = (e.target as Element).closest('button');
+    if (e.detail === 0 && button) {
+      play(button.classList.contains('find-target') ? 'main' : 'partner');
+      return;
+    }
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * 1000 / rect.width;
+    const y = (e.clientY - rect.top) * 1000 / rect.height;
+    const first = distanceToCut(clue.cut, x, y);
+    const second = distanceToCut(clue.layer, x, y);
+    // The exact silhouette wins even if two 44px finger targets overlap.
+    if (Math.max(first, second) >= 0) play(first >= second ? 'main' : 'partner');
+    else if (button) {
+      const distance = (p: typeof main) => ((x - p.x) * rect.width) ** 2 + ((y - p.y) * rect.height) ** 2;
+      play(distance(main) <= distance(partner) ? 'main' : 'partner');
+    } else if (success) play('main');
+    else help();
+  }
+
+  function release(cancel: boolean) {
+    if (!drag.current) return;
+    const { amount } = drag.current;
+    drag.current = null;
+    tab.current?.style.removeProperty('--pull');
+    dragged.current = cancel || amount >= .1;
+    if (cancel || !dragged.current) engine.current?.release();
+    else play('main');
+  }
+
+  return <div className="picture-page">
+    <div className="art-frame">
+      <div ref={field} className="page-art find-field" data-state={state} data-action={action}
+        hidden={missing} onClick={touch}
+        onPointerMove={(e) => {
+          if (e.pointerType !== 'mouse') return;
+          const r = e.currentTarget.getBoundingClientRect();
+          engine.current?.look((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5);
+        }} onPointerLeave={() => engine.current?.look(0, 0)}>
+        {!missing && <img key={spread.id} ref={image} src={src} alt={asset.alt} width="579" height="431"
+          draggable={false} onError={() => setMissing(true)} fetchPriority="high" />}
+        <div className="scene-host" ref={host} aria-hidden="true" />
+        {asset.src.endsWith('indigo-garden/page-6.webp') && <span className="flower-sign" aria-hidden="true" />}
+        <button type="button" style={anchor(partner)} className="scene-partner"
+          aria-label={clue.partnerLabel} title={clue.partnerLabel} />
+        <button type="button" style={anchor(main)} className="find-target"
+          aria-label={clue.question} aria-pressed={success} />
+        {state === 'guide' && <span className="find-ring" style={anchor(main)} aria-hidden="true" />}
+      </div>
+      {missing ? <div className="picture-retry" role="alert">
+        <img src={picture('/library/fox.webp')} alt="" width="64" height="64" />
+        <p>The illustration could not load.</p>
+        <button type="button" className="primary-action" onClick={() => setMissing(false)}>
+          <RotateCcw size={18} />Reload picture
+        </button>
+      </div> : <>
+        <div className="picture-tools">
+          <span className="find-count" aria-label={count + ' of ' + total + ' stars'}>
+            <Star size={17} fill="#ffce61" />{count} / {total}
+          </span>
+          <button type="button" className="pull-tab" ref={tab} aria-label="Pull to play"
+            onPointerDown={(e) => {
+              if (e.button !== 0 || !e.isPrimary) return;
+              onOpen();
+              dragged.current = false;
+              e.currentTarget.setPointerCapture(e.pointerId);
+              drag.current = { id: e.pointerId, start: e.clientY, amount: 0 };
+            }}
+            onPointerMove={(e) => {
+              const d = drag.current;
+              if (!d || d.id !== e.pointerId) return;
+              d.amount = Math.max(0, Math.min(1, (e.clientY - d.start) / 56));
+              e.currentTarget.style.setProperty('--pull', (d.amount * 24).toFixed(2) + 'px');
+              engine.current?.pull(d.amount);
+            }}
+            onPointerUp={(e) => { if (e.pointerId === drag.current?.id) release(false) }}
+            onPointerCancel={(e) => { if (e.pointerId === drag.current?.id) release(true) }}
+            onLostPointerCapture={(e) => { if (e.pointerId === drag.current?.id) release(true) }}
+            onClick={(e) => { if (!e.detail || !dragged.current) play('main') }}>
+            <Hand size={17} />Pull
+          </button>
+          <button type="button" className="zoom-trigger" aria-label="Enlarge picture"
+            onClick={() => { onOpen(); zoom.current?.showModal() }}><ZoomIn size={21} /></button>
         </div>
-        <button type="button" className="close-panel" aria-label="关闭找一找" onClick={() => panel.current?.close()}><X /></button>
-        <div className="find-field" data-state={state} onClick={help}>
-          <img src={source} alt={alt} lang="en" width="640" height="480" draggable={false} />
-          <button type="button" aria-label="选中画面细节" aria-describedby="picture-question"
-            className="find-target" aria-pressed={success} style={tap}
-            onClick={(e) => { e.stopPropagation(); win() }} />
-          {(success || state === 'guide') && <span aria-hidden="true" className="find-ring" style={marker}>
-            {success && <span><Check size={17} strokeWidth={3} /></span>}
-          </span>}
-        </div>
-        <div className="find-end">
-          <p className="find-message" role="status" data-success={success}>
-            {success ? <Star size={20} fill="#FBC857" /> : <Lightbulb size={19} />}
-            {success ? clue.feedback : state === 'new' ? '在图上点一点，找出答案吧。' : clue.hint}
+        <div className="find-prompt" data-success={success}>
+          <p className="find-message" role="status">
+            {success ? clue.feedback : state === 'new' ? clue.question : clue.hint}
           </p>
-          <div className="find-actions">
-            {success && <button className="find-again" type="button" onClick={() => setState('new')}>
-              <RotateCcw size={16} />再找一次
-            </button>}
-            {success ? <button type="button" className="primary-action" onClick={() => panel.current?.close()}>
-              继续阅读<ChevronRight size={18} />
-            </button> : <button type="button" className="find-help" onClick={help} disabled={state === 'guide'}>
-              {state === 'new' ? '给点提示' : state === 'hint' ? '指给我看' : '点点圈里吧'}
-            </button>}
-          </div>
+          {success ? <button type="button" className="find-again" aria-label="Play again"
+            onClick={() => { setState('new'); setAction(undefined) }}><RotateCcw size={18} />Again</button>
+          : <button type="button" className="find-help" aria-label={state === 'new' ? 'Hint' : 'Show me'}
+              onClick={help} disabled={state === 'guide'}>
+            <Lightbulb size={19} />{state === 'new' ? 'Hint' : 'Show me'}
+          </button>}
         </div>
-      </div>}
+      </>}
+    </div>
+    <dialog ref={zoom} className="zoom-panel" aria-label="Full illustration" onClick={() => zoom.current?.close()}>
+      { !missing && <img src={src} alt={asset.alt} width="960" height="720" />}
+      {asset.src.endsWith('indigo-garden/page-6.webp') && <span className="flower-sign" aria-hidden="true" />}
+      <button type="button" className="close-panel" aria-label="Close illustration"><X /></button>
     </dialog>
-  </>;
+  </div>;
 }

@@ -18,7 +18,7 @@ const executablePath = CHROMIUM_PATH || ['/usr/bin/chromium', '/usr/bin/google-c
 
 async function exercise(browser, url, mode) {
   const page = await browser.newPage({
-    offline: !!values.offline, viewport: { width: 1180, height: 820 }, locale: 'zh-CN', reducedMotion: 'no-preference', serviceWorkers: 'block',
+    offline: !!values.offline, viewport: { width: 1180, height: 820 }, locale: 'en-US', reducedMotion: 'no-preference', serviceWorkers: 'block',
   });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -149,7 +149,7 @@ async function exercise(browser, url, mode) {
 }
 
 const browser = await chromium.launch({
-  executablePath, args: ['--disable-dev-shm-usage', '--enable-unsafe-swiftshader'],
+  executablePath, args: ['--disable-dev-shm-usage', '--enable-unsafe-swiftshader', '--disable-gpu-compositing'],
 });
 let server;
 try {

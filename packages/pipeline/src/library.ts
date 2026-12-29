@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import {
-  BookSummarySchema, parseBookManifest, READING_LEVELS, wordKey,
+  BookSummarySchema, parseBookManifest, READING_LEVELS, TOPICS, wordKey,
   type AudioTrackSpec, type BookManifest, type BookSummary, type MechanismSpec,
   type Discovery, type ReadingGuide, type SpreadSpec, type WordTimestamp,
 } from '@paperstage/schema';
@@ -20,15 +20,22 @@ export const booksPath = join(root, 'apps/web/public/books');
 const content = join(root, 'content');
 const files = ['1', '2', '3', '4a', '4b', '5'];
 
-export interface Manuscript {
+// The original print manuscripts remain independent of the English pop-up edition.
+// Select the recorded English fields here, before creating any web assets.
+const printTopics = ['自然科学', '奇幻想象', '情绪成长', '生活认知', '探索冒险', '友情与爱', '人文艺术'];
+
+interface Manuscript {
   slug: string;
-  title: string;
   en: string;
+  topic: string;
+  pages: [original: string, english: string, word: string, definition: string, picture: string][];
+}
+
+interface Production {
   blurb: string;
-  topic: BookSummary['topic'];
-  art: string;
-  pages: [chinese: string, english: string, word: string, gloss: string, picture: string][];
-  quiz: [string, string[], number, string];
+  cover: number;
+  quiz: ReadingGuide['quiz'];
+  pages: (Discovery & { gloss: string })[];
 }
 
 interface VoiceFile {
@@ -53,10 +60,16 @@ export interface VoiceIndex extends VoiceFile {
 }
 
 export interface Edition {
-  story: Manuscript;
+  story: {
+    slug: string;
+    title: string;
+    topic: BookSummary['topic'];
+    blurb: string;
+    cover: number;
+    quiz: ReadingGuide['quiz'];
+    pages: [english: string, word: string, gloss: string, picture: string][];
+  };
   discoveries: Discovery[];
-  titlePinyin: string;
-  pinyin: string[];
   level: number;
   rank: number;
 }
@@ -67,34 +80,26 @@ function read<T>(file: string): T {
 
 export function editions(): Edition[] {
   const order = read<string[]>(join(content, 'order.json'));
-  const readings = read<Record<string, string[]>>(join(content, 'pinyin.json'));
-  const titles = read<Record<string, string>>(join(content, 'title-pinyin.json'));
   const all = files.flatMap((file) => {
     const stories = read<Manuscript[]>(join(content, `level-${file}.json`));
-    const clues = read<Record<string, [string, string, string, Discovery['bounds']][]>>(
-      join(content, 'discover', `level-${file}.json`),
-    );
-    if (Object.keys(clues).length !== stories.length) throw Error('Unmatched picture activities in level ' + file);
-    return stories.map((story) => {
-      const rank = order.indexOf(story.slug);
-      const pinyin = readings[story.slug];
+    return stories.map(({ slug, topic: category, en, pages }) => {
+      const rank = order.indexOf(slug);
+      const topic = TOPICS[printTopics.indexOf(category)];
       const level = Number(file[0]);
-      if (rank < 0 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(story.slug)) {
-        throw Error(`Missing or invalid catalog slug: ${story.slug}`);
+      if (rank < 0 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || !topic) {
+        throw Error('Missing or invalid catalog entry: ' + slug);
       }
-      if (!pinyin || pinyin.length !== story.pages.length || story.pages.length !== (level < 4 ? 6 : 9)) {
-        throw Error(`${story.slug}: inconsistent page count`);
+      const production = read<Production>(join(content, 'popups', slug + '.json'));
+      const { cover, blurb, quiz, pages: scenes } = production;
+      if (scenes.length !== pages.length || pages.length !== (level < 4 ? 6 : 9) ||
+          !Number.isInteger(cover) || !pages[cover - 1]) {
+        throw Error(slug + ': inconsistent scene count or cover');
       }
-      const titlePinyin = titles[story.slug];
-      if (!titlePinyin || titlePinyin.split(' ').length !== story.title.match(/\p{Script=Han}/gu)?.length) {
-        throw Error(story.slug + ': expected one syllable per character in the title');
-      }
-      const rows = clues[story.slug];
-      if (!rows || rows.length !== story.pages.length || rows.some((row) => row.length !== 4)) {
-        throw Error(story.slug + ': missing or malformed picture activities');
-      }
-      const discoveries = rows.map(([question, hint, feedback, bounds]) => ({ question, hint, feedback, bounds }));
-      return { story, discoveries, titlePinyin, pinyin, level, rank };
+      const story: Edition['story'] = {
+        slug, title: en, topic, cover, blurb, quiz,
+        pages: pages.map(([, line, word, , alt], i) => [line, word, scenes[i]!.gloss, alt]),
+      };
+      return { story, discoveries: scenes.map(({ gloss: _, ...scene }) => scene), level, rank };
     });
   });
   if (all.length !== 50 || order.length !== all.length ||
@@ -106,22 +111,22 @@ export function editions(): Edition[] {
   return all.sort((a, b) => a.rank - b.rank);
 }
 
-export function summary({ story, level, titlePinyin }: Edition): BookSummary {
+export function summary({ story, level }: Edition): BookSummary {
   return BookSummarySchema.parse({
-    level, topic: story.topic, blurb: story.blurb, titlePinyin,
-    keywords: story.pages.flatMap(([, , word, gloss]) => [word, gloss]),
+    level, topic: story.topic, blurb: story.blurb,
+    keywords: story.pages.map(([, word]) => word),
   });
 }
 
 export function catalogEntry(edition: Edition) {
   const { story, level, rank } = edition;
-  const { slug, title, en } = story;
+  const { slug, title } = story;
   const { min, max, ortStage, cefr } = READING_LEVELS[level - 1]!;
   return {
-    id: slug, slug, title, subtitle: en, rank, author: 'PaperStage',
+    id: slug, slug, title, rank, author: 'PaperStage',
     ortStage, cefr, targetAge: { min, max }, spreadCount: story.pages.length,
     coverColor: ['#A8CDE4', '#F8BE8C', '#BDD29C', '#D3CBE8', '#F5D690'][level - 1]!,
-    coverSrc: `/books/${slug}/cover.webp`, manifestPath: `/books/${slug}/book.json`,
+    coverSrc: `/books/${slug}/page-${story.cover}.webp`, manifestPath: `/books/${slug}/book.json`,
     summary: summary(edition),
   };
 }
@@ -218,7 +223,7 @@ export function validateSharedWords(voices: VoiceIndex[]): void {
 
 export function readVoiceIndex({ story }: Edition): VoiceIndex {
   const index = read<VoiceIndex>(join(content, 'narration', story.slug + '.json'));
-  const lines = story.pages.map((page) => page[1]);
+  const lines = story.pages.map((page) => page[0]);
   const textHash = createHash('sha256').update(JSON.stringify(lines)).digest('hex');
   if (index.textHash !== textHash) throw Error(`${story.slug}: recordings are out of date`);
   validateVoiceIndex(story.slug, index, (path) => readFileSync(join(booksPath, path)));
@@ -255,13 +260,12 @@ const folds: MechanismSpec['type'][] = [
 ];
 
 export function assembleEdition(edition: Edition, voice: VoiceIndex): BookManifest {
-  const { story, pinyin } = edition;
+  const { story } = edition;
   const item = catalogEntry(edition);
   const { slug } = item;
   validateVoiceIndex(slug, voice);
-  const [question, choices, answer, explanation] = story.quiz;
   const guide: ReadingGuide = {
-    ...item.summary, discoveries: edition.discoveries, quiz: { question, choices, answer, explanation },
+    ...item.summary, discoveries: edition.discoveries, quiz: story.quiz,
   };
   const narrationIds = story.pages.map((_, i) => 'en' + (i + 1));
   for (const [id, ms] of Object.entries(voice.readAlongMs ?? {})) {
@@ -290,14 +294,10 @@ export function assembleEdition(edition: Edition, voice: VoiceIndex): BookManife
       startMs, durationMs, volume: 1, loop: false,
     };
   }
-  const spreads: SpreadSpec[] = story.pages.map(([zh, en, word, gloss, picture], index) => {
+  const spreads: SpreadSpec[] = story.pages.map(([en, word, gloss, picture], index) => {
     const number = index + 1;
     const id = `page-${number}`;
     const target = wordKey(word);
-    const syllables = pinyin[index]!.split(' ');
-    if (syllables.length !== zh.match(/\p{Script=Han}/gu)?.length) {
-      throw Error(`${slug}/${id}: pinyin and text are out of sync`);
-    }
     const narrationId = narrationIds[index]!;
     const readAlong = voice.readAlongMs?.[narrationId];
     const english = readAlong === undefined ? track(narrationId) : undefined;
@@ -333,7 +333,7 @@ export function assembleEdition(edition: Edition, voice: VoiceIndex): BookManife
         linkedMechanismId: mechanism.id, ...(termTrack && { audioTrackId: termTrack }),
       }],
       sentences: [{
-        id: sentenceId, text: en, translation: zh, pinyin: syllables,
+        id: sentenceId, text: en,
         ...(english && { audioTrackId: english.id }), words,
       }],
       audioTracks: english ? [english, ...wordTracks] : wordTracks,
@@ -348,9 +348,9 @@ export function assembleEdition(edition: Edition, voice: VoiceIndex): BookManife
       },
       interactiveTask: {
         id: id + '-challenge', mode: 'interactive-task', kind: 'find-word',
-        promptText: `哪个单词表示“${gloss}”？`, targetIds: [hotspotId],
-        hintText: termTrack ? '再听一听这个词，试试另一个吧。' : '仔细看看单词的拼写，再试一次吧。',
-        successMessage: `找到了！${word} · ${gloss}`, maxAttempts: 3,
+        promptText: `Which word means “${gloss}”?`, targetIds: [hotspotId],
+        hintText: termTrack ? 'Listen for the word and try again.' : 'Look at the first letter and try again.',
+        successMessage: `${word} · ${gloss}`, maxAttempts: 3,
       },
     };
   });
@@ -362,12 +362,12 @@ export function assembleEdition(edition: Edition, voice: VoiceIndex): BookManife
   }
   const book = parseBookManifest({
     schemaVersion: '1.0.0',
-    id: slug, title: story.title, subtitle: story.en,
-    author: item.author, illustrator: 'PaperStage', locale: 'zh-CN',
+    id: slug, title: story.title,
+    author: item.author, illustrator: 'PaperStage', locale: 'en-US',
     targetAge: item.targetAge, englishLevel: { ortStage: item.ortStage, cefr: item.cefr },
     theme: { primaryAccentHex: '#25826F' },
     cover: {
-      title: story.title, subtitle: story.en, coverColor: item.coverColor, ctaLabel: '开始阅读',
+      title: story.title, coverColor: item.coverColor, ctaLabel: 'Open book',
       coverArt: { id: 'cover', src: item.coverSrc, mimeType: 'image/webp', alt: story.title },
     },
     guide, spreads,
@@ -421,7 +421,7 @@ export function publishLibrary(): void {
   if (changed) {
     writeFileSync(indexFile, JSON.stringify({ ...index, updatedAt: new Date().toISOString(), books }, null, 2) + '\n');
   }
-  console.log(`Published ${manifests.length} bilingual books, ${manifests.reduce((n, b) => n + b.spreads.length, 0)} spreads`);
+  console.log(`Published ${manifests.length} English pop-up books, ${manifests.reduce((n, b) => n + b.spreads.length, 0)} spreads`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

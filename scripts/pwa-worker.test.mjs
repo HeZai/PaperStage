@@ -12,7 +12,7 @@ const key = (path, bytes) => origin + path + '?__lf=' + sha(bytes);
 const index = '/books/index.json';
 const sound = '/books/sounds/page.mp3';
 
-function edition(version, extra = false) {
+function edition(version, extra = false, illustratedJackets = false) {
   const files = new Map();
   const add = (path, body = path) => files.set(path, Buffer.from(body));
   const books = [];
@@ -23,7 +23,7 @@ function edition(version, extra = false) {
   for (const slug of extra ? ['a', 'b', 'c', 'd'] : ['a', 'b', 'c']) {
     const changed = version === 'B' && slug === 'a';
     const folder = '/books/' + slug;
-    const cover = folder + '/cover.webp';
+    const cover = folder + (illustratedJackets ? (changed ? '/page-2.webp' : '/page-1.webp') : '/cover.webp');
     const voice = folder + '/voice.mp3';
     const bank = '/books/words/' + (changed ? '02' : '01') + '.mp3';
     const manifest = folder + '/book.json';
@@ -39,7 +39,7 @@ function edition(version, extra = false) {
     });
     add(manifest, JSON.stringify({ id: slug, cover: { coverArt: { src: cover } }, spreads }));
     titles.push({ slug, spreadCount: spreads.length });
-    books.push([slug, paths]);
+    books.push([slug, [...new Set(paths)]]);
   }
   add(index, JSON.stringify({ books: titles }));
   const entries = [...files].map(([path, bytes]) => [path, Buffer.from(sha(bytes), 'hex').toString('base64'), bytes.length]);
@@ -106,6 +106,20 @@ function worker(build, store, { upgrading = false, reply, beforePost, beforePut,
 const old = edition('A');
 const next = edition('B');
 const shell = (path) => !path.startsWith('/books/') || path === index;
+
+test('a saved library upgrades to interior artwork jackets without retaining old covers or fetching unchanged pages', async () => {
+  const modern = edition('B', false, true);
+  const store = old.seed();
+  const app = worker(modern, store, { upgrading: true });
+  await app.dispatch('install');
+  for (const [key, bytes] of old.seed()) assert.deepEqual(store.get(key), bytes, 'Removed an active file ' + key);
+  const art = app.requests.map((r) => r.path).filter((path) => path.endsWith('.webp'));
+  assert.deepEqual(art.sort(), ['/books/a/page-1.webp', '/books/a/page-2.webp']);
+  await app.dispatch('activate');
+  assert.deepEqual(store, modern.seed());
+  assert.equal(app.messages.at(-1).state, 'ready');
+  assert.deepEqual(app.messages.at(-1).available, ['a', 'b', 'c']);
+});
 
 test('an offline public site or a complete local copy never probes the origin', async () => {
   for (const [hostname, complete] of [['library.invalid', false], ['localhost.invalid', false],

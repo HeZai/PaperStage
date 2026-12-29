@@ -45,69 +45,6 @@ canvas {
   display: flex;
   flex-direction: column;
 }
-.graphics-note {
-  color: #58351f;
-  background: #fff5d8;
-  border-bottom: 1px solid #dfbb7d;
-  display: flex;
-  gap: 0.7rem;
-  justify-content: center;
-  align-items: center;
-  padding: max(3px, env(safe-area-inset-top)) 12px 3px;
-  font-size: 15px;
-  line-height: 1.33;
-  font-weight: 650;
-  z-index: 5;
-}
-.graphics-note > svg {
-  color: #97610d;
-  flex: none;
-}
-.graphics-note > div {
-  max-width: 99ch;
-}
-.graphics-note strong {
-  font-weight: 900;
-}
-.graphics-note [role='status'] {
-  display: inline;
-}
-.graphics-help {
-  min-height: 24px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  margin-left: 0.45em;
-  color: #365936;
-  font-weight: 900;
-}
-.graphics-note p {
-  margin: 0.45em 0;
-}
-.graphics-close {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-}
-.graphics-close:hover {
-  background: #efdbaa;
-}
-@media (max-width: 810px), (max-height: 520px) {
-  .graphics-note {
-    font-size: 13px;
-    padding-inline: 9px;
-    gap: 6px;
-    line-height: 1.22;
-  }
-  .graphics-note > svg {
-    display: none;
-  }
-  .graphics-note > div {
-    max-width: none;
-  }
-}
 .still {
   display: grid;
   place-items: center;

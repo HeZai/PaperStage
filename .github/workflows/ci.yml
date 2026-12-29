@@ -43,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [pwa, web, offline, interactions, stage]
+        suite: [pwa, web, offline, interactions, scenes, stage]
     env:
       CHROMIUM_PATH: /usr/bin/google-chrome
     steps:
@@ -52,14 +52,20 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Ensure Chinese text renders in Chrome
-        run: |
-          if [ -z "$(fc-list :lang=zh)" ]; then
-            sudo apt-get update
-            sudo apt-get install --no-install-recommends -y fonts-noto-cjk
-          fi
       - name: Build the web edition
         run: npm ci && npm run build
+      - name: Compare the resting and moving WebGL prints of all 50 books
+        if: matrix.suite == 'scenes'
+        run: npm run test:scenes
+      - name: Save scene checks and any changed frames
+        if: always() && matrix.suite == 'scenes'
+        uses: actions/upload-artifact@v4
+        with:
+          name: library-scenes
+          path: |
+            dist/scene-checks.json
+            dist/scene-failures/
+          retention-days: 7
       - name: Verify 3D page turns, offline cold starts and interrupted updates
         if: matrix.suite == 'pwa'
         run: |
@@ -78,7 +84,12 @@ jobs:
           npm run test:books -- --offline=dist/offline/index.html
       - name: Check every word, sound controls and landscape reading
         if: matrix.suite == 'interactions'
-        run: npm run test:words && npm run test:sound && npm run test:landscape
+        run: |
+          npm run test:words
+          npm run test:sound
+          npm run test:landscape
+          npm run test:autoplay
+          npm run test:keyboard
       - name: Verify pop-up scenes, gestures, narration and graphics fallback
         if: matrix.suite == 'stage'
         env:

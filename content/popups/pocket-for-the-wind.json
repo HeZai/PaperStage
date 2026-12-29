@@ -1,0 +1,94 @@
+{
+  "blurb": "Wind asks Fox to sew a pocket just the size of a blueberry. What could Wind possibly need to keep in it?",
+  "cover": 2,
+  "quiz": {
+    "question": "What does Wind put in the tiny pocket?",
+    "choices": [
+      "A blueberry",
+      "A whisker",
+      "A little bit of Wind"
+    ],
+    "answer": 2,
+    "explanation": "Wind saves a small puff of air. When the day gets hot, Fox can open the pocket for a bit of cool air."
+  },
+  "pages": [
+    {
+      "question": "Follow the big curl of Wind above Fox’s nose.",
+      "hint": "Look for a blue ribbon of air near the top of the window.",
+      "feedback": "Whoosh! A customer has blown into Fox’s shop.",
+      "gloss": "a small bag sewn into clothes to hold things",
+      "motion": "left",
+      "cut": [413, 125, 435, 139, 461, 169, 501, 190, 547, 193, 575, 169, 623, 132, 572, 111, 541, 111, 522, 130, 522, 146, 537, 158, 546, 146, 535, 137, 547, 130, 560, 144, 554, 165, 534, 174, 511, 162, 506, 135, 518, 104, 547, 88, 596, 90, 634, 114, 703, 130, 793, 197, 839, 223, 834, 239, 779, 218, 696, 155, 649, 151, 570, 204, 516, 213, 473, 202, 418, 139],
+      "partner": "nod",
+      "partnerLabel": "Help Fox nod hello to Wind.",
+      "layer": [181, 413, 249, 383, 223, 367, 276, 360, 225, 299, 202, 239, 204, 213, 237, 211, 309, 232, 294, 190, 340, 218, 333, 169, 385, 220, 396, 137, 428, 186, 458, 253, 492, 288, 508, 332, 534, 339, 544, 362, 553, 390, 542, 443, 513, 497, 497, 513, 515, 550, 487, 538, 480, 589, 453, 666, 406, 585, 392, 561, 328, 589, 342, 568, 276, 585, 313, 534, 254, 561, 282, 501, 200, 522, 233, 483, 180, 490, 221, 443],
+      "effect": "leaf",
+      "at": [831, 260]
+    },
+    {
+      "question": "Find the leaf dancing over Fox’s paw.",
+      "hint": "Look for a little gold leaf caught in a curl of air.",
+      "feedback": "Even a tiny breath of Wind can make a leaf dance.",
+      "gloss": "in the inner part of something",
+      "motion": "twirl",
+      "cut": [708, 323, 729, 311, 750, 285, 769, 274, 786, 274, 791, 267, 786, 288, 779, 313, 760, 332, 739, 341, 718, 332, 708, 334],
+      "partner": "rise",
+      "partnerLabel": "Raise Fox’s paw under the leaf.",
+      "layer": [689, 800, 701, 731, 710, 629, 720, 541, 732, 508, 772, 480, 820, 445, 839, 445, 846, 457, 858, 432, 874, 420, 893, 425, 907, 427, 917, 443, 908, 476, 886, 508, 845, 541, 793, 571, 784, 603, 800, 715, 812, 791, 807, 849, 777, 910, 748, 921, 715, 896, 694, 852],
+      "effect": "wind",
+      "at": [801, 341]
+    },
+    {
+      "question": "Help Fox finish the blue pocket.",
+      "hint": "Find the cloth under the shiny needle.",
+      "feedback": "One last stitch and the tiny pocket is ready.",
+      "gloss": "material made from threads, used for clothes",
+      "motion": "unfold",
+      "cut": [568, 648, 641, 646, 693, 639, 734, 634, 739, 662, 741, 734, 705, 748, 674, 769, 653, 799, 655, 847, 641, 856, 606, 845, 584, 822],
+      "partner": "right",
+      "partnerLabel": "Guide Fox’s paw toward the pocket.",
+      "layer": [117, 789, 107, 741, 119, 676, 143, 623, 188, 583, 257, 569, 352, 509, 418, 463, 442, 456, 485, 465, 522, 495, 544, 530, 554, 581, 585, 637, 580, 641, 546, 597, 527, 604, 518, 630, 496, 644, 473, 667, 451, 657, 425, 641, 401, 657, 332, 678, 273, 741, 216, 840, 162, 822, 140, 808],
+      "effect": "spark",
+      "at": [596, 657]
+    },
+    {
+      "question": "Make the pocket puff up.",
+      "hint": "Look for the round blue pocket on Fox’s green vest.",
+      "feedback": "In goes Wind. The pocket looks just like a plump blueberry!",
+      "gloss": "a small, round, dark blue fruit",
+      "motion": "breathe",
+      "cut": [508, 625, 534, 611, 592, 593, 648, 593, 675, 600, 689, 613, 682, 632, 696, 660, 710, 718, 713, 766, 703, 808, 686, 836, 655, 856, 617, 866, 585, 861, 553, 840, 528, 808, 518, 757],
+      "partner": "sink",
+      "partnerLabel": "Help Wind slip into the pocket.",
+      "layer": [618, 588, 625, 553, 644, 519, 668, 502, 710, 495, 779, 498, 820, 479, 815, 442, 817, 410, 834, 375, 862, 361, 895, 356, 945, 380, 967, 391, 1000, 377, 1000, 444, 962, 449, 898, 400, 865, 400, 846, 419, 846, 447, 860, 465, 870, 447, 864, 419, 876, 421, 881, 454, 870, 481, 846, 512, 800, 535, 693, 528, 660, 542, 632, 588],
+      "effect": "wind",
+      "at": [741, 634]
+    },
+    {
+      "question": "Tap the hot summer sun.",
+      "hint": "Find the bright circle between Fox and the leaves.",
+      "feedback": "The sun blazes. Not even one leaf moves.",
+      "gloss": "very warm, like the air on a summer day",
+      "motion": "pulse",
+      "cut": [655, 371, 660, 346, 675, 320, 701, 306, 727, 309, 751, 325, 765, 353, 767, 392, 753, 420, 737, 439, 715, 448, 689, 443, 667, 420],
+      "partner": "sink",
+      "partnerLabel": "Let Fox rest his head on his paw.",
+      "layer": [83, 360, 130, 306, 199, 232, 263, 190, 323, 151, 330, 123, 368, 146, 423, 155, 489, 197, 554, 241, 592, 288, 591, 318, 549, 334, 523, 332, 554, 378, 532, 378, 551, 408, 530, 404, 542, 432, 522, 429, 513, 455, 489, 483, 463, 571, 456, 659, 423, 633, 378, 573, 364, 492, 330, 457, 313, 413, 285, 415, 249, 452, 245, 515, 195, 499, 178, 513, 193, 485, 142, 501, 166, 469, 131, 466, 169, 406, 111, 397, 85, 385],
+      "effect": "light",
+      "at": [710, 362]
+    },
+    {
+      "question": "Open the blue pocket and let Wind out.",
+      "hint": "Follow the curls of air to Fox’s vest.",
+      "feedback": "Out blows a cool breeze, right across Fox’s whiskers!",
+      "gloss": "a soft, light wind",
+      "motion": "flutter",
+      "cut": [523, 735, 554, 698, 591, 666, 611, 652, 634, 652, 648, 661, 651, 712, 667, 729, 677, 800, 682, 865, 674, 898, 653, 921, 615, 928, 579, 919, 554, 893, 542, 854],
+      "partner": "glide",
+      "partnerLabel": "Send the golden leaf sailing.",
+      "layer": [803, 378, 819, 355, 824, 332, 846, 325, 855, 299, 864, 288, 877, 304, 895, 292, 912, 297, 931, 285, 955, 295, 941, 304, 927, 313, 905, 357, 886, 376, 855, 385, 822, 378],
+      "effect": "wind",
+      "at": [696, 580]
+    }
+  ]
+}

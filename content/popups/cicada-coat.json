@@ -1,0 +1,133 @@
+{
+  "blurb": "Six little feet cling to an apricot tree, but the coat they belong to is empty. Shan sits down to watch and wait.",
+  "cover": 8,
+  "quiz": {
+    "question": "Why can’t the cicada fly as soon as it leaves its old shell?",
+    "choices": [
+      "Its wings still need to stretch out and harden.",
+      "Its old coat has to fall off first.",
+      "It needs to go back underground for another drink."
+    ],
+    "answer": 0,
+    "explanation": "The new wings start out crumpled. They gradually fill with fluid, stretch flat and harden before the cicada can fly."
+  },
+  "pages": [
+    {
+      "question": "Take a closer look at the empty coat.",
+      "hint": "Find the brown shell just above Shan’s fingers.",
+      "feedback": "The six feet still grip the tree. Where did the owner go?",
+      "gloss": "having nothing inside",
+      "motion": "breathe",
+      "cut": [677,411,694,363,718,331,752,294,783,286,809,320,817,371,885,343,862,380,834,426,870,446,900,520,860,474,824,460,839,563,826,577,807,534,798,614,764,680,730,657,692,591,686,503],
+      "partner": "nod",
+      "partnerLabel": "Have Shan nod at the empty coat.",
+      "layer": [0,549,0,251,42,140,108,114,151,37,225,9,306,26,376,63,465,120,531,191,561,300,552,394,580,477,586,563,556,683,529,777,488,814,372,806,257,734,210,757,157,723,106,660,66,640],
+      "effect": "light",
+      "at": [779,229]
+    },
+    {
+      "question": "Help the little climber out of its hole.",
+      "hint": "Look under the arch made by the roots.",
+      "feedback": "Two strong front legs dig in and pull the brown coat up.",
+      "gloss": "parts of a plant that anchor it and take up water from the soil",
+      "motion": "rise",
+      "cut": [157,700,189,620,223,566,277,497,338,466,398,463,464,506,496,489,466,523,481,566,457,611,487,603,511,634,519,711,509,774,489,694,447,711,402,714,362,697,336,806,332,846,306,794,283,691,232,757,226,723,251,674,200,700],
+      "partner": "right",
+      "partnerLabel": "Slide the dry leaf to the right.",
+      "layer": [636,680,683,689,743,689,800,671,849,703,881,714,855,746,828,777,770,760,717,786,681,777,651,740],
+      "effect": "dust",
+      "at": [313,777]
+    },
+    {
+      "question": "Send the young cicada up the trunk.",
+      "hint": "Look across from Shan’s nose for six small legs.",
+      "feedback": "After years among the roots, the cicada climbs into the evening air.",
+      "gloss": "the liquid that carries water or food through a plant",
+      "motion": "rise",
+      "cut": [715,594,724,531,747,491,781,463,798,480,798,520,834,491,822,526,803,549,841,597,798,577,781,600,796,669,766,629,760,663,741,689,726,654],
+      "partner": "sway",
+      "partnerLabel": "Make the apricots sway.",
+      "layer": [597,151,618,83,648,20,675,11,705,43,735,9,775,37,777,77,798,117,771,226,745,171,724,131,707,206,673,280,654,254,616,234],
+      "effect": "leaf",
+      "at": [743,423]
+    },
+    {
+      "question": "Where did the cicada anchor its hooked feet?",
+      "hint": "Find the brown visitor clinging to the bark.",
+      "feedback": "Those little hooks hold fast while Shan watches from his stool.",
+      "gloss": "the tough outside covering of a tree trunk",
+      "motion": "pulse",
+      "cut": [308,303,382,291,418,280,448,286,423,237,416,169,359,114,367,100,446,149,459,231,480,157,512,123,554,131,588,166,616,243,622,360,609,437,594,529,567,609,535,669,461,717,448,620,448,566,397,646,391,626,418,583,444,480,397,526,414,489,450,440,478,374,423,426,446,349,418,314,325,334],
+      "partner": "breathe",
+      "partnerLabel": "Help Shan take a quiet breath.",
+      "layer": [633,631,654,514,715,414,743,397,726,323,739,260,771,231,813,217,858,237,887,291,896,351,870,411,892,480,898,569,862,566,866,617,788,629,728,620,692,643],
+      "effect": "dust",
+      "at": [333,369]
+    },
+    {
+      "question": "Open the split in the old brown coat.",
+      "hint": "Find the green line down the middle of the cicada’s back.",
+      "feedback": "The brown coat parts. A pale green head pushes out!",
+      "gloss": "breaks apart along a line",
+      "motion": "unfold",
+      "cut": [406,269,432,203,440,143,464,111,513,89,545,77,609,86,668,129,696,163,706,223,683,294,683,374,660,417,587,351,543,389,487,509,436,637,415,671,440,480,472,337,477,263],
+      "partner": "flutter",
+      "partnerLabel": "Make the split coat flutter.",
+      "layer": [253,829,268,726,153,931,151,851,213,691,257,629,281,489,179,334,232,331,306,403,332,283,394,269,436,291,470,271,457,354,404,663,430,689,494,526,545,403,587,363,647,429,662,566,738,620,774,757,734,737,713,651,653,634,619,700,630,840,594,1000,589,786,564,809,506,1000,285,1000],
+      "effect": "spark",
+      "at": [436,600]
+    },
+    {
+      "question": "Find the tiny wings on the new cicada.",
+      "hint": "Look for pale, wrinkled folds against the green body.",
+      "feedback": "The cicada hangs free, but its wings are still much too small to fly.",
+      "gloss": "squashed into little creases and folds",
+      "motion": "flutter",
+      "cut": [518,357,524,274,544,223,535,197,556,197,582,220,614,286,626,294,650,366,658,426,641,563,631,554,626,489,609,563,594,571,575,543,573,486,541,434],
+      "partner": "rock",
+      "partnerLabel": "Rock the empty coat below the cicada.",
+      "layer": [251,594,278,537,331,491,374,497,350,449,340,357,306,317,342,323,372,354,429,340,401,394,452,411,490,494,516,589,544,634,539,729,514,823,469,894,393,937,369,843,338,891,361,814,397,709,376,640,333,660,287,734,325,640,382,589,348,523,310,543],
+      "effect": "dust",
+      "at": [673,486]
+    },
+    {
+      "question": "Stretch the cicada’s largest wing.",
+      "hint": "Follow the pale veins on the long wing beside the trunk.",
+      "feedback": "Fluid fills the veins. The pleats open into one long, flat wing.",
+      "gloss": "open out from a folded shape",
+      "motion": "unfold",
+      "cut": [338,463,350,314,374,237,406,189,433,211,461,286,488,397,510,526,520,634,507,726,480,840,452,911,427,920,401,889,376,809,346,640],
+      "partner": "flutter",
+      "partnerLabel": "Flutter the wing on the right.",
+      "layer": [522,677,533,497,539,329,539,249,567,329,592,420,618,557,635,683,639,817,626,889,614,906,582,877,548,797],
+      "effect": "light",
+      "at": [575,546]
+    },
+    {
+      "question": "Let the cicada fly into the leaves.",
+      "hint": "Look for two pairs of wings in the blue morning sky.",
+      "feedback": "Off it goes in its new colors. The brown coat stays on the tree.",
+      "gloss": "flat green parts of plants that take in sunlight",
+      "motion": "glide",
+      "cut": [466,231,481,209,521,211,585,226,662,263,685,283,698,254,723,251,740,280,762,229,800,163,845,120,881,109,887,157,874,220,834,283,811,297,840,314,838,363,806,380,787,363,794,449,753,426,706,377,679,406,623,406,583,377,585,340,526,314,483,274],
+      "partner": "pulse",
+      "partnerLabel": "Make the old coat glint in the sun.",
+      "layer": [115,563,168,551,162,514,143,500,170,486,196,526,213,477,257,503,285,566,281,689,255,757,204,809,185,809,181,686,138,729,132,697,177,637,168,586],
+      "effect": "leaf",
+      "at": [853,234]
+    },
+    {
+      "question": "Show Shan’s sister where the cicada is now.",
+      "hint": "Follow the trunk up past the old coat to a leaf.",
+      "feedback": "There’s the grown cicada! It lent its old coat six climbing legs.",
+      "gloss": "lets someone use something for a while",
+      "motion": "pulse",
+      "cut": [805,160,809,100,826,46,841,11,864,0,883,20,915,20,921,46,885,51,868,91,849,129,830,146],
+      "partner": "nod",
+      "partnerLabel": "Help Shan nod at the tree.",
+      "layer": [0,286,21,186,72,109,146,74,210,57,293,94,346,166,372,283,384,400,367,503,340,574,293,591,189,563,168,531,108,529,57,457,17,394],
+      "effect": "light",
+      "at": [864,157]
+    }
+  ]
+}

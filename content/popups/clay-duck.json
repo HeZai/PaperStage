@@ -1,0 +1,94 @@
+{
+  "blurb": "Mimi’s new bowl has a point where it ought to be round. A quack from the pond gives her an idea.",
+  "cover": 5,
+  "quiz": {
+    "question": "What good was the point Mimi left on the rim?",
+    "choices": [
+      "She could pour milk from it.",
+      "She could hang the bowl from it.",
+      "She could use it as a lid."
+    ],
+    "answer": 0,
+    "explanation": "Mimi turned that little point into a duck’s beak. When she tips the bowl, the milk flows neatly out."
+  },
+  "pages": [
+    {
+      "question": "Press the clay down with Mimi.",
+      "hint": "Look for the small hand in the middle of the clay.",
+      "feedback": "Her hand sinks into the soft clay. There’s the start of a bowl!",
+      "gloss": "soft earth you can shape and bake until it becomes hard",
+      "motion": "sink",
+      "cut": [90, 561, 109, 524, 154, 492, 207, 499, 259, 541, 356, 629, 397, 694, 418, 756, 425, 810, 401, 824, 373, 814, 337, 821, 313, 807, 306, 726, 223, 687, 143, 657, 97, 619],
+      "partner": "nod",
+      "partnerLabel": "Make Grandpa nod to Mimi.",
+      "layer": [705, 123, 710, 65, 725, 32, 722, 0, 984, 0, 1000, 37, 1000, 190, 971, 220, 950, 267, 914, 288, 888, 318, 838, 346, 772, 390, 715, 341, 703, 281, 701, 246, 686, 211, 701, 169],
+      "effect": "dust",
+      "at": [313, 814]
+    },
+    {
+      "question": "Turn the bowl to find the point.",
+      "hint": "Follow the uneven rim to the little peak at the front.",
+      "feedback": "Pinch and turn. One part sticks out farther than the rest!",
+      "gloss": "a sharp or narrow tip",
+      "motion": "twirl",
+      "cut": [238, 508, 276, 499, 306, 464, 273, 376, 261, 353, 313, 297, 389, 244, 465, 209, 535, 211, 644, 241, 710, 265, 755, 304, 786, 383, 762, 441, 756, 490, 786, 520, 770, 603, 718, 650, 686, 691, 677, 733, 658, 759, 634, 789, 636, 828, 573, 858, 477, 875, 399, 863, 363, 838, 354, 773, 328, 740, 333, 715, 328, 677, 273, 622, 249, 589],
+      "partner": "breathe",
+      "partnerLabel": "Bring the hand on the left closer.",
+      "layer": [0, 202, 31, 135, 121, 81, 188, 118, 237, 174, 250, 306, 259, 362, 295, 436, 294, 473, 259, 485, 225, 490, 235, 603, 299, 659, 325, 682, 321, 733, 352, 784, 349, 847, 330, 872, 266, 840, 195, 775, 136, 673, 104, 494, 38, 392, 0, 288],
+      "effect": "wind",
+      "at": [617, 661]
+    },
+    {
+      "question": "Who said “Quack” outside the window?",
+      "hint": "Look for a patch of white just above the ripples.",
+      "feedback": "A duck! Look at the shape of that yellow beak.",
+      "gloss": "shaped like a circle or ball",
+      "motion": "glide",
+      "cut": [758, 447, 782, 442, 798, 428, 815, 410, 838, 407, 858, 424, 867, 463, 860, 502, 884, 491, 936, 479, 952, 486, 984, 456, 997, 463, 988, 519, 974, 565, 941, 579, 870, 581, 803, 576, 793, 563, 798, 532, 820, 488, 803, 472, 769, 475],
+      "partner": "rock",
+      "partnerLabel": "Rock the pink water lily.",
+      "layer": [610, 632, 630, 641, 629, 613, 642, 620, 646, 600, 663, 627, 677, 611, 675, 639, 698, 625, 691, 653, 694, 664, 722, 650, 763, 662, 805, 678, 803, 690, 746, 706, 699, 699, 670, 683, 642, 683, 617, 662],
+      "effect": "ripple",
+      "at": [864, 588]
+    },
+    {
+      "question": "Move the little brush over the beak.",
+      "hint": "Find the yellow paint at the tip of Mimi’s brush.",
+      "feedback": "A dab of yellow makes that point look just like a duck’s beak.",
+      "gloss": "the hard mouth of a bird",
+      "motion": "sway",
+      "cut": [52, 729, 100, 625, 212, 537, 240, 444, 269, 428, 197, 340, 207, 319, 313, 405, 358, 400, 380, 431, 402, 484, 399, 505, 437, 537, 475, 572, 497, 602, 475, 606, 430, 563, 390, 525, 371, 572, 359, 611, 301, 644, 250, 722, 197, 782, 117, 775],
+      "partner": "nod",
+      "partnerLabel": "Make the little duck bowl nod.",
+      "layer": [453, 606, 461, 602, 492, 616, 522, 611, 577, 588, 527, 553, 563, 535, 682, 519, 801, 539, 831, 484, 857, 475, 874, 488, 881, 528, 851, 600, 845, 650, 789, 704, 769, 748, 765, 831, 718, 850, 604, 850, 530, 822, 491, 766, 475, 657],
+      "effect": "light",
+      "at": [511, 627]
+    },
+    {
+      "question": "Give the shiny duck a nod.",
+      "hint": "Look for two small black eyes in Grandpa’s hands.",
+      "feedback": "A glint of light slides over the smooth glaze.",
+      "gloss": "bright because light bounces off it",
+      "motion": "nod",
+      "cut": [351, 580, 377, 566, 435, 555, 478, 536, 585, 534, 689, 559, 706, 524, 727, 508, 748, 513, 758, 550, 748, 599, 729, 640, 729, 726, 708, 800, 674, 835, 630, 849, 591, 870, 542, 865, 522, 833, 442, 819, 408, 784, 385, 666, 349, 603],
+      "partner": "rock",
+      "partnerLabel": "Give Grandpa’s head a happy tilt.",
+      "layer": [138, 248, 150, 176, 178, 84, 212, 51, 226, 21, 271, 0, 459, 0, 511, 28, 549, 95, 547, 158, 563, 248, 572, 329, 546, 383, 532, 445, 482, 497, 406, 497, 325, 485, 282, 445, 240, 450, 202, 404, 193, 355, 152, 318],
+      "effect": "spark",
+      "at": [553, 596]
+    },
+    {
+      "question": "Tip the duck toward the flowered cup.",
+      "hint": "Find the round jug with a bright yellow beak.",
+      "feedback": "Quack! The bent rim makes a wonderful little spout.",
+      "gloss": "a creamy white drink that can come from cows",
+      "motion": "rock",
+      "cut": [173, 480, 180, 411, 212, 357, 228, 292, 252, 271, 271, 313, 309, 323, 358, 336, 383, 292, 401, 332, 404, 374, 463, 418, 504, 473, 515, 517, 530, 543, 527, 578, 494, 589, 461, 587, 427, 626, 385, 652, 325, 659, 257, 631, 200, 587, 176, 538],
+      "partner": "bounce",
+      "partnerLabel": "Bounce the blue cup with white flowers.",
+      "layer": [428, 684, 456, 671, 513, 664, 598, 664, 668, 677, 672, 722, 701, 717, 731, 740, 732, 768, 706, 782, 701, 754, 667, 759, 655, 861, 689, 872, 658, 903, 637, 907, 606, 944, 522, 947, 472, 916, 442, 828],
+      "effect": "splash",
+      "at": [541, 703]
+    }
+  ]
+}

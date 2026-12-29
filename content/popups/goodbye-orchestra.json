@@ -1,0 +1,133 @@
+{
+  "blurb": "Wei wants to take the whole lane to her new home by the sea. Bo has just one cassette tape to fit it all on.",
+  "cover": 3,
+  "quiz": {
+    "question": "Who is the new drummer in Wei’s orchestra?",
+    "choices": [
+      "The cook tapping the board",
+      "The bicycle repairman ringing his bell",
+      "The waves beating against the shore"
+    ],
+    "answer": 2,
+    "explanation": "Wei hears a drumbeat in the waves. The sound of the seaside joins the music of her old lane."
+  },
+  "pages": [
+    {
+      "question": "What’s already packed beside Bo?",
+      "hint": "Look for a small box tied with string in the foreground.",
+      "feedback": "A box can hold books and toys. But how do you pack a whole lane?",
+      "gloss": "a narrow road or street",
+      "motion": "rise",
+      "cut": [244, 789, 318, 760, 393, 763, 476, 783, 471, 957, 456, 1000, 382, 1000, 374, 954, 285, 937, 285, 860, 246, 846],
+      "partner": "nod",
+      "partnerLabel": "Help Wei nod toward the lane.",
+      "layer": [677, 397, 692, 343, 732, 300, 786, 297, 830, 329, 849, 397, 849, 460, 877, 460, 902, 523, 921, 537, 913, 557, 932, 609, 921, 634, 892, 580, 873, 520, 826, 489, 775, 506, 769, 591, 788, 671, 762, 689, 739, 617, 745, 557, 713, 506, 686, 454],
+      "effect": "leaf",
+      "at": [524, 394]
+    },
+    {
+      "question": "Find the tape that will hold the sounds of the lane.",
+      "hint": "Look for a clear little rectangle between Bo’s hands.",
+      "feedback": "Two tiny reels inside. How much of their street will fit?",
+      "gloss": "a thin strip wound on reels that can store sound",
+      "motion": "twirl",
+      "cut": [385, 426, 440, 426, 519, 437, 540, 446, 536, 480, 526, 537, 504, 534, 481, 560, 455, 566, 370, 557, 383, 514, 404, 506, 400, 480, 381, 463],
+      "partner": "bounce",
+      "partnerLabel": "Bounce the yellow tape recorder.",
+      "layer": [230, 737, 245, 703, 285, 697, 300, 680, 472, 674, 485, 689, 532, 689, 560, 711, 566, 751, 566, 931, 555, 963, 247, 966, 230, 946],
+      "effect": "spark",
+      "at": [447, 529]
+    },
+    {
+      "question": "Ring the bell for Wei.",
+      "hint": "Find the silver dome just under the repairman’s finger.",
+      "feedback": "A second ring, just for Wei. She can take that sound with her.",
+      "gloss": "a metal object that makes a clear ringing sound",
+      "motion": "twirl",
+      "cut": [333, 677, 346, 634, 378, 609, 416, 600, 444, 614, 469, 651, 465, 694, 444, 717, 418, 720, 410, 760, 393, 783, 384, 740, 380, 717, 346, 706],
+      "partner": "nod",
+      "partnerLabel": "Make Wei nod to the repairman.",
+      "layer": [688, 391, 709, 314, 764, 257, 832, 243, 911, 280, 955, 349, 966, 440, 953, 500, 981, 586, 992, 637, 958, 614, 902, 520, 881, 577, 858, 603, 792, 643, 769, 589, 754, 594, 726, 680, 694, 789, 675, 774, 692, 657, 735, 589, 752, 554, 709, 523, 690, 454],
+      "effect": "note",
+      "at": [454, 623]
+    },
+    {
+      "question": "Tap the board with the rolling pin.",
+      "hint": "Find the smooth wooden roller under the cook’s hands.",
+      "feedback": "A wooden beat below, a soft hiss of steam above. Two sounds in one shop!",
+      "gloss": "water heated into a gas, often seen as a mist when it cools",
+      "motion": "bounce",
+      "cut": [208, 794, 217, 766, 246, 763, 257, 734, 299, 709, 346, 714, 382, 754, 435, 751, 454, 714, 501, 706, 541, 717, 567, 746, 569, 806, 552, 846, 463, 849, 429, 843, 384, 849, 348, 866, 287, 871, 255, 857, 221, 866],
+      "partner": "rise",
+      "partnerLabel": "Send steam curling up from the baskets.",
+      "layer": [70, 303, 42, 206, 89, 114, 93, 49, 149, 0, 278, 0, 238, 71, 229, 189, 191, 217, 163, 277, 187, 334, 140, 323, 125, 346, 89, 326],
+      "effect": "steam",
+      "at": [110, 217]
+    },
+    {
+      "question": "Find the recorder between the two friends.",
+      "hint": "Look at the wall under their favorite tree.",
+      "feedback": "The tape is turning, but neither friend says a word.",
+      "gloss": "under or below something",
+      "motion": "pulse",
+      "cut": [438, 674, 449, 657, 474, 657, 481, 651, 562, 651, 574, 657, 594, 669, 594, 763, 585, 789, 506, 791, 447, 789, 436, 777],
+      "partner": "sway",
+      "partnerLabel": "Make the tree above the two friends sway.",
+      "layer": [0, 449, 40, 303, 68, 166, 143, 54, 138, 0, 406, 0, 445, 100, 509, 34, 585, 0, 657, 0, 549, 97, 481, 209, 364, 229, 302, 214, 260, 243, 211, 334, 236, 389, 187, 409, 168, 483, 123, 574, 143, 629, 126, 731, 121, 783, 0, 783],
+      "effect": "leaf",
+      "at": [502, 446]
+    },
+    {
+      "question": "Whose hand stops Bo from erasing the quiet part?",
+      "hint": "Follow the arm that crosses the yellow recorder from the right.",
+      "feedback": "Wei wants to keep this part too. They’ve shared many afternoons under that tree.",
+      "gloss": "to remove something you have written or recorded",
+      "motion": "left",
+      "cut": [333, 674, 355, 626, 393, 574, 442, 549, 503, 546, 539, 563, 673, 637, 826, 749, 860, 674, 898, 637, 964, 643, 975, 709, 951, 829, 919, 900, 824, 903, 752, 886, 690, 843, 577, 709, 520, 663, 478, 671, 429, 689, 386, 691, 346, 706],
+      "partner": "nod",
+      "partnerLabel": "Make Wei nod over the recorder.",
+      "layer": [605, 254, 633, 100, 699, 23, 739, 0, 875, 0, 951, 46, 987, 169, 985, 309, 970, 374, 932, 431, 854, 443, 783, 537, 726, 554, 699, 474, 643, 440, 618, 369],
+      "effect": "heart",
+      "at": [414, 617]
+    },
+    {
+      "question": "Slide the yellow recorder over to Wei.",
+      "hint": "Look for the recorder resting in Bo’s hand.",
+      "feedback": "She can talk to him on the tape, then send it back for his reply.",
+      "gloss": "one of the two faces of a tape you can play or record on",
+      "motion": "right",
+      "cut": [365, 600, 378, 577, 450, 554, 518, 537, 565, 540, 586, 554, 601, 717, 601, 746, 569, 769, 484, 794, 482, 757, 448, 706, 386, 646],
+      "partner": "rise",
+      "partnerLabel": "Lift the cassette in Wei’s hand.",
+      "layer": [592, 769, 635, 683, 652, 674, 773, 689, 783, 700, 747, 780, 745, 809, 724, 803, 688, 789, 656, 800, 631, 789, 603, 794],
+      "effect": "wind",
+      "at": [616, 634]
+    },
+    {
+      "question": "Find the parcel that came all the way from the coast.",
+      "hint": "Look for the open brown box with crumpled paper inside.",
+      "feedback": "Out of that little box comes the sound of waves breaking on the shore.",
+      "gloss": "a package wrapped or boxed up to send to someone",
+      "motion": "unfold",
+      "cut": [0, 583, 45, 554, 68, 571, 196, 534, 370, 726, 364, 871, 289, 1000, 0, 1000],
+      "partner": "pulse",
+      "partnerLabel": "Bring the blue tape player closer.",
+      "layer": [547, 523, 579, 503, 598, 489, 666, 486, 696, 477, 753, 477, 800, 491, 821, 506, 832, 540, 828, 663, 815, 697, 585, 729, 549, 717],
+      "effect": "ripple",
+      "at": [679, 757]
+    },
+    {
+      "question": "Find the old sound that will answer the new drummer.",
+      "hint": "Look out of Bo’s window. Who’s riding down the lane?",
+      "feedback": "A bicycle bell! It can ring alongside the drumbeat of the waves.",
+      "gloss": "someone who plays a drum",
+      "motion": "glide",
+      "cut": [701, 426, 713, 377, 730, 360, 724, 340, 741, 326, 754, 340, 754, 351, 773, 363, 786, 417, 773, 469, 779, 537, 775, 574, 754, 586, 735, 549, 722, 554, 711, 509, 715, 449],
+      "partner": "twirl",
+      "partnerLabel": "Turn the blue player in Bo’s hands.",
+      "layer": [575, 837, 590, 706, 603, 677, 639, 677, 654, 669, 747, 694, 781, 711, 792, 749, 788, 820, 766, 831, 769, 797, 747, 789, 703, 814, 652, 871, 590, 851],
+      "effect": "note",
+      "at": [786, 411]
+    }
+  ]
+}

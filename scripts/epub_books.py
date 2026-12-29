@@ -98,37 +98,55 @@ def uid(b):
 
 
 def source(b):
-    """Reject stale indexes or any recording layout other than a clean story prefix."""
+    """Check the archival manuscript and its shared English story and recording."""
     slug = b['slug']
     pub = json.loads((PAGES / slug / 'book.json').read_text(encoding='utf8'))
+    popup = json.loads((CONTENT / 'popups' / (slug + '.json')).read_text(encoding='utf8'))
     audio = json.loads((CONTENT / 'narration' / (slug + '.json')).read_text(encoding='utf8'))
     check(digest((PAGES / slug / 'voice.mp3').read_bytes()) == audio['audioHash'], slug, 'MP3')
+    lines = json.dumps([p[1] for p in b['pages']], ensure_ascii=False, separators=(',', ':'))
+    check(digest(lines.encode('utf8')) == audio['textHash'], slug, 'recording text')
+
+    # Only the archive retains translated copy, ruby and its original quiz.
+    question, choices, answer, explanation = b['quiz']
+    check(len(choices) == 3 and 0 <= answer < len(choices) and all(HAN.search(s) for s in
+          [b['title'], b['blurb'], question, *choices, explanation]), slug, 'print metadata')
+    check(len(b['discoveries']) == len(PINYIN[slug]) == len(b['pages']), slug, 'print pages')
+    topics = {'自然科学': 'Nature', '奇幻想象': 'Fantasy', '情绪成长': 'Feelings', '生活认知': 'Everyday life',
+              '探索冒险': 'Adventure', '友情与爱': 'Friendship', '人文艺术': 'Arts'}
     guide = pub['guide']
-    q = guide['quiz']
-    check([pub['id'], pub['title'], pub['subtitle'], guide['topic'], guide['blurb']] ==
-          [slug, b['title'], b['en'], b['topic'], b['blurb']], slug, 'metadata')
-    check([q['question'], q['choices'], q['answer'], q['explanation']] == b['quiz'], slug, 'quiz')
-    check([d['question'] for d in guide['discoveries']] == [d[0] for d in b['discoveries']],
-          slug, 'discoveries')
-    check(len(b['pages']) == len(pub['spreads']) == len(PINYIN[slug]), slug, 'pages')
+    check(pub['id'] == slug and pub['locale'] == 'en-US' and pub['title'] == pub['cover']['title'] == b['en']
+          and guide['level'] == b['level'] and guide['topic'] == topics[b['topic']]
+          and guide['blurb'] == popup['blurb'], slug, 'English metadata')
+    check(guide['quiz'] == popup['quiz'], slug, 'English quiz')
+    check(len(b['pages']) == len(pub['spreads']) == len(popup['pages']), slug, 'pages')
+    check(guide['discoveries'] == [{k: v for k, v in p.items() if k != 'gloss'} for p in popup['pages']],
+          slug, 'English discoveries')
     clips = audio['clips']
     # Shared vocabulary audio lives in separate files and can never be in the story prefix.
     words = min((clip[0] for k, clip in clips.items() if k.startswith('word-') and len(clip) == 2),
                 default=audio['durationMs'])
     times = []
-    for i, (zh, en, word, gloss, _) in enumerate(b['pages'], 1):
+    for i, (zh, en, word, gloss, alt) in enumerate(b['pages'], 1):
+        check(HAN.search(zh) and HAN.search(gloss) and len(HAN.findall(zh)) == len(PINYIN[slug][i-1].split())
+              and all(HAN.search(s) for s in b['discoveries'][i-1][:3]), slug, i, 'print text')
         spread = pub['spreads'][i-1]
         sentence, = spread['sentences']
-        check((zh, en, PINYIN[slug][i-1].split()) ==
-              (sentence['translation'], sentence['text'], sentence['pinyin']), slug, i, 'story')
-        check((word, gloss) == (spread['hotspots'][0]['spokenWord'], spread['title']), slug, i, 'word')
+        check(sentence['text'] == en and spread['sceneLayers'][0]['asset']['alt'] == alt, slug, i, 'story')
+        hotspot, = spread['hotspots']
+        check(hotspot['spokenWord'] == word and hotspot['label'] == spread['title'] == popup['pages'][i-1]['gloss'],
+              slug, i, 'word')
         track = [t for t in spread['audioTracks'] if t['role'] == 'narration']
         key = f'en{i}'
         if key not in clips:
-            check(not track and key in audio.get('readAlongMs', {}), slug, i, 'unmarked gap')
+            check(not track and 'audioTrackId' not in sentence and
+                  spread['autoPlayTimeline']['totalDurationMs'] == audio.get('readAlongMs', {}).get(key),
+                  slug, i, 'unmarked gap')
             continue
         start, length = clips[key]
         check(len(track) == 1 and sentence.get('audioTrackId') == track[0]['id'] == key and
+              track[0]['src'] == f'/books/{slug}/voice.mp3' and
+              [w['startMs'] for w in sentence['words']] == audio['wordStarts'][key] and
               [track[0]['startMs'], track[0]['durationMs']] == [start, length], slug, i, 'timing')
         check(start == (times[-1][1] + 165 if times else 0) and length > 0, slug, i, 'gap')
         times.append((start, start + length))

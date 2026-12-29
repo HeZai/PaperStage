@@ -69,8 +69,8 @@ async function checkKeyboard(page, url, viewport) {
   await appear('.books-grid');
   assert.equal(await page.locator('.volume').count(), 50);
   await openDialog('.audio-settings', '.sound-dialog');
-  await activate('[aria-label="互动音效"]', 'Space');
-  await appear('[aria-label="互动音效"][aria-checked="false"]');
+  await activate('[aria-label="Sound effects"]', 'Space');
+  await appear('[aria-label="Sound effects"][aria-checked="false"]');
   await closeDialog('.audio-settings');
   for (const [i, book] of stories.entries()) {
     const start = presses;
@@ -78,23 +78,23 @@ async function checkKeyboard(page, url, viewport) {
       await key('/');
       assert.ok(await focusOn('input[type=search]'));
       await key('Control+a');
-      // Use native text entry for the Chinese title, as an input method would.
       await page.keyboard.insertText(book.title);
       await page.waitForFunction((slug) => document.querySelectorAll('.volume').length === 1 &&
         document.querySelector('.volume')?.dataset.slug === slug, book.id);
       const origin = '#book-' + book.id;
       await activate(origin);
       await appear('.reader[data-book="' + book.id + '"] .spread[data-page="1"]');
-      await activate('.pinyin-toggle', 'Space');
-      await appear('.pinyin-toggle[aria-pressed="' + (i % 2 === 0) + '"]');
+      assert.equal(await page.locator('.english p').textContent(), book.spreads[0].sentences[0].text);
       await activate('.reader-favorite');
       await appear('.reader-favorite[aria-pressed=true]');
-      await openDialog('.page-art', '.zoom-panel');
-      await closeDialog('.page-art');
-      await openDialog('.find-trigger', '.find-panel');
-      await activate('.find-target');
+      await activate('.scene-partner', 'Space');
+      await appear('.find-field[data-state=new][data-action=partner]');
+      await activate(i % 2 === 0 ? '.find-target' : '.pull-tab');
       await appear('.find-target[aria-pressed=true]');
-      await closeDialog('.find-trigger');
+      await appear('.find-field[data-state=success][data-action=main]');
+      assert.equal(await page.locator('.find-message').textContent(), book.guide.discoveries[0].feedback);
+      await openDialog('.zoom-trigger', '.zoom-panel');
+      await closeDialog('.zoom-trigger');
       assert.equal(await page.locator('.spread').getAttribute('data-page'), '1');
 
       const target = book.spreads[0].hotspots[0].spokenWord;
@@ -123,7 +123,7 @@ async function checkKeyboard(page, url, viewport) {
       await appear(origin);
       await page.waitForFunction((sel) => document.activeElement.matches(sel), origin);
       assert.equal(await page.locator('input[type=search]').inputValue(), book.title);
-      assert.equal(await page.locator('.volume-status').textContent(), '已读完');
+      assert.equal(await page.locator('.volume-status').textContent(), 'Finished');
       assert.deepEqual(errors, []);
       trips.push({
         viewport, title: book.title, slug: book.id, bookSha256: bookHash(book), keys: presses - start,
@@ -150,12 +150,12 @@ async function checkKeyboard(page, url, viewport) {
   assert.deepEqual(errors, []);
 }
 
-const browser = await chromium.launch({ executablePath, args: ['--disable-dev-shm-usage'] });
+const browser = await chromium.launch({ executablePath, args: ['--disable-dev-shm-usage', '--disable-webgl', '--disable-gpu-compositing'] });
 let server;
 try {
   server = await preview({ root: web, configFile: false, preview: { host: '127.0.0.1', port: 4195 } });
   for (const viewport of viewports) {
-    const context = await browser.newContext({ viewport, locale: 'zh-CN', reducedMotion: 'reduce' });
+    const context = await browser.newContext({ viewport, locale: 'zh-CN', reducedMotion: 'reduce', serviceWorkers: 'block' });
     const page = await context.newPage();
     try {
       await checkKeyboard(page, server.resolvedUrls.local[0], viewport);

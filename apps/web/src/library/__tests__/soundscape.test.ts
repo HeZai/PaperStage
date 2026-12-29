@@ -69,14 +69,14 @@ describe('score selection', () => {
     const books = catalog.books.filter((book) => book.summary);
     expect(books).toHaveLength(50);
     for (const { slug } of books) {
-      expect(chooseScore(slug, '自然科学')).toBe(chooseScore(slug, '人文艺术'));
+      expect(chooseScore(slug, 'Nature')).toBe(chooseScore(slug, 'Arts'));
     }
     expect(chooseScore('bear-borrows-the-moon')).toBe('moonlight');
     expect(chooseScore('last-tomato')).toBe('garden');
-    expect(chooseScore('reef-clock', '自然科学')).toBe('harbor');
+    expect(chooseScore('reef-clock', 'Nature')).toBe('harbor');
     expect(chooseScore('saturday-repairs')).toBe('workshop');
     expect(chooseScore('fox-above-the-clouds')).toBe('sky');
-    expect(chooseScore('another', '自然科学')).toBe('garden');
+    expect(chooseScore('another', 'Nature')).toBe('garden');
     expect(chooseScore('toString', 'constructor')).toBe('sky');
     expect(chooseScore()).toBe('sky');
   });

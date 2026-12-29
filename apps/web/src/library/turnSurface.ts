@@ -15,6 +15,7 @@ export function projectStrip(u: number, progress: number, left: number, right: n
 
 type Sheet = HTMLCanvasElement;
 export interface Leaves {
+  ratio: number;
   picture: Sheet;
   words: Sheet;
   left: number;
@@ -25,7 +26,7 @@ export interface Leaves {
 type Context = CanvasRenderingContext2D;
 const paper = '#fffdf5';
 
-/** Texture at the actual glyph positions, including ruby and wrapped English.
+/** Texture at the actual glyph positions, including wrapped English.
  * Never serialises markup, sends page content out, or touches live controls. */
 function typeset(ctx: Context, page: HTMLElement, origin: DOMRect) {
   const range = document.createRange();
@@ -38,7 +39,7 @@ function typeset(ctx: Context, page: HTMLElement, origin: DOMRect) {
     ctx.font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
     ctx.fillStyle = style.color;
     ctx.textBaseline = 'middle';
-    // Keep English words together to preserve kerning. Chinese wraps at glyph boundaries.
+    // Keep words together to preserve kerning.
     for (const match of node.textContent.matchAll(/[A-Za-zÀ-ž’'.,!?-]+|[^\s]/gu)) {
       range.setStart(node, match.index);
       range.setEnd(node, match.index + match[0].length);
@@ -72,13 +73,48 @@ function leaf(page: HTMLElement, ratio: number) {
       ctx.roundRect(dest.left - box.left, dest.top - box.top, dest.width, dest.height, 12);
       ctx.clip();
       ctx.drawImage(image, dest.left - box.left, dest.top - box.top, dest.width, dest.height);
+      const sign = page.querySelector<HTMLElement>('.page-art .flower-sign');
+      if (sign) {
+        const rect = sign.getBoundingClientRect();
+        const w = sign.offsetWidth, h = sign.offsetHeight;
+        ctx.translate(rect.x + rect.width / 2 - box.x, rect.y + rect.height / 2 - box.y);
+        ctx.rotate(-Math.PI / 36);
+        ctx.fillStyle = '#605035';
+        ctx.fillRect(-w / 2, -h / 2, w, h);
+        for (const x of [-w / 3, 0, w / 3]) {
+          ctx.beginPath();
+          ctx.arc(x, 0, .23 * h, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffda74';
+          ctx.fill();
+        }
+      }
       ctx.restore();
-      for (const control of page.querySelectorAll<HTMLElement>('.find-trigger,.page-art span')) {
-        const rect = control.getBoundingClientRect();
-        ctx.fillStyle = getComputedStyle(control).backgroundColor;
+      for (const control of page.querySelectorAll<HTMLElement>('.pull-tab, .find-prompt button')) {
+        const { x, y, width, height } = control.getBoundingClientRect();
+        const left = x - box.x, top = y - box.y;
+        const tab = control.classList.contains('pull-tab');
+        ctx.save();
+        if (tab) {
+          const ink = ctx.createLinearGradient(left, 0, left + width, 0);
+          ink.addColorStop(0, '#ba4e33');
+          ink.addColorStop(.16, '#d86543');
+          ink.addColorStop(1, '#b64631');
+          ctx.fillStyle = ink;
+          ctx.shadowOffsetY = 2;
+          ctx.shadowColor = '#a5432f';
+        } else ctx.fillStyle = getComputedStyle(control).backgroundColor;
         ctx.beginPath();
-        ctx.roundRect(rect.x - box.x, rect.y - box.y, rect.width, rect.height, rect.height / 2);
+        ctx.roundRect(left, top, width, height, tab ? [0, 0, 17, 17] : 16);
         ctx.fill();
+        if (tab) {
+          ctx.shadowColor = 'transparent';
+          ctx.beginPath();
+          ctx.roundRect(left + 4, top - 1, width - 8, height - 2, [0, 0, 14, 14]);
+          ctx.strokeStyle = '#ffddaca3';
+          ctx.setLineDash([3, 2]);
+          ctx.stroke();
+        }
+        ctx.restore();
       }
       typeset(ctx, page, box);
       icons(ctx, page, box);
@@ -130,7 +166,15 @@ function icons(ctx: Context, page: HTMLElement, origin: DOMRect) {
     ctx.strokeStyle = getComputedStyle(svg).color;
     ctx.lineWidth = 2;
     ctx.lineJoin = ctx.lineCap = 'round';
-    for (const path of svg.querySelectorAll('path')) ctx.stroke(new Path2D(path.getAttribute('d') || ''));
+    for (const path of svg.querySelectorAll('path')) {
+      const stroke = new Path2D(path.getAttribute('d') || '');
+      const fill = svg.getAttribute('fill');
+      if (fill && fill !== 'none') {
+        ctx.fillStyle = fill;
+        ctx.fill(stroke);
+      }
+      ctx.stroke(stroke);
+    }
     for (const line of svg.querySelectorAll('line')) {
       ctx.beginPath();
       ctx.moveTo(line.x1.baseVal.value, line.y1.baseVal.value);
@@ -146,7 +190,7 @@ function icons(ctx: Context, page: HTMLElement, origin: DOMRect) {
   }
 }
 
-export function captureLeaves(spread: HTMLElement): Leaves | undefined {
+export function captureLeaves(spread: HTMLElement, accelerated: boolean): Leaves | undefined {
   const leftPage = spread.querySelector<HTMLElement>('.picture-page');
   const rightPage = spread.querySelector<HTMLElement>('.text-page');
   if (!leftPage || !rightPage || getComputedStyle(spread).display !== 'grid') return;
@@ -155,10 +199,13 @@ export function captureLeaves(spread: HTMLElement): Leaves | undefined {
   const left = leftPage.getBoundingClientRect().width;
   const { width: right, height } = rightPage.getBoundingClientRect();
   if (!left || !right || !height || height > 1200) return;
-  const ratio = Math.min(1.5, devicePixelRatio);
+  // Leave room for the curl above and below the book. Keep the software
+  // texture and framebuffer within a single half-megapixel budget.
+  const ratio = accelerated ? Math.min(1.5, devicePixelRatio)
+    : Math.min(1, devicePixelRatio, Math.sqrt(500000 / ((left + right) * height * 1.24)));
   const picture = leaf(leftPage, ratio);
   const words = leaf(rightPage, ratio);
-  return picture && words ? { picture, words, left, right, height } : undefined;
+  return picture && words ? { picture, words, left, right, height, ratio } : undefined;
 }
 
 function roundedSide(ctx: Context, width: number, height: number, left: boolean) {
@@ -170,14 +217,13 @@ function roundedSide(ctx: Context, width: number, height: number, left: boolean)
 /** Draw only the stationary old leaf and the moving sheet. Underneath,
  * the new spread is already real HTML and remains interactive at all times. */
 export function turnPainter(canvas: HTMLCanvasElement, from: Leaves, to: Leaves, backwards: boolean, renderer?: ThreeTurn) {
-  const { left, right, height } = to;
+  const { left, right, height, ratio } = to;
   const width = left + right;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const full = height * 1.24;
-  const ratio = Math.min(1.5, devicePixelRatio);
-  canvas.width = Math.round(width * ratio);
-  canvas.height = Math.round(full * ratio);
+  canvas.width = Math.floor(width * ratio);
+  canvas.height = Math.floor(full * ratio);
   ctx.setTransform(canvas.width / width, 0, 0, canvas.height / full, 0, canvas.height * .12 / 1.24);
   const front = backwards ? to.words : from.words;
   const back = backwards ? from.picture : to.picture;

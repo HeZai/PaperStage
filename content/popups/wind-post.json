@@ -1,0 +1,133 @@
+{
+  "blurb": "A letter has come back seven times. How can Mina deliver it to a bakery that drifts with the wind?",
+  "cover": 2,
+  "quiz": {
+    "question": "Why did Mina turn her plane into the wind?",
+    "choices": [
+      "The wind was carrying the smell from the bakery.",
+      "Her plane could never fly with the wind.",
+      "The mill had to be above the bakery."
+    ],
+    "answer": 0,
+    "explanation": "The scent faded when she flew with the wind. Flying against it took her closer to the warm bread."
+  },
+  "pages": [
+    {
+      "question": "Find the letter with the unusual address.",
+      "hint": "Look for a loaf pressed into gold on a blue envelope.",
+      "feedback": "A picture of bread, but no island name. No wonder it came back seven times!",
+      "gloss": "a paper cover that holds a letter",
+      "motion": "unfold",
+      "cut": [577, 534, 749, 486, 913, 446, 902, 646, 856, 651, 843, 689, 849, 697, 826, 709, 820, 740, 847, 760, 669, 806, 662, 780, 677, 766, 667, 737, 639, 729, 660, 706, 650, 689, 620, 674, 580, 671],
+      "partner": "nod",
+      "partnerLabel": "Help Mina look down at the envelope.",
+      "layer": [183, 386, 278, 326, 261, 257, 285, 140, 338, 43, 401, 0, 614, 0, 673, 37, 692, 129, 686, 206, 732, 297, 756, 380, 722, 446, 692, 480, 616, 514, 563, 537, 476, 540, 420, 509, 376, 554, 318, 563, 280, 523, 214, 543, 180, 489],
+      "effect": "spark",
+      "at": [754, 640]
+    },
+    {
+      "question": "Launch Mina’s little red mail plane.",
+      "hint": "Find the white envelope on the side of the plane.",
+      "feedback": "The pedals turn and Mina sets off above the drifting islands.",
+      "gloss": "moved slowly along with the wind or water",
+      "motion": "glide",
+      "cut": [0, 606, 55, 540, 162, 477, 287, 451, 340, 460, 364, 391, 443, 377, 485, 331, 451, 294, 481, 260, 483, 220, 519, 174, 564, 166, 604, 214, 602, 286, 583, 311, 647, 366, 677, 369, 702, 463, 813, 386, 949, 346, 1000, 360, 1000, 377, 964, 406, 909, 489, 866, 497, 811, 563, 770, 560, 730, 586, 736, 683, 711, 734, 681, 734, 660, 683, 570, 700, 440, 740, 445, 783, 426, 829, 389, 806, 385, 720, 406, 680, 347, 629, 311, 686, 270, 663, 219, 694, 157, 657, 117, 694, 85, 623, 0, 629],
+      "partner": "sway",
+      "partnerLabel": "Rock the high island on the right.",
+      "layer": [770, 97, 785, 49, 804, 60, 823, 37, 838, 40, 853, 6, 872, 54, 906, 54, 919, 103, 894, 171, 868, 183, 845, 254, 823, 189, 802, 174],
+      "effect": "wind",
+      "at": [411, 383]
+    },
+    {
+      "question": "Turn the mill’s sails while Mina circles.",
+      "hint": "Look for four broad sails above the island path.",
+      "feedback": "No bakery beside this mill. But something sweet is in the air.",
+      "gloss": "a very small piece of bread or cake",
+      "motion": "twirl",
+      "cut": [580, 37, 601, 0, 656, 0, 726, 97, 749, 97, 817, 0, 907, 0, 875, 43, 762, 151, 898, 274, 851, 351, 741, 180, 626, 340, 577, 271, 703, 134],
+      "partner": "sway",
+      "partnerLabel": "Tilt Mina’s head in the breeze.",
+      "layer": [34, 414, 100, 389, 136, 417, 142, 323, 178, 237, 240, 183, 268, 157, 312, 163, 380, 183, 408, 226, 418, 303, 444, 303, 442, 351, 452, 397, 448, 437, 395, 480, 374, 537, 340, 543, 278, 509, 189, 523, 136, 546, 72, 517, 42, 483, 89, 466],
+      "effect": "wind",
+      "at": [754, 183]
+    },
+    {
+      "question": "Catch the end of Mina’s scarf.",
+      "hint": "Follow the green wool from her neck to the flying fringe.",
+      "feedback": "The fringe points the way the wind is blowing. Where did the scent come from?",
+      "gloss": "a long piece of cloth worn around the neck",
+      "motion": "flutter",
+      "cut": [49, 551, 66, 486, 132, 429, 202, 406, 282, 429, 361, 466, 442, 537, 503, 637, 558, 611, 601, 520, 667, 466, 745, 449, 817, 486, 873, 466, 960, 337, 996, 371, 941, 440, 1000, 429, 1000, 494, 947, 554, 998, 531, 1000, 617, 968, 626, 998, 680, 907, 700, 817, 660, 747, 591, 709, 617, 641, 734, 565, 783, 497, 783, 429, 743, 363, 677, 285, 523, 225, 486, 149, 509, 64, 597],
+      "partner": "nod",
+      "partnerLabel": "Make Mina nod toward her scarf.",
+      "layer": [0, 271, 42, 226, 106, 206, 102, 149, 170, 66, 261, 29, 357, 17, 450, 103, 469, 197, 459, 274, 516, 331, 516, 406, 476, 360, 501, 463, 444, 523, 384, 474, 291, 417, 214, 397, 149, 417, 102, 431, 42, 386],
+      "effect": "wind",
+      "at": [798, 394]
+    },
+    {
+      "question": "Help Mina pedal toward the cloud bank.",
+      "hint": "Find her red plane just below the distant mill.",
+      "feedback": "The smell is stronger, but now a wall of cloud blocks the way.",
+      "gloss": "stood in the way and stopped something from passing",
+      "motion": "right",
+      "cut": [0, 431, 87, 449, 168, 489, 174, 446, 226, 471, 253, 406, 306, 369, 349, 377, 383, 431, 377, 514, 351, 560, 411, 571, 430, 611, 538, 617, 634, 651, 709, 714, 740, 797, 640, 771, 583, 789, 545, 829, 489, 803, 451, 846, 411, 797, 389, 851, 345, 871, 334, 834, 228, 911, 153, 977, 143, 1000, 121, 1000, 136, 883, 121, 871, 19, 971, 47, 757, 91, 703, 130, 591, 91, 557, 19, 600, 0, 580],
+      "partner": "sway",
+      "partnerLabel": "Rock the island under the windmill.",
+      "layer": [0, 306, 43, 251, 87, 260, 64, 226, 94, 177, 57, 149, 66, 120, 106, 163, 136, 123, 162, 140, 119, 183, 157, 237, 145, 257, 191, 289, 183, 334, 151, 366, 119, 374, 94, 446, 32, 423],
+      "effect": "wind",
+      "at": [174, 654]
+    },
+    {
+      "question": "Find the chimney that gives the island away.",
+      "hint": "Look for a red brick tip peeking through the white clouds.",
+      "feedback": "A curl of smoke! The drifting bakery must be just below it.",
+      "gloss": "a passage that carries smoke from a fire to the outside",
+      "motion": "rise",
+      "cut": [671, 454, 673, 394, 667, 357, 696, 346, 692, 314, 728, 309, 739, 329, 732, 346, 756, 357, 754, 389, 749, 423, 718, 426, 705, 451],
+      "partner": "sway",
+      "partnerLabel": "Make the curl of smoke sway.",
+      "layer": [669, 269, 682, 226, 728, 206, 752, 183, 730, 146, 728, 94, 764, 40, 832, 20, 843, 0, 966, 0, 934, 66, 854, 109, 830, 126, 851, 189, 837, 234, 779, 263, 741, 269, 726, 306, 701, 309],
+      "effect": "steam",
+      "at": [728, 303]
+    },
+    {
+      "question": "Lift the blue envelope in the baker’s hands.",
+      "hint": "Find the familiar gold seal below his mustache.",
+      "feedback": "At last, the invitation has arrived. Breakfast is tomorrow!",
+      "gloss": "a message asking someone to come to an event",
+      "motion": "rise",
+      "cut": [435, 594, 558, 600, 654, 597, 728, 594, 743, 697, 701, 700, 677, 717, 675, 737, 694, 760, 667, 769, 679, 803, 705, 826, 522, 823, 537, 777, 516, 751, 501, 711, 456, 703],
+      "partner": "nod",
+      "partnerLabel": "Make the baker nod over his letter.",
+      "layer": [512, 274, 533, 214, 597, 154, 686, 129, 743, 146, 783, 191, 786, 243, 826, 294, 830, 406, 811, 466, 764, 551, 705, 589, 652, 574, 563, 514, 529, 460, 520, 380, 546, 331],
+      "effect": "confetti",
+      "at": [616, 680]
+    },
+    {
+      "question": "Let the dough rise in the bowl on the left.",
+      "hint": "Look between the baker’s floury hands.",
+      "feedback": "One warm mound, then another. What will fit in Mina’s empty mailbag?",
+      "gloss": "a thick mixture of flour and liquid used to make bread",
+      "motion": "rise",
+      "cut": [85, 726, 104, 683, 134, 646, 185, 617, 240, 611, 311, 629, 357, 663, 381, 706, 343, 740, 281, 754, 162, 757, 98, 746],
+      "partner": "breathe",
+      "partnerLabel": "Make the dough in the right bowl puff up.",
+      "layer": [421, 697, 445, 654, 479, 634, 526, 614, 585, 611, 643, 631, 679, 674, 677, 703, 640, 717, 553, 731, 462, 723, 421, 711],
+      "effect": "dust",
+      "at": [300, 600]
+    },
+    {
+      "question": "Who’s riding along with the reply?",
+      "hint": "Look behind Mina, just above the basket of warm bread.",
+      "feedback": "The baker himself! He and the fresh loaves are on their way to breakfast.",
+      "gloss": "an answer to a question, letter or invitation",
+      "motion": "rock",
+      "cut": [136, 223, 159, 151, 202, 91, 255, 60, 291, 63, 321, 106, 355, 143, 378, 211, 386, 274, 435, 297, 463, 337, 393, 357, 331, 409, 325, 497, 278, 580, 223, 577, 172, 551, 153, 503, 172, 383, 200, 314, 176, 269, 149, 269],
+      "partner": "flutter",
+      "partnerLabel": "Make Mina’s green scarf flutter.",
+      "layer": [346, 691, 391, 609, 425, 557, 539, 506, 603, 440, 699, 423, 737, 443, 745, 494, 722, 543, 658, 529, 597, 517, 535, 597, 480, 660, 429, 700],
+      "effect": "wind",
+      "at": [348, 531]
+    }
+  ]
+}

@@ -34,9 +34,9 @@ async function stop() {
 }
 
 const browser = await chromium.launch({
-  executablePath, args: ['--disable-dev-shm-usage', '--enable-unsafe-swiftshader'],
+  executablePath, args: ['--disable-dev-shm-usage', '--enable-unsafe-swiftshader', '--disable-gpu-compositing'],
 });
-const page = await browser.newPage({ viewport, reducedMotion: 'no-preference', locale: 'zh-CN' });
+const page = await browser.newPage({ viewport, reducedMotion: 'no-preference', locale: 'en-US' });
 page.setDefaultTimeout(45000);
 const errors = [];
 page.on('pageerror', (error) => errors.push(error.message));
@@ -88,8 +88,7 @@ async function exercise(slug, spreadCount, index) {
   assert.equal(book.spreads.length, spreadCount);
   await click('#book-' + slug);
   await spread(1, slug);
-  if (index === 0) await click('.pinyin-toggle');
-  await page.locator('.pinyin-toggle[aria-pressed="true"]').waitFor();
+  assert.equal(await page.locator('.reader ruby, .reader rt, .pinyin-toggle').count(), 0);
   const forward = [], reverse = [];
   for (let n = 2; n <= spreadCount; n++) forward.push(await turn(slug, n, true));
   for (let n = spreadCount - 1; n >= 1; n--) reverse.push(await turn(slug, n, false));
@@ -135,7 +134,7 @@ try {
   const report = {
     browser: 'Chromium ' + browser.version(), verifiedAt: new Date().toISOString(),
     serviceWorkerSha256: files.get('/sw.js').sha256, viewport, cache,
-    offline: true, pinyin: true, turns: turns.length, faces: turns.length * 2,
+    offline: true, language: 'en', turns: turns.length, faces: turns.length * 2,
     triangles: 768, draws: turns.reduce((n, r) => n + r.draws, 0), results,
   };
   if (!sample) {

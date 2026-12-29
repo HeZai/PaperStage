@@ -58,7 +58,5 @@ export function libraryAssets(read: (path: string) => Buffer, shelfImages: strin
   }
   include('/library/fox.webp');
   include('/library/topics.webp');
-  include('/fonts/story-title.woff');
-  include('/fonts/ZCOOLKuaiLe-OFL.txt');
   return files;
 }

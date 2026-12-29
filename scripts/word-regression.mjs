@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
-import { observePlayer } from './book-checks.mjs';
+import { assertEnglishPage, observePlayer } from './book-checks.mjs';
 import { exercisePicture } from './picture-checks.mjs';
 import { bookHash, wordBankPaths } from './verification-reports.mjs';
 import { assembleEdition, editions, root, readVoiceIndex } from '../packages/pipeline/src/library.ts';
@@ -16,7 +16,7 @@ const out = join(root, 'dist');
 const port = 4174;
 const executablePath = process.env.CHROMIUM_PATH || ['/usr/bin/chromium', '/usr/bin/google-chrome'].find(existsSync);
 const source = editions();
-const browser = await chromium.launch({ executablePath, args: ['--disable-dev-shm-usage'] });
+const browser = await chromium.launch({ executablePath, args: ['--disable-dev-shm-usage', '--disable-webgl', '--disable-gpu-compositing'] });
 let server;
 
 async function checkWords(expected) {
@@ -54,6 +54,14 @@ async function checkWords(expected) {
       throw Error('Incorrect audio scheduled for ' + text);
     }
     if (measure.playing.size !== 1) throw Error('Overlapping audio when pressing ' + text);
+    // In "down, down, down" the words share a recording. A second tap
+    // should replay that clip and light up just the newly pressed word.
+    const prev = expected[i - 1];
+    if (prev && prev.src === src && prev.from === from && prev.ms === ms) {
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      const active = document.querySelectorAll('.read-word[aria-pressed=true]');
+      if (active.length !== 1 || active[0] !== button) throw Error('Ambiguous highlight for repeated word ' + text);
+    }
   }
   return count;
 }
@@ -62,6 +70,7 @@ try {
   server = await preview({ root: web, configFile: false, preview: { host: '127.0.0.1', port, strictPort: true } });
   const page = await browser.newPage({
     viewport: { width: 320, height: 640 }, hasTouch: true, isMobile: true, locale: 'zh-CN', reducedMotion: 'reduce',
+    serviceWorkers: 'block',
   });
   await page.addInitScript(observePlayer);
   const errors = [];
@@ -82,11 +91,10 @@ try {
       verifiedFiles.add(src);
     }
     await page.locator('#book-' + book.id).click();
-    const pinyin = page.locator('.pinyin-toggle');
-    if (await pinyin.getAttribute('aria-pressed') !== 'true') await pinyin.click();
+    await page.locator('.reader[data-book="' + book.id + '"] .spread').waitFor();
     // First tap is a trusted browser gesture so the real Web Audio context can be unlocked.
     await page.evaluate(() => { window.measure.calls.length = 0 });
-    assert.equal(await page.locator('.chinese .line-audio').count(), 0);
+    await assertEnglishPage(page);
     await page.locator('button.read-word').first().click();
     await page.waitForFunction(() => window.measure.calls.length === 1);
     let checked = 0, textOnly = 0, pictureGames = 0;
@@ -109,6 +117,8 @@ try {
         checked += await page.evaluate(checkWords, words);
         await page.locator('.word-card').evaluate((el) => el.click());
         await page.locator('.word-card[aria-expanded="true"]').waitFor();
+        assert.equal(await page.locator('.word-inside').textContent(), spread.hotspots[0].label);
+        await assertEnglishPage(page);
         const overflow = await page.evaluate(() => {
           const problems = [];
           if (document.documentElement.scrollWidth > innerWidth) problems.push('page');

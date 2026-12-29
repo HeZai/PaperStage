@@ -1,0 +1,94 @@
+{
+  "blurb": "Crunch! A little crab sits on a seaweed castle. Can Bubbles calm all eight of her angry arms?",
+  "cover": 1,
+  "quiz": {
+    "question": "What helps Bubbles calm down when her tower falls?",
+    "choices": [
+      "Asking for space and hugging a rock",
+      "Pushing the crab away",
+      "Knocking down another tower"
+    ],
+    "answer": 0,
+    "explanation": "Bubbles asks for a little time on her own. She hugs a rock until she feels ready to talk to the crab."
+  },
+  "pages": [
+    {
+      "question": "Set the white shell on the highest tower.",
+      "hint": "Look at the very top of the green castle.",
+      "feedback": "A perfect pearly roof for Bubbles’ tallest tower!",
+      "gloss": "a tall, narrow building or part of a building",
+      "motion": "sink",
+      "cut": [477, 139, 482, 107, 503, 90, 511, 74, 527, 74, 541, 58, 556, 58, 568, 70, 582, 67, 592, 84, 604, 86, 613, 104, 613, 116, 625, 130, 625, 158, 591, 190, 591, 204, 525, 211, 516, 195, 496, 183, 501, 160],
+      "partner": "sway",
+      "partnerLabel": "Make Bubbles sway beside the castle.",
+      "layer": [5, 619, 10, 566, 36, 529, 73, 515, 150, 538, 187, 522, 136, 510, 98, 478, 78, 418, 78, 353, 93, 285, 126, 234, 173, 195, 228, 169, 282, 169, 332, 190, 366, 230, 389, 297, 406, 218, 430, 169, 461, 146, 477, 148, 494, 160, 489, 183, 458, 204, 447, 302, 420, 401, 377, 473, 356, 513, 375, 559, 378, 673, 387, 708, 416, 726, 404, 761, 370, 768, 330, 740, 301, 640, 261, 689, 247, 740, 278, 724, 282, 759, 256, 791, 226, 791, 200, 773, 190, 724, 209, 661, 131, 694, 135, 733, 155, 726, 161, 754, 142, 777, 102, 763, 88, 722, 104, 654, 59, 671, 50, 703, 69, 710, 62, 738, 29, 726, 19, 689, 31, 636],
+      "effect": "bubble",
+      "at": [620, 132]
+    },
+    {
+      "question": "Who backed onto the tower?",
+      "hint": "Two red claws are waving above the seaweed.",
+      "feedback": "Oh, Crab! Down goes the tower, and the shell tumbles off.",
+      "gloss": "a sea animal with a hard shell and a pair of claws",
+      "motion": "bounce",
+      "cut": [435, 385, 444, 348, 465, 323, 485, 313, 508, 320, 515, 285, 534, 253, 582, 218, 630, 197, 661, 206, 687, 202, 699, 230, 701, 283, 708, 334, 689, 394, 667, 429, 642, 441, 636, 480, 617, 499, 606, 469, 594, 466, 584, 432, 539, 422, 509, 476, 497, 478, 496, 450, 466, 466, 473, 427, 497, 392, 466, 399, 458, 387, 446, 415, 435, 408],
+      "partner": "roll",
+      "partnerLabel": "Roll the white shell on the sand.",
+      "layer": [718, 768, 727, 729, 739, 710, 800, 698, 800, 684, 812, 682, 870, 719, 879, 745, 874, 754, 889, 824, 883, 858, 864, 868, 848, 884, 827, 884, 805, 875, 781, 870, 756, 847, 734, 814],
+      "effect": "dust",
+      "at": [699, 784]
+    },
+    {
+      "question": "How big does Bubbles puff up?",
+      "hint": "Find the pink octopus with her arms crossed.",
+      "feedback": "Look at those eyebrows! Bubbles wants to push, but she holds back.",
+      "gloss": "to press on something to move it away",
+      "motion": "breathe",
+      "cut": [0, 616, 36, 632, 66, 581, 140, 516, 107, 498, 57, 509, 43, 544, 62, 537, 73, 560, 52, 583, 24, 574, 10, 551, 14, 505, 38, 456, 69, 433, 104, 433, 157, 472, 164, 449, 116, 421, 83, 373, 64, 310, 67, 231, 85, 171, 121, 116, 168, 74, 223, 53, 280, 49, 349, 72, 401, 111, 439, 183, 453, 255, 447, 336, 428, 387, 392, 438, 423, 458, 444, 507, 440, 562, 470, 586, 489, 646, 477, 706, 453, 720, 432, 762, 387, 775, 368, 755, 383, 727, 397, 743, 413, 720, 399, 690, 344, 678, 363, 764, 347, 819, 302, 838, 276, 822, 276, 794, 307, 796, 306, 757, 269, 704, 268, 653, 214, 722, 211, 757, 228, 773, 235, 757, 252, 766, 256, 792, 231, 819, 190, 817, 159, 789, 147, 725, 171, 655, 128, 674, 105, 718, 135, 725, 133, 757, 107, 775, 73, 755, 64, 722, 31, 759, 0, 766, 0, 708, 21, 708, 0, 683],
+      "partner": "left",
+      "partnerLabel": "Help Crab scoot closer to Bubbles.",
+      "layer": [731, 384, 741, 343, 758, 326, 750, 273, 756, 238, 782, 204, 829, 174, 877, 167, 924, 181, 945, 201, 946, 234, 938, 266, 933, 312, 910, 356, 877, 387, 870, 426, 858, 447, 846, 426, 839, 403, 829, 424, 826, 384, 788, 373, 770, 403, 760, 380, 751, 419, 737, 412],
+      "effect": "bubble",
+      "at": [523, 273]
+    },
+    {
+      "question": "Rock gently with Bubbles as she hugs the stone.",
+      "hint": "Find the closed eyes and the big blue stone.",
+      "feedback": "A slow breath in, a slow breath out. The big waves grow small.",
+      "gloss": "room to be by yourself for a little while",
+      "motion": "rock",
+      "cut": [35, 748, 59, 678, 81, 606, 121, 572, 181, 551, 140, 491, 119, 424, 121, 347, 140, 271, 178, 211, 225, 169, 288, 139, 358, 132, 411, 148, 463, 190, 503, 257, 522, 322, 530, 398, 516, 486, 568, 486, 599, 507, 625, 544, 636, 586, 627, 627, 675, 630, 708, 648, 741, 699, 744, 752, 725, 785, 670, 806, 644, 829, 591, 836, 558, 866, 439, 870, 389, 863, 387, 898, 368, 903, 328, 884, 237, 903, 188, 898, 159, 880, 135, 838, 97, 854, 57, 833, 38, 799],
+      "partner": "right",
+      "partnerLabel": "Help Crab take a step back.",
+      "layer": [788, 400, 796, 377, 808, 363, 798, 331, 803, 294, 826, 264, 865, 238, 898, 238, 929, 248, 938, 275, 940, 319, 922, 380, 914, 394, 919, 424, 902, 421, 889, 442, 874, 421, 864, 431, 858, 396, 832, 400, 819, 431, 808, 414, 798, 435, 788, 426],
+      "effect": "ripple",
+      "at": [534, 863]
+    },
+    {
+      "question": "Who is offering to help?",
+      "hint": "Look for a small claw holding a big white shell.",
+      "feedback": "Crab listens, says sorry and offers the shell back to Bubbles.",
+      "gloss": "feeling upset because something seems wrong or unfair",
+      "motion": "left",
+      "cut": [497, 571, 506, 538, 516, 503, 537, 487, 563, 469, 584, 473, 613, 483, 632, 497, 653, 520, 655, 466, 674, 415, 701, 376, 751, 343, 796, 329, 851, 327, 900, 341, 940, 364, 952, 404, 941, 455, 934, 508, 915, 566, 896, 582, 888, 626, 855, 666, 846, 668, 867, 738, 858, 745, 827, 703, 820, 722, 805, 691, 803, 749, 793, 766, 777, 740, 755, 673, 739, 666, 712, 722, 705, 684, 686, 729, 679, 687, 649, 731, 639, 726, 644, 691, 656, 661, 617, 626, 560, 640, 539, 622, 509, 608],
+      "partner": "nod",
+      "partnerLabel": "Make Bubbles nod to Crab.",
+      "layer": [0, 480, 43, 469, 85, 478, 60, 415, 60, 336, 76, 274, 112, 206, 171, 139, 238, 107, 311, 90, 371, 111, 423, 158, 456, 234, 477, 320, 482, 413, 470, 480, 437, 555, 447, 578, 480, 594, 506, 629, 520, 684, 511, 733, 478, 761, 447, 752, 442, 726, 472, 708, 449, 687, 420, 740, 373, 759, 352, 791, 309, 807, 271, 791, 245, 796, 219, 798, 221, 833, 211, 852, 159, 831, 86, 833, 43, 817, 21, 782, 0, 756],
+      "effect": "heart",
+      "at": [561, 411]
+    },
+    {
+      "question": "Send Crab back through the new gate.",
+      "hint": "Look for a smile under the big green arch.",
+      "feedback": "Plenty of room! Crab could even go through backwards.",
+      "gloss": "a way in and out through a wall or fence",
+      "motion": "right",
+      "cut": [485, 687, 501, 652, 520, 638, 546, 647, 551, 599, 573, 559, 601, 536, 641, 527, 677, 536, 708, 557, 724, 582, 720, 626, 708, 677, 694, 708, 679, 719, 701, 756, 694, 768, 674, 749, 672, 773, 661, 770, 644, 731, 620, 763, 589, 763, 585, 756, 592, 726, 554, 756, 544, 749, 532, 745, 515, 759, 520, 724, 534, 703, 509, 710, 508, 696, 492, 717, 484, 715],
+      "partner": "bounce",
+      "partnerLabel": "Bounce the shell on the tallest tower.",
+      "layer": [473, 90, 473, 67, 484, 51, 489, 30, 506, 21, 518, 5, 534, 0, 594, 0, 601, 14, 618, 16, 634, 35, 636, 49, 649, 65, 651, 90, 636, 109, 596, 132, 580, 142, 546, 132, 527, 144, 518, 121, 491, 111],
+      "effect": "bubble",
+      "at": [705, 469]
+    }
+  ]
+}

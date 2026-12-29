@@ -1,0 +1,133 @@
+{
+  "blurb": "A muddy little cloud comes to Tao’s rooftop laundry. Why is one patch of pink too precious to wash away?",
+  "cover": 5,
+  "quiz": {
+    "question": "Why does the little cloud want to keep the pink patch?",
+    "choices": [
+      "It is scared of the brush.",
+      "It remembers its first sunset by the sea.",
+      "It wants to give the color to a strawberry."
+    ],
+    "answer": 1,
+    "explanation": "The pink holds a memory of the cloud’s first evening by the sea. Now the whole town can share it."
+  },
+  "pages": [
+    {
+      "question": "Swing the first cloud on Tao’s clothesline.",
+      "hint": "Look just below the peg in Tao’s hand.",
+      "feedback": "One cloud sways and the next one follows. A whole row of smiles!",
+      "gloss": "a line of things side by side",
+      "motion": "swing",
+      "cut": [611, 240, 665, 206, 705, 200, 741, 206, 760, 237, 773, 289, 800, 291, 826, 323, 832, 380, 826, 411, 800, 454, 783, 500, 745, 531, 705, 543, 660, 571, 616, 577, 584, 554, 556, 557, 527, 520, 548, 491, 522, 429, 558, 340, 577, 340, 601, 297, 599, 266, 616, 254],
+      "partner": "rock",
+      "partnerLabel": "Rock the second cloud on the line.",
+      "layer": [783, 234, 796, 197, 826, 177, 860, 171, 890, 191, 909, 226, 928, 231, 938, 269, 934, 309, 919, 326, 911, 351, 877, 374, 849, 377, 839, 360, 830, 306, 790, 280],
+      "effect": "wind",
+      "at": [777, 440]
+    },
+    {
+      "question": "Roll the muddy cloud toward Tao.",
+      "hint": "Look beside her hands for two muddy feet and a pink heart.",
+      "feedback": "What a splash! Even under the mud, one patch is peach pink.",
+      "gloss": "a small area that looks different from the rest",
+      "motion": "roll",
+      "cut": [543, 474, 562, 451, 585, 474, 602, 503, 617, 431, 657, 400, 702, 369, 749, 354, 794, 366, 815, 394, 853, 420, 870, 486, 898, 506, 915, 549, 904, 594, 879, 623, 872, 700, 849, 751, 864, 803, 851, 829, 821, 820, 798, 777, 764, 789, 702, 757, 643, 757, 615, 726, 591, 657, 566, 620, 560, 534],
+      "partner": "unfold",
+      "partnerLabel": "Make Tao lean in for a closer look.",
+      "layer": [62, 234, 104, 186, 164, 131, 262, 71, 334, 57, 411, 94, 453, 149, 470, 240, 453, 317, 434, 389, 391, 434, 338, 443, 343, 477, 304, 491, 257, 429, 160, 383, 121, 397, 79, 334],
+      "effect": "splash",
+      "at": [657, 829]
+    },
+    {
+      "question": "Find the memory floating above the cloud.",
+      "hint": "Look for a golden sun sinking into the sea.",
+      "feedback": "That pink sunset was the cloud’s first evening by the water.",
+      "gloss": "to let something stay where it is",
+      "motion": "pulse",
+      "cut": [459, 229, 482, 180, 490, 134, 520, 89, 569, 57, 616, 54, 639, 20, 686, 0, 777, 0, 796, 17, 847, 0, 902, 14, 930, 46, 947, 114, 970, 126, 998, 180, 998, 309, 962, 363, 932, 371, 913, 409, 866, 451, 800, 449, 764, 474, 707, 474, 645, 440, 624, 397, 563, 394, 527, 340, 484, 317, 461, 274],
+      "partner": "breathe",
+      "partnerLabel": "Bring the pink heart closer.",
+      "layer": [361, 820, 403, 760, 386, 703, 361, 686, 403, 671, 433, 637, 471, 629, 497, 654, 482, 694, 501, 746, 518, 789, 514, 843, 482, 877, 450, 900, 384, 874, 355, 846],
+      "effect": "light",
+      "at": [788, 291]
+    },
+    {
+      "question": "Give Tao’s soapy brush a little shake.",
+      "hint": "Find the wooden handle pointing down from her hand.",
+      "feedback": "Achoo! Even a soft brush tickles a cloud.",
+      "gloss": "a tool with many bristles for cleaning",
+      "motion": "sway",
+      "cut": [161, 654, 202, 629, 246, 614, 291, 574, 331, 574, 344, 543, 344, 517, 376, 480, 412, 474, 442, 494, 459, 534, 452, 577, 423, 600, 359, 620, 346, 666, 301, 694, 248, 771, 225, 774, 229, 737, 191, 746, 170, 720],
+      "partner": "bounce",
+      "partnerLabel": "Give the sneezing cloud a bounce.",
+      "layer": [546, 486, 563, 446, 597, 426, 601, 374, 648, 309, 707, 271, 764, 246, 832, 243, 885, 277, 915, 340, 932, 394, 932, 449, 953, 500, 938, 549, 898, 577, 862, 640, 828, 657, 775, 674, 735, 700, 633, 677, 611, 626, 614, 583, 573, 551, 552, 529],
+      "effect": "bubble",
+      "at": [701, 589]
+    },
+    {
+      "question": "Send the pink bubble up into the sky.",
+      "hint": "Look between Tao and the cloud, high above the roofs.",
+      "feedback": "The mud is gone, but the sunset is getting away!",
+      "gloss": "a thin round film of liquid with air inside",
+      "motion": "rise",
+      "cut": [328, 194, 334, 140, 355, 89, 383, 49, 432, 14, 477, 11, 526, 31, 560, 69, 583, 126, 583, 186, 560, 251, 519, 303, 470, 334, 430, 346, 379, 329, 349, 289, 332, 243],
+      "partner": "hop",
+      "partnerLabel": "Help the white cloud hop up.",
+      "layer": [6, 794, 11, 723, 36, 683, 36, 620, 77, 560, 104, 534, 132, 491, 174, 474, 228, 483, 274, 506, 315, 549, 360, 603, 372, 663, 368, 700, 396, 729, 404, 786, 391, 831, 366, 869, 368, 911, 330, 969, 328, 1000, 81, 1000, 79, 934, 89, 903, 40, 889, 15, 857],
+      "effect": "bubble",
+      "at": [487, 340]
+    },
+    {
+      "question": "Help Tao lift the net a little higher.",
+      "hint": "Follow the long handle to the golden hoop.",
+      "feedback": "With a push from the cloud, the net reaches toward the bubble!",
+      "gloss": "an open mesh stretched over a hoop for catching things",
+      "motion": "glide",
+      "cut": [382, 306, 410, 254, 454, 211, 501, 120, 546, 40, 599, 6, 667, 0, 711, 31, 749, 103, 762, 180, 756, 240, 739, 277, 705, 294, 643, 286, 599, 343, 473, 560, 459, 574, 437, 563, 552, 354, 486, 357, 420, 351, 393, 331],
+      "partner": "rise",
+      "partnerLabel": "Lift the cloud holding the net.",
+      "layer": [49, 709, 79, 666, 76, 606, 106, 543, 163, 511, 195, 460, 244, 443, 308, 457, 348, 497, 380, 526, 401, 583, 397, 634, 380, 657, 406, 683, 401, 720, 369, 754, 316, 783, 278, 849, 231, 946, 189, 929, 159, 934, 125, 897, 132, 857, 89, 843, 53, 791],
+      "effect": "wind",
+      "at": [754, 240]
+    },
+    {
+      "question": "Pass the pink glow along the clothesline.",
+      "hint": "Find the pink cloud with its mouth wide open.",
+      "feedback": "Pop! The sunset slips from one cloud to the next.",
+      "gloss": "broke open suddenly",
+      "motion": "pulse",
+      "cut": [431, 426, 450, 377, 482, 360, 488, 311, 516, 271, 561, 243, 616, 229, 658, 237, 694, 280, 735, 303, 764, 343, 769, 411, 749, 463, 724, 491, 705, 551, 662, 577, 624, 571, 567, 611, 514, 603, 476, 577, 459, 526, 435, 503, 425, 460],
+      "partner": "twirl",
+      "partnerLabel": "Give the pink cloud on the right a playful turn.",
+      "layer": [724, 263, 745, 214, 775, 197, 807, 160, 845, 157, 892, 169, 928, 217, 943, 269, 928, 317, 909, 331, 898, 377, 856, 400, 809, 409, 777, 391, 771, 340, 749, 309, 726, 297],
+      "effect": "light",
+      "at": [743, 337]
+    },
+    {
+      "question": "Help the little cloud squeeze in.",
+      "hint": "Find the white cloud peeping over the pink ones.",
+      "feedback": "There’s room! The town has a seaside sunset of its very own.",
+      "gloss": "fit into a tight space",
+      "motion": "sink",
+      "cut": [170, 431, 183, 386, 204, 366, 217, 289, 262, 249, 294, 197, 351, 163, 402, 166, 470, 197, 513, 246, 532, 280, 564, 294, 606, 357, 602, 400, 638, 431, 651, 506, 572, 491, 532, 494, 477, 534, 443, 560, 391, 554, 353, 554, 321, 520, 266, 509, 226, 451],
+      "partner": "rise",
+      "partnerLabel": "Lift the row of pink clouds.",
+      "layer": [0, 514, 77, 466, 117, 474, 166, 431, 228, 463, 264, 514, 309, 520, 355, 569, 440, 563, 496, 531, 532, 500, 609, 500, 666, 529, 704, 574, 757, 543, 811, 549, 881, 466, 936, 443, 1000, 471, 1000, 537, 909, 549, 832, 620, 783, 623, 753, 686, 679, 706, 602, 691, 519, 754, 445, 766, 374, 809, 291, 766, 204, 769, 168, 809, 89, 766, 0, 754],
+      "effect": "heart",
+      "at": [502, 537]
+    },
+    {
+      "question": "Who’s first in line at the laundry?",
+      "hint": "Find the cloud holding a ripe red strawberry.",
+      "feedback": "A new customer with a new color in mind. Strawberry pink!",
+      "gloss": "a small juicy red fruit with tiny seeds on the outside",
+      "motion": "hop",
+      "cut": [352, 611, 359, 574, 350, 523, 363, 454, 389, 406, 414, 360, 454, 320, 495, 317, 533, 300, 584, 309, 614, 371, 658, 400, 688, 471, 690, 500, 718, 526, 732, 591, 711, 643, 679, 666, 665, 734, 641, 757, 624, 800, 590, 817, 554, 811, 531, 797, 507, 811, 465, 820, 433, 783, 399, 757, 386, 700, 361, 671],
+      "partner": "nod",
+      "partnerLabel": "Make Tao nod to her first customer.",
+      "layer": [0, 151, 66, 80, 149, 37, 231, 31, 299, 63, 361, 131, 399, 260, 401, 349, 384, 400, 357, 449, 340, 523, 287, 563, 257, 577, 193, 514, 146, 466, 104, 437, 51, 457, 0, 440],
+      "effect": "petal",
+      "at": [478, 580]
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "blurb": "Two friends draw a road from Yu’s home to Qiao’s new house by the sea. What happens when they run out of paper?",
+  "cover": 8,
+  "quiz": {
+    "question": "How does Yu make sure the blue road never ends?",
+    "choices": [
+      "He joins the ends of the paper in a circle.",
+      "Qiao sends him a new roll of paper.",
+      "He erases the first picture."
+    ],
+    "answer": 0,
+    "explanation": "Yu tapes the last fold to the first. The road now leads from one house straight to the other."
+  },
+  "pages": [
+    {
+      "question": "Wave goodbye to Qiao.",
+      "hint": "Find her hand reaching out through the train window.",
+      "feedback": "Qiao waves back as she sets off for the coast.",
+      "gloss": "the land beside the sea",
+      "motion": "sway",
+      "cut": [89,546,93,423,134,383,102,366,151,317,140,246,157,194,229,143,304,131,344,174,378,260,365,340,395,306,397,263,408,271,416,243,425,257,442,231,450,251,467,289,448,334,359,426,363,471,329,489,318,520,225,549,119,563],
+      "partner": "swing",
+      "partnerLabel": "Help Yu wave from the platform.",
+      "layer": [439,706,448,683,429,626,429,574,448,606,439,554,452,549,467,589,461,543,476,540,484,586,493,543,503,551,503,600,518,600,507,654,486,691,497,714,484,754,448,783,412,826,420,743],
+      "effect": "wind",
+      "at": [478,243]
+    },
+    {
+      "question": "Stretch out Yu’s accordion of paper.",
+      "hint": "Tap the row of peaks and valleys on the rug.",
+      "feedback": "Each fold opens into another stretch of road to draw.",
+      "gloss": "bent something over so one part lay on top of another",
+      "motion": "unfold",
+      "cut": [0,734,147,789,243,660,374,746,438,663,477,694,523,686,549,711,553,669,589,683,623,603,740,654,783,691,802,549,826,557,883,511,1000,560,1000,677,970,674,953,731,851,714,834,789,698,771,666,843,526,783,477,911,291,854,234,974,53,917,38,1000,0,1000],
+      "partner": "nod",
+      "partnerLabel": "Make Yu nod over the strip of paper.",
+      "layer": [389,129,394,43,432,0,640,0,694,89,666,171,670,226,630,254,617,314,557,357,509,371,457,331,440,266,415,234,404,197],
+      "effect": "dust",
+      "at": [549,820]
+    },
+    {
+      "question": "Take Yu’s blue crayon around the bend.",
+      "hint": "Look for the blue tip just to the left of the school.",
+      "feedback": "The road curls past the school and the sweet potato cart.",
+      "gloss": "the outside limit of something, like the side of a sheet of paper",
+      "motion": "right",
+      "cut": [76,723,96,614,130,554,208,494,227,497,204,437,234,414,278,517,306,540,327,603,316,637,352,706,352,740,323,731,291,683,255,723,208,740,132,740],
+      "partner": "bounce",
+      "partnerLabel": "Bounce the little cart on its wheels.",
+      "layer": [703,549,724,489,779,474,779,340,849,326,968,354,981,674,962,671,955,554,949,557,949,674,892,677,885,626,860,634,843,683,809,683,794,637,769,637,756,686,724,689,713,634,699,631],
+      "effect": "spark",
+      "at": [397,749]
+    },
+    {
+      "question": "Slide the parcel over to Qiao.",
+      "hint": "Find the yellow box tied with a bow.",
+      "feedback": "The picture has reached the coast. The road rolls on into waves.",
+      "gloss": "sent something through the post",
+      "motion": "left",
+      "cut": [715,806,722,614,783,609,826,597,820,583,834,580,864,597,890,583,938,603,928,614,966,617,1000,646,1000,889,822,926,771,874],
+      "partner": "twirl",
+      "partnerLabel": "Give Qiao’s blue crayon a twist.",
+      "layer": [89,651,125,640,166,649,253,691,329,703,367,669,361,640,376,626,403,686,423,723,418,740,433,786,435,811,416,800,397,769,376,794,278,789,102,794,102,711],
+      "effect": "wind",
+      "at": [684,717]
+    },
+    {
+      "question": "Lead the picture out from under Yu’s bed.",
+      "hint": "Find the fold with the tall buildings and the start of the blue road.",
+      "feedback": "Out of the tunnel and up toward the roof the road goes!",
+      "gloss": "a passage that leads through or under something",
+      "motion": "rise",
+      "cut": [0,623,60,586,136,557,281,591,404,511,528,560,585,540,581,497,670,480,740,503,745,606,668,620,666,689,557,689,506,734,447,720,417,894,274,897,166,1000,53,983,0,1000],
+      "partner": "pulse",
+      "partnerLabel": "Make the house at the end of the road glow.",
+      "layer": [666,109,709,60,715,20,747,9,755,37,887,11,921,103,932,149,921,160,919,260,857,240,828,257,753,223,702,186,677,154],
+      "effect": "leaf",
+      "at": [498,474]
+    },
+    {
+      "question": "Where does the road run out of paper?",
+      "hint": "Follow the waves to the far right edge.",
+      "feedback": "The blue line reaches the table. There is no more room to draw.",
+      "gloss": "room left for something",
+      "motion": "flutter",
+      "cut": [715,540,815,597,892,643,913,709,945,780,955,800,860,811,800,797,739,774,688,834,586,840,463,823,437,846,384,823,289,851,333,769,348,666,348,580,414,506,518,543,607,577],
+      "partner": "nod",
+      "partnerLabel": "Help Yu nod by the snowy window.",
+      "layer": [0,0,397,0,454,86,456,183,429,251,414,389,418,429,393,500,355,540,304,506,251,506,212,431,151,403,104,369,0,380],
+      "effect": "snow",
+      "at": [877,411]
+    },
+    {
+      "question": "Slide the lighthouse toward the houses.",
+      "hint": "Find the little red cap above the sea.",
+      "feedback": "The two blue lines are at the same height. They could meet!",
+      "gloss": "how far up something is",
+      "motion": "left",
+      "cut": [541,889,571,503,692,474,699,549,730,574,760,580,796,574,847,546,879,509,1000,491,1000,1000,936,1000,834,969,701,937,601,909],
+      "partner": "right",
+      "partnerLabel": "Slide the town toward the lighthouse.",
+      "layer": [0,491,93,503,227,497,270,543,308,571,338,583,374,571,399,551,408,483,516,517,539,900,452,903,310,937,115,1000,0,1000],
+      "effect": "light",
+      "at": [546,803]
+    },
+    {
+      "question": "Turn the paper ring to follow the road.",
+      "hint": "Tap the paper wall in front of the two friends.",
+      "feedback": "Past the school, around the sea, and back to the start!",
+      "gloss": "a shape like a circle with an open middle",
+      "motion": "twirl",
+      "cut": [0,491,70,574,160,651,304,669,428,709,532,689,619,717,681,671,832,629,860,589,951,554,1000,480,1000,720,911,826,809,909,660,983,517,977,466,989,287,963,185,900,100,851,36,806,0,717],
+      "partner": "nod",
+      "partnerLabel": "Make Yu nod at Qiao.",
+      "layer": [228,326,238,243,289,186,355,134,423,157,457,220,468,286,468,360,447,417,453,486,436,509,417,503,404,531,355,474,351,426,298,391,255,386],
+      "effect": "confetti",
+      "at": [506,566]
+    },
+    {
+      "question": "Take one last step across the taped seam.",
+      "hint": "Find the house just to the right of the two strips of tape.",
+      "feedback": "The friends’ houses are only a fingertip apart.",
+      "gloss": "the distance you go when you put one foot in front of the other",
+      "motion": "hop",
+      "cut": [607,720,609,660,660,600,701,611,775,617,822,669,824,709,809,714,811,774,762,789,722,794,675,783,631,794,618,760],
+      "partner": "unfold",
+      "partnerLabel": "Pop up the house under Yu’s crayon.",
+      "layer": [221,717,246,671,242,634,263,631,272,649,285,640,365,643,408,703,408,729,395,731,395,803,357,809,321,820,280,826,236,820,234,729],
+      "effect": "heart",
+      "at": [482,683]
+    }
+  ]
+}

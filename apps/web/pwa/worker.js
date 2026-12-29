@@ -18,7 +18,8 @@ const keys = new Set(files.map((file) => file.key));
 const shell = files.filter(({ path }) => !path.startsWith('/books/') || path === '/books/index.json');
 const total = files.reduce((sum, file) => sum + file.bytes, 0);
 const catalog = new Map(books.map(([slug, ids]) => [slug, ids.map((id) => files[id])]));
-const covers = files.filter((f) => f.path.endsWith('/cover.webp'));
+// Each title starts with its manifest and the illustration chosen for the jacket.
+const covers = [...catalog.values()].map((parts) => parts[1]);
 const music = files.filter((f) => f.path.startsWith('/books/sounds/'));
 const common = [...shell, ...covers, ...music];
 const order = [...new Set([...common, ...[...catalog.values()].flat(), ...files])];
@@ -324,7 +325,7 @@ self.addEventListener('fetch', (event) => {
         issue = self.navigator.onLine || local ? 'error' : 'waiting';
         await publish(true);
       }
-      return new Response('离线内容尚未保存，请联网后重试。', {
+      return new Response('This book is not saved yet. Reconnect and try again.', {
         status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
       });
     }

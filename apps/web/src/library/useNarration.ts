@@ -4,7 +4,6 @@ import type { BookManifest } from '@paperstage/schema';
 import { getSharedAudioContext, unlockWebAudio } from '../engine/audioUnlock.ts';
 import { resolveActiveWordIndex } from '../engine/timeline/index.ts';
 import { playbackFor, remainingClips, type Playback } from './narration.ts';
-import type { DisplayLanguage } from './library.ts';
 import { soundscape } from './soundscape.ts';
 
 interface Status {
@@ -25,7 +24,7 @@ interface Session {
 const idle: Status = { state: 'idle', auto: false };
 
 /** Keep narration and up to three recent vocabulary banks decoded for quick successive taps. */
-export function useNarration(book: BookManifest, language: DisplayLanguage, onAdvance: (page: number) => void) {
+export function useNarration(book: BookManifest, onAdvance: (page: number) => void) {
   const [status, setStatus] = useState<Status>(idle);
   const session = useRef<Session | null>(null);
   const sources = useRef<AudioBufferSourceNode[]>([]);
@@ -82,14 +81,14 @@ export function useNarration(book: BookManifest, language: DisplayLanguage, onAd
       if (auto && spread.autoPlayTimeline.autoAdvanceOnComplete) {
         const next = page + 1;
         onAdvance(next);
-        void play(playbackFor(book.spreads[next]!, language));
+        void play(playbackFor(book.spreads[next]!));
       } else {
         stop();
         if (auto) onAdvance(book.spreads.length);
       }
     };
     if (clips.length === 0) {
-      // Reading Chinese or a shared-reading page is timed without a speech source.
+      // A shared-reading page is timed without a speech source.
       const now = () => performance.now() / 1000;
       const start = now();
       current.now = now;
@@ -182,7 +181,7 @@ export function useNarration(book: BookManifest, language: DisplayLanguage, onAd
     // Tapping a short vocabulary clip again should repeat the pronunciation.
     if (trackId && book.spreads[page]?.audioTracks.some((clip) =>
       clip.id === trackId && clip.role === 'word-pronunciation')) {
-      void play(playbackFor(book.spreads[page]!, language, trackId), 0, tappedWord);
+      void play(playbackFor(book.spreads[page]!, trackId), 0, tappedWord);
       return;
     }
     const same = current && current.plan.page === page &&
@@ -190,7 +189,7 @@ export function useNarration(book: BookManifest, language: DisplayLanguage, onAd
     if (same && status.state === 'loading') return stop();
     if (same && status.state === 'playing') return pause();
     if (same && status.state === 'paused') return void play(current.plan, current.offset);
-    void play(playbackFor(book.spreads[page]!, language, trackId));
+    void play(playbackFor(book.spreads[page]!, trackId));
   }
 
   return { status, stop, toggle };

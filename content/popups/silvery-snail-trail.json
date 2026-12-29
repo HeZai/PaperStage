@@ -1,0 +1,94 @@
+{
+  "blurb": "A gleaming line winds through Mia’s lettuce. Is it a ribbon, a fallen star or the work of a tiny visitor?",
+  "cover": 4,
+  "quiz": {
+    "question": "What made Mia’s silver ribbon?",
+    "choices": [
+      "A trail of slime left by a snail",
+      "The tail of a falling star",
+      "A painted line on a flowerpot"
+    ],
+    "answer": 0,
+    "explanation": "A snail releases slippery slime as it moves. Its trail can shine like silver when the light catches it."
+  },
+  "pages": [
+    {
+      "question": "Help Mia point to the silvery trail.",
+      "hint": "Look for the little finger just touching the lettuce.",
+      "feedback": "A shiny line runs across the leaf. Where will it lead?",
+      "gloss": "a long, narrow strip of soft material",
+      "motion": "nod",
+      "cut": [66, 798, 79, 766, 142, 717, 204, 666, 257, 629, 321, 601, 378, 589, 411, 603, 446, 647, 480, 708, 508, 782, 503, 800, 482, 805, 451, 749, 423, 719, 425, 763, 408, 784, 380, 782, 366, 798, 344, 794, 330, 805, 309, 805, 276, 777, 247, 770, 221, 796, 168, 907, 143, 889, 130, 838],
+      "partner": "pulse",
+      "partnerLabel": "Make the trail on the lettuce shine.",
+      "layer": [509, 803, 542, 835, 570, 852, 608, 854, 642, 849, 679, 863, 724, 900, 763, 933, 808, 947, 851, 951, 896, 974, 924, 1000, 902, 1000, 850, 970, 796, 961, 744, 944, 703, 907, 668, 884, 639, 870, 579, 872, 547, 865, 503, 817],
+      "effect": "spark",
+      "at": [535, 780]
+    },
+    {
+      "question": "Find the leaf that twinkles above Mia’s nose.",
+      "hint": "Look up for a bright flash beside a hanging drop.",
+      "feedback": "A star in the morning? Sunlight makes the whole leaf sparkle.",
+      "gloss": "a faraway ball of hot gas that shines in the night sky",
+      "motion": "sway",
+      "cut": [665, 406, 663, 318, 677, 234, 693, 193, 727, 144, 775, 118, 832, 116, 864, 93, 855, 144, 870, 200, 839, 248, 800, 283, 755, 323, 712, 357, 715, 406, 699, 434, 686, 434, 675, 420, 680, 394],
+      "partner": "sink",
+      "partnerLabel": "Lower the leaf with two hanging drops.",
+      "layer": [819, 668, 812, 589, 800, 552, 801, 494, 815, 450, 841, 411, 883, 378, 946, 339, 1000, 295, 1000, 318, 934, 360, 902, 434, 872, 520, 869, 587, 858, 613, 851, 633, 857, 659, 843, 680, 827, 680],
+      "effect": "star",
+      "at": [713, 174]
+    },
+    {
+      "question": "Lift the pot to see where the trail goes.",
+      "hint": "Follow the silver line up the stone to the brown pot.",
+      "feedback": "Over the stone and under the rim. Something is hiding there!",
+      "gloss": "a small piece of hard rock",
+      "motion": "rise",
+      "cut": [442, 0, 1000, 0, 1000, 394, 952, 389, 857, 377, 774, 361, 637, 324, 537, 280, 492, 250, 478, 225, 470, 169],
+      "partner": "pulse",
+      "partnerLabel": "Light up the silver trail on the stones.",
+      "layer": [95, 1000, 126, 910, 169, 822, 230, 738, 299, 694, 364, 676, 423, 653, 456, 602, 444, 549, 427, 505, 435, 475, 473, 447, 532, 435, 611, 451, 684, 440, 734, 424, 756, 391, 767, 366, 793, 373, 779, 417, 737, 449, 670, 465, 573, 458, 522, 456, 480, 472, 458, 500, 461, 530, 492, 576, 491, 606, 461, 653, 416, 683, 370, 701, 313, 718, 261, 755, 209, 812, 174, 868, 140, 958, 131, 1000],
+      "effect": "spark",
+      "at": [358, 685]
+    },
+    {
+      "question": "Who is sliding out from under the pot?",
+      "hint": "Find a pair of feelers and a shell with a spiral.",
+      "feedback": "The snail slips forward, leaving a longer ribbon behind.",
+      "gloss": "a soft animal that moves slowly and carries a shell on its back",
+      "motion": "right",
+      "cut": [301, 396, 314, 310, 356, 257, 428, 215, 482, 201, 534, 218, 579, 255, 617, 312, 639, 359, 656, 412, 655, 428, 715, 396, 777, 262, 788, 252, 800, 262, 794, 282, 786, 282, 751, 394, 832, 303, 841, 287, 853, 287, 860, 301, 851, 319, 834, 322, 793, 375, 770, 421, 774, 481, 789, 516, 781, 528, 756, 500, 720, 535, 677, 560, 615, 583, 551, 579, 504, 600, 456, 611, 411, 625, 361, 639, 304, 664, 254, 674, 216, 669, 288, 616, 339, 562, 354, 535, 320, 498],
+      "partner": "sway",
+      "partnerLabel": "Make the tiny sprout sway.",
+      "layer": [655, 648, 663, 634, 682, 641, 694, 657, 710, 637, 732, 639, 744, 653, 741, 667, 710, 676, 701, 704, 694, 748, 682, 750, 684, 706, 679, 674, 667, 657],
+      "effect": "light",
+      "at": [271, 646]
+    },
+    {
+      "question": "Help the snail glide on its slippery trail.",
+      "hint": "Touch the soft foot under the brown shell.",
+      "feedback": "The snail slides on a thin layer of slime. See how it shines?",
+      "gloss": "so smooth or wet that things slide easily on it",
+      "motion": "glide",
+      "cut": [0, 559, 76, 510, 136, 452, 285, 378, 421, 332, 515, 355, 572, 362, 648, 346, 718, 306, 781, 125, 786, 81, 800, 58, 817, 56, 834, 74, 832, 97, 807, 128, 775, 262, 775, 288, 846, 190, 903, 118, 915, 90, 931, 77, 950, 84, 957, 109, 945, 135, 919, 144, 855, 225, 827, 292, 817, 350, 827, 466, 869, 534, 872, 555, 857, 566, 827, 531, 796, 517, 767, 550, 682, 582, 570, 622, 366, 654, 221, 691, 85, 698, 0, 694],
+      "partner": "roll",
+      "partnerLabel": "Give the brown shell a little roll.",
+      "layer": [0, 0, 370, 0, 408, 56, 432, 125, 461, 239, 487, 271, 503, 306, 496, 341, 434, 323, 342, 348, 136, 441, 86, 490, 0, 545],
+      "effect": "spark",
+      "at": [434, 689]
+    },
+    {
+      "question": "Send the little ribbon maker on its way.",
+      "hint": "Find Mia’s tiny friend between the pots.",
+      "feedback": "Round the bend it goes. The ribbon traces every turn!",
+      "gloss": "to move from one place to another",
+      "motion": "right",
+      "cut": [617, 664, 632, 652, 623, 633, 623, 608, 634, 587, 660, 573, 682, 582, 701, 613, 708, 603, 713, 559, 720, 559, 717, 603, 734, 564, 741, 564, 739, 573, 731, 585, 724, 615, 729, 640, 717, 661, 696, 673, 661, 682, 610, 684],
+      "partner": "nod",
+      "partnerLabel": "Help Mia nod goodbye to the snail.",
+      "layer": [159, 102, 181, 58, 247, 0, 522, 0, 546, 35, 568, 121, 565, 197, 554, 274, 530, 350, 503, 374, 491, 357, 470, 371, 478, 350, 453, 360, 463, 336, 420, 360, 385, 367, 326, 329, 288, 316, 252, 283, 212, 193, 187, 158, 169, 153],
+      "effect": "spark",
+      "at": [542, 752]
+    }
+  ]
+}

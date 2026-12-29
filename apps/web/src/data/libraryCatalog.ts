@@ -20,7 +20,8 @@ export function libraryEntries(index: unknown): Omit<Volume, 'source'>[] {
       (book.rank !== undefined && !Number.isInteger(book.rank)) ||
       !Number.isInteger(book.spreadCount) || book.spreadCount < 1 ||
       book.manifestPath !== '/books/' + slug + '/book.json' ||
-      book.coverSrc !== '/books/' + slug + '/cover.webp' ||
+      typeof book.coverSrc !== 'string' || !book.coverSrc.startsWith('/books/' + slug + '/') ||
+      !/^page-[1-9]\.webp$/.test(book.coverSrc.slice(slug.length + 8)) ||
       !BookSummarySchema.safeParse(book.summary).success) return false;
     seen.add(slug);
     return true;

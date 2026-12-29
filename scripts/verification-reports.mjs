@@ -23,16 +23,19 @@ export function wordBankPaths(book) {
   return [...sources].sort();
 }
 
-/** Hash the wire-format manifest, cover, spreads, local audio and sorted shared files. */
+/** The jacket reuses an interior painting. Hash each shipped illustration once,
+ * in story order, then the book recording and its sorted word banks. */
 export function bookHash(book, read = expectedFile) {
   const digest = createHash('sha256');
-  const files = ['book.json', 'cover.webp', ...book.spreads.map((p) => p.id + '.webp'), 'voice.mp3'];
-  for (const file of files) digest.update(read('/books/' + book.id + '/' + file));
-  for (const path of wordBankPaths(book)) digest.update(read(path));
+  const base = '/books/' + book.id + '/';
+  const pages = new Set(book.spreads.flatMap((spread) => spread.sceneLayers.map((layer) => layer.asset.src)));
+  assert.equal(pages.size, book.spreads.length, 'Each page must use its own painting');
+  assert.ok(pages.has(book.cover.coverArt.src), 'The jacket must use a painting from the story');
+  for (const path of [base + 'book.json', ...pages, base + 'voice.mp3', ...wordBankPaths(book)]) digest.update(read(path));
   return digest.digest('hex');
 }
 
-export function writeReports(books, version) {
+export function writeReports(books, version, serviceWorkerSha256) {
   assert.equal(books.length, 50);
   const verifiedAt = new Date().toISOString();
   const reports = books.map(({ book, voice, results }) => {
@@ -45,6 +48,9 @@ export function writeReports(books, version) {
     for (const result of results) {
       assert.equal(result.spreadCountVerified, spreadCount);
       assert.equal(result.pictureGamesVerified, spreadCount);
+      assert.equal(result.scenePartsVerified, 2 * spreadCount);
+      assert.equal(result.pullTabsVerified, spreadCount);
+      assert.equal(result.renderer, 'No WebGL');
       assert.ok(result.minPictureTargetPx >= 44);
       assert.equal(result.clipsVerified, Object.keys(voice.clips).length);
       assert.equal(result.narrationPlaysVerified, Object.keys(voice.wordStarts).length);
@@ -55,8 +61,8 @@ export function writeReports(books, version) {
     assert.ok(tablet.minTouchTargetPx >= 44 && phone.minTouchTargetPx >= 44);
     const stages = [
       passed('story-pedagogy-author', {
-        level: book.guide.level, spreadCount, bilingualPassages: spreadCount,
-        pinyinSyllables: book.spreads.reduce((n, s) => n + s.sentences[0].pinyin.length, 0),
+        level: book.guide.level, spreadCount, englishPassages: spreadCount,
+        paperPieces: tablet.scenePartsVerified, pullTabs: tablet.pullTabsVerified,
         wordButtons: book.spreads.reduce((n, s) => n + s.sentences[0].words.filter((w) => w.audioTrackId).length, 0),
         textOnlyWords: book.spreads.reduce((n, s) => n + s.sentences[0].words.filter((w) => w.textOnly).length, 0),
         englishNarrationPages: book.spreads.filter((s) => s.sentences[0].audioTrackId).length,
@@ -68,12 +74,12 @@ export function writeReports(books, version) {
       { ...timeline, metrics: { ...timeline.metrics, clipsDecoded: tablet.clipsVerified,
         minRms: tablet.minRms, audioDurationMs: tablet.durationMs } },
       passed('book-assembler-verifier', {
-        spreadCount, browserViewports: results.length, verifiedAssets: spreadCount + 2 + shared.length,
+        spreadCount, browserViewports: results.length, verifiedAssets: spreadCount + 1 + shared.length,
       }),
     ];
     return {
       schemaVersion: '1.0.0', slug: book.id, bookId: book.id, verifiedAt, passed: true,
-      browser: 'Chromium ' + version, bookSha256: bookHash(book),
+      browser: 'Chromium ' + version, bookSha256: bookHash(book), serviceWorkerSha256,
       ipadLandscapeCheck: {
         ...tablet,
         viewport: { ...tablet.viewport, deviceName: 'iPad landscape viewport (emulated)' },
@@ -91,16 +97,34 @@ export function writeReports(books, version) {
   const textOnly = reports.reduce((sum, r) => sum + r.stageQaSummary['story-pedagogy-author'].metrics.textOnlyWords, 0);
   const narrated = reports.reduce((sum, r) => sum + r.stageQaSummary['story-pedagogy-author'].metrics.englishNarrationPages, 0);
   const table = [
-    '# 小狐绘本馆逐册回归记录', '',
-    '**50 / 50 通过**　' + pages + ' 页　' + (pages + books.length) + ' 张封面与插图　' + words + ' 个英文点读位置', '',
-    '英文旁白覆盖 ' + narrated + ' 页，另有 ' + (pages - narrated) + ' 页采用亲子共读。' + textOnly + ' 个英文词位只显示文本。中文可显示汉字和拼音，自动翻页时无中文旁白。', '',
-    '测试时间为 ' + verifiedAt + '。使用 Playwright 和 Chromium ' + version + ' 在生产构建上模拟触屏，分别以横屏 1180 × 820 和竖屏 390 × 844 跑完全部绘本。共核对 ' + pages * 2 + ' 个页面，每页实测看图和找词两种游戏。', '',
-    '看图题均先点错，再核对两级提示，按原图坐标点中目标，确认答对回应和星星数量。每本书都检查重新答题、键盘操作和刷新后的进度。', '',
-    '每册从搜索进入，核对封面、每页插图、双语文本和逐字拼音。实际操作放大、词卡、自动朗读或定时翻页、暂停续播、点读、翻页、答错重试、读后题、收藏与断点续读。浏览器实际解码并检查了 ' + clips + ' 个非静音片段，音频列按册内去重后的片段数统计。同一单词跨书分别计数。', '',
-    '每本书的核验还包括压缩后还原的书稿与源稿一致、媒体引用、时间轴及交互结构。横屏和竖屏均检查正文阅读按钮最小边长 44 CSS 像素。窄屏允许纵向滚动。报告中的显存为三页滑动窗口的模型估算。测试覆盖浏览器模拟环境，无实机或人工评审认证。', '',
-    '每册 SHA-256 按发布版书稿、封面、内页顺序、该书录音、按路径排序并去重的共享录音依次计算。网页和单文件使用同一份发布版书稿。', '',
-    '执行 \x60npm run build && npm run test:books\x60 可复查。加上 \x60-- --report\x60 可以在所有检查成功后更新本表及每册的 JSON 报告。', '',
-    '| 序号 | 书名与详细报告 | 分级 | 主题 | 页数 | 有旁白页 | 点读位置 | 纯文字词位 | 音频 | 平板横屏 | 手机竖屏 |',
+    '# Little Fox Library regression results', '',
+    '**50 / 50 books passed** · ' + pages + ' scenes · ' + (pages * 2) + ' paper pieces · ' +
+      words + ' playable word positions', '',
+    'Playwright tested the production build with Chromium ' + version + ' on ' + verifiedAt + '. ' +
+      'Touch emulation covered 1180 × 820 and 390 × 844 viewports, for ' + pages * 2 + ' page visits. ' +
+      'The phone used a Chinese browser locale to check that the interface stayed in English.', '',
+    'This run disabled WebGL and requested reduced motion. It checks the graphics notice, the original paintings, ' +
+      'the two interactive subjects on each page and the pull tabs. The memory figures in the JSON reports are ' +
+      'estimates for a three-page window.', '',
+    'Run `npm run test:scenes` to compare the Three.js scene on every page at rest and after activating ' +
+      'each paper piece. Run `npm run test:three:library` to check all ' + 2 * (pages - books.length) +
+      ' forward and reverse page turns in the offline web app.', '',
+    'Each page included a touch on the supporting piece, a deliberate miss, two hints, a correct touch on the ' +
+      'primary subject and a replay using the tab. Each book also included a keyboard retry. Tests checked the ' +
+      '44 CSS pixel minimum for reading and scene controls. Small screens allow vertical scrolling.', '',
+    'The run checked the original illustrations on the shelf, pages and quiz, plus story text, vocabulary, ' +
+      'word games, zoom, pause and resume, page turns, quiz retries, favorites and saved reading progress. ' +
+      'Every jacket reuses a painting from the book.', '',
+    'Recorded narration covers ' + narrated + ' pages. The other ' + (pages - narrated) + ' pages use timed shared reading. ' +
+      textOnly + ' word positions show text only. The browser decoded and checked ' + clips + ' audio clips for ' +
+      'audible content. A shared clip counts once per book that uses it.', '',
+    'Each SHA-256 digest covers the released manifest, the paintings in reading order, the book recording and ' +
+    'its unique shared audio files sorted by path. The service worker identifies the release, including ' +
+      'the app and its list of asset hashes.', '',
+    'Service worker SHA-256 `' + serviceWorkerSha256 + '`', '',
+    'Run `npm run build && npm run test:books` to repeat the checks. Append `-- --report` to write these ' +
+      'results and the per-book JSON reports after the full run passes.', '',
+    '| # | Title and report | Level | Topic | Pages | Narrated | Word buttons | Text only | Clips | Tablet | Phone |',
     '| ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
   ];
   for (const [i, report] of reports.entries()) {
@@ -109,12 +133,12 @@ export function writeReports(books, version) {
     const file = 'apps/web/public/books/' + report.slug + '/verification-report.json';
     writeFileSync(join(root, file), JSON.stringify(report, null, 2) + '\n');
     table.push('| ' + [
-      i + 1, '[' + book.title + '](../' + file + ')', level.label + ' ' + level.min + '–' + level.max + ' 岁',
+      i + 1, '[' + book.title + '](../' + file + ')', level.label + ' · ' + level.min + '–' + level.max,
       book.guide.topic, book.spreads.length,
       report.stageQaSummary['story-pedagogy-author'].metrics.englishNarrationPages,
       report.stageQaSummary['story-pedagogy-author'].metrics.wordButtons,
       report.stageQaSummary['story-pedagogy-author'].metrics.textOnlyWords, report.mobileCheck.clipsVerified,
-      report.ipadLandscapeCheck.spreadCountVerified + ' 页通过', report.mobileCheck.spreadCountVerified + ' 页通过',
+      report.ipadLandscapeCheck.spreadCountVerified + ' passed', report.mobileCheck.spreadCountVerified + ' passed',
     ].join(' | ') + ' |');
   }
   mkdirSync(join(root, 'docs'), { recursive: true });
