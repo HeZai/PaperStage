@@ -6,6 +6,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { PNG } from 'pngjs';
@@ -272,8 +273,16 @@ try {
     await once(server, 'listening');
   }
   await page.addInitScript(observe);
-  if (standalone) await offlineRoute(page.context(), offlineUrl, errors);
-  await loadDocument(page, standalone ? offlineUrl : 'http://127.0.0.1:' + server.address().port, documentBytes);
+  if (!standalone) {
+    await page.goto('http://127.0.0.1:' + server.address().port);
+  } else if (process.env.CI) {
+    // Hosted Chrome can exercise the actual file origin, including blob URLs.
+    page.on('request', (r) => { if (/^https?:/.test(r.url())) errors.push(r.url()) });
+    await page.goto(pathToFileURL(standalone).href, { timeout: 120_000 });
+  } else {
+    await offlineRoute(page.context(), offlineUrl, errors);
+    await loadDocument(page, offlineUrl, documentBytes);
+  }
   await page.locator('.books-grid').waitFor();
   await page.evaluate(() => document.fonts.ready);
   const epoch = new Date('2026-01-01T00:00:00Z');
