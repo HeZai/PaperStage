@@ -22,6 +22,7 @@ export class WebGLDisplay {
     private software: boolean,
   ) {
     this.gl = new WebGLRenderer({ context, canvas: context.canvas, alpha: true, antialias: !software });
+    this.gl.debug.onShaderError = () => { throw Error('Paper shader unavailable') };
     this.gl.shadowMap.enabled = !software;
     this.gl.shadowMap.type = PCFSoftShadowMap;
     this.key.position.set(3.3, 6.5, 4);

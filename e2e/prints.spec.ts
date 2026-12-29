@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { disallowedPrint, emulateGraphics } from './library.ts';
+import { breakPaperShader, disallowedPrint, emulateGraphics } from './library.ts';
 
 const story = '/#read/bear-borrows-the-moon';
 const field = '.find-field';
@@ -109,11 +109,12 @@ test('software budget, notice, reduced motion and context loss during reading @r
   await expectPictureMode(page);
 });
 
-for (const failure of ['unavailable', 'chunk', 'shader']) {
+for (const failure of ['unavailable', 'chunk', 'shader', 'draw']) {
   test('the picture stays interactive after ' + failure + ' failure @regression', async ({ page }) => {
     if (failure === 'unavailable') await emulateGraphics(page, 'static');
     if (failure === 'chunk') await page.route('**/assets/theatre-*.js', (route) => route.abort());
-    if (failure === 'shader') {
+    if (failure === 'shader') await breakPaperShader(page);
+    if (failure === 'draw') {
       await page.addInitScript(() => {
         const proto = WebGL2RenderingContext.prototype;
         const draw = proto.drawElements;
@@ -221,8 +222,14 @@ test('cancelled pulls, rapid replays and the visible opening after a turn @regre
   await page.clock.fastForward(75);
   await expectPrint(page, 'opening', 2);
   const folded = await sample();
+  // The DOM already contains the new story, but its paper is still folded.
+  await click(subject);
+  await page.locator('.pull-tab').press('Enter');
+  await expect(page.locator(field)).toHaveAttribute('data-state', 'new');
   await page.clock.fastForward(210);
   const curl = await sample();
+  await page.locator('.scene-partner').click();
+  await expect(page.locator(field)).not.toHaveAttribute('data-action', /.+/);
   await expect(page.locator('.turn-surface')).toBeHidden();
   await page.clock.fastForward(365);
   const rising = await sample();
@@ -293,6 +300,11 @@ test('an undecoded page holds the last pop-up without accepting taps on the old 
   await expect(page.locator(canvas)).toBeVisible();
   await expect(page.locator(field + ' img')).toHaveCSS('opacity', '0');
   await page.locator(subject).click();
+  await page.locator(subject).press('Enter');
+  await page.locator('.pull-tab').click();
+  await page.locator('.pull-tab').press('Space');
+  await page.locator('.scene-partner').press('Enter');
+  await expect(page.locator(field)).not.toHaveAttribute('data-action', /.+/);
   await expect(page.locator(field)).toHaveAttribute('data-state', 'new');
   release();
   await expectPrint(page, 'ready', 2);

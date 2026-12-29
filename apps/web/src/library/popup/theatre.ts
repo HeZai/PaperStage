@@ -171,6 +171,12 @@ export class Theatre {
     c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
   }
 
+  // During decoding the last frame is still visible. During the turn the
+  // new meshes exist, but raycasting can hit them before they rise.
+  get turning() {
+    return this.host.dataset.view === 'pop-up' && (!this.host.dataset.scene || !this.print?.parts[0].root.visible);
+  }
+
   pick(x: number, y: number): Part | undefined {
     if (!this.print || !this.raised || !this.book || !this.host.dataset.scene) return;
     const ray = new Raycaster();
@@ -229,7 +235,6 @@ export class Theatre {
 
   play(part: Part) {
     if (this.held === undefined) this.interrupt();
-    this.book?.settle();
     this.part = part;
     this.action = performance.now() - (this.held ?? 0) * pullPeak * responseMs;
     this.held = undefined;
@@ -238,7 +243,6 @@ export class Theatre {
 
   pull(amount: number) {
     if (this.held === undefined) this.interrupt();
-    this.book?.settle();
     this.held = amount;
     this.part = 'main';
     this.schedule();

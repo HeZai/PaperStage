@@ -119,6 +119,7 @@ export function PictureSearch({ spread, challenge, onGraphics, cover }: Props) {
   }, [spread, ready, missing, clue, cover]);
 
   function play(part: Part) {
+    if (engine.current?.turning) return;
     onOpen();
     setAction(part);
     engine.current?.play(part);
@@ -142,6 +143,7 @@ export function PictureSearch({ spread, challenge, onGraphics, cover }: Props) {
   }
 
   function touch(e: MouseEvent<HTMLDivElement>) {
+    if (engine.current?.turning) return;
     const button = (e.target as Element).closest('button');
     if (e.detail === 0 && button) {
       play(button.classList.contains('find-target') ? 'main' : 'partner');
@@ -151,7 +153,6 @@ export function PictureSearch({ spread, challenge, onGraphics, cover }: Props) {
     const x = (e.clientX - rect.left) * 1000 / rect.width;
     const y = (e.clientY - rect.top) * 1000 / rect.height;
     if (host.current?.dataset.view === 'pop-up') {
-      if (!host.current.dataset.scene) return;
       const part = engine.current?.pick(x, y);
       if (part) play(part);
       else if (button) play(button.classList.contains('find-target') ? 'main' : 'partner');
@@ -213,6 +214,10 @@ export function PictureSearch({ spread, challenge, onGraphics, cover }: Props) {
           <button type="button" className="pull-tab" ref={tab} aria-label="Pull to play"
             onPointerDown={(e) => {
               if (e.button !== 0 || !e.isPrimary) return;
+              if (engine.current?.turning) {
+                dragged.current = true;
+                return;
+              }
               onOpen();
               dragged.current = false;
               e.currentTarget.setPointerCapture(e.pointerId);

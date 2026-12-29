@@ -22,6 +22,7 @@ export function mountBook(
     last = 0;
   let software = false,
     animateUntil = 0;
+  let resized = false;
   let observer: ResizeObserver | undefined;
   let unsubscribe: (() => void) | undefined;
 
@@ -42,6 +43,12 @@ export function mountBook(
       if (!ready) {
         last = 0;
         return;
+      }
+      // Changing the buffer clears it. Keep the previous picture in place
+      // until both the layout and the next frame are ready to paint.
+      if (resized) {
+        display.resize(theatre.width, theatre.height);
+        resized = false;
       }
       const stats = display.render(theatre);
       for (const [key, n] of Object.entries(stats)) {
@@ -70,7 +77,7 @@ export function mountBook(
     const { clientWidth: w, clientHeight: h } = stage;
     if (!w || !h || !theatre || !display) return;
     theatre.resize(w, h);
-    display.resize(w, h);
+    resized = true;
     schedule();
   }
   function resetClock() {

@@ -133,6 +133,19 @@ export async function emulateGraphics(page: Page, mode: 'accelerated' | 'softwar
     });
   }, mode);
 }
+// Three normally reports a bad shader to the console without throwing.
+// Exercise a real compiler failure, without faking the renderer or the result.
+export async function breakPaperShader(page: Page) {
+  await page.addInitScript(() => {
+    const proto = WebGL2RenderingContext.prototype;
+    const submit = proto.shaderSource;
+    proto.shaderSource = function (shader, source) {
+      const paper = (this.canvas as HTMLCanvasElement).closest('.scene-host, [data-testid="book-stage"]');
+      submit.call(this, shader, paper ? '#error Test shader failure' : source);
+    };
+  });
+}
+
 export async function load(page: Page, book: Book = bundled, quality?: 'accelerated' | 'software') {
   if (quality) await emulateGraphics(page, quality);
   if (book.alias) await installBook(page, book);
