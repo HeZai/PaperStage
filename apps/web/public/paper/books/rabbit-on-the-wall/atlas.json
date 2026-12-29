@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "rabbit-on-the-wall",
+  "sheets": {
+    "sheet-1": {
+      "path": "/paper/books/rabbit-on-the-wall/sheet-1.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 317080,
+      "webpQuality": 86
+    }
+  },
+  "sprites": {
+    "girl-back": {
+      "sheet": "sheet-1",
+      "x": 57,
+      "y": 20,
+      "w": 285,
+      "h": 314,
+      "bounds": [
+        57,
+        20,
+        342,
+        334
+      ],
+      "aspect": 0.9076,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "girl-front": {
+      "sheet": "sheet-1",
+      "x": 419,
+      "y": 20,
+      "w": 319,
+      "h": 314,
+      "bounds": [
+        419,
+        20,
+        738,
+        334
+      ],
+      "aspect": 1.0159,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "girl-sleepy": {
+      "sheet": "sheet-1",
+      "x": 789,
+      "y": 20,
+      "w": 336,
+      "h": 314,
+      "bounds": [
+        789,
+        20,
+        1125,
+        334
+      ],
+      "aspect": 1.0701,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "hand-rabbit": {
+      "sheet": "sheet-1",
+      "x": 1206,
+      "y": 20,
+      "w": 260,
+      "h": 314,
+      "bounds": [
+        1206,
+        20,
+        1466,
+        334
+      ],
+      "aspect": 0.828,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "shadow-rabbit": {
+      "sheet": "sheet-1",
+      "x": 92,
+      "y": 354,
+      "w": 215,
+      "h": 314,
+      "bounds": [
+        92,
+        354,
+        307,
+        668
+      ],
+      "aspect": 0.6847,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "lamp-off": {
+      "sheet": "sheet-1",
+      "x": 473,
+      "y": 354,
+      "w": 210,
+      "h": 314,
+      "bounds": [
+        473,
+        354,
+        683,
+        668
+      ],
+      "aspect": 0.6688,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "lamp-on": {
+      "sheet": "sheet-1",
+      "x": 847,
+      "y": 354,
+      "w": 221,
+      "h": 314,
+      "bounds": [
+        847,
+        354,
+        1068,
+        668
+      ],
+      "aspect": 0.7038,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "nightstand": {
+      "sheet": "sheet-1",
+      "x": 1182,
+      "y": 354,
+      "w": 308,
+      "h": 314,
+      "bounds": [
+        1182,
+        354,
+        1490,
+        668
+      ],
+      "aspect": 0.9809,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "star-quilt": {
+      "sheet": "sheet-1",
+      "x": 20,
+      "y": 728,
+      "w": 359,
+      "h": 234,
+      "bounds": [
+        20,
+        728,
+        379,
+        962
+      ],
+      "aspect": 1.5342,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "moon-window": {
+      "sheet": "sheet-1",
+      "x": 402,
+      "y": 688,
+      "w": 352,
+      "h": 314,
+      "bounds": [
+        402,
+        688,
+        754,
+        1002
+      ],
+      "aspect": 1.121,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "pillow-plush": {
+      "sheet": "sheet-1",
+      "x": 778,
+      "y": 730,
+      "w": 359,
+      "h": 229,
+      "bounds": [
+        778,
+        730,
+        1137,
+        959
+      ],
+      "aspect": 1.5677,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "plush-stars": {
+      "sheet": "sheet-1",
+      "x": 1157,
+      "y": 699,
+      "w": 359,
+      "h": 291,
+      "bounds": [
+        1157,
+        699,
+        1516,
+        990
+      ],
+      "aspect": 1.2337,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    }
+  }
+}

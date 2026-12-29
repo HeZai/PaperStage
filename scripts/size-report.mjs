@@ -16,6 +16,9 @@ const details = [];
 const hashes = new Map();
 const stage = [];
 const media = new Set(['.mp3', '.webp', '.png', '.woff2']);
+// Check the voiced stage editions and their metadata as well as the reading editions.
+const disallowedStagePrint =
+  /[\p{Script=Han}\p{Script=Bopomofo}\u3000-\u303F\uFF00-\uFFEF\u0101\u00e1\u01ce\u00e0\u0113\u00e9\u011b\u00e8\u012b\u00ed\u01d0\u00ec\u014d\u00f3\u01d2\u00f2\u016b\u00fa\u01d4\u00f9\u01d6\u01d8\u01da\u01dc\u00fc]|\bpinyin\b/iu;
 const sha = (buffer) => createHash('sha256').update(buffer).digest('hex');
 
 function inspect(dir, prefix) {
@@ -28,8 +31,14 @@ function inspect(dir, prefix) {
     }
     if (path.startsWith('/stage/')) {
       const bytes = readFileSync(file);
-      assert.ok(entry.isFile() && bytes.length && !path.endsWith('.map'), path);
-      stage.push({ path, bytes: bytes.length, gzip: gzipSync(bytes).length });
+      assert.ok(entry.isFile() && bytes.length > 0 && !path.endsWith('.map'), path);
+      // 对 stage-books 下的全部 JSON 执行纯英文静态扫描门禁（零中文、零拼音、零中文全角标点）
+      if (path.startsWith('/stage/stage-books/') && path.endsWith('.json')) {
+        const text = bytes.toString('utf8');
+        JSON.parse(text);
+        assert.doesNotMatch(text, disallowedStagePrint, 'Disallowed Chinese/pinyin text in ' + path);
+      }
+      stage.push({ path, bytes: bytes.length, gzip: gzipSync(bytes, { level: 9 }).byteLength });
       continue;
     }
     assert.ok(entry.isFile() && !/\.map$|\/pips-honey-picnic\/|verification-report/.test(path), path);
@@ -80,9 +89,64 @@ const groups = {
 const total = sum(details);
 const popUp = sum(stage);
 assert.ok(stage.some((entry) => entry.path === '/stage/index.html'));
-assert.ok(popUp.bytes <= 13_000_000, 'Pop-up reader exceeds 13 MB');
+// 3D 机关书分级预算校验：总体积 <= 48 MB，首屏壳体 JS/CSS gzip <= 350 KB
+const stageBudgets = {
+  totalBytes: 48_000_000,
+  shellGzip: 350_000,
+  perBookBytes: 4_500_000,
+  perBookWebpBytes: 600_000,
+  perBookMp3Bytes: 650_000,
+};
+assert.ok(popUp.bytes <= stageBudgets.totalBytes, `Pop-up reader exceeds 48 MB: ${popUp.bytes}`);
 assert.ok(!stage.some((entry) => entry.path.includes('/books/') && entry.path.endsWith('/voice.mp3')));
 assert.ok(!index.includes('/stage/assets/'), 'The shelf must not preload the pop-up bundle');
+
+// 统计 /stage/ 首屏壳体（index.html 及其直接引用的 JS/CSS）gzip 体积
+const stageIndexHtml = readFileSync(join(dist, 'stage/index.html'), 'utf8');
+const stageInitial = new Set([
+  '/stage/index.html',
+  ...[...stageIndexHtml.matchAll(/\b(?:href|src)="(\/stage\/[^"]+\.(?:js|css))"/g)].map((m) => m[1]),
+]);
+const stageShell = sum(stage.filter((entry) => stageInitial.has(entry.path)));
+assert.equal(stageShell.files, stageInitial.size, 'Missing stage entry file');
+assert.ok(
+  stageShell.gzip <= stageBudgets.shellGzip,
+  `Stage shell gzip exceeds 350 KB: ${stageShell.gzip} > ${stageBudgets.shellGzip}`,
+);
+
+// 按书汇总 /stage-books/<slug>/、/paper/books/<slug>/ 与 /stills/<slug>/ 体积并校验单书与单文件上限
+const stageBookMap = new Map();
+for (const entry of stage) {
+  const match = entry.path.match(/^\/stage\/(?:stage-books|paper\/books|stills)\/([a-z0-9-]+)\/(.+)$/);
+  if (!match) continue;
+  const slug = match[1];
+  const list = stageBookMap.get(slug) ?? [];
+  list.push(entry);
+  stageBookMap.set(slug, list);
+  const suffix = extname(entry.path);
+  if (suffix === '.webp') {
+    assert.ok(
+      entry.bytes <= stageBudgets.perBookWebpBytes,
+      `Stage WebP exceeds 600 KB: ${entry.path} (${entry.bytes})`,
+    );
+  } else if (suffix === '.mp3') {
+    assert.ok(
+      entry.bytes <= stageBudgets.perBookMp3Bytes,
+      `Stage MP3 exceeds 650 KB: ${entry.path} (${entry.bytes})`,
+    );
+  }
+}
+const stageBooks = {};
+for (const [slug, entries] of [...stageBookMap.entries()].sort(([a], [b]) => a.localeCompare(b, 'en'))) {
+  const summary = sum(entries);
+  assert.ok(
+    summary.bytes <= stageBudgets.perBookBytes,
+    `Stage book "${slug}" exceeds 4.5 MB: ${summary.bytes} > ${stageBudgets.perBookBytes}`,
+  );
+  stageBooks[slug] = summary;
+}
+
+assert.equal(Object.keys(stageBooks).length, 10, 'Missing a voiced stage edition');
 assert.equal(groups.initial.files, initial.size, 'Missing entry file');
 assert.ok(initial.size >= 3 && ![...initial].some((f) => /PictureReader|theatre/.test(f)), 'Reader must be lazy');
 assert.equal(groups.reader.files, 2);
@@ -111,10 +175,17 @@ for (const [key, size] of Object.entries({
   totalBytes: total.bytes, totalGzip: total.gzip,
 })) assert.ok(size <= budgets[key], key + ' exceeds its budget: ' + size + ' > ' + budgets[key]);
 const report = {
-  verifiedAt: new Date().toISOString(), total, popUp, cache: sum(details.filter((e) => e.path !== '/sw.js')),
+  verifiedAt: new Date().toISOString(), total, popUp, stageShell, stageBooks, stageBudgets,
+  cache: sum(details.filter((e) => e.path !== '/sw.js')),
   groups, budgets, initial: [...initial], mediaIdentical: hashes.size, details,
 };
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist/size-checks.json'), JSON.stringify(report, null, 2) + '\n');
-console.table({ ...groups, total, popUp });
-console.log('PASS ·', hashes.size, 'distinct, byte-identical media files including both Latin fonts, all 51 integrity checks and size budgets');
+console.table({ ...groups, total, popUp, stageShell });
+console.log(
+  'PASS ·',
+  hashes.size,
+  'distinct, byte-identical media files including both Latin fonts, all 51 integrity checks, size budgets and',
+  Object.keys(stageBooks).length,
+  'stage books',
+);

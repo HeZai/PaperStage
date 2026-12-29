@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "grumpy-little-train",
+  "sheets": {
+    "sheet-1": {
+      "path": "/paper/books/grumpy-little-train/sheet-1.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 428988,
+      "webpQuality": 86
+    }
+  },
+  "sprites": {
+    "train-stop": {
+      "sheet": "sheet-1",
+      "x": 35,
+      "y": 20,
+      "w": 329,
+      "h": 314,
+      "bounds": [
+        35,
+        20,
+        364,
+        334
+      ],
+      "aspect": 1.0478,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "train-angry": {
+      "sheet": "sheet-1",
+      "x": 421,
+      "y": 20,
+      "w": 314,
+      "h": 314,
+      "bounds": [
+        421,
+        20,
+        735,
+        334
+      ],
+      "aspect": 1.0,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "train-inhale": {
+      "sheet": "sheet-1",
+      "x": 798,
+      "y": 20,
+      "w": 318,
+      "h": 314,
+      "bounds": [
+        798,
+        20,
+        1116,
+        334
+      ],
+      "aspect": 1.0127,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "train-calm": {
+      "sheet": "sheet-1",
+      "x": 1189,
+      "y": 20,
+      "w": 295,
+      "h": 314,
+      "bounds": [
+        1189,
+        20,
+        1484,
+        334
+      ],
+      "aspect": 0.9395,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "signal-red": {
+      "sheet": "sheet-1",
+      "x": 151,
+      "y": 354,
+      "w": 96,
+      "h": 314,
+      "bounds": [
+        151,
+        354,
+        247,
+        668
+      ],
+      "aspect": 0.3057,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "steam-puff": {
+      "sheet": "sheet-1",
+      "x": 399,
+      "y": 372,
+      "w": 359,
+      "h": 278,
+      "bounds": [
+        399,
+        372,
+        758,
+        650
+      ],
+      "aspect": 1.2914,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "steam-ribbon": {
+      "sheet": "sheet-1",
+      "x": 802,
+      "y": 354,
+      "w": 311,
+      "h": 314,
+      "bounds": [
+        802,
+        354,
+        1113,
+        668
+      ],
+      "aspect": 0.9904,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "butterfly-monarch": {
+      "sheet": "sheet-1",
+      "x": 1157,
+      "y": 369,
+      "w": 359,
+      "h": 284,
+      "bounds": [
+        1157,
+        369,
+        1516,
+        653
+      ],
+      "aspect": 1.2641,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "pink-daisy": {
+      "sheet": "sheet-1",
+      "x": 46,
+      "y": 688,
+      "w": 306,
+      "h": 314,
+      "bounds": [
+        46,
+        688,
+        352,
+        1002
+      ],
+      "aspect": 0.9745,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "stone-viaduct": {
+      "sheet": "sheet-1",
+      "x": 399,
+      "y": 719,
+      "w": 359,
+      "h": 251,
+      "bounds": [
+        399,
+        719,
+        758,
+        970
+      ],
+      "aspect": 1.4303,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "brass-bell": {
+      "sheet": "sheet-1",
+      "x": 812,
+      "y": 688,
+      "w": 290,
+      "h": 314,
+      "bounds": [
+        812,
+        688,
+        1102,
+        1002
+      ],
+      "aspect": 0.9236,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "wildflowers": {
+      "sheet": "sheet-1",
+      "x": 1159,
+      "y": 688,
+      "w": 354,
+      "h": 314,
+      "bounds": [
+        1159,
+        688,
+        1513,
+        1002
+      ],
+      "aspect": 1.1274,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    }
+  }
+}

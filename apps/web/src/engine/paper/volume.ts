@@ -1,6 +1,7 @@
 import * as THREE from 'three/src/Three.Core.js';
 import { BOOK_PAGE_WIDTH as W, BOOK_PAGE_HEIGHT as H, evaluateCurvedPagePoint } from '../pageCurve.ts';
 import { paint, pigment } from './art.ts';
+import type { BookBindingTheme } from './bookTypes.ts';
 
 /** Height of the gathered sheets, measured from the binding. */
 export function pageY(x: number) {
@@ -24,7 +25,10 @@ function addQuad(
 }
 
 /** Rounded cloth-covered boards and the fanned, individually shaded edges of the leaves. */
-function binding() {
+function binding(theme?: BookBindingTheme) {
+  const boardDark = theme?.boardDark ?? '#315e53';
+  const boardMid = theme?.boardMid ?? '#528875';
+  const boardLight = theme?.boardLight ?? '#679781';
   const positions: number[] = [];
   const colors: number[] = [];
   const color = new THREE.Color();
@@ -60,7 +64,7 @@ function binding() {
           const [x1, z1] = edge[i]!;
           const shade =
             0.9 + ((side === 1 ? 0.06 : -0.14) * Math.abs(z1 - z0)) / Math.hypot(x1 - x0, z1 - z0);
-          if (board) color.set(layer === -2 ? '#315e53' : '#528875').multiplyScalar(shade);
+          if (board) color.set(layer === -2 ? boardDark : boardMid).multiplyScalar(shade);
           else if (band === 0)
             color.set(layer % 3 === 0 ? '#f6deb5' : '#fff0d5').multiplyScalar(shade * (0.73 + 0.03 * layer));
           else color.set('#cda269').multiplyScalar(shade);
@@ -76,7 +80,7 @@ function binding() {
         }
       }
       if (layer === -1 || layer === 9) {
-        color.set(board ? '#679781' : '#f5d9a4');
+        color.set(board ? boardLight : '#f5d9a4');
         for (let i = 1; i < edge.length; ++i) {
           const [x0, z0] = edge[i - 1]!;
           const [x1, z1] = edge[i]!;
@@ -92,16 +96,29 @@ function binding() {
 }
 
 /** A woven fishtail bends over the page block, with a narrow stitched hem. */
-function ribbon() {
+function ribbon(tint?: string) {
   const cloth = paint(108, 256, (c) => {
-    const weft = c.createLinearGradient(0, 0, 108, 0);
-    weft.addColorStop(0, '#953924');
-    weft.addColorStop(0.07, '#c74830');
-    weft.addColorStop(0.36, '#ef7553');
-    weft.addColorStop(0.83, '#da4934');
-    weft.addColorStop(1, '#9d321e');
-    c.fillStyle = weft;
-    c.fillRect(0, 0, 108, 256);
+    if (tint) {
+      // 按书定制丝带配色：自动叠加明暗织纹与高光
+      c.fillStyle = tint;
+      c.fillRect(0, 0, 108, 256);
+      const sheen = c.createLinearGradient(0, 0, 108, 0);
+      sheen.addColorStop(0, '#00000042');
+      sheen.addColorStop(0.36, '#ffffff38');
+      sheen.addColorStop(0.84, '#00000018');
+      sheen.addColorStop(1, '#00000048');
+      c.fillStyle = sheen;
+      c.fillRect(0, 0, 108, 256);
+    } else {
+      const weft = c.createLinearGradient(0, 0, 108, 0);
+      weft.addColorStop(0, '#953924');
+      weft.addColorStop(0.07, '#c74830');
+      weft.addColorStop(0.36, '#ef7553');
+      weft.addColorStop(0.83, '#da4934');
+      weft.addColorStop(1, '#9d321e');
+      c.fillStyle = weft;
+      c.fillRect(0, 0, 108, 256);
+    }
     const shadow = c.createLinearGradient(0, 0, 0, 256);
     shadow.addColorStop(0, '#4e0e0270');
     shadow.addColorStop(0.24, '#ffcf8c35');
@@ -234,15 +251,17 @@ export class Volume {
   readonly recto = leaf(1);
   readonly verso = leaf(-1);
   readonly shadow = tableShadow();
-  readonly block = binding();
-  readonly bookmark = ribbon();
+  readonly block: ReturnType<typeof binding>;
+  readonly bookmark: ReturnType<typeof ribbon>;
   private progress = -1;
   readonly rim = new THREE.Mesh(
     new THREE.BufferGeometry(),
     new THREE.MeshBasicMaterial({ color: '#deb788', side: THREE.DoubleSide }),
   );
   readonly edge: number[] = [];
-  constructor() {
+  constructor(theme?: BookBindingTheme) {
+    this.block = binding(theme);
+    this.bookmark = ribbon(theme?.ribbon);
     this.root.add(this.shadow, this.block, this.bookmark, this.left, this.right, this.recto, this.verso);
     for (const face of [this.recto, this.verso]) {
       face.castShadow = true;

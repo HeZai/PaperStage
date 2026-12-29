@@ -1,0 +1,313 @@
+{
+  "slug": "whale-takes-a-breath",
+  "audio": "/stage-books/whale-takes-a-breath/voice.mp3",
+  "sampleRate": 24000,
+  "durationMs": 94269,
+  "wordStarts": {
+    "en1": [
+      0,
+      505,
+      1018,
+      1555,
+      2298,
+      3121
+    ],
+    "en2": [
+      0,
+      408,
+      1015,
+      1255,
+      2185,
+      2968
+    ],
+    "en3": [
+      0,
+      1080,
+      1780,
+      2125,
+      2445
+    ],
+    "en4": [
+      0,
+      450,
+      873,
+      1450,
+      2460,
+      3380
+    ],
+    "en5": [
+      0,
+      1395,
+      1895,
+      2375,
+      2889,
+      3039,
+      3631
+    ],
+    "en6": [
+      0,
+      251,
+      685,
+      1265,
+      2415,
+      3380,
+      3885
+    ]
+  },
+  "clips": {
+    "en1": [
+      0,
+      3915
+    ],
+    "en2": [
+      4035,
+      3645
+    ],
+    "en3": [
+      7800,
+      3260
+    ],
+    "en4": [
+      11180,
+      3930
+    ],
+    "en5": [
+      15230,
+      4365
+    ],
+    "en6": [
+      19715,
+      4840
+    ],
+    "word-little": [
+      24675,
+      874
+    ],
+    "word-whale": [
+      25669,
+      854
+    ],
+    "word-dives": [
+      26643,
+      804
+    ],
+    "word-down": [
+      27567,
+      734
+    ],
+    "word-a": [
+      28421,
+      704
+    ],
+    "word-school": [
+      29245,
+      964
+    ],
+    "word-of": [
+      30329,
+      594
+    ],
+    "word-fish": [
+      31043,
+      784
+    ],
+    "word-swims": [
+      31947,
+      994
+    ],
+    "word-by": [
+      33061,
+      634
+    ],
+    "word-breathe": [
+      33815,
+      814
+    ],
+    "word-through": [
+      34749,
+      894
+    ],
+    "word-their": [
+      35763,
+      794
+    ],
+    "word-gills": [
+      36677,
+      804
+    ],
+    "word-up": [
+      37601,
+      674
+    ],
+    "word-whoosh": [
+      38395,
+      864
+    ],
+    "word-air": [
+      39379,
+      664
+    ],
+    "word-rushes": [
+      40163,
+      894
+    ],
+    "word-out": [
+      41177,
+      694
+    ],
+    "word-his": [
+      41991,
+      674
+    ],
+    "word-blowholes": [
+      42785,
+      1024
+    ],
+    "word-big": [
+      43929,
+      624
+    ],
+    "word-breath": [
+      44673,
+      574
+    ],
+    "word-in": [
+      45367,
+      734
+    ],
+    "word-he": [
+      46221,
+      704
+    ],
+    "word-goes": [
+      47045,
+      804
+    ],
+    "prompt-1": [
+      47969,
+      2820
+    ],
+    "prompt-2": [
+      50909,
+      2490
+    ],
+    "prompt-3": [
+      53519,
+      2630
+    ],
+    "prompt-4": [
+      56269,
+      4520
+    ],
+    "prompt-5": [
+      60909,
+      2320
+    ],
+    "prompt-6": [
+      63349,
+      2840
+    ],
+    "success-1": [
+      66309,
+      3480
+    ],
+    "success-2": [
+      69909,
+      2450
+    ],
+    "success-3": [
+      72479,
+      2560
+    ],
+    "success-4": [
+      75159,
+      2740
+    ],
+    "success-5": [
+      78019,
+      2860
+    ],
+    "success-6": [
+      80999,
+      3270
+    ],
+    "char-1": [
+      84389,
+      2870
+    ],
+    "char-2": [
+      87379,
+      3850
+    ],
+    "char-3": [
+      91349,
+      2800
+    ]
+  },
+  "texts": {
+    "little whale dives down down down": "en1",
+    "a school of fish swims by": "en2",
+    "fish breathe through their gills": "en3",
+    "little whale swims up up up": "en4",
+    "whoosh air rushes out through his blowholes": "en5",
+    "a big breath in down he goes": "en6",
+    "little": "word-little",
+    "whale": "word-whale",
+    "dives": "word-dives",
+    "down": "word-down",
+    "a": "word-a",
+    "school": "word-school",
+    "of": "word-of",
+    "fish": "word-fish",
+    "swims": "word-swims",
+    "by": "word-by",
+    "breathe": "word-breathe",
+    "through": "word-through",
+    "their": "word-their",
+    "gills": "word-gills",
+    "up": "word-up",
+    "whoosh": "word-whoosh",
+    "air": "word-air",
+    "rushes": "word-rushes",
+    "out": "word-out",
+    "his": "word-his",
+    "blowholes": "word-blowholes",
+    "big": "word-big",
+    "breath": "word-breath",
+    "in": "word-in",
+    "he": "word-he",
+    "goes": "word-goes",
+    "pull down to dive deep": "prompt-1",
+    "spin the little orange fish": "prompt-2",
+    "tap the fish's tiny gill": "prompt-3",
+    "help whale swim up up up": "prompt-4",
+    "tap whale's head whoosh": "prompt-5",
+    "wave the sea lift his tail": "prompt-6",
+    "splash down down down": "success-1",
+    "swish look at all the fish": "success-2",
+    "bubble bubble fish use gills": "success-3",
+    "up up up to the sun": "success-4",
+    "whoosh what a big misty spout": "success-5",
+    "big breath in see you whale": "success-6",
+    "let's dive down into the blue sea": "char-1",
+    "bloop bloop follow our orange fish school": "char-2",
+    "whoosh fresh air feels so good": "char-3"
+  },
+  "dialogues": [
+    {
+      "id": "char-1",
+      "speaker": "Little Whale",
+      "text": "Let's dive down into the blue sea!"
+    },
+    {
+      "id": "char-2",
+      "speaker": "Orange Fish",
+      "text": "Bloop, bloop! Follow our orange fish school!"
+    },
+    {
+      "id": "char-3",
+      "speaker": "Little Whale",
+      "text": "Whoosh! Fresh air feels so good!"
+    }
+  ]
+}

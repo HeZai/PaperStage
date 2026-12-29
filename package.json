@@ -8,6 +8,7 @@
     "apps/*"
   ],
   "scripts": {
+    "start": "node server.mjs",
     "dev": "npm run dev --workspace=@paperstage/web",
     "build": "npm run build --workspace=@paperstage/web && npm run build:stage:offline",
     "preview": "npm run preview --workspace=@paperstage/web",

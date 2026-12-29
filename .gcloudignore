@@ -1,0 +1,33 @@
+# 保留运行时必需产物（package.json、server.mjs、apps/web/dist/ 与 node_modules/）
+# 排除开发源码、测试资源、重复源图与缓存，确保上传包远小于 Cloud Run 250 MiB 上限
+.git/
+.github/
+.env*
+.venv/
+venv/
+__pycache__/
+*.pyc
+.next/cache/
+node_modules/.cache/
+.cache/
+.turbo/
+coverage/
+*.map
+*.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+
+# 排除仅用于本地构建/生成/测试的 monorepo 目录（生产文件均已编译到 apps/web/dist/）
+/dist/
+apps/web/public/
+apps/web/src/
+apps/web/pwa/
+apps/web/scripts/
+apps/web/stage/
+content/
+docs/
+e2e/
+packages/
+scripts/
+skills/

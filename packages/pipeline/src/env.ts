@@ -93,7 +93,8 @@ export function loadLocalEnv(options?: {
 }
 
 /**
- * Resolves OpenAI configuration from environment variables with safe defaults.
+ * 从环境变量解析 OpenAI 配置并提供安全默认值；
+ * 若未显式配置 OPENAI_API_KEY，则自动回退至代理注入的 VID_IMAGE_API_KEY。
  */
 export function resolveOpenAIConfig(
   env: Record<string, string | undefined>,
@@ -107,7 +108,7 @@ export function resolveOpenAIConfig(
     trimOrUndef(env['OPENAI_AUDIO_MODEL']) ?? DEFAULT_OPENAI_AUDIO_MODEL;
 
   return {
-    apiKey: trimOrUndef(env['OPENAI_API_KEY']),
+    apiKey: trimOrUndef(env['OPENAI_API_KEY']) ?? trimOrUndef(env['VID_IMAGE_API_KEY']),
     baseUrl: (
       trimOrUndef(env['OPENAI_BASE_URL']) ?? DEFAULT_OPENAI_BASE_URL
     ).replace(/\/+$/, ''),

@@ -1,4 +1,5 @@
 import { picture } from '../data/resources.ts';
+import { STAGE_LEVEL1_BOOKS } from '../data/stageCatalog.ts';
 import { SoundSettings } from './SoundSettings.tsx';
 import { OfflineShelf } from './OfflineShelf.tsx';
 import { site, prioritize, savedOnly, snapshot, subscribe } from './offline.ts';
@@ -129,6 +130,7 @@ export function Bookshelf({ tab, catalog, profile, save, onOpen, onFavorite }: B
   const { level, query, topic, sort } = filters;
   const searchActive = !!query.trim();
   const isFiltering = !!(level || searchActive || topic);
+  const showStage = import.meta.env.MODE !== 'offline' && tab === 'library' && online && !isFiltering;
   const empty = !findBooks(selection, tab, defaultFilters, profile).length;
   const name = tab === 'library' ? 'All stories' : tab === 'favorites' ? 'Favorites' : 'History';
   const title = searchActive ? 'Search results' : topic ?? (level ? READING_LEVELS[level - 1]!.label : name);
@@ -219,7 +221,7 @@ export function Bookshelf({ tab, catalog, profile, save, onOpen, onFavorite }: B
           {isFiltering && !empty && <button type="button" onClick={reset} className="reset-filters" aria-label="Reset filters">
             <RotateCcw size={15} /><span>Reset</span>
           </button>}
-          {import.meta.env.MODE !== 'offline' && tab === 'library' && online && !isFiltering &&
+          {showStage &&
             <a className="stage-link" href="/stage/">
               <Star size={16} fill="#ffc454" aria-hidden="true" />
               <span>Bonus book</span>
@@ -270,6 +272,18 @@ export function Bookshelf({ tab, catalog, profile, save, onOpen, onFavorite }: B
             : <button type="button" className="primary-action" onClick={reset}>Clear filters</button>}
         </section>
       )}
+      {showStage && <section className="stage-showcase" aria-labelledby="stage-title">
+        <h2 id="stage-title">More stage editions</h2>
+        <p>See these stories come to life in a little paper theatre.</p>
+        <div className="stage-strip">
+          {STAGE_LEVEL1_BOOKS.map((item) => (
+            <a key={item.slug} className="stage-pill" href={'/stage/?book=' + item.slug}>
+              <BookOpen size={19} color={item.coverColor} aria-hidden="true" />
+              {item.title}
+            </a>
+          ))}
+        </div>
+      </section>}
     </main>
     <footer className="shelf-footer"><img width="30" height="30" alt="" src={picture('/library/fox.webp')} /> Little Fox Library <span>PaperStage</span></footer>
   </div>;

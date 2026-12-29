@@ -60,8 +60,18 @@ export class WebGLDisplay {
   }
 
   render(theatre: Theatre) {
-    this.ambient.color.lerpColors(this.sky, this.twilight, theatre.dusk);
-    this.key.color.lerpColors(this.sun, this.moon, theatre.dusk);
+    if (theatre.lighting) {
+      // 按书/按页自定义光照色温（翻页时已由 Theatre 平滑插值）
+      this.ambient.color.copy(theatre.lighting.ambient);
+      this.key.color.copy(theatre.lighting.key);
+      this.ambient.intensity = theatre.lighting.ambientIntensity;
+      this.key.intensity = theatre.lighting.keyIntensity;
+    } else {
+      this.ambient.color.lerpColors(this.sky, this.twilight, theatre.dusk);
+      this.key.color.lerpColors(this.sun, this.moon, theatre.dusk);
+      this.ambient.intensity = 2.36;
+      this.key.intensity = 1.52;
+    }
     this.gl.render(this.scene, theatre.camera);
     this.warm(theatre);
     const { render, memory } = this.gl.info;

@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "bear-borrows-the-moon",
+  "sheets": {
+    "sheet-1": {
+      "path": "/paper/books/bear-borrows-the-moon/sheet-1.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 429366,
+      "webpQuality": 86
+    }
+  },
+  "sprites": {
+    "bear-peek": {
+      "sheet": "sheet-1",
+      "x": 59,
+      "y": 20,
+      "w": 281,
+      "h": 314,
+      "bounds": [
+        59,
+        20,
+        340,
+        334
+      ],
+      "aspect": 0.8949,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "bear-reach": {
+      "sheet": "sheet-1",
+      "x": 453,
+      "y": 20,
+      "w": 250,
+      "h": 314,
+      "bounds": [
+        453,
+        20,
+        703,
+        334
+      ],
+      "aspect": 0.7962,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "bear-scoop": {
+      "sheet": "sheet-1",
+      "x": 821,
+      "y": 20,
+      "w": 273,
+      "h": 314,
+      "bounds": [
+        821,
+        20,
+        1094,
+        334
+      ],
+      "aspect": 0.8694,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "bear-tiptoe": {
+      "sheet": "sheet-1",
+      "x": 1189,
+      "y": 20,
+      "w": 294,
+      "h": 314,
+      "bounds": [
+        1189,
+        20,
+        1483,
+        334
+      ],
+      "aspect": 0.9363,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "bear-smile": {
+      "sheet": "sheet-1",
+      "x": 57,
+      "y": 354,
+      "w": 285,
+      "h": 314,
+      "bounds": [
+        57,
+        354,
+        342,
+        668
+      ],
+      "aspect": 0.9076,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "bunny-awake": {
+      "sheet": "sheet-1",
+      "x": 460,
+      "y": 354,
+      "w": 237,
+      "h": 314,
+      "bounds": [
+        460,
+        354,
+        697,
+        668
+      ],
+      "aspect": 0.7548,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "bunny-sleep": {
+      "sheet": "sheet-1",
+      "x": 788,
+      "y": 354,
+      "w": 338,
+      "h": 314,
+      "bounds": [
+        788,
+        354,
+        1126,
+        668
+      ],
+      "aspect": 1.0764,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "quilt-patchwork": {
+      "sheet": "sheet-1",
+      "x": 1157,
+      "y": 389,
+      "w": 359,
+      "h": 243,
+      "bounds": [
+        1157,
+        389,
+        1516,
+        632
+      ],
+      "aspect": 1.4774,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "moon-full": {
+      "sheet": "sheet-1",
+      "x": 41,
+      "y": 688,
+      "w": 316,
+      "h": 314,
+      "bounds": [
+        41,
+        688,
+        357,
+        1002
+      ],
+      "aspect": 1.0064,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "bowl-moon": {
+      "sheet": "sheet-1",
+      "x": 399,
+      "y": 691,
+      "w": 359,
+      "h": 307,
+      "bounds": [
+        399,
+        691,
+        758,
+        998
+      ],
+      "aspect": 1.1694,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "paws-bowl-closeup": {
+      "sheet": "sheet-1",
+      "x": 778,
+      "y": 702,
+      "w": 359,
+      "h": 285,
+      "bounds": [
+        778,
+        702,
+        1137,
+        987
+      ],
+      "aspect": 1.2596,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "moss-arch": {
+      "sheet": "sheet-1",
+      "x": 1178,
+      "y": 688,
+      "w": 316,
+      "h": 314,
+      "bounds": [
+        1178,
+        688,
+        1494,
+        1002
+      ],
+      "aspect": 1.0064,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    }
+  }
+}

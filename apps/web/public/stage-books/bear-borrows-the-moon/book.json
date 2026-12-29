@@ -1,0 +1,854 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bear-borrows-the-moon",
+  "title": "Bear Borrows the Moon",
+  "subtitle": "A Moonlight Pop-Up Story",
+  "author": "PaperStage Studio",
+  "illustrator": "Moonlight Woodland Atelier",
+  "locale": "en-US",
+  "englishLevel": {
+    "ortStage": 1,
+    "cefr": "Pre-A1",
+    "lexileRange": "BR-80L"
+  },
+  "targetAge": {
+    "min": 2,
+    "max": 3
+  },
+  "theme": {
+    "aesthetic": "moonlit-gouache-woodland",
+    "backgroundHex": "#102138",
+    "paperHex": "#EBD9B7",
+    "primaryAccentHex": "#FBDE6E",
+    "secondaryAccentHex": "#616021",
+    "inkHex": "#1A180E"
+  },
+  "supportedModes": [
+    "auto-read",
+    "point-and-read",
+    "interactive-task"
+  ],
+  "cover": {
+    "title": "Bear Borrows the Moon",
+    "subtitle": "A Moonlight Pop-Up Story",
+    "coverColor": "#27497D",
+    "spineColor": "#162849",
+    "foilColor": "#FBDE6E",
+    "ctaLabel": "Open Book"
+  },
+  "spreads": [
+    {
+      "index": 0,
+      "id": "dark-hollow",
+      "title": "1. Too Dark to Sleep",
+      "leftPageColor": "#162C52",
+      "rightPageColor": "#1B334F",
+      "lightingMood": "sunset",
+      "sceneLayers": [
+        {
+          "id": "p1-moss-hollow",
+          "name": "Dark Moss Hollow",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "fallbackColor": "#102138"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "p1-flap-quilt",
+          "type": "flap",
+          "label": "Patchwork quilt",
+          "side": "left",
+          "position": [-0.35, 0, 0.78],
+          "hingeEdge": "bottom",
+          "width": 1.68,
+          "height": 1.12,
+          "maxOpenAngleDeg": 120,
+          "color": "#BA362A",
+          "accentColor": "#FBDE6E",
+          "revealText": "Hi, Bunny! Bear is here!"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-bunny-p1",
+          "name": "Little Bunny",
+          "side": "left",
+          "position": [-1.25, 0, 0.35],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/bear-borrows-the-moon/bunny-idle.mp4",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/bear-borrows-the-moon/bunny-peek.mp4",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        },
+        {
+          "id": "char-bear-p1",
+          "name": "Little Bear",
+          "side": "right",
+          "position": [1.55, 0, 0.15],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/bear-borrows-the-moon/bear-idle.mp4",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/bear-borrows-the-moon/bear-wave.mp4",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p1-quilt",
+          "label": "Patchwork quilt",
+          "spokenWord": "dark",
+          "side": "left",
+          "position": [0.1, 0.48, 0.86],
+          "hitRadius": 0.45,
+          "audioTrackId": "word-dark",
+          "linkedMechanismId": "p1-flap-quilt"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "p1-sent-1",
+          "text": "Bunny can't sleep. It's too dark!",
+          "audioTrackId": "en1",
+          "words": [
+            { "word": "Bunny", "startMs": 0, "endMs": 568, "audioTrackId": "word-bunny", "isTargetVocabulary": false },
+            { "word": "can't", "startMs": 568, "endMs": 1048, "audioTrackId": "word-can't", "isTargetVocabulary": false },
+            { "word": "sleep.", "startMs": 1048, "endMs": 2105, "audioTrackId": "word-sleep", "isTargetVocabulary": false },
+            { "word": "It's", "startMs": 2105, "endMs": 2545, "audioTrackId": "word-it's", "isTargetVocabulary": false },
+            { "word": "too", "startMs": 2545, "endMs": 2935, "audioTrackId": "word-too", "isTargetVocabulary": false },
+            { "word": "dark!", "startMs": 2935, "endMs": 3760, "audioTrackId": "word-dark", "isTargetVocabulary": true }
+          ]
+        }
+      ],
+      "audioTracks": [
+        { "id": "en1", "role": "narration", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 0, "durationMs": 3760, "volume": 1, "loop": false },
+        { "id": "prompt-1", "role": "narration", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 48363, "durationMs": 1860, "volume": 1, "loop": false },
+        { "id": "word-bunny", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 23885, "durationMs": 854, "volume": 1, "loop": false },
+        { "id": "word-can't", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 24859, "durationMs": 814, "volume": 1, "loop": false },
+        { "id": "word-sleep", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 25793, "durationMs": 734, "volume": 1, "loop": false },
+        { "id": "word-it's", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 26647, "durationMs": 774, "volume": 1, "loop": false },
+        { "id": "word-too", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 27541, "durationMs": 764, "volume": 1, "loop": false },
+        { "id": "word-dark", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 28425, "durationMs": 844, "volume": 1, "loop": false }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4060,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          { "id": "p1-cue-hl", "atMs": 0, "action": "highlight-sentence", "sentenceId": "p1-sent-1" },
+          { "id": "p1-cue-audio", "atMs": 0, "action": "play-audio", "audioTrackId": "en1" },
+          { "id": "p1-cue-bunny", "atMs": 550, "action": "set-character-state", "characterId": "char-bunny-p1", "state": "action" },
+          { "id": "p1-cue-quilt", "atMs": 1750, "action": "trigger-mechanism", "mechanismId": "p1-flap-quilt", "targetProgress": 1, "durationMs": 750 },
+          { "id": "p1-cue-bear", "atMs": 2450, "action": "set-character-state", "characterId": "char-bear-p1", "state": "action" }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-p1",
+        "kind": "tap-hotspot",
+        "promptText": "Peek under the quilt!",
+        "promptAudioTrackId": "prompt-1",
+        "targetIds": ["hs-p1-quilt"],
+        "successMessage": "Hi, Bunny! Bear is here!",
+        "hintText": "Tap the patchwork quilt to peek inside!"
+      }
+    },
+    {
+      "index": 1,
+      "id": "borrow-moon",
+      "title": "2. Borrow the Moon",
+      "leftPageColor": "#0C2A67",
+      "rightPageColor": "#143572",
+      "lightingMood": "sunset",
+      "sceneLayers": [
+        {
+          "id": "p2-moonlit-pond",
+          "name": "Starry Pond Bank",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "fallbackColor": "#0C2A67"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "p2-pull-moon",
+          "type": "pull-tab",
+          "label": "Golden moon pull-tab",
+          "side": "right",
+          "position": [1.85, 0, 0.72],
+          "direction": "up",
+          "travelDistance": 1.0,
+          "tabWidth": 0.62,
+          "tabHeight": 0.56,
+          "color": "#1E3F7A",
+          "accentColor": "#FBDE6E"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-bear-p2",
+          "name": "Little Bear",
+          "side": "left",
+          "position": [-1.38, 0, 0.52],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/bear-borrows-the-moon/bear-reach.mp4",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/bear-borrows-the-moon/bear-wave.mp4",
+              "fps": 24,
+              "durationMs": 1500,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p2-pull",
+          "label": "Starry pull-tab",
+          "spokenWord": "borrow",
+          "side": "right",
+          "position": [1.85, 0.52, 0.72],
+          "hitRadius": 0.45,
+          "audioTrackId": "word-borrow",
+          "linkedMechanismId": "p2-pull-moon"
+        },
+        {
+          "id": "hs-p2-moon",
+          "label": "Golden full moon",
+          "spokenWord": "moon",
+          "side": "center",
+          "position": [0.12, 1.35, -0.58],
+          "hitRadius": 0.5,
+          "audioTrackId": "word-moon"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "p2-sent-1",
+          "text": "\"Moon, may I borrow you?\" asks Bear.",
+          "audioTrackId": "en2",
+          "words": [
+            { "word": "\"Moon,", "startMs": 0, "endMs": 1130, "audioTrackId": "word-moon", "isTargetVocabulary": true },
+            { "word": "may", "startMs": 1130, "endMs": 1415, "audioTrackId": "word-may", "isTargetVocabulary": false },
+            { "word": "I", "startMs": 1415, "endMs": 1621, "audioTrackId": "word-i", "isTargetVocabulary": false },
+            { "word": "borrow", "startMs": 1621, "endMs": 2088, "audioTrackId": "word-borrow", "isTargetVocabulary": false },
+            { "word": "you?\"", "startMs": 2088, "endMs": 2840, "audioTrackId": "word-you", "isTargetVocabulary": false },
+            { "word": "asks", "startMs": 2840, "endMs": 3268, "audioTrackId": "word-asks", "isTargetVocabulary": false },
+            { "word": "Bear.", "startMs": 3268, "endMs": 3960, "audioTrackId": "word-bear", "isTargetVocabulary": false }
+          ]
+        }
+      ],
+      "audioTracks": [
+        { "id": "en2", "role": "narration", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 3880, "durationMs": 3960, "volume": 1, "loop": false },
+        { "id": "prompt-2", "role": "narration", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 50343, "durationMs": 2270, "volume": 1, "loop": false },
+        { "id": "word-moon", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 29389, "durationMs": 804, "volume": 1, "loop": false },
+        { "id": "word-may", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 30313, "durationMs": 774, "volume": 1, "loop": false },
+        { "id": "word-i", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 31207, "durationMs": 734, "volume": 1, "loop": false },
+        { "id": "word-borrow", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 32061, "durationMs": 834, "volume": 1, "loop": false },
+        { "id": "word-you", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 33015, "durationMs": 804, "volume": 1, "loop": false },
+        { "id": "word-asks", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 33939, "durationMs": 824, "volume": 1, "loop": false },
+        { "id": "word-bear", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 34883, "durationMs": 874, "volume": 1, "loop": false }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4260,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          { "id": "p2-cue-hl", "atMs": 0, "action": "highlight-sentence", "sentenceId": "p2-sent-1" },
+          { "id": "p2-cue-audio", "atMs": 0, "action": "play-audio", "audioTrackId": "en2" },
+          { "id": "p2-cue-moon", "atMs": 900, "action": "trigger-mechanism", "mechanismId": "p2-pull-moon", "targetProgress": 1, "durationMs": 950 },
+          { "id": "p2-cue-bear", "atMs": 2200, "action": "set-character-state", "characterId": "char-bear-p2", "state": "action" }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-p2",
+        "kind": "pull-mechanism",
+        "promptText": "Lift up the golden moon!",
+        "promptAudioTrackId": "prompt-2",
+        "targetIds": ["p2-pull-moon"],
+        "successMessage": "Hello, bright full moon!",
+        "hintText": "Pull up the glowing tab on the right!"
+      }
+    },
+    {
+      "index": 2,
+      "id": "pond-scoop",
+      "title": "3. Splish in the Pond",
+      "leftPageColor": "#0E2E68",
+      "rightPageColor": "#163B74",
+      "lightingMood": "sunset",
+      "sceneLayers": [
+        {
+          "id": "p3-pond-bank",
+          "name": "Rippling Woodland Pond",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.85,
+          "fallbackColor": "#0C2A67"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "p3-vfold-scoop",
+          "type": "v-fold",
+          "label": "Ivory water bowl",
+          "side": "center",
+          "position": [0.25, 0, 0.65],
+          "rotationYDeg": 0,
+          "foldAngleDeg": 86,
+          "creaseOffset": 0,
+          "width": 1.35,
+          "height": 1.15,
+          "depth": 0.85,
+          "anchor": [0.25, 0.65],
+          "color": "#F2E6CE",
+          "accentColor": "#FBDE6E"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-bear-p3",
+          "name": "Little Bear",
+          "side": "left",
+          "position": [-1.28, 0, 0.45],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/bear-borrows-the-moon/bear-scoop.mp4",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/bear-borrows-the-moon/bear-splish.mp4",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p3-water",
+          "label": "Cool pond water",
+          "spokenWord": "water",
+          "side": "center",
+          "position": [0.25, 0.58, 0.72],
+          "hitRadius": 0.48,
+          "audioTrackId": "word-water",
+          "linkedMechanismId": "p3-vfold-scoop"
+        },
+        {
+          "id": "hs-p3-moon",
+          "label": "Shining moon",
+          "spokenWord": "moon",
+          "side": "right",
+          "position": [1.65, 1.62, -0.82],
+          "hitRadius": 0.45,
+          "audioTrackId": "word-moon"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "p3-sent-1",
+          "text": "Splish! Bear scoops up some water.",
+          "audioTrackId": "en3",
+          "words": [
+            { "word": "Splish!", "startMs": 0, "endMs": 1310, "audioTrackId": "word-splish", "isTargetVocabulary": false },
+            { "word": "Bear", "startMs": 1310, "endMs": 2001, "audioTrackId": "word-bear", "isTargetVocabulary": false },
+            { "word": "scoops", "startMs": 2001, "endMs": 2618, "audioTrackId": "word-scoops", "isTargetVocabulary": false },
+            { "word": "up", "startMs": 2618, "endMs": 2938, "audioTrackId": "word-up", "isTargetVocabulary": false },
+            { "word": "some", "startMs": 2938, "endMs": 3211, "audioTrackId": "word-some", "isTargetVocabulary": false },
+            { "word": "water.", "startMs": 3211, "endMs": 3965, "audioTrackId": "word-water", "isTargetVocabulary": true }
+          ]
+        }
+      ],
+      "audioTracks": [
+        { "id": "en3", "role": "narration", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 7960, "durationMs": 3965, "volume": 1, "loop": false },
+        { "id": "prompt-3", "role": "narration", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 52733, "durationMs": 2750, "volume": 1, "loop": false },
+        { "id": "word-splish", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 35877, "durationMs": 1024, "volume": 1, "loop": false },
+        { "id": "word-bear", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 34883, "durationMs": 874, "volume": 1, "loop": false },
+        { "id": "word-scoops", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 37021, "durationMs": 964, "volume": 1, "loop": false },
+        { "id": "word-up", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 38105, "durationMs": 674, "volume": 1, "loop": false },
+        { "id": "word-some", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 38899, "durationMs": 894, "volume": 1, "loop": false },
+        { "id": "word-water", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 39913, "durationMs": 784, "volume": 1, "loop": false },
+        { "id": "word-moon", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 29389, "durationMs": 804, "volume": 1, "loop": false }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4265,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          { "id": "p3-cue-hl", "atMs": 0, "action": "highlight-sentence", "sentenceId": "p3-sent-1" },
+          { "id": "p3-cue-audio", "atMs": 0, "action": "play-audio", "audioTrackId": "en3" },
+          { "id": "p3-cue-scoop", "atMs": 1200, "action": "trigger-mechanism", "mechanismId": "p3-vfold-scoop", "targetProgress": 1, "durationMs": 800 },
+          { "id": "p3-cue-bear", "atMs": 1600, "action": "set-character-state", "characterId": "char-bear-p3", "state": "action" }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-p3",
+        "kind": "tap-hotspot",
+        "promptText": "Dip the bowl! Splish!",
+        "promptAudioTrackId": "prompt-3",
+        "targetIds": ["hs-p3-water"],
+        "successMessage": "Splish, splash! Cool pond water!",
+        "hintText": "Tap the white bowl to scoop pond water!"
+      }
+    },
+    {
+      "index": 3,
+      "id": "moon-bowl",
+      "title": "4. Moon in the Bowl",
+      "leftPageColor": "#0B245A",
+      "rightPageColor": "#112D6B",
+      "lightingMood": "sunset",
+      "sceneLayers": [
+        {
+          "id": "p4-bowl-closeup",
+          "name": "Moonlit Bowl Close-Up",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.85,
+          "fallbackColor": "#0C2A67"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "p4-wheel-bowl",
+          "type": "wheel",
+          "label": "Shimmering moon bowl",
+          "side": "center",
+          "position": [0.0, 0, 0.15],
+          "radius": 0.96,
+          "segments": 6,
+          "initialAngleDeg": 0,
+          "stepAngleDeg": 60,
+          "pivot": [0.0, 0.15],
+          "color": "#F6EBCE",
+          "accentColor": "#FBDE6E"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-bear-p4",
+          "name": "Little Bear",
+          "side": "left",
+          "position": [-1.58, 0, 0.72],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/bear-borrows-the-moon/bear-paws.mp4",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/bear-borrows-the-moon/bear-cheer.mp4",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p4-bowl",
+          "label": "Shiny moon bowl",
+          "spokenWord": "bowl",
+          "side": "center",
+          "position": [0.0, 1.05, 0.2],
+          "hitRadius": 0.55,
+          "audioTrackId": "word-bowl",
+          "linkedMechanismId": "p4-wheel-bowl"
+        },
+        {
+          "id": "hs-p4-moon",
+          "label": "Sky moon",
+          "spokenWord": "moon",
+          "side": "right",
+          "position": [1.65, 1.62, -0.78],
+          "hitRadius": 0.45,
+          "audioTrackId": "word-moon"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "p4-sent-1",
+          "text": "\"Look! Moon jumped into the bowl!\"",
+          "audioTrackId": "en4",
+          "words": [
+            { "word": "\"Look!", "startMs": 0, "endMs": 1190, "audioTrackId": "word-look", "isTargetVocabulary": false },
+            { "word": "Moon", "startMs": 1190, "endMs": 1960, "audioTrackId": "word-moon", "isTargetVocabulary": false },
+            { "word": "jumped", "startMs": 1960, "endMs": 2728, "audioTrackId": "word-jumped", "isTargetVocabulary": false },
+            { "word": "into", "startMs": 2728, "endMs": 3095, "audioTrackId": "word-into", "isTargetVocabulary": false },
+            { "word": "the", "startMs": 3095, "endMs": 3311, "audioTrackId": "word-the", "isTargetVocabulary": false },
+            { "word": "bowl!\"", "startMs": 3311, "endMs": 4065, "audioTrackId": "word-bowl", "isTargetVocabulary": true }
+          ]
+        }
+      ],
+      "audioTracks": [
+        { "id": "en4", "role": "narration", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 12045, "durationMs": 4065, "volume": 1, "loop": false },
+        { "id": "prompt-4", "role": "narration", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 55603, "durationMs": 1780, "volume": 1, "loop": false },
+        { "id": "word-look", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 40817, "durationMs": 324, "volume": 1, "loop": false },
+        { "id": "word-moon", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 29389, "durationMs": 804, "volume": 1, "loop": false },
+        { "id": "word-jumped", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 41261, "durationMs": 814, "volume": 1, "loop": false },
+        { "id": "word-into", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 42195, "durationMs": 794, "volume": 1, "loop": false },
+        { "id": "word-the", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 43109, "durationMs": 704, "volume": 1, "loop": false },
+        { "id": "word-bowl", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 43933, "durationMs": 704, "volume": 1, "loop": false }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4365,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          { "id": "p4-cue-hl", "atMs": 0, "action": "highlight-sentence", "sentenceId": "p4-sent-1" },
+          { "id": "p4-cue-audio", "atMs": 0, "action": "play-audio", "audioTrackId": "en4" },
+          { "id": "p4-cue-wheel", "atMs": 1400, "action": "trigger-mechanism", "mechanismId": "p4-wheel-bowl", "targetProgress": 1, "durationMs": 950 },
+          { "id": "p4-cue-bear", "atMs": 2250, "action": "set-character-state", "characterId": "char-bear-p4", "state": "action" }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-p4",
+        "kind": "spin-wheel",
+        "promptText": "Spin the shiny bowl!",
+        "promptAudioTrackId": "prompt-4",
+        "targetIds": ["p4-wheel-bowl"],
+        "successMessage": "Wow! The moon is in the bowl!",
+        "hintText": "Tap or spin the water in the bowl!"
+      }
+    },
+    {
+      "index": 4,
+      "id": "tiptoe-path",
+      "title": "5. Tiptoe Along the Path",
+      "leftPageColor": "#13294E",
+      "rightPageColor": "#1A355A",
+      "lightingMood": "sunset",
+      "sceneLayers": [
+        {
+          "id": "p5-moonlit-path",
+          "name": "Moonlit Woodland Path",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.85,
+          "fallbackColor": "#102138"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "p5-bridge-path",
+          "type": "accordion-bridge",
+          "label": "Moonlit stepping path",
+          "side": "center",
+          "position": [0.0, 0, 0.55],
+          "folds": 6,
+          "spanWidth": 2.95,
+          "bridgeDepth": 0.72,
+          "archHeight": 0.62,
+          "leftAnchor": [-1.48, 0.55],
+          "rightAnchor": [1.48, 0.55],
+          "color": "#616021",
+          "accentColor": "#FBDE6E"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-bear-p5",
+          "name": "Little Bear",
+          "side": "left",
+          "position": [-1.42, 0, 0.42],
+          "scale": 1.0,
+          "initialState": "idle",
+          "attachedMechanismId": "p5-bridge-path",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/bear-borrows-the-moon/bear-tiptoe.mp4",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/bear-borrows-the-moon/bear-wobble.mp4",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p5-path",
+          "label": "Wobbly moonlit path",
+          "spokenWord": "wobbles",
+          "side": "center",
+          "position": [0.0, 0.42, 0.82],
+          "hitRadius": 0.48,
+          "audioTrackId": "word-wobbles",
+          "linkedMechanismId": "p5-bridge-path"
+        },
+        {
+          "id": "hs-p5-moon",
+          "label": "High golden moon",
+          "spokenWord": "moon",
+          "side": "center",
+          "position": [0.05, 1.82, -0.92],
+          "hitRadius": 0.45,
+          "audioTrackId": "word-moon"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "p5-sent-1",
+          "text": "Bear tiptoes. Moon wobbles.",
+          "audioTrackId": "en5",
+          "words": [
+            { "word": "Bear", "startMs": 0, "endMs": 385, "audioTrackId": "word-bear", "isTargetVocabulary": false },
+            { "word": "tiptoes.", "startMs": 385, "endMs": 1710, "audioTrackId": "word-tiptoes", "isTargetVocabulary": false },
+            { "word": "Moon", "startMs": 1710, "endMs": 2168, "audioTrackId": "word-moon", "isTargetVocabulary": false },
+            { "word": "wobbles.", "startMs": 2168, "endMs": 3145, "audioTrackId": "word-wobbles", "isTargetVocabulary": true }
+          ]
+        }
+      ],
+      "audioTracks": [
+        { "id": "en5", "role": "narration", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 16230, "durationMs": 3145, "volume": 1, "loop": false },
+        { "id": "prompt-5", "role": "narration", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 57503, "durationMs": 2360, "volume": 1, "loop": false },
+        { "id": "word-bear", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 34883, "durationMs": 874, "volume": 1, "loop": false },
+        { "id": "word-tiptoes", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 44757, "durationMs": 984, "volume": 1, "loop": false },
+        { "id": "word-moon", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 29389, "durationMs": 804, "volume": 1, "loop": false },
+        { "id": "word-wobbles", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 45861, "durationMs": 934, "volume": 1, "loop": false }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3445,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          { "id": "p5-cue-hl", "atMs": 0, "action": "highlight-sentence", "sentenceId": "p5-sent-1" },
+          { "id": "p5-cue-audio", "atMs": 0, "action": "play-audio", "audioTrackId": "en5" },
+          { "id": "p5-cue-bridge", "atMs": 500, "action": "trigger-mechanism", "mechanismId": "p5-bridge-path", "targetProgress": 1, "durationMs": 1200 },
+          { "id": "p5-cue-bear", "atMs": 1650, "action": "set-character-state", "characterId": "char-bear-p5", "state": "action" }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-p5",
+        "kind": "pull-mechanism",
+        "promptText": "Help Bear tiptoe along!",
+        "promptAudioTrackId": "prompt-5",
+        "targetIds": ["p5-bridge-path"],
+        "successMessage": "Tip-toe, tip-toe! Moon wobbles!",
+        "hintText": "Tap or slide the moonlit path!"
+      }
+    },
+    {
+      "index": 5,
+      "id": "good-night",
+      "title": "6. Good Night, Moon",
+      "leftPageColor": "#172D54",
+      "rightPageColor": "#233C64",
+      "lightingMood": "sunset",
+      "sceneLayers": [
+        {
+          "id": "p6-moss-bed",
+          "name": "Glowing Bedside Hollow",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -0.9,
+          "fallbackColor": "#102138"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "p6-box-bowl",
+          "type": "parallel-box",
+          "label": "Glowing moon bowl stand",
+          "side": "center",
+          "position": [0.05, 0, 0.82],
+          "width": 1.38,
+          "height": 0.92,
+          "depth": 0.72,
+          "strutLength": 0.56,
+          "color": "#95542F",
+          "accentColor": "#FBDE6E"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-bunny-p6",
+          "name": "Little Bunny",
+          "side": "left",
+          "position": [-1.42, 0, 0.42],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/bear-borrows-the-moon/bunny-sleep.mp4",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/bear-borrows-the-moon/bunny-dream.mp4",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        },
+        {
+          "id": "char-bear-p6",
+          "name": "Little Bear",
+          "side": "right",
+          "position": [1.48, 0, 0.36],
+          "scale": 1.0,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/bear-borrows-the-moon/bear-smile.mp4",
+              "fps": 24,
+              "durationMs": 2200,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/stage-books/bear-borrows-the-moon/bear-goodnight.mp4",
+              "fps": 24,
+              "durationMs": 1600,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p6-bowl",
+          "label": "Glowing moon bowl",
+          "spokenWord": "night",
+          "side": "center",
+          "position": [0.05, 0.56, 0.88],
+          "hitRadius": 0.48,
+          "audioTrackId": "word-night",
+          "linkedMechanismId": "p6-box-bowl"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "p6-sent-1",
+          "text": "Good night, Bunny. Good night, Moon.",
+          "audioTrackId": "en6",
+          "words": [
+            { "word": "Good", "startMs": 0, "endMs": 516, "audioTrackId": "word-good", "isTargetVocabulary": false },
+            { "word": "night,", "startMs": 516, "endMs": 1006, "audioTrackId": "word-night", "isTargetVocabulary": true },
+            { "word": "Bunny.", "startMs": 1006, "endMs": 2235, "audioTrackId": "word-bunny", "isTargetVocabulary": false },
+            { "word": "Good", "startMs": 2235, "endMs": 2550, "audioTrackId": "word-good", "isTargetVocabulary": false },
+            { "word": "night,", "startMs": 2550, "endMs": 3510, "audioTrackId": "word-night", "isTargetVocabulary": true },
+            { "word": "Moon.", "startMs": 3510, "endMs": 4270, "audioTrackId": "word-moon", "isTargetVocabulary": false }
+          ]
+        }
+      ],
+      "audioTracks": [
+        { "id": "en6", "role": "narration", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 19495, "durationMs": 4270, "volume": 1, "loop": false },
+        { "id": "prompt-6", "role": "narration", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 59983, "durationMs": 1880, "volume": 1, "loop": false },
+        { "id": "word-good", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 46915, "durationMs": 614, "volume": 1, "loop": false },
+        { "id": "word-night", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 47649, "durationMs": 594, "volume": 1, "loop": false },
+        { "id": "word-bunny", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 23885, "durationMs": 854, "volume": 1, "loop": false },
+        { "id": "word-moon", "role": "word-pronunciation", "src": "/stage-books/bear-borrows-the-moon/voice.mp3", "startMs": 29389, "durationMs": 804, "volume": 1, "loop": false }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4570,
+        "autoAdvanceOnComplete": false,
+        "cues": [
+          { "id": "p6-cue-hl", "atMs": 0, "action": "highlight-sentence", "sentenceId": "p6-sent-1" },
+          { "id": "p6-cue-audio", "atMs": 0, "action": "play-audio", "audioTrackId": "en6" },
+          { "id": "p6-cue-bowl", "atMs": 950, "action": "trigger-mechanism", "mechanismId": "p6-box-bowl", "targetProgress": 1, "durationMs": 900 },
+          { "id": "p6-cue-bunny", "atMs": 1850, "action": "set-character-state", "characterId": "char-bunny-p6", "state": "action" },
+          { "id": "p6-cue-bear", "atMs": 2650, "action": "set-character-state", "characterId": "char-bear-p6", "state": "action" }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-p6",
+        "kind": "tap-hotspot",
+        "promptText": "Set down the glowing bowl!",
+        "promptAudioTrackId": "prompt-6",
+        "targetIds": ["hs-p6-bowl"],
+        "successMessage": "Good night, Bunny. Sweet dreams!",
+        "hintText": "Tap the moon bowl stand beside Bunny's bed!"
+      }
+    }
+  ]
+}

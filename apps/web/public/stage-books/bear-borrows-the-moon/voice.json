@@ -1,0 +1,316 @@
+{
+  "slug": "bear-borrows-the-moon",
+  "audio": "/stage-books/bear-borrows-the-moon/voice.mp3",
+  "sampleRate": 24000,
+  "durationMs": 92313,
+  "wordStarts": {
+    "en1": [
+      0,
+      568,
+      1048,
+      2105,
+      2545,
+      2935
+    ],
+    "en2": [
+      0,
+      1130,
+      1415,
+      1621,
+      2088,
+      2840,
+      3268
+    ],
+    "en3": [
+      0,
+      1310,
+      2001,
+      2618,
+      2938,
+      3211
+    ],
+    "en4": [
+      0,
+      1190,
+      1960,
+      2728,
+      3095,
+      3311
+    ],
+    "en5": [
+      0,
+      385,
+      1710,
+      2168
+    ],
+    "en6": [
+      0,
+      516,
+      1006,
+      2235,
+      2550,
+      3510
+    ]
+  },
+  "clips": {
+    "en1": [
+      0,
+      3760
+    ],
+    "en2": [
+      3880,
+      3960
+    ],
+    "en3": [
+      7960,
+      3965
+    ],
+    "en4": [
+      12045,
+      4065
+    ],
+    "en5": [
+      16230,
+      3145
+    ],
+    "en6": [
+      19495,
+      4270
+    ],
+    "word-bunny": [
+      23885,
+      854
+    ],
+    "word-can't": [
+      24859,
+      814
+    ],
+    "word-sleep": [
+      25793,
+      734
+    ],
+    "word-it's": [
+      26647,
+      774
+    ],
+    "word-too": [
+      27541,
+      764
+    ],
+    "word-dark": [
+      28425,
+      844
+    ],
+    "word-moon": [
+      29389,
+      804
+    ],
+    "word-may": [
+      30313,
+      774
+    ],
+    "word-i": [
+      31207,
+      734
+    ],
+    "word-borrow": [
+      32061,
+      834
+    ],
+    "word-you": [
+      33015,
+      804
+    ],
+    "word-asks": [
+      33939,
+      824
+    ],
+    "word-bear": [
+      34883,
+      874
+    ],
+    "word-splish": [
+      35877,
+      1024
+    ],
+    "word-scoops": [
+      37021,
+      964
+    ],
+    "word-up": [
+      38105,
+      674
+    ],
+    "word-some": [
+      38899,
+      894
+    ],
+    "word-water": [
+      39913,
+      784
+    ],
+    "word-look": [
+      40817,
+      324
+    ],
+    "word-jumped": [
+      41261,
+      814
+    ],
+    "word-into": [
+      42195,
+      794
+    ],
+    "word-the": [
+      43109,
+      704
+    ],
+    "word-bowl": [
+      43933,
+      704
+    ],
+    "word-tiptoes": [
+      44757,
+      984
+    ],
+    "word-wobbles": [
+      45861,
+      934
+    ],
+    "word-good": [
+      46915,
+      614
+    ],
+    "word-night": [
+      47649,
+      594
+    ],
+    "prompt-1": [
+      48363,
+      1860
+    ],
+    "prompt-2": [
+      50343,
+      2270
+    ],
+    "prompt-3": [
+      52733,
+      2750
+    ],
+    "prompt-4": [
+      55603,
+      1780
+    ],
+    "prompt-5": [
+      57503,
+      2360
+    ],
+    "prompt-6": [
+      59983,
+      1880
+    ],
+    "success-1": [
+      61983,
+      2950
+    ],
+    "success-2": [
+      65053,
+      2310
+    ],
+    "success-3": [
+      67483,
+      3050
+    ],
+    "success-4": [
+      70653,
+      3080
+    ],
+    "success-5": [
+      73853,
+      3750
+    ],
+    "success-6": [
+      77723,
+      2610
+    ],
+    "char-1": [
+      80453,
+      3490
+    ],
+    "char-2": [
+      84063,
+      3130
+    ],
+    "char-3": [
+      87313,
+      4880
+    ]
+  },
+  "texts": {
+    "bunny can't sleep it's too dark": "en1",
+    "moon may i borrow you asks bear": "en2",
+    "splish bear scoops up some water": "en3",
+    "look moon jumped into the bowl": "en4",
+    "bear tiptoes moon wobbles": "en5",
+    "good night bunny good night moon": "en6",
+    "bunny": "word-bunny",
+    "can't": "word-can't",
+    "sleep": "word-sleep",
+    "it's": "word-it's",
+    "too": "word-too",
+    "dark": "word-dark",
+    "moon": "word-moon",
+    "may": "word-may",
+    "i": "word-i",
+    "borrow": "word-borrow",
+    "you": "word-you",
+    "asks": "word-asks",
+    "bear": "word-bear",
+    "splish": "word-splish",
+    "scoops": "word-scoops",
+    "up": "word-up",
+    "some": "word-some",
+    "water": "word-water",
+    "look": "word-look",
+    "jumped": "word-jumped",
+    "into": "word-into",
+    "the": "word-the",
+    "bowl": "word-bowl",
+    "tiptoes": "word-tiptoes",
+    "wobbles": "word-wobbles",
+    "good": "word-good",
+    "night": "word-night",
+    "peek under the quilt": "prompt-1",
+    "lift up the golden moon": "prompt-2",
+    "dip the bowl splish": "prompt-3",
+    "spin the shiny bowl": "prompt-4",
+    "help bear tiptoe along": "prompt-5",
+    "set down the glowing bowl": "prompt-6",
+    "hi bunny bear is here": "success-1",
+    "hello bright full moon": "success-2",
+    "splish splash cool pond water": "success-3",
+    "wow the moon is in the bowl": "success-4",
+    "tip-toe tip-toe moon wobbles": "success-5",
+    "good night bunny sweet dreams": "success-6",
+    "don't worry bunny i will bring the moon": "char-1",
+    "ooh the moonlight is so warm and bright": "char-2",
+    "shh tip-toe tip-toe good night moon": "char-3"
+  },
+  "dialogues": [
+    {
+      "id": "char-1",
+      "speaker": "Bear",
+      "text": "Don't worry, Bunny! I will bring the moon."
+    },
+    {
+      "id": "char-2",
+      "speaker": "Bunny",
+      "text": "Ooh! The moonlight is so warm and bright!"
+    },
+    {
+      "id": "char-3",
+      "speaker": "Bear",
+      "text": "Shh! Tip-toe, tip-toe. Good night, Moon!"
+    }
+  ]
+}

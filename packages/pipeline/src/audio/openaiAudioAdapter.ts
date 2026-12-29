@@ -34,12 +34,16 @@ export interface SpeechGenerationRequest {
   voice?: string;
   instructions?: string;
   speed?: number;
+  responseFormat?: 'wav' | 'mp3';
   estimatedDurationMs: number;
 }
 
 export interface SoundGenerationRequest {
   kind: 'sfx' | 'bgm';
   prompt: string;
+  model?: string;
+  voice?: string;
+  responseFormat?: 'wav' | 'mp3';
   estimatedDurationMs: number;
 }
 
@@ -90,15 +94,14 @@ export class OpenAIAudioAdapter {
   }
 
   /**
-   * Returns true when the adapter will call OpenAI live endpoints.
+   * 当未强制离线且存在可用 API Key 时启用在线 OpenAI 生成。
    */
   public isOnlineEnabled(): boolean {
     return !this.forceOffline && Boolean(this.config.apiKey);
   }
 
   /**
-   * Returns non-sensitive model configuration for diagnostics/logging.
-   * Explicitly omits `apiKey` to guarantee zero secret leakage.
+   * 返回不含任何密钥的公开配置，确保诊断日志零敏感信息泄漏。
    */
   public getPublicConfig(): Omit<OpenAIEnvConfig, 'apiKey'> & {
     hasApiKey: boolean;
@@ -118,7 +121,7 @@ export class OpenAIAudioAdapter {
   }
 
   /**
-   * Generates narration, character dialogue, or single-word vocabulary audio.
+   * 生成英文旁白、角色短句或单词点读语音（支持 wav / mp3 输出）。
    */
   public async generateSpeech(
     req: SpeechGenerationRequest,
@@ -129,11 +132,12 @@ export class OpenAIAudioAdapter {
 
     const url = `${this.config.baseUrl}/audio/speech`;
     const voice = req.voice ?? this.config.ttsVoice;
+    const format = req.responseFormat ?? 'wav';
     const payload = {
       model: this.config.ttsModel,
       voice,
       input: req.text,
-      response_format: 'wav',
+      response_format: format,
       speed: req.speed ?? (req.kind === 'word' ? 0.9 : 0.94),
       instructions:
         req.instructions ??
@@ -169,8 +173,8 @@ export class OpenAIAudioAdapter {
       return {
         provider: 'openai',
         model: this.config.ttsModel,
-        mimeType: 'audio/wav',
-        extension: 'wav',
+        mimeType: format === 'mp3' ? 'audio/mpeg' : 'audio/wav',
+        extension: format,
         buffer,
         durationMs: req.estimatedDurationMs,
         offlineFallback: false,
@@ -183,7 +187,7 @@ export class OpenAIAudioAdapter {
   }
 
   /**
-   * Generates Foley SFX or warm BGM using OpenAI's audio-capable GPT models.
+   * 使用 OpenAI 音频模型（如 gpt-audio / gpt-audio-1.5）生成拟声 SFX 或声音片段（支持 wav / mp3 输出）。
    */
   public async generateSound(
     req: SoundGenerationRequest,
@@ -193,14 +197,16 @@ export class OpenAIAudioAdapter {
     }
 
     const model =
-      req.kind === 'bgm' ? this.config.musicModel : this.config.sfxModel;
+      req.model ??
+      (req.kind === 'bgm' ? this.config.musicModel : this.config.sfxModel);
+    const format = req.responseFormat ?? 'wav';
     const url = `${this.config.baseUrl}/chat/completions`;
     const payload = {
       model,
       modalities: ['text', 'audio'],
       audio: {
-        voice: this.config.ttsVoice,
-        format: 'wav',
+        voice: req.voice ?? this.config.ttsVoice,
+        format,
       },
       messages: [
         {
@@ -258,8 +264,8 @@ export class OpenAIAudioAdapter {
       return {
         provider: 'openai',
         model,
-        mimeType: 'audio/wav',
-        extension: 'wav',
+        mimeType: format === 'mp3' ? 'audio/mpeg' : 'audio/wav',
+        extension: format,
         buffer,
         durationMs: req.estimatedDurationMs,
         offlineFallback: false,

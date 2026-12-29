@@ -3,7 +3,7 @@ import {
   context,
   type PaperImage,
   type Print,
-  type Sheet,
+  type SheetUrlMap,
   printOf,
   release,
   sheetPath,
@@ -68,8 +68,20 @@ function cutFace(key: string, print: Print, rim: number, limit: number, duplex: 
   return { key, image: bitmap(canvas), die: dieCut(path, duplex) };
 }
 
-async function read(sheet: Sheet, signal: AbortSignal, embedded?: Record<string, Blob>): Promise<PaperImage> {
-  const path = sheetPath(sheet);
+/** 规范图集逻辑路径键（不含 base 前缀），防止不同书本地图集键名冲突 */
+function logicalSheetKey(sheet: string, sheetUrls?: SheetUrlMap): string {
+  return sheetUrls?.[sheet] ?? `/paper/${sheet}.webp`;
+}
+
+async function read(
+  sheet: string,
+  signal: AbortSignal,
+  sheetUrls?: SheetUrlMap,
+  embedded?: Record<string, Blob>,
+): Promise<PaperImage> {
+  const logical = logicalSheetKey(sheet, sheetUrls);
+  if (embedded?.[logical]) return createImageBitmap(embedded[logical]);
+  const path = sheetPath(sheet, sheetUrls);
   if (embedded?.[path]) return createImageBitmap(embedded[path]);
   const response = await fetch(path, { signal });
   if (!response.ok) throw new Error('Missing illustration ' + sheet);
@@ -89,7 +101,8 @@ async function read(sheet: Sheet, signal: AbortSignal, embedded?: Record<string,
 
 export class PrintRun {
   embedded?: Record<string, Blob>;
-  private sheets = new Map<Sheet, Promise<PaperImage>>();
+  /** 以图集规范逻辑路径为键缓存已解码位图，确保多书切换时不串图 */
+  private sheets = new Map<string, Promise<PaperImage>>();
   private job?: AbortController;
   cancel() {
     this.job?.abort();
@@ -114,41 +127,55 @@ export class PrintRun {
 
   private async print({ book, index, active }: Job, signal: AbortSignal): Promise<PrintedScene> {
     const recipe = plan(book, index);
-    const needed = new Set([...active, index].flatMap((i) => plan(book, i).sheets));
-    for (const [name, data] of this.sheets) {
-      if (!needed.has(name)) {
-        this.sheets.delete(name);
+    const needed = new Set(
+      [...active, index].flatMap((i) => {
+        const r = plan(book, i);
+        return r.sheets.map((name) => logicalSheetKey(name, r.sheetUrls));
+      }),
+    );
+    for (const [cacheKey, data] of this.sheets) {
+      if (!needed.has(cacheKey)) {
+        this.sheets.delete(cacheKey);
         void data.then(release).catch(() => {});
       }
     }
-    const images = new Map<Sheet, PaperImage>();
+    const images = new Map<string, PaperImage>();
     await Promise.all(
       recipe.sheets.map(async (name) => {
-        let pending = this.sheets.get(name);
+        const cacheKey = logicalSheetKey(name, recipe.sheetUrls);
+        let pending = this.sheets.get(cacheKey);
         if (!pending) {
-          pending = read(name, signal, this.embedded);
-          this.sheets.set(name, pending);
+          pending = read(name, signal, recipe.sheetUrls, this.embedded);
+          this.sheets.set(cacheKey, pending);
         }
         try {
           images.set(name, await pending);
         } catch (error) {
           // Retry must issue a new request, never reuse a rejected promise.
-          if (this.sheets.get(name) === pending) this.sheets.delete(name);
+          if (this.sheets.get(cacheKey) === pending) this.sheets.delete(cacheKey);
           throw error;
         }
       }),
     );
     if (signal.aborted) throw new Error('Stopped loading illustrations');
     const pieces: Cut[] = [];
-    const ground = bitmap(groundImage(index, recipe.floor));
+    const ground = bitmap(groundImage(index, recipe.floor, recipe.paintGround, recipe.groundBorder));
     // Walk the same scene instructions as the live book, without drawing a frame.
     // Only the trimmed textures and vertex buffers cross the worker boundary.
-    const scene = new Diorama(index, recipe.floor, recipe.spread, (source, p, key) => {
-      const original = typeof source === 'string' ? printOf(source, images) : source;
-      const limit = Math.min(1360, Math.max(164, Math.ceil(340 * Math.max(Math.abs(p.w), p.h))));
-      pieces.push(cutFace(key, original, p.rim ?? 2, limit, !!p.duplex));
-      return undefined;
-    });
+    const scene = new Diorama<string>(
+      index,
+      recipe.floor,
+      recipe.spread,
+      (source, p, key) => {
+        const original =
+          typeof source === 'string' ? printOf(source, images, recipe.atlas, recipe.joints) : source;
+        const limit = Math.min(1360, Math.max(164, Math.ceil(340 * Math.max(Math.abs(p.w), p.h))));
+        pieces.push(cutFace(key, original, p.rim ?? 2, limit, !!p.duplex));
+        return undefined;
+      },
+      undefined,
+      recipe.lighting,
+    );
     try {
       compose(scene, recipe);
       return { index, ground, pieces };

@@ -79,7 +79,15 @@ export const art = {
 
 export type Illustration = keyof typeof art;
 export type Sheet = (typeof art)[Illustration][0];
-export const sheetPath = (sheet: Sheet) => resource(`/paper/${sheet}.webp`);
+/** 单张精灵裁切矩形：[图集键, 左, 上, 右, 下] */
+export type AtlasEntry = readonly [sheet: string, left: number, top: number, right: number, bottom: number];
+export type AtlasMap = Record<string, AtlasEntry>;
+export type JointsMap = Record<string, string>;
+export type SheetUrlMap = Record<string, string>;
+
+/** 解析图集资源路径：优先使用按书声明的 sheetUrls，否则回退到全局 /paper/<sheet>.webp */
+export const sheetPath = (sheet: string, sheetUrls?: SheetUrlMap) =>
+  resource(sheetUrls?.[sheet] ?? `/paper/${sheet}.webp`);
 
 export type PaperImage = HTMLCanvasElement | HTMLImageElement | ImageBitmap | OffscreenCanvas;
 export type PaperContext = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
@@ -140,19 +148,28 @@ const joints: Partial<Record<Illustration, string>> = {
   rightWing: 'M560 30H380L296 228L300 333L320 485H560Z',
 };
 
-export function printOf(name: Illustration, images: ReadonlyMap<Sheet, PaperImage>): Print {
-  const [sheet, ...bounds] = art[name];
+/** 从本地按书图集或全局图集中裁切指定精灵（若声明关节路径则应用 Path2D 遮罩） */
+export function printOf(
+  name: string,
+  images: ReadonlyMap<string, PaperImage>,
+  customAtlas?: AtlasMap,
+  customJoints?: JointsMap,
+): Print {
+  const custom = customAtlas?.[name];
+  const entry: AtlasEntry | undefined =
+    custom ?? (Object.hasOwn(art, name) ? art[name as Illustration] : undefined);
+  if (!entry) throw new Error(`Missing illustration entry: ${name}`);
+  const [sheet, x, y, r, b] = entry;
   const image = images.get(sheet);
   if (!image) throw new Error(`Missing illustration sheet: ${sheet}`);
-  const seam = joints[name];
+  const seam = custom ? customJoints?.[name] : joints[name as Illustration];
   if (seam) {
-    const [x, y, r, b] = bounds;
     return paint(r - x, b - y, (c) => {
       c.clip(new Path2D(seam));
       c.drawImage(image, x, y, r - x, b - y, 0, 0, r - x, b - y);
     });
   }
-  return { image, bounds };
+  return { image, bounds: [x, y, r, b] };
 }
 
 export function pigment(image: PaperImage) {

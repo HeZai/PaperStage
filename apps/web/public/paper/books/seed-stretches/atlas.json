@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "seed-stretches",
+  "sheets": {
+    "sheet-1": {
+      "path": "/paper/books/seed-stretches/sheet-1.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 382326,
+      "webpQuality": 86
+    }
+  },
+  "sprites": {
+    "seed-whole": {
+      "sheet": "sheet-1",
+      "x": 20,
+      "y": 59,
+      "w": 359,
+      "h": 235,
+      "bounds": [
+        20,
+        59,
+        379,
+        294
+      ],
+      "aspect": 1.5277,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "seed-split": {
+      "sheet": "sheet-1",
+      "x": 399,
+      "y": 64,
+      "w": 359,
+      "h": 226,
+      "bounds": [
+        399,
+        64,
+        758,
+        290
+      ],
+      "aspect": 1.5885,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "seed-rooted": {
+      "sheet": "sheet-1",
+      "x": 830,
+      "y": 20,
+      "w": 254,
+      "h": 314,
+      "bounds": [
+        830,
+        20,
+        1084,
+        334
+      ],
+      "aspect": 0.8089,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "root-segment": {
+      "sheet": "sheet-1",
+      "x": 1257,
+      "y": 20,
+      "w": 158,
+      "h": 314,
+      "bounds": [
+        1257,
+        20,
+        1415,
+        334
+      ],
+      "aspect": 0.5032,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "shoot-hook": {
+      "sheet": "sheet-1",
+      "x": 132,
+      "y": 354,
+      "w": 135,
+      "h": 314,
+      "bounds": [
+        132,
+        354,
+        267,
+        668
+      ],
+      "aspect": 0.4299,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "seedling-leaves": {
+      "sheet": "sheet-1",
+      "x": 399,
+      "y": 357,
+      "w": 359,
+      "h": 308,
+      "bounds": [
+        399,
+        357,
+        758,
+        665
+      ],
+      "aspect": 1.1656,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "ladybug": {
+      "sheet": "sheet-1",
+      "x": 778,
+      "y": 360,
+      "w": 359,
+      "h": 301,
+      "bounds": [
+        778,
+        360,
+        1137,
+        661
+      ],
+      "aspect": 1.1927,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "snail-brown": {
+      "sheet": "sheet-1",
+      "x": 1157,
+      "y": 407,
+      "w": 359,
+      "h": 208,
+      "bounds": [
+        1157,
+        407,
+        1516,
+        615
+      ],
+      "aspect": 1.726,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "sunflower-tall": {
+      "sheet": "sheet-1",
+      "x": 99,
+      "y": 688,
+      "w": 201,
+      "h": 314,
+      "bounds": [
+        99,
+        688,
+        300,
+        1002
+      ],
+      "aspect": 0.6401,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "rain-cloud": {
+      "sheet": "sheet-1",
+      "x": 418,
+      "y": 688,
+      "w": 321,
+      "h": 314,
+      "bounds": [
+        418,
+        688,
+        739,
+        1002
+      ],
+      "aspect": 1.0223,
+      "mainComponentRatio": 0.9925,
+      "components": 2
+    },
+    "purple-wildflower": {
+      "sheet": "sheet-1",
+      "x": 814,
+      "y": 688,
+      "w": 286,
+      "h": 314,
+      "bounds": [
+        814,
+        688,
+        1100,
+        1002
+      ],
+      "aspect": 0.9108,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "golden-sun": {
+      "sheet": "sheet-1",
+      "x": 1178,
+      "y": 688,
+      "w": 317,
+      "h": 314,
+      "bounds": [
+        1178,
+        688,
+        1495,
+        1002
+      ],
+      "aspect": 1.0096,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    }
+  }
+}

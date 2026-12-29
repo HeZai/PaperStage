@@ -4,6 +4,7 @@ import { useReaderStore } from '../../store/useReaderStore.ts';
 import { clamp01, smoothstep } from '../pageCurve.ts';
 import { Press } from './press.ts';
 import type { PrintedScene } from './printRun.ts';
+import { getBookStageModule } from './bookRegistry.ts';
 import { Diorama, type Handle } from './diorama.ts';
 import { compose, plan } from './scenes.ts';
 import { PaperStock } from './stock.ts';
@@ -13,16 +14,30 @@ import { Motion, TurnTravel } from './motion.ts';
 
 const folded: Record<string, number> = {};
 
+const DEFAULT_SKY = new THREE.Color(0xfffaf3);
+const DEFAULT_TWILIGHT = new THREE.Color(0xacaed4);
+const DEFAULT_SUN = new THREE.Color(0xfff8eb);
+const DEFAULT_MOON = new THREE.Color(0xd4dcff);
+
+export interface ResolvedLighting {
+  ambient: THREE.Color;
+  key: THREE.Color;
+  ambientIntensity: number;
+  keyIntensity: number;
+}
+
 export type PageStatus = 'ready' | 'loading' | 'error';
 export type SceneChange = (scene: Diorama | null) => void;
 
 export class Theatre {
   readonly root = new THREE.Group();
-  readonly volume = new Volume();
+  readonly volume: Volume;
   readonly pointer = new THREE.Vector2();
   readonly reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   current: Diorama | null = null;
   dusk = 0;
+  /** 按书/按页插值后的自定义 3D 光照（为空时 WebGLDisplay 沿用默认 Pip 光照） */
+  lighting: ResolvedLighting | null = null;
   width = 0;
   unit = 1;
   height = 0;
@@ -34,8 +49,20 @@ export class Theatre {
   }
   private failed = new Set<number>();
   private scenes = new Map<number, Diorama>();
-  private readonly bindingBytes = PaperStock.measure(this.volume.root).bytes;
+  private readonly bindingBytes: number;
   private readonly shelf = new Map<number, PaperStock>();
+  /** 复用颜色计算缓冲，避免渲染循环内逐帧分配对象 */
+  private readonly lightA = new THREE.Color();
+  private readonly lightB = new THREE.Color();
+  private readonly keyA = new THREE.Color();
+  private readonly keyB = new THREE.Color();
+  private readonly tmpColor = new THREE.Color();
+  private readonly blendedLight: ResolvedLighting = {
+    ambient: new THREE.Color(),
+    key: new THREE.Color(),
+    ambientIntensity: 2.36,
+    keyIntensity: 1.52,
+  };
   get stock(): ReadonlyMap<number, PaperStock> {
     return this.shelf;
   }
@@ -71,6 +98,8 @@ export class Theatre {
     private invalidate: () => void,
     private setStatus: (state: PageStatus) => void,
   ) {
+    this.volume = new Volume(getBookStageModule(manifest.id)?.bindingTheme);
+    this.bindingBytes = PaperStock.measure(this.volume.root).bytes;
     this.root.add(this.volume.root);
     this.resize(host.clientWidth, host.clientHeight);
     this.press = new Press(
@@ -85,6 +114,55 @@ export class Theatre {
       },
     );
     this.retain(-1, -1, false);
+  }
+
+  /** 将单个 Diorama 的光照定义（含 dusk 混合）解析写入目标色值与强度 */
+  private sampleLighting(
+    set: Diorama,
+    ambientOut: THREE.Color,
+    keyOut: THREE.Color,
+  ): { ambientIntensity: number; keyIntensity: number } {
+    const cfg = set.lighting;
+    if (!cfg) {
+      ambientOut.lerpColors(DEFAULT_SKY, DEFAULT_TWILIGHT, set.dusk);
+      keyOut.lerpColors(DEFAULT_SUN, DEFAULT_MOON, set.dusk);
+      return { ambientIntensity: 2.36, keyIntensity: 1.52 };
+    }
+    ambientOut.set(cfg.ambient);
+    if (cfg.duskAmbient !== undefined && set.dusk > 0) {
+      this.tmpColor.set(cfg.duskAmbient);
+      ambientOut.lerp(this.tmpColor, set.dusk);
+    }
+    keyOut.set(cfg.key);
+    if (cfg.duskKey !== undefined && set.dusk > 0) {
+      this.tmpColor.set(cfg.duskKey);
+      keyOut.lerp(this.tmpColor, set.dusk);
+    }
+    return {
+      ambientIntensity: cfg.ambientIntensity ?? 2.36,
+      keyIntensity: cfg.keyIntensity ?? 1.52,
+    };
+  }
+
+  private syncLighting(source: Diorama, target?: Diorama, blend = 0) {
+    if (!source.lighting && !target?.lighting) {
+      this.lighting = null;
+      return;
+    }
+    const a = this.sampleLighting(source, this.lightA, this.keyA);
+    if (!target || blend <= 0) {
+      this.blendedLight.ambient.copy(this.lightA);
+      this.blendedLight.key.copy(this.keyA);
+      this.blendedLight.ambientIntensity = a.ambientIntensity;
+      this.blendedLight.keyIntensity = a.keyIntensity;
+    } else {
+      const b = this.sampleLighting(target, this.lightB, this.keyB);
+      this.blendedLight.ambient.lerpColors(this.lightA, this.lightB, blend);
+      this.blendedLight.key.lerpColors(this.keyA, this.keyB, blend);
+      this.blendedLight.ambientIntensity = a.ambientIntensity + (b.ambientIntensity - a.ambientIntensity) * blend;
+      this.blendedLight.keyIntensity = a.keyIntensity + (b.keyIntensity - a.keyIntensity) * blend;
+    }
+    this.lighting = this.blendedLight;
   }
 
   returnToSource() {
@@ -118,6 +196,7 @@ export class Theatre {
         return part;
       },
       ground,
+      recipe.lighting,
     );
     try {
       compose(set, recipe);
@@ -127,8 +206,10 @@ export class Theatre {
     }
     set.onEffect = (sound) => {
       const s = useReaderStore.getState();
-      if (!s.turnState.active && s.currentSpreadIndex === index)
-        getAudioMixer().playSfx(sound, s.readingMode === 'auto-read' ? 0.52 : 1);
+      if (!s.turnState.active && s.currentSpreadIndex === index) {
+        const mixer = getAudioMixer() as { playSfx: (id: string, scale?: number) => void };
+        mixer.playSfx(sound, s.readingMode === 'auto-read' ? 0.52 : 1);
+      }
     };
     this.failed.delete(index);
     set.root.visible = false;
@@ -280,6 +361,7 @@ export class Theatre {
       const arriving = s.readingMode === 'auto-read' ? folded : s.mechanismProgress;
       target.step(this.time, dt, clamp01((t - 0.755) / 0.245), arriving, null, true);
       this.dusk = source.dusk * (1 - spin) + target.dusk * spin;
+      this.syncLighting(source, target, spin);
       s.stepTurnAnimation(reduced ? 2 : dt, t);
     } else {
       this.turnSound = 0;
@@ -300,6 +382,7 @@ export class Theatre {
       }
       source.step(this.time, dt, 1, s.mechanismProgress, s.activeMechanismDragId, reduced);
       this.dusk = source.dusk;
+      this.syncLighting(source);
     }
     const visible = turning ? null : source;
     if (this.current !== visible) {

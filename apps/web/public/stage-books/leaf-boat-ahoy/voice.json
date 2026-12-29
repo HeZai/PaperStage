@@ -1,0 +1,303 @@
+{
+  "slug": "leaf-boat-ahoy",
+  "audio": "/stage-books/leaf-boat-ahoy/voice.mp3",
+  "sampleRate": 24000,
+  "durationMs": 90365,
+  "wordStarts": {
+    "en1": [
+      0,
+      1205,
+      1664,
+      2135,
+      2304
+    ],
+    "en2": [
+      0,
+      705,
+      1486,
+      1966,
+      2195
+    ],
+    "en3": [
+      0,
+      305,
+      911,
+      2345,
+      2968,
+      3518,
+      3711
+    ],
+    "en4": [
+      0,
+      355,
+      1315,
+      1805,
+      2105,
+      2755
+    ],
+    "en5": [
+      0,
+      540,
+      1560,
+      2003
+    ],
+    "en6": [
+      0,
+      441,
+      1325,
+      1585,
+      2305
+    ]
+  },
+  "clips": {
+    "en1": [
+      0,
+      2785
+    ],
+    "en2": [
+      2905,
+      3155
+    ],
+    "en3": [
+      6180,
+      4335
+    ],
+    "en4": [
+      10635,
+      3705
+    ],
+    "en5": [
+      14460,
+      2640
+    ],
+    "en6": [
+      17220,
+      3285
+    ],
+    "word-ant": [
+      20625,
+      744
+    ],
+    "word-hops": [
+      21489,
+      724
+    ],
+    "word-onto": [
+      22333,
+      774
+    ],
+    "word-a": [
+      23227,
+      704
+    ],
+    "word-leaf": [
+      24051,
+      464
+    ],
+    "word-let's": [
+      24635,
+      874
+    ],
+    "word-go": [
+      25629,
+      754
+    ],
+    "word-see": [
+      26503,
+      754
+    ],
+    "word-the": [
+      27377,
+      704
+    ],
+    "word-lotus": [
+      28201,
+      1014
+    ],
+    "word-wind": [
+      29335,
+      774
+    ],
+    "word-stops": [
+      30229,
+      1084
+    ],
+    "word-so": [
+      31433,
+      774
+    ],
+    "word-does": [
+      32327,
+      764
+    ],
+    "word-boat": [
+      33211,
+      764
+    ],
+    "word-twig": [
+      34095,
+      794
+    ],
+    "word-makes": [
+      35009,
+      904
+    ],
+    "word-fine": [
+      36033,
+      874
+    ],
+    "word-paddle": [
+      37027,
+      804
+    ],
+    "word-left": [
+      37951,
+      844
+    ],
+    "word-right": [
+      38915,
+      864
+    ],
+    "word-we're": [
+      39899,
+      864
+    ],
+    "word-here": [
+      40883,
+      384
+    ],
+    "word-flower": [
+      41387,
+      804
+    ],
+    "word-opens": [
+      42311,
+      844
+    ],
+    "prompt-1": [
+      43275,
+      2720
+    ],
+    "prompt-2": [
+      46115,
+      2430
+    ],
+    "prompt-3": [
+      48665,
+      2000
+    ],
+    "prompt-4": [
+      50785,
+      2070
+    ],
+    "prompt-5": [
+      52975,
+      2910
+    ],
+    "prompt-6": [
+      56005,
+      2250
+    ],
+    "success-1": [
+      58375,
+      3020
+    ],
+    "success-2": [
+      61515,
+      2820
+    ],
+    "success-3": [
+      64455,
+      3190
+    ],
+    "success-4": [
+      67765,
+      2650
+    ],
+    "success-5": [
+      70535,
+      3050
+    ],
+    "success-6": [
+      73705,
+      3330
+    ],
+    "char-1": [
+      77155,
+      3530
+    ],
+    "char-2": [
+      80805,
+      5100
+    ],
+    "char-3": [
+      86025,
+      4220
+    ]
+  },
+  "texts": {
+    "ant hops onto a leaf": "en1",
+    "let's go see the lotus": "en2",
+    "the wind stops so does the boat": "en3",
+    "a twig makes a fine paddle": "en4",
+    "paddle left paddle right": "en5",
+    "we're here the flower opens": "en6",
+    "ant": "word-ant",
+    "hops": "word-hops",
+    "onto": "word-onto",
+    "a": "word-a",
+    "leaf": "word-leaf",
+    "let's": "word-let's",
+    "go": "word-go",
+    "see": "word-see",
+    "the": "word-the",
+    "lotus": "word-lotus",
+    "wind": "word-wind",
+    "stops": "word-stops",
+    "so": "word-so",
+    "does": "word-does",
+    "boat": "word-boat",
+    "twig": "word-twig",
+    "makes": "word-makes",
+    "fine": "word-fine",
+    "paddle": "word-paddle",
+    "left": "word-left",
+    "right": "word-right",
+    "we're": "word-we're",
+    "here": "word-here",
+    "flower": "word-flower",
+    "opens": "word-opens",
+    "tap the green leaf hop aboard": "prompt-1",
+    "slide the leaf boat to sail": "prompt-2",
+    "look in the still water": "prompt-3",
+    "lift up the twig paddle": "prompt-4",
+    "spin to paddle left and right": "prompt-5",
+    "open the giant pink lotus": "prompt-6",
+    "boing ant is on the leaf boat": "success-1",
+    "ahoy off to see the pink lotus": "success-2",
+    "look an upside-down red cap": "success-3",
+    "hooray a fine twig paddle": "success-4",
+    "row row look at the ripples": "success-5",
+    "ta-da the big lotus blooms": "success-6",
+    "ahoy all aboard my green leaf boat": "char-1",
+    "no wind no problem a twig makes a great paddle": "char-2",
+    "whoa look at the giant pink lotus flower": "char-3"
+  },
+  "dialogues": [
+    {
+      "id": "char-1",
+      "speaker": "Ant",
+      "text": "Ahoy! All aboard my green leaf boat!"
+    },
+    {
+      "id": "char-2",
+      "speaker": "Ant",
+      "text": "No wind? No problem! A twig makes a great paddle!"
+    },
+    {
+      "id": "char-3",
+      "speaker": "Ant",
+      "text": "Whoa! Look at the giant pink lotus flower!"
+    }
+  ]
+}

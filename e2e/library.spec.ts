@@ -2,6 +2,7 @@ import { expect, type Page } from '@playwright/test';
 import { picture } from './picture.ts';
 import type { SpreadSpec } from '@paperstage/schema';
 import {
+  bundled,
   current,
   disallowedPrint,
   doTask,
@@ -12,6 +13,7 @@ import {
   part,
   prev,
   stage,
+  stageBooks,
   test,
   type Book,
 } from './library.ts';
@@ -162,11 +164,25 @@ test('@regression launch the pop-up from the 50-book shelf and return without mi
   const link = page.getByRole('link', { name: /Pip.s Honey Picnic/ });
   await expect(link).toBeVisible();
   expect(await link.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  // 校验主书架 3D 机关书入口区已列出全部新增纯英文 3D 机关书直达链接且未提前拉取 /stage/ 资源
+  for (const entry of stageBooks) {
+    const bookLink = page.locator(`a[href="/stage/?book=${entry.slug}"]`);
+    await expect(bookLink).toHaveCount(1);
+    await expect(bookLink).toBeVisible();
+  }
   expect(requests).toEqual([]);
   await link.click();
   await current(page, 'cover');
   await page.getByRole('button', { name: 'Bookshelf' }).click();
-  await expect(page.locator('[data-book]')).toHaveCount(1);
+  const shelf = page.getByTestId('bookshelf-selector');
+  await expect(shelf).toBeVisible();
+  // 校验 /stage/ 书架精确列出 Pip + 全部新增 3D 机关书，且书架弹窗纯英文无中文/拼音
+  await expect(shelf.locator('[data-book]')).toHaveCount(1 + stageBooks.length);
+  await expect(shelf.locator(`[data-book="${bundled.slug}"]`)).toBeVisible();
+  for (const entry of stageBooks) {
+    await expect(shelf.locator(`[data-book="${entry.slug}"]`)).toBeVisible();
+  }
+  expect(await shelf.textContent()).not.toMatch(disallowedPrint);
   await page.getByRole('link', { name: 'Back to Little Fox Library' }).click();
   await expect(page.locator('.volume')).toHaveCount(50);
 });

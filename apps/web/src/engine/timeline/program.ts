@@ -1,11 +1,18 @@
 import type { SpreadSpec, TimelineCue } from '@paperstage/schema';
 import { pipsHoneyPicnicManifest } from '../../data/pipsHoneyPicnic.ts';
+import { encodeClipUrl } from '../audio/voice.ts';
 
 export interface Line {
   atMs: number;
   durationMs: number;
   text: string;
   url?: string;
+  /** 共享语音雪碧图中的切片起点（秒）。 */
+  clipStartSec?: number;
+  /** 共享语音雪碧图中的切片时长（秒）。 */
+  clipDurationSec?: number;
+  /** 关联音轨 ID，用于 E2E 音频探针识别。 */
+  trackId?: string;
   volume?: number;
 }
 
@@ -17,8 +24,7 @@ export interface Program {
 
 type Highlight = Extract<TimelineCue, { action: 'highlight-sentence' }>;
 
-/** Some offline exports split a recorded page at punctuation. Keep each
- * sentence ID and its own local clock while playing the uninterrupted take. */
+/** 部分离线导出会按标点拆句，此处保留各自句 ID 与局部时钟，同时播放连续整段录音。 */
 function withRecording(spread: SpreadSpec, recorded: SpreadSpec): Program {
   const take = recorded.audioTracks[0]!;
   const beats = recorded.sentences[0]!.words;
@@ -54,7 +60,7 @@ function withRecording(spread: SpreadSpec, recorded: SpreadSpec): Program {
       sentences,
       autoPlayTimeline: { ...recorded.autoPlayTimeline, cues: cues.sort((a, b) => a.atMs - b.atMs) },
     },
-    lines: [{ atMs: 0, durationMs: take.durationMs, url: take.src, text: recorded.sentences[0]!.text }],
+    lines: [{ atMs: 0, durationMs: take.durationMs, url: take.src, trackId: take.id, text: recorded.sentences[0]!.text }],
   };
 }
 
@@ -71,7 +77,10 @@ export function programFor(spread: SpreadSpec, offline = false): Program {
       return withRecording(spread, recorded);
   }
   const task = spread.interactiveTask;
-  const prompt = offline ? undefined : spread.audioTracks.find((t) => t.id === task?.promptAudioTrackId)?.src;
+  const promptTrack = offline ? undefined : spread.audioTracks.find((t) => t.id === task?.promptAudioTrackId);
+  const prompt = promptTrack
+    ? encodeClipUrl(promptTrack.src, promptTrack.startMs, promptTrack.durationMs, promptTrack.id)
+    : undefined;
   const cues = [...spread.autoPlayTimeline.cues];
   const lines: Line[] = [];
   let next = 0;
@@ -84,9 +93,13 @@ export function programFor(spread: SpreadSpec, offline = false): Program {
     const atMs = play?.atMs ?? hl?.atMs ?? next;
     const durationMs = track?.durationMs ?? (sentence.words.at(-1)?.endMs ?? 1200) + 120;
     if (!hl) cues.push({ id: 'line-' + i, action: 'highlight-sentence', atMs, sentenceId: sentence.id });
+    const hasSlice = !offline && track?.startMs !== undefined;
     lines.push({
       text: sentence.text,
       url: offline ? undefined : track?.src,
+      clipStartSec: hasSlice ? track.startMs! / 1000 : undefined,
+      clipDurationSec: hasSlice ? track.durationMs / 1000 : undefined,
+      trackId: track?.id,
       atMs,
       durationMs,
       volume: track?.volume,

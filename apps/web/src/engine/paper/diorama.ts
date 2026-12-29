@@ -2,6 +2,7 @@ import * as THREE from 'three/src/Three.Core.js';
 import type { CharacterSpec, HotspotSpec, MechanismSpec, SpreadSpec } from '@paperstage/schema';
 import { clamp01, smoothstep } from '../pageCurve.ts';
 import { type Illustration, type Print, type PaperImage, release, pigment, paint } from './art.ts';
+import type { BookLighting } from './bookTypes.ts';
 import { type Die, paperGeometry, paperInk } from './dieCut.ts';
 import { Motion, hop } from './motion.ts';
 import { type Floor } from './paint.ts';
@@ -51,7 +52,7 @@ export interface Placement {
   duplex?: boolean;
 }
 
-function artSize(source: Illustration | Print) {
+function artSize(source: string | Print) {
   return typeof source === 'string' ? source : source.bounds.join('-');
 }
 
@@ -60,15 +61,22 @@ export interface Cut {
   image: PaperImage;
   key: string;
 }
-export type CutProvider = (source: Illustration | Print, p: Placement, key: string) => Cut | undefined;
+/** 模切供给回调：默认收窄为全局 Illustration 兼容既有测试，传入 <string> 时可接受任意按书自定义精灵 key */
+export type CutProvider<K extends string = Illustration> = (
+  source: K | Print,
+  p: Placement,
+  key: string,
+) => Cut | undefined;
 
-export class Diorama {
+export class Diorama<K extends string = Illustration> {
   readonly root = new THREE.Group();
   readonly handles = new Map<string, Handle>();
   readonly ground: THREE.Texture;
   readonly index: number;
   readonly floor: Floor;
   readonly spread?: SpreadSpec;
+  /** 可选：本页自定义 3D 光照色温配置 */
+  readonly lighting?: BookLighting;
   private motions = new Map<string, Motion>();
   private response = new Map<string, number>();
   private wrapping = new Set<string>();
@@ -76,12 +84,14 @@ export class Diorama {
   private updates: Update[] = [];
   private shadows: Update[] = [];
   dusk = 0;
-  onEffect?: (sound: 'splash') => void;
+  /** 场景动画事件音效回调（支持任意公共或按书专属 SFX ID） */
+  onEffect?: (sound: string) => void;
   private resources = new Set<{ dispose(): void }>();
   private cutouts = new Map<string, Card>();
-  private cut: CutProvider;
+  private cut: CutProvider<string>;
   private shadow?: THREE.Texture;
   private lightMap?: THREE.Texture;
+  private tintedLightMaps = new Map<string, THREE.Texture>();
   private frame: Frame = {
     open: 1,
     time: 0,
@@ -95,14 +105,16 @@ export class Diorama {
     index: number,
     floor: Floor,
     spread: SpreadSpec | undefined,
-    cut: CutProvider,
+    cut: CutProvider<K>,
     ground?: PaperImage,
+    lighting?: BookLighting,
   ) {
     this.index = index;
     this.floor = floor;
+    this.lighting = lighting;
     this.root.name = spread?.id ?? 'cover';
     this.spread = spread;
-    this.cut = cut;
+    this.cut = cut as CutProvider<string>;
     this.ground = this.keep(ground ? pigment(ground) : new THREE.Texture());
     this.ground.anisotropy = 4;
     if (ground) this.keep({ dispose: () => release(ground) });
@@ -200,8 +212,13 @@ export class Diorama {
     return m as Extract<MechanismSpec, { type: T }>;
   }
 
+  /** 触发场景事件音效（由 Theatre 桥接到 AudioMixer） */
+  emitEffect(sound: string) {
+    this.onEffect?.(sound);
+  }
+
   /** Each illustration has a true pivot at its foot. Nested pieces inherit a common hinge. */
-  card(art: Illustration | Print, p: Placement) {
+  card(art: string | Print, p: Placement) {
     const { x, z, w, h, parent, yaw = 0, tilt = 0, lean = -0.09, shadow = true, contact = 0, rim = 2 } = p;
     const key = typeof art === 'string' ? art + rim + !!p.duplex : null;
     let card = key ? this.cutouts.get(key)?.clone(false) : undefined;
@@ -301,6 +318,38 @@ export class Diorama {
     return light;
   }
 
+  /** 按色标定制的径向柔光晕（适合月光、深海光束、台灯暖晕、信号红光），同色标共享一张纹理 */
+  tintedGlow(
+    parent: THREE.Object3D,
+    x: number,
+    y: number,
+    z: number,
+    size: number,
+    stops: readonly [number, string][],
+  ) {
+    const key = stops.map(([at, col]) => `${at}:${col}`).join('|');
+    let tex = this.tintedLightMaps.get(key);
+    if (!tex) {
+      const light = paint(128, 128, (c) => {
+        const g = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+        for (const [at, col] of stops) g.addColorStop(at, col);
+        c.fillStyle = g;
+        c.fillRect(0, 0, 128, 128);
+      });
+      tex = this.keep(this.ground.image ? pigment(light.image) : new THREE.Texture());
+      this.tintedLightMaps.set(key, tex);
+    }
+    const ink = this.keep(
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0 }),
+    );
+    const light = new THREE.Mesh(this.keep(new THREE.PlaneGeometry()), ink);
+    light.position.set(x, y, z);
+    light.scale.set(size, size, 1);
+    light.raycast = () => {};
+    parent.add(light);
+    return light;
+  }
+
   /** Map real mesh hits and the keyboard/touch anchor to the same story event. */
   bind(object: THREE.Object3D, id: string, label: string, at = [0, 0.5, 0], link?: string): Handle {
     const anchor = new THREE.Object3D();
@@ -327,6 +376,7 @@ export class Diorama {
     this.resources.clear();
     this.handles.clear();
     this.cutouts.clear();
+    this.tintedLightMaps.clear();
 
     this.updates.length = 0;
     this.shadows.length = 0;

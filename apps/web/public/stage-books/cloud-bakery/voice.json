@@ -1,0 +1,297 @@
+{
+  "slug": "cloud-bakery",
+  "audio": "/stage-books/cloud-bakery/voice.mp3",
+  "sampleRate": 24000,
+  "durationMs": 88151,
+  "wordStarts": {
+    "en1": [
+      0,
+      1200,
+      1975,
+      2271,
+      2695
+    ],
+    "en2": [
+      0,
+      888,
+      1825,
+      2031,
+      2638
+    ],
+    "en3": [
+      0,
+      668,
+      1265,
+      2285,
+      2728
+    ],
+    "en4": [
+      0,
+      1140,
+      1400,
+      2105,
+      2745,
+      2976
+    ],
+    "en5": [
+      0,
+      1075,
+      1305,
+      2105,
+      2721
+    ],
+    "en6": [
+      0,
+      985,
+      1285,
+      1955,
+      2485
+    ]
+  },
+  "clips": {
+    "en1": [
+      0,
+      3440
+    ],
+    "en2": [
+      3560,
+      3830
+    ],
+    "en3": [
+      7510,
+      3785
+    ],
+    "en4": [
+      11415,
+      3745
+    ],
+    "en5": [
+      15280,
+      3265
+    ],
+    "en6": [
+      18665,
+      3330
+    ],
+    "word-bunny": [
+      22115,
+      854
+    ],
+    "word-opens": [
+      23089,
+      844
+    ],
+    "word-her": [
+      24053,
+      664
+    ],
+    "word-little": [
+      24837,
+      874
+    ],
+    "word-bakery": [
+      25831,
+      754
+    ],
+    "word-she": [
+      26705,
+      734
+    ],
+    "word-kneads": [
+      27559,
+      934
+    ],
+    "word-a": [
+      28613,
+      704
+    ],
+    "word-cloud": [
+      29437,
+      594
+    ],
+    "word-the": [
+      30151,
+      704
+    ],
+    "word-dough": [
+      30975,
+      444
+    ],
+    "word-grows": [
+      31539,
+      834
+    ],
+    "word-and": [
+      32493,
+      484
+    ],
+    "word-ding": [
+      33097,
+      614
+    ],
+    "word-bread": [
+      33831,
+      564
+    ],
+    "word-is": [
+      34515,
+      524
+    ],
+    "word-ready": [
+      35159,
+      494
+    ],
+    "word-oh": [
+      35773,
+      384
+    ],
+    "word-buns": [
+      36277,
+      684
+    ],
+    "word-float": [
+      37081,
+      394
+    ],
+    "word-away": [
+      37595,
+      614
+    ],
+    "word-breakfast": [
+      38329,
+      924
+    ],
+    "word-here": [
+      39373,
+      384
+    ],
+    "word-birds": [
+      39877,
+      854
+    ],
+    "prompt-1": [
+      40851,
+      2100
+    ],
+    "prompt-2": [
+      43071,
+      2730
+    ],
+    "prompt-3": [
+      45921,
+      2930
+    ],
+    "prompt-4": [
+      48971,
+      2450
+    ],
+    "prompt-5": [
+      51541,
+      3010
+    ],
+    "prompt-6": [
+      54671,
+      2730
+    ],
+    "success-1": [
+      57521,
+      3480
+    ],
+    "success-2": [
+      61121,
+      3220
+    ],
+    "success-3": [
+      64461,
+      3220
+    ],
+    "success-4": [
+      67801,
+      3140
+    ],
+    "success-5": [
+      71061,
+      2850
+    ],
+    "success-6": [
+      74031,
+      3200
+    ],
+    "char-1": [
+      77351,
+      3170
+    ],
+    "char-2": [
+      80641,
+      3610
+    ],
+    "char-3": [
+      84371,
+      3660
+    ]
+  },
+  "texts": {
+    "bunny opens her little bakery": "en1",
+    "she kneads a little cloud": "en2",
+    "the dough grows and grows": "en3",
+    "ding the cloud bread is ready": "en4",
+    "oh the buns float away": "en5",
+    "breakfast is here little birds": "en6",
+    "bunny": "word-bunny",
+    "opens": "word-opens",
+    "her": "word-her",
+    "little": "word-little",
+    "bakery": "word-bakery",
+    "she": "word-she",
+    "kneads": "word-kneads",
+    "a": "word-a",
+    "cloud": "word-cloud",
+    "the": "word-the",
+    "dough": "word-dough",
+    "grows": "word-grows",
+    "and": "word-and",
+    "ding": "word-ding",
+    "bread": "word-bread",
+    "is": "word-is",
+    "ready": "word-ready",
+    "oh": "word-oh",
+    "buns": "word-buns",
+    "float": "word-float",
+    "away": "word-away",
+    "breakfast": "word-breakfast",
+    "here": "word-here",
+    "birds": "word-birds",
+    "open the bakery shutters": "prompt-1",
+    "slide to knead the soft cloud": "prompt-2",
+    "tap the bowl watch it grow": "prompt-3",
+    "open the oven ding": "prompt-4",
+    "lift the tray watch them float": "prompt-5",
+    "spin the clouds for little birds": "prompt-6",
+    "welcome the cloud bakery is open": "success-1",
+    "squish squish soft cloud dough": "success-2",
+    "poof the dough grew so tall": "success-3",
+    "ding warm golden cloud bread": "success-4",
+    "whoa the cloud buns float away": "success-5",
+    "chirp chirp yummy sky breakfast": "success-6",
+    "good morning come smell the cloud bread": "char-1",
+    "ooh fluffy cloud dough ready to bake": "char-2",
+    "chirp chirp thank you for breakfast": "char-3"
+  },
+  "dialogues": [
+    {
+      "id": "char-1",
+      "speaker": "Bunny Baker",
+      "text": "Good morning! Come smell the cloud bread!"
+    },
+    {
+      "id": "char-2",
+      "speaker": "Bunny Baker",
+      "text": "Ooh, fluffy cloud dough! Ready to bake!"
+    },
+    {
+      "id": "char-3",
+      "speaker": "Bluebird",
+      "text": "Chirp, chirp! Thank you for breakfast!"
+    }
+  ]
+}

@@ -165,7 +165,7 @@ describe('AudioMixer (Web Audio 3-Track Mixer)', () => {
     expect(mixer.isDucked()).toBe(false);
   });
 
-  it('recovers from transient failures and keeps only eight decoded buffers including paper sounds', async () => {
+  it('recovers from transient failures and keeps 16 decoded buffers while pinning paper sounds', async () => {
     vi.useFakeTimers();
     const { ctx } = createMockAudioContext();
     const fetcher = vi.fn(async () => new Response(new Uint8Array([1, 2, 3])));
@@ -179,15 +179,115 @@ describe('AudioMixer (Web Audio 3-Track Mixer)', () => {
     expect(fetcher).toHaveBeenCalledTimes(1);
     vi.advanceTimersByTime(2600);
     expect(await mixer.loadAudioBuffer(bank)).toBe(decoded);
-    for (let i = 0; i < 10; i++) await mixer.loadAudioBuffer(String(i));
+    for (let i = 0; i < 18; i++) await mixer.loadAudioBuffer(String(i));
     await mixer.loadAudioBuffer(bank);
+    // 16 槽缓存中 paper.mp3 常驻，最近 15 个编号（3..17）保留，0..2 已被逐出
     await mixer.loadAudioBuffer('3');
-    expect(fetcher).toHaveBeenCalledTimes(12);
+    expect(fetcher).toHaveBeenCalledTimes(20);
     await mixer.loadAudioBuffer('2');
-    expect(fetcher).toHaveBeenCalledTimes(13);
+    expect(fetcher).toHaveBeenCalledTimes(21);
     mixer.dispose();
     await mixer.loadAudioBuffer(bank);
-    expect(fetcher).toHaveBeenCalledTimes(14);
+    expect(fetcher).toHaveBeenCalledTimes(22);
+  });
+
+  it('supports seamless looping book BGM, crossfade switching, and fallback on load failure', async () => {
+    const { ctx } = createMockAudioContext();
+    const pcm = new Float32Array(24000 * 6);
+    pcm.fill(0.25);
+    const bgmBuffer = {
+      duration: 6,
+      length: pcm.length,
+      sampleRate: 24000,
+      numberOfChannels: 1,
+      getChannelData: () => pcm,
+    } as unknown as AudioBuffer;
+    const fetcher = vi.fn(async (url: string) => {
+      if (url.includes('missing')) return new Response('Not Found', { status: 404 });
+      return new Response(new Uint8Array([1, 2, 3]));
+    }) as unknown as typeof fetch;
+    vi.mocked(ctx.decodeAudioData).mockResolvedValue(bgmBuffer);
+
+    const mixer = new AudioMixer({ audioContext: ctx, fetcher });
+    mixer.startBgm('/stage-books/bear-borrows-the-moon/bgm.mp3');
+    await vi.waitFor(() => {
+      expect(ctx.createBufferSource).toHaveBeenCalledTimes(1);
+    });
+
+    expect(mixer.isBgmRunning()).toBe(true);
+    const bgmSource = vi.mocked(ctx.createBufferSource).mock.results[0]!.value as AudioBufferSourceNode & {
+      loop?: boolean;
+      loopStart?: number;
+      paperStageAudio?: { bus: string; id: string; url: string };
+    };
+    expect(bgmSource.loop).toBe(true);
+    expect(bgmSource.loopStart).toBeGreaterThan(0);
+    expect(bgmSource.paperStageAudio).toEqual({
+      bus: 'bgm',
+      id: '/stage-books/bear-borrows-the-moon/bgm.mp3',
+      url: '/stage-books/bear-borrows-the-moon/bgm.mp3',
+    });
+
+    // 外部 BGM 加载失败时平滑回退到八音盒振荡器
+    mixer.startBgm('/stage-books/missing/bgm.mp3');
+    await vi.waitFor(() => {
+      expect(ctx.createOscillator).toHaveBeenCalled();
+    });
+    mixer.dispose();
+  });
+
+  it('loads book SFX sprite bank, plays sliced clips with metadata, and supports speech clip slices', async () => {
+    const { ctx } = createMockAudioContext();
+    const fetcher = vi.fn(async (url: string) => {
+      if (url.endsWith('sfx.json')) {
+        return new Response(JSON.stringify({ clips: { 'p3-splish': [1200, 750] } }), {
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      return new Response(new Uint8Array([4, 5, 6]));
+    }) as unknown as typeof fetch;
+    vi.mocked(ctx.decodeAudioData).mockResolvedValue({ duration: 40 } as AudioBuffer);
+
+    const mixer = new AudioMixer({ audioContext: ctx, fetcher });
+    await mixer.loadSfxBank(
+      'bear-borrows-the-moon',
+      '/stage-books/bear-borrows-the-moon/sfx.json',
+      '/stage-books/bear-borrows-the-moon/sfx.mp3',
+    );
+
+    mixer.playSfx('p3-splish', 0.8);
+    expect(ctx.createBufferSource).toHaveBeenCalledTimes(1);
+    const sfxSource = vi.mocked(ctx.createBufferSource).mock.results[0]!.value as AudioBufferSourceNode & {
+      paperStageAudio?: { bus: string; id: string; url: string };
+    };
+    expect(sfxSource.start).toHaveBeenCalledWith(1.0, expect.closeTo(1.2, 2), expect.closeTo(0.75, 2));
+    expect(sfxSource.paperStageAudio).toEqual({
+      bus: 'sfx',
+      id: 'p3-splish',
+      url: '/stage-books/bear-borrows-the-moon/sfx.mp3',
+    });
+
+    const speechRes = await mixer.playSpeech({
+      url: '/stage-books/bear-borrows-the-moon/voice.mp3',
+      text: 'Splish! Bear scoops up some water.',
+      clipStartSec: 8.05,
+      clipDurationSec: 3.965,
+      trackId: 'en3',
+    });
+    expect(speechRes.usedFallback).toBe(false);
+    expect(speechRes.durationMs).toBe(3965);
+    const speechSource = vi.mocked(ctx.createBufferSource).mock.results[1]!.value as AudioBufferSourceNode & {
+      paperStageAudio?: { bus: string; id: string; url: string };
+    };
+    expect(speechSource.start).toHaveBeenCalledWith(0, expect.closeTo(8.05, 2), expect.closeTo(3.965, 2));
+    expect(speechSource.paperStageAudio).toEqual({
+      bus: 'speech',
+      id: 'en3',
+      url: '/stage-books/bear-borrows-the-moon/voice.mp3',
+    });
+
+    mixer.clearSfxBank();
+    mixer.dispose();
   });
 
   it('does not revive a stale fetch after disposal', async () => {
@@ -272,5 +372,55 @@ describe('AudioMixer (Web Audio 3-Track Mixer)', () => {
     expect(() => mixer.playSfx('page-turn')).not.toThrow();
     expect(() => mixer.playSfx('sparkle')).not.toThrow();
     expect(estimateSpeechDurationMs('sun', 0.75)).toBeGreaterThan(700);
+  });
+
+  it('resolves book voice bank clips by text, id, and #clip URL fragments', async () => {
+    const { loadVoiceBank, clearVoiceBank, voiceClip, encodeClipUrl, parseClipUrl } = await import('../voice.ts');
+    const fetcher = vi.fn(async () =>
+      new Response(
+        JSON.stringify({
+          clips: {
+            en1: [0, 3200],
+            'word-moon': [12000, 820],
+            'prompt-1': [22000, 1750],
+          },
+          texts: {
+            'peek under the quilt': 'prompt-1',
+          },
+        }),
+        { headers: { 'Content-Type': 'application/json' } },
+      ),
+    ) as unknown as typeof fetch;
+
+    await loadVoiceBank(
+      'bear-borrows-the-moon',
+      '/stage-books/bear-borrows-the-moon/voice.json',
+      '/stage-books/bear-borrows-the-moon/voice.mp3',
+      fetcher,
+    );
+
+    expect(voiceClip('Peek under the quilt!')).toEqual({
+      url: '/stage-books/bear-borrows-the-moon/voice.mp3',
+      offset: 22,
+      duration: 1.75,
+      id: 'prompt-1',
+    });
+    expect(voiceClip('Moon')).toEqual({
+      url: '/stage-books/bear-borrows-the-moon/voice.mp3',
+      offset: 12,
+      duration: 0.82,
+      id: 'word-moon',
+    });
+
+    const encoded = encodeClipUrl('/stage-books/bear-borrows-the-moon/voice.mp3', 12000, 820, 'word-moon');
+    expect(parseClipUrl(encoded)).toEqual({
+      url: '/stage-books/bear-borrows-the-moon/voice.mp3',
+      offset: 12,
+      duration: 0.82,
+      id: 'word-moon',
+    });
+
+    clearVoiceBank();
+    expect(voiceClip('Peek under the quilt!')).toBeUndefined();
   });
 });

@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "leaf-boat-ahoy",
+  "sheets": {
+    "sheet-1": {
+      "path": "/paper/books/leaf-boat-ahoy/sheet-1.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 321806,
+      "webpQuality": 86
+    }
+  },
+  "sprites": {
+    "ant-hop": {
+      "sheet": "sheet-1",
+      "x": 34,
+      "y": 20,
+      "w": 330,
+      "h": 314,
+      "bounds": [
+        34,
+        20,
+        364,
+        334
+      ],
+      "aspect": 1.051,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "ant-sail": {
+      "sheet": "sheet-1",
+      "x": 483,
+      "y": 20,
+      "w": 190,
+      "h": 314,
+      "bounds": [
+        483,
+        20,
+        673,
+        334
+      ],
+      "aspect": 0.6051,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "ant-lift": {
+      "sheet": "sheet-1",
+      "x": 865,
+      "y": 20,
+      "w": 185,
+      "h": 314,
+      "bounds": [
+        865,
+        20,
+        1050,
+        334
+      ],
+      "aspect": 0.5892,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "ant-paddle": {
+      "sheet": "sheet-1",
+      "x": 1238,
+      "y": 20,
+      "w": 196,
+      "h": 314,
+      "bounds": [
+        1238,
+        20,
+        1434,
+        334
+      ],
+      "aspect": 0.6242,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "ant-cheer": {
+      "sheet": "sheet-1",
+      "x": 87,
+      "y": 354,
+      "w": 224,
+      "h": 314,
+      "bounds": [
+        87,
+        354,
+        311,
+        668
+      ],
+      "aspect": 0.7134,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "leaf-boat": {
+      "sheet": "sheet-1",
+      "x": 399,
+      "y": 429,
+      "w": 359,
+      "h": 164,
+      "bounds": [
+        399,
+        429,
+        758,
+        593
+      ],
+      "aspect": 2.189,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "moss-pebble": {
+      "sheet": "sheet-1",
+      "x": 778,
+      "y": 385,
+      "w": 359,
+      "h": 251,
+      "bounds": [
+        778,
+        385,
+        1137,
+        636
+      ],
+      "aspect": 1.4303,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "twig-paddle": {
+      "sheet": "sheet-1",
+      "x": 1193,
+      "y": 354,
+      "w": 287,
+      "h": 314,
+      "bounds": [
+        1193,
+        354,
+        1480,
+        668
+      ],
+      "aspect": 0.914,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "lotus-bud": {
+      "sheet": "sheet-1",
+      "x": 146,
+      "y": 688,
+      "w": 107,
+      "h": 314,
+      "bounds": [
+        146,
+        688,
+        253,
+        1002
+      ],
+      "aspect": 0.3408,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "lotus-petal": {
+      "sheet": "sheet-1",
+      "x": 403,
+      "y": 688,
+      "w": 350,
+      "h": 314,
+      "bounds": [
+        403,
+        688,
+        753,
+        1002
+      ],
+      "aspect": 1.1146,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "lotus-pod": {
+      "sheet": "sheet-1",
+      "x": 778,
+      "y": 710,
+      "w": 359,
+      "h": 270,
+      "bounds": [
+        778,
+        710,
+        1137,
+        980
+      ],
+      "aspect": 1.3296,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    },
+    "lily-pad": {
+      "sheet": "sheet-1",
+      "x": 1157,
+      "y": 732,
+      "w": 359,
+      "h": 225,
+      "bounds": [
+        1157,
+        732,
+        1516,
+        957
+      ],
+      "aspect": 1.5956,
+      "mainComponentRatio": 1.0,
+      "components": 1
+    }
+  }
+}

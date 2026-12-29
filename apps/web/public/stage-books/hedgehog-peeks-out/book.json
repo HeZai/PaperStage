@@ -1,0 +1,1644 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "hedgehog-peeks-out",
+  "title": "Hedgehog Peeks Out",
+  "subtitle": "A Rainy Day Pop-Up Story",
+  "author": "PaperStage Studio",
+  "illustrator": "Rainy Porch Atelier",
+  "locale": "en-US",
+  "englishLevel": {
+    "ortStage": 1,
+    "cefr": "Pre-A1",
+    "lexileRange": "BR-100L"
+  },
+  "targetAge": {
+    "min": 2,
+    "max": 3
+  },
+  "theme": {
+    "aesthetic": "rainy-porch-storybook",
+    "backgroundHex": "#EEF3EE",
+    "paperHex": "#F5F2E6",
+    "primaryAccentHex": "#4E7D63",
+    "secondaryAccentHex": "#F5B21A",
+    "inkHex": "#2D3624"
+  },
+  "supportedModes": [
+    "auto-read",
+    "point-and-read",
+    "interactive-task"
+  ],
+  "cover": {
+    "title": "Hedgehog Peeks Out",
+    "subtitle": "Tap Open Book to begin co-reading",
+    "coverColor": "#4E7D63",
+    "spineColor": "#2E5440",
+    "foilColor": "#FFF6E5",
+    "ctaLabel": "Open Book"
+  },
+  "spreads": [
+    {
+      "index": 0,
+      "id": "thunder-leaf",
+      "title": "1. Thunder Under the Leaf",
+      "leftPageColor": "#DCE5DE",
+      "rightPageColor": "#E3EAE2",
+      "lightingMood": "forest",
+      "sceneLayers": [
+        {
+          "id": "p1-rainy-porch",
+          "name": "Stormy Rainy Garden Porch",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.4,
+          "fallbackColor": "#32405A"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "p1-vfold-leaf",
+          "type": "v-fold",
+          "label": "Big Green Leaf Canopy",
+          "side": "center",
+          "position": [0.15, 0, -0.15],
+          "rotationYDeg": 0,
+          "foldAngleDeg": 92,
+          "creaseOffset": 0,
+          "width": 2.9,
+          "height": 2.1,
+          "depth": 1.1,
+          "anchor": [0.15, -0.15],
+          "color": "#638542",
+          "accentColor": "#22574B",
+          "materialPreset": "cardstock"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-hedgehog-p1",
+          "name": "Little Hedgehog",
+          "side": "left",
+          "position": [-0.85, 0, 0.55],
+          "scale": 1,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        },
+        {
+          "id": "char-snail-p1",
+          "name": "Little Snail",
+          "side": "right",
+          "position": [0.95, 0, 0.62],
+          "scale": 0.9,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p1-leaf",
+          "label": "Big Shelter Leaf",
+          "spokenWord": "thunder",
+          "side": "center",
+          "position": [0.15, 1.48, -0.1],
+          "hitRadius": 0.55,
+          "audioTrackId": "word-thunder",
+          "linkedMechanismId": "p1-vfold-leaf"
+        },
+        {
+          "id": "hs-p1-cloud",
+          "label": "Rolling Thundercloud",
+          "spokenWord": "boom",
+          "side": "left",
+          "position": [-1.55, 1.65, -0.95],
+          "hitRadius": 0.45,
+          "audioTrackId": "word-boom"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "p1-sent-1",
+          "text": "Boom! The thunder is loud!",
+          "audioTrackId": "en1",
+          "words": [
+            {
+              "word": "Boom!",
+              "startMs": 0,
+              "endMs": 1390,
+              "audioTrackId": "word-boom",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "The",
+              "startMs": 1390,
+              "endMs": 1675,
+              "audioTrackId": "word-the",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "thunder",
+              "startMs": 1675,
+              "endMs": 2285,
+              "audioTrackId": "word-thunder",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "is",
+              "startMs": 2285,
+              "endMs": 2501,
+              "audioTrackId": "word-is",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "loud!",
+              "startMs": 2501,
+              "endMs": 2975,
+              "audioTrackId": "word-loud",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en1",
+          "role": "narration",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 0,
+          "durationMs": 2975,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-1",
+          "role": "narration",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 41439,
+          "durationMs": 2270,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-boom",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 19715,
+          "durationMs": 504,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-the",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 20339,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-thunder",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 21163,
+          "durationMs": 654,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-is",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 21937,
+          "durationMs": 524,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-loud",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 22581,
+          "durationMs": 734,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3200,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "p1-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "p1-sent-1"
+          },
+          {
+            "id": "p1-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en1"
+          },
+          {
+            "id": "p1-cue-mech",
+            "atMs": 1450,
+            "action": "trigger-mechanism",
+            "mechanismId": "p1-vfold-leaf",
+            "targetProgress": 1,
+            "durationMs": 780
+          },
+          {
+            "id": "p1-cue-char",
+            "atMs": 1700,
+            "action": "set-character-state",
+            "characterId": "char-hedgehog-p1",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-p1",
+        "mode": "interactive-task",
+        "kind": "tap-hotspot",
+        "promptText": "Pull the big leaf for shelter!",
+        "promptAudioTrackId": "prompt-1",
+        "targetIds": ["hs-p1-leaf"],
+        "successMessage": "Safe under the big green leaf!",
+        "hintText": "Tap the big green leaf above Hedgehog and Snail."
+      }
+    },
+    {
+      "index": 1,
+      "id": "prickly-ball",
+      "title": "2. Cozy Prickly Ball",
+      "leftPageColor": "#E3EAE1",
+      "rightPageColor": "#E8EDE4",
+      "lightingMood": "forest",
+      "sceneLayers": [
+        {
+          "id": "p2-porch-deck",
+          "name": "Warm Wet Wooden Porch Deck",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.35,
+          "fallbackColor": "#5C7C65"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "p2-flap-curl",
+          "type": "flap",
+          "label": "Curl-Up Flip Card",
+          "side": "center",
+          "position": [-0.35, 0, 0.3],
+          "rotationYDeg": 0,
+          "hingeEdge": "bottom",
+          "width": 1.65,
+          "height": 1.65,
+          "maxOpenAngleDeg": 180,
+          "color": "#804C2B",
+          "accentColor": "#ECBA8B",
+          "revealText": "Cozy round prickly ball!"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-hedgehog-p2",
+          "name": "Little Hedgehog",
+          "side": "left",
+          "position": [-0.55, 0, 0.48],
+          "scale": 1,
+          "initialState": "idle",
+          "attachedMechanismId": "p2-flap-curl",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        },
+        {
+          "id": "char-snail-p2",
+          "name": "Little Snail",
+          "side": "right",
+          "position": [1.2, 0, 0.52],
+          "scale": 0.92,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p2-ball",
+          "label": "Prickly Ball Flip Tab",
+          "spokenWord": "ball",
+          "side": "center",
+          "position": [-0.35, 1.38, 0.25],
+          "hitRadius": 0.55,
+          "audioTrackId": "word-ball",
+          "linkedMechanismId": "p2-flap-curl"
+        },
+        {
+          "id": "hs-p2-pot",
+          "label": "Pink Hydrangea Pot",
+          "spokenWord": "curls",
+          "side": "left",
+          "position": [-1.8, 0.85, -0.35],
+          "hitRadius": 0.45,
+          "audioTrackId": "word-curls"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "p2-sent-1",
+          "text": "Hedgehog curls into a ball.",
+          "audioTrackId": "en2",
+          "words": [
+            {
+              "word": "Hedgehog",
+              "startMs": 0,
+              "endMs": 975,
+              "audioTrackId": "word-hedgehog",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "curls",
+              "startMs": 975,
+              "endMs": 1616,
+              "audioTrackId": "word-curls",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "into",
+              "startMs": 1616,
+              "endMs": 1929,
+              "audioTrackId": "word-into",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "a",
+              "startMs": 1929,
+              "endMs": 2079,
+              "audioTrackId": "word-a",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "ball.",
+              "startMs": 2079,
+              "endMs": 2590,
+              "audioTrackId": "word-ball",
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en2",
+          "role": "narration",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 3095,
+          "durationMs": 2590,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-2",
+          "role": "narration",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 43829,
+          "durationMs": 2920,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-hedgehog",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 23435,
+          "durationMs": 644,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-curls",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 24199,
+          "durationMs": 874,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-into",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 25193,
+          "durationMs": 794,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-a",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 26107,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-ball",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 26931,
+          "durationMs": 524,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 2820,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "p2-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "p2-sent-1"
+          },
+          {
+            "id": "p2-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en2"
+          },
+          {
+            "id": "p2-cue-mech",
+            "atMs": 1000,
+            "action": "trigger-mechanism",
+            "mechanismId": "p2-flap-curl",
+            "targetProgress": 1,
+            "durationMs": 760
+          },
+          {
+            "id": "p2-cue-char",
+            "atMs": 1450,
+            "action": "set-character-state",
+            "characterId": "char-snail-p2",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-p2",
+        "mode": "interactive-task",
+        "kind": "tap-hotspot",
+        "promptText": "Tap Hedgehog to curl up!",
+        "promptAudioTrackId": "prompt-2",
+        "targetIds": ["hs-p2-ball"],
+        "successMessage": "Cozy round prickly ball!",
+        "hintText": "Tap the flip tab above Hedgehog to curl into a ball."
+      }
+    },
+    {
+      "index": 2,
+      "id": "snail-whisper",
+      "title": "3. Snail Whispers Softly",
+      "leftPageColor": "#E5ECE2",
+      "rightPageColor": "#E9EFE5",
+      "lightingMood": "forest",
+      "sceneLayers": [
+        {
+          "id": "p3-cozy-porch",
+          "name": "Cozy Sheltered Porch Corner",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.35,
+          "fallbackColor": "#5C7C65"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "p3-pull-shell",
+          "type": "pull-tab",
+          "label": "Sunny Yellow Shell Slider",
+          "side": "right",
+          "position": [1.45, 0, 0.92],
+          "rotationYDeg": 0,
+          "direction": "left",
+          "travelDistance": 1.15,
+          "tabWidth": 0.92,
+          "tabHeight": 0.65,
+          "color": "#F5B21A",
+          "accentColor": "#804C2B",
+          "materialPreset": "cardstock"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-hedgehog-p3",
+          "name": "Little Hedgehog",
+          "side": "left",
+          "position": [-1.25, 0, 0.42],
+          "scale": 1,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        },
+        {
+          "id": "char-snail-p3",
+          "name": "Little Snail",
+          "side": "right",
+          "position": [0.95, 0, 0.45],
+          "scale": 1.02,
+          "initialState": "idle",
+          "attachedMechanismId": "p3-pull-shell",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p3-shell",
+          "label": "Yellow Snail Shell",
+          "spokenWord": "scared",
+          "side": "right",
+          "position": [1.45, 0.35, 0.92],
+          "hitRadius": 0.5,
+          "audioTrackId": "word-scared",
+          "linkedMechanismId": "p3-pull-shell"
+        },
+        {
+          "id": "hs-p3-flowers",
+          "label": "Garden Coneflowers",
+          "spokenWord": "snail",
+          "side": "left",
+          "position": [-1.82, 1.48, -0.58],
+          "hitRadius": 0.45,
+          "audioTrackId": "word-snail"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "p3-sent-1",
+          "text": "\"I'm scared, too,\" whispers Snail.",
+          "audioTrackId": "en3",
+          "words": [
+            {
+              "word": "\"I'm",
+              "startMs": 0,
+              "endMs": 501,
+              "audioTrackId": "word-i'm",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "scared,",
+              "startMs": 501,
+              "endMs": 1161,
+              "audioTrackId": "word-scared",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "too,\"",
+              "startMs": 1161,
+              "endMs": 2050,
+              "audioTrackId": "word-too",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "whispers",
+              "startMs": 2050,
+              "endMs": 2591,
+              "audioTrackId": "word-whispers",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "Snail.",
+              "startMs": 2591,
+              "endMs": 3270,
+              "audioTrackId": "word-snail",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en3",
+          "role": "narration",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 5805,
+          "durationMs": 3270,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-3",
+          "role": "narration",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 46869,
+          "durationMs": 3150,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-i'm",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 27575,
+          "durationMs": 474,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-scared",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 28169,
+          "durationMs": 804,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-too",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 29093,
+          "durationMs": 764,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-whispers",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 29977,
+          "durationMs": 924,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-snail",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 31021,
+          "durationMs": 994,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3500,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "p3-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "p3-sent-1"
+          },
+          {
+            "id": "p3-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en3"
+          },
+          {
+            "id": "p3-cue-mech",
+            "atMs": 1200,
+            "action": "trigger-mechanism",
+            "mechanismId": "p3-pull-shell",
+            "targetProgress": 1,
+            "durationMs": 850
+          },
+          {
+            "id": "p3-cue-char",
+            "atMs": 1900,
+            "action": "set-character-state",
+            "characterId": "char-snail-p3",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-p3",
+        "mode": "interactive-task",
+        "kind": "pull-mechanism",
+        "promptText": "Slide Snail's sunny yellow shell!",
+        "promptAudioTrackId": "prompt-3",
+        "targetIds": ["p3-pull-shell"],
+        "successMessage": "Friends stay close together!",
+        "hintText": "Slide the sunny yellow tab to bring Snail closer."
+      }
+    },
+    {
+      "index": 3,
+      "id": "drip-drop",
+      "title": "4. Drip, Drip, Drop",
+      "leftPageColor": "#E3ECE5",
+      "rightPageColor": "#EBF2EB",
+      "lightingMood": "daylight",
+      "sceneLayers": [
+        {
+          "id": "p4-leaf-rain",
+          "name": "Glistening Leaf and Silver Puddle",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.35,
+          "fallbackColor": "#5C7C65"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "p4-pull-drop",
+          "type": "pull-tab",
+          "label": "Shining Leaf Raindrop Slider",
+          "side": "right",
+          "position": [1.15, 0, 0.25],
+          "rotationYDeg": 0,
+          "direction": "down",
+          "travelDistance": 1.25,
+          "tabWidth": 0.78,
+          "tabHeight": 0.96,
+          "color": "#638542",
+          "accentColor": "#D5EEFA",
+          "materialPreset": "cardstock"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-hedgehog-p4",
+          "name": "Little Hedgehog",
+          "side": "left",
+          "position": [-1.35, 0, 0.45],
+          "scale": 0.96,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        },
+        {
+          "id": "char-snail-p4",
+          "name": "Little Snail",
+          "side": "left",
+          "position": [-0.35, 0, 0.95],
+          "scale": 0.88,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p4-drop",
+          "label": "Silver Raindrop",
+          "spokenWord": "listen",
+          "side": "right",
+          "position": [1.15, 1.55, 0.25],
+          "hitRadius": 0.55,
+          "audioTrackId": "word-listen",
+          "linkedMechanismId": "p4-pull-drop"
+        },
+        {
+          "id": "hs-p4-can",
+          "label": "Tin Watering Can",
+          "spokenWord": "drop",
+          "side": "right",
+          "position": [1.85, 0.72, -0.35],
+          "hitRadius": 0.45,
+          "audioTrackId": "word-drop"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "p4-sent-1",
+          "text": "\"Listen. Drip, drip, drop...\"",
+          "audioTrackId": "en4",
+          "words": [
+            {
+              "word": "\"Listen.",
+              "startMs": 0,
+              "endMs": 1120,
+              "audioTrackId": "word-listen",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "Drip,",
+              "startMs": 1120,
+              "endMs": 1775,
+              "audioTrackId": "word-drip",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "drip,",
+              "startMs": 1775,
+              "endMs": 2400,
+              "audioTrackId": "word-drip",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "drop...\"",
+              "startMs": 2400,
+              "endMs": 3105,
+              "audioTrackId": "word-drop",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en4",
+          "role": "narration",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 9195,
+          "durationMs": 3105,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-4",
+          "role": "narration",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 50139,
+          "durationMs": 2810,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-listen",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 32135,
+          "durationMs": 854,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-drip",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 33109,
+          "durationMs": 374,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-drop",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 33603,
+          "durationMs": 564,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 3340,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "p4-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "p4-sent-1"
+          },
+          {
+            "id": "p4-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en4"
+          },
+          {
+            "id": "p4-cue-mech",
+            "atMs": 1150,
+            "action": "trigger-mechanism",
+            "mechanismId": "p4-pull-drop",
+            "targetProgress": 1,
+            "durationMs": 850
+          },
+          {
+            "id": "p4-cue-char",
+            "atMs": 1850,
+            "action": "set-character-state",
+            "characterId": "char-hedgehog-p4",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-p4",
+        "mode": "interactive-task",
+        "kind": "pull-mechanism",
+        "promptText": "Slide the raindrop down the leaf!",
+        "promptAudioTrackId": "prompt-4",
+        "targetIds": ["p4-pull-drop"],
+        "successMessage": "Drip, drip, drop! Rain sings!",
+        "hintText": "Slide the bright silver drop down the green leaf."
+      }
+    },
+    {
+      "index": 4,
+      "id": "slow-peek",
+      "title": "5. Slowly Peeking Out",
+      "leftPageColor": "#EAEFE4",
+      "rightPageColor": "#F2F4E8",
+      "lightingMood": "morning",
+      "sceneLayers": [
+        {
+          "id": "p5-sunbreak-garden",
+          "name": "Soft Sunbreak After Rain",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.35,
+          "fallbackColor": "#5C7C65"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "p5-wheel-peek",
+          "type": "wheel",
+          "label": "Sunbreak Peek-Out Wheel",
+          "side": "right",
+          "position": [1.32, 0, -0.45],
+          "rotationYDeg": 0,
+          "radius": 1.05,
+          "segments": 4,
+          "initialAngleDeg": 0,
+          "stepAngleDeg": 90,
+          "pivot": [1.32, -0.45],
+          "color": "#638542",
+          "accentColor": "#F5B21A",
+          "materialPreset": "cardstock"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-hedgehog-p5",
+          "name": "Little Hedgehog",
+          "side": "center",
+          "position": [-0.15, 0, 0.52],
+          "scale": 1.05,
+          "initialState": "idle",
+          "attachedMechanismId": "p5-wheel-peek",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        },
+        {
+          "id": "char-snail-p5",
+          "name": "Little Snail",
+          "side": "left",
+          "position": [-1.52, 0, 0.62],
+          "scale": 0.9,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p5-wheel",
+          "label": "Sunbreak Wheel",
+          "spokenWord": "slowly",
+          "side": "right",
+          "position": [1.32, 1.35, -0.45],
+          "hitRadius": 0.55,
+          "audioTrackId": "word-slowly",
+          "linkedMechanismId": "p5-wheel-peek"
+        },
+        {
+          "id": "hs-p5-pot",
+          "label": "Pink Hydrangeas",
+          "spokenWord": "peeks",
+          "side": "left",
+          "position": [-1.85, 1.35, -0.65],
+          "hitRadius": 0.45,
+          "audioTrackId": "word-peeks"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "p5-sent-1",
+          "text": "Slowly, Hedgehog peeks out.",
+          "audioTrackId": "en5",
+          "words": [
+            {
+              "word": "Slowly,",
+              "startMs": 0,
+              "endMs": 1250,
+              "audioTrackId": "word-slowly",
+              "isTargetVocabulary": true
+            },
+            {
+              "word": "Hedgehog",
+              "startMs": 1250,
+              "endMs": 1809,
+              "audioTrackId": "word-hedgehog",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "peeks",
+              "startMs": 1809,
+              "endMs": 2225,
+              "audioTrackId": "word-peeks",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "out.",
+              "startMs": 2225,
+              "endMs": 2735,
+              "audioTrackId": "word-out",
+              "isTargetVocabulary": false
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en5",
+          "role": "narration",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 12420,
+          "durationMs": 2735,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-5",
+          "role": "narration",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 53069,
+          "durationMs": 3300,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-slowly",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 34287,
+          "durationMs": 1534,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-hedgehog",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 23435,
+          "durationMs": 644,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-peeks",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 35941,
+          "durationMs": 644,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-out",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 36705,
+          "durationMs": 694,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 2980,
+        "autoAdvanceOnComplete": true,
+        "cues": [
+          {
+            "id": "p5-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "p5-sent-1"
+          },
+          {
+            "id": "p5-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en5"
+          },
+          {
+            "id": "p5-cue-mech",
+            "atMs": 950,
+            "action": "trigger-mechanism",
+            "mechanismId": "p5-wheel-peek",
+            "targetProgress": 1,
+            "durationMs": 900
+          },
+          {
+            "id": "p5-cue-char",
+            "atMs": 1650,
+            "action": "set-character-state",
+            "characterId": "char-hedgehog-p5",
+            "state": "action"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-p5",
+        "mode": "interactive-task",
+        "kind": "spin-wheel",
+        "promptText": "Turn slowly! Peek out, Hedgehog!",
+        "promptAudioTrackId": "prompt-5",
+        "targetIds": ["p5-wheel-peek"],
+        "successMessage": "Brave Hedgehog peeks right out!",
+        "hintText": "Turn or tap the garden wheel to let the warm light in."
+      }
+    },
+    {
+      "index": 5,
+      "id": "nose-plop",
+      "title": "6. Plop on His Nose!",
+      "leftPageColor": "#F0F4E8",
+      "rightPageColor": "#F7F6E9",
+      "lightingMood": "morning",
+      "sceneLayers": [
+        {
+          "id": "p6-rainbow-porch",
+          "name": "Bright After-Rain Rainbow Porch",
+          "side": "center",
+          "depthOrder": 0,
+          "zOffset": -1.35,
+          "fallbackColor": "#5C7C65"
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": "p6-box-plop",
+          "type": "parallel-box",
+          "label": "Tip-Drop Plop Linkage",
+          "side": "center",
+          "position": [0.05, 0, 0.35],
+          "rotationYDeg": 0,
+          "width": 1.65,
+          "height": 1.45,
+          "depth": 0.9,
+          "strutLength": 0.88,
+          "color": "#638542",
+          "accentColor": "#F5B21A",
+          "materialPreset": "cardstock"
+        }
+      ],
+      "characters": [
+        {
+          "id": "char-hedgehog-p6",
+          "name": "Little Hedgehog",
+          "side": "left",
+          "position": [-0.55, 0, 0.55],
+          "scale": 1.08,
+          "initialState": "idle",
+          "attachedMechanismId": "p6-box-plop",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            },
+            "story-sequence": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1800,
+              "loop": false
+            }
+          }
+        },
+        {
+          "id": "char-snail-p6",
+          "name": "Little Snail",
+          "side": "right",
+          "position": [1.22, 0, 0.56],
+          "scale": 0.95,
+          "initialState": "idle",
+          "states": {
+            "idle": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 2000,
+              "loop": true
+            },
+            "action": {
+              "format": "rgb-alpha-stacked-mp4",
+              "codec": "h264",
+              "alphaLayout": "top-bottom",
+              "src": "/paper/books/hedgehog-peeks-out/sheet-1.webp",
+              "fps": 24,
+              "durationMs": 1400,
+              "loop": false
+            }
+          }
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hs-p6-nose",
+          "label": "Tickly Nose Raindrop",
+          "spokenWord": "nose",
+          "side": "center",
+          "position": [0.05, 1.55, 0.42],
+          "hitRadius": 0.55,
+          "audioTrackId": "word-nose",
+          "linkedMechanismId": "p6-box-plop"
+        },
+        {
+          "id": "hs-p6-flowers",
+          "label": "Rosy Coneflowers",
+          "spokenWord": "plop",
+          "side": "right",
+          "position": [1.85, 1.25, -0.45],
+          "hitRadius": 0.45,
+          "audioTrackId": "word-plop"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "p6-sent-1",
+          "text": "Plop! A drop lands on his nose!",
+          "audioTrackId": "en6",
+          "words": [
+            {
+              "word": "Plop!",
+              "startMs": 0,
+              "endMs": 1170,
+              "audioTrackId": "word-plop",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "A",
+              "startMs": 1170,
+              "endMs": 1353,
+              "audioTrackId": "word-a",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "drop",
+              "startMs": 1353,
+              "endMs": 2175,
+              "audioTrackId": "word-drop",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "lands",
+              "startMs": 2175,
+              "endMs": 2920,
+              "audioTrackId": "word-lands",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "on",
+              "startMs": 2920,
+              "endMs": 3216,
+              "audioTrackId": "word-on",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "his",
+              "startMs": 3216,
+              "endMs": 3560,
+              "audioTrackId": "word-his",
+              "isTargetVocabulary": false
+            },
+            {
+              "word": "nose!",
+              "startMs": 3560,
+              "endMs": 4320,
+              "audioTrackId": "word-nose",
+              "isTargetVocabulary": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "en6",
+          "role": "narration",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 15275,
+          "durationMs": 4320,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "prompt-6",
+          "role": "narration",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 56489,
+          "durationMs": 3670,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-plop",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 37519,
+          "durationMs": 294,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-a",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 26107,
+          "durationMs": 704,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-drop",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 33603,
+          "durationMs": 564,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-lands",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 37933,
+          "durationMs": 954,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-on",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 39007,
+          "durationMs": 624,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-his",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 39751,
+          "durationMs": 674,
+          "volume": 1,
+          "loop": false
+        },
+        {
+          "id": "word-nose",
+          "role": "word-pronunciation",
+          "src": "/stage-books/hedgehog-peeks-out/voice.mp3",
+          "startMs": 40545,
+          "durationMs": 774,
+          "volume": 1,
+          "loop": false
+        }
+      ],
+      "autoPlayTimeline": {
+        "totalDurationMs": 4560,
+        "autoAdvanceOnComplete": false,
+        "cues": [
+          {
+            "id": "p6-cue-hl",
+            "atMs": 0,
+            "action": "highlight-sentence",
+            "sentenceId": "p6-sent-1"
+          },
+          {
+            "id": "p6-cue-audio",
+            "atMs": 0,
+            "action": "play-audio",
+            "audioTrackId": "en6"
+          },
+          {
+            "id": "p6-cue-mech",
+            "atMs": 1300,
+            "action": "trigger-mechanism",
+            "mechanismId": "p6-box-plop",
+            "targetProgress": 1,
+            "durationMs": 820
+          },
+          {
+            "id": "p6-cue-char",
+            "atMs": 2200,
+            "action": "set-character-state",
+            "characterId": "char-hedgehog-p6",
+            "state": "story-sequence"
+          }
+        ]
+      },
+      "interactiveTask": {
+        "id": "task-p6",
+        "mode": "interactive-task",
+        "kind": "tap-hotspot",
+        "promptText": "Tap the drop! Plop on his nose!",
+        "promptAudioTrackId": "prompt-6",
+        "targetIds": ["hs-p6-nose"],
+        "successMessage": "Plop! Hehe! What a tickly nose!",
+        "hintText": "Tap the silver raindrop hanging above Hedgehog's nose."
+      }
+    }
+  ]
+}
