@@ -81,7 +81,7 @@ npm run test:books -- --offline=dist/offline/index.html
 
 | Evidence | What it checks |
 | --- | --- |
-| `test:scenes` | Real WebGL pixels for 360 pages × two views × three poses. Touch both pieces in each view, check return to rest, draw and texture counts and release on exit. Compares both editions against the same references and writes `dist/scene-checks.json` or `dist/scene-offline-checks.json`. |
+| `test:scenes` | Real WebGL pixels for 360 pages × two views × three poses. Touch both pieces in each view, check return to rest, draw and texture counts and release on exit. Exercise 620 bound turns, tap early and compare each returning picture to its first appearance. Both editions use the same references and write `dist/scene-checks.json` or `dist/scene-offline-checks.json`. |
 | `test:books` | Run each story on tablet and phone without WebGL. Check reading, clues, pull controls, pictures, audio, cards, games, quizzes and recovery. Only the full production run with `--report` writes [the ledger](docs/regression.md) and per-book reports. |
 | `test:three`, `test:three:library` | Check the close-up sheet mesh, its two faces and interruptions. Exercise 620 manual turns in both directions across the full saved collection. |
 | Playwright specs | Cover pop-up opening, drag and cancel, reduced motion, loss of context and narrow screens. Measure live frame intervals for two interactions and a turn on phone and tablet. Also exercise the voiced stage adaptations and Pip’s individual mechanisms. |

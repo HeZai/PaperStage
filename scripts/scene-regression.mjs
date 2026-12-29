@@ -86,7 +86,8 @@ async function tapProjected(selector) {
   const pos = await page.locator(selector).evaluate((target) => {
     const box = target.getBoundingClientRect();
     const x = Math.round(box.x + box.width / 2), y = Math.round(box.y + box.height / 2);
-    if (box.width < 44 || box.height < 44 || !target.parentElement.contains(document.elementFromPoint(x, y))) {
+    const surface = target.matches('.pull-tab') ? target : target.parentElement;
+    if (box.width < 44 || box.height < 44 || !surface.contains(document.elementFromPoint(x, y))) {
       throw Error('Obscured grip ' + target.className);
     }
     return [x, y];
@@ -188,6 +189,51 @@ function compare(actual, expected, label) {
   return +mean.toFixed(3);
 }
 
+// Sample the actual bound volume on the journey to each print. Its leaves
+// remain visible at mid-turn even though the illustrated panel is flat.
+async function turn(spread, back) {
+  await click(back ? '.previous-page' : '.next-page');
+  const image = page.locator('.spread[data-page="' + (spread.index + 1) + '"] .find-field img');
+  assert.ok(await image.evaluate(verifyImage, spread.sceneLayers[0].asset.src));
+  const coverage = [];
+  for (const delta of [75, 210, 365]) {
+    await advance(delta);
+    const area = await page.evaluate(({ id, back }) => {
+      const host = document.querySelector('.scene-host');
+      const field = document.querySelector('.find-field');
+      const gl = window.probe.gl;
+      if (host.dataset.scene !== id || host.dataset.phase !== 'opening' || host.dataset.view !== 'pop-up' ||
+          !document.querySelector('.turn-surface').hidden || !host.contains(gl.canvas) || gl.isContextLost()) {
+        throw Error('Expected a bound turn to ' + id);
+      }
+      if (field.dataset.action || field.dataset.state !== (back ? 'success' : 'new')) {
+        throw Error('Input reached a hidden print on ' + id);
+      }
+      const copy = document.createElement('canvas');
+      copy.width = 80;
+      copy.height = 60;
+      const ctx = copy.getContext('2d');
+      ctx.drawImage(gl.canvas, 0, 0, 80, 60);
+      const pixels = ctx.getImageData(0, 0, 80, 60).data;
+      let opaque = 0, min = 255, max = 0;
+      for (let i = 0; i < pixels.length; i += 4) {
+        if (pixels[i + 3] < 252) continue;
+        opaque++;
+        min = Math.min(min, pixels[i]);
+        max = Math.max(max, pixels[i]);
+      }
+      if (max - min <= 24) throw Error('Blank paper at ' + id);
+      return opaque / (80 * 60);
+    }, { id: spread.id, back });
+    coverage.push(area);
+    if (delta === 75) await tapProjected('.pull-tab');
+  }
+  const [fold, curl, rise] = coverage;
+  assert.ok(curl > .1 && curl < .9 * Math.min(fold, rise), 'No visible fold and rise on ' + spread.id);
+  await advance(550);
+  return { fold, curl, rise };
+}
+
 async function exercise({ slug, spreadCount }) {
   const book = checkedBook(releaseFile('/books/' + slug + '/book.json'), slug);
   const path = join(references, slug + '.png');
@@ -209,21 +255,21 @@ async function exercise({ slug, spreadCount }) {
     assert.ok(driver.notice);
     await click('.graphics-close');
   }
-  const pages = [];
+  const pages = [], turns = [], originals = [];
   for (const [i, spread] of book.spreads.entries()) {
     const clue = book.guide.discoveries[i];
     const label = slug + '-' + (i + 1);
     try {
-      if (i) await click('.next-page');
-      const image = page.locator('.spread[data-page="' + (i + 1) + '"] .find-field img');
-      assert.ok(await image.evaluate(verifyImage, spread.sceneLayers[0].asset.src), 'Missing page painting');
+      if (i) turns.push({ to: i + 1, ...await turn(spread, false) });
+      else assert.ok(await page.locator('.find-field img').evaluate(verifyImage, spread.sceneLayers[0].asset.src));
       const pairs = [];
       const drift = [];
       for (const view of ['pop-up', 'close-up']) {
         const raised = view === 'pop-up';
         if (!raised) await click('.switch-view');
-        await advance(1200);
+        if (!raised || !i) await advance(1200);
         const still = await capture(spread.id, null, view);
+        if (raised) originals.push(still.frame);
         const idle = await page.evaluate(() => window.probe.draws);
         await advance(160);
         if (driver.quality === 'software') assert.equal(await page.evaluate(() => window.probe.draws), idle);
@@ -259,12 +305,20 @@ async function exercise({ slug, spreadCount }) {
       throw Error(label + ' ' + e.message, { cause: e });
     }
   }
+  for (let i = spreadCount - 2; i >= 0; --i) {
+    const spread = book.spreads[i];
+    const timing = await turn(spread, true);
+    const back = await capture(spread.id, null, 'pop-up');
+    const drift = compare(back.frame, originals[i], slug + '-' + (i + 1) + '-return');
+    turns.push({ to: i + 1, ...timing, drift });
+  }
+  assert.equal(turns.length, 2 * (spreadCount - 1));
   await click('.reader-back');
   await page.locator('.books-grid').waitFor();
   assert.ok(await page.evaluate(() => window.probe.gl.isContextLost()), 'Unreleased context ' + slug);
   assert.deepEqual(errors, []);
   if (values.update) writeFileSync(path, PNG.sync.write(sheet));
-  return { slug, pages, driver, bookSha256: bookHash(book, releaseFile) };
+  return { slug, pages, turns, driver, bookSha256: bookHash(book, releaseFile) };
 }
 
 try {
@@ -300,6 +354,7 @@ try {
       browser: 'Chromium ' + browser.version(), verifiedAt: new Date().toISOString(),
       ...edition, viewport: env.viewport, results,
       pages: pages.length, frames: pages.length * 6, interactions: pages.length * 4,
+      boundTurns: results.reduce((n, row) => n + row.turns.length, 0),
     }, null, 2) + '\n');
   }
   console.log(values.update ? 'Captured' : 'Matched', pages.length * 6, 'WebGL reference frames');

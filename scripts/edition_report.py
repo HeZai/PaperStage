@@ -196,6 +196,13 @@ def verify_scenes(report, ready):
     for row in report['results']:
         slug, driver = row['slug'], row['driver']
         assert row['bookSha256'] == ready[slug]['bookSha256'] and len(row['pages']) == ready[slug]['pages']
+        count = len(row['pages'])
+        targets = list(range(2, count + 1)) + list(range(count - 1, 0, -1))
+        assert [turn['to'] for turn in row['turns']] == targets, slug
+        for i, turn in enumerate(row['turns']):
+            assert .1 < turn['curl'] < .9 * min(turn['fold'], turn['rise']), (slug, i)
+            if i >= count - 1:
+                assert 0 <= turn['drift'] <= 1.5, (slug, i)
         assert driver['renderer'] and driver['quality'] in ('software', 'accelerated')
         if re.search('swiftshader|llvmpipe', driver['renderer'], re.I):
             assert driver['quality'] == 'software'
@@ -225,6 +232,7 @@ def verify_scenes(report, ready):
                     interactions += 1
                 frames += 1
     assert page_count == report['pages'] == 360
+    assert report['boundTurns'] == 2 * (page_count - len(ready)) == 620
     assert frames == report['frames'] == 2160 and interactions == report['interactions'] == 1440
 
 

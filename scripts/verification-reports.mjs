@@ -114,8 +114,8 @@ export function writeReports(books, version, serviceWorkerSha256) {
     'The separate Three.js suite `npm run test:scenes` checks both the pop-up and close-up views of all ' +
       books.length + ' books. It compares ' + (pages * 6).toLocaleString('en-US') + ' raster frames at rest and ' +
       'after ' + (pages * 4).toLocaleString('en-US') + ' touches on the two interactive pieces. ' +
-      'Run `npm run test:three:library` to check all ' + 2 * (pages - books.length) +
-      ' forward and reverse page turns in the offline web app.', '',
+      'It also checks ' + 2 * (pages - books.length) + ' forward and reverse turns of the bound book. ' +
+      'Run `npm run test:three:library` to exercise the separate sheet renderer in the offline web app.', '',
     'Each page included a touch on the supporting piece, a deliberate miss, two hints, a correct touch on the ' +
       'primary subject and a replay using the tab. Each book also included a keyboard retry. Tests checked the ' +
       '44 CSS pixel minimum for reading and scene controls. Small screens allow vertical scrolling.', '',
