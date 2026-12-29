@@ -2,10 +2,11 @@
   "schemaVersion": "1.0.0",
   "slug": "grumpy-little-train",
   "bookId": "grumpy-little-train",
-  "verifiedAt": "2026-12-26T11:05:10.342Z",
+  "verifiedAt": "2026-12-29T22:17:44.675Z",
   "passed": true,
-  "browser": "Chromium 156.0.8078.79",
-  "bookSha256": "fd75fe9e7753142d002df371d06517c53276588bbbf5ce71a9c9fff0cf4555cf",
+  "browser": "Chromium 159.0.8154.58",
+  "bookSha256": "1dcefd2594fd4d0e68fb03a5efa5015004841e7fa71ae26cd3522e311cb6dd0c",
+  "serviceWorkerSha256": "cf40c35f6ef66a103a6dfae6e5baa3477ea615d532a87e5f8fe56fc1b3b8455d",
   "ipadLandscapeCheck": {
     "viewport": {
       "width": 1180,
@@ -15,8 +16,11 @@
     "spreadCountVerified": 6,
     "wordGamesVerified": 6,
     "quizVerified": true,
+    "renderer": "No WebGL",
+    "scenePartsVerified": 12,
+    "pullTabsVerified": 6,
     "pictureGamesVerified": 6,
-    "minPictureTargetPx": 54.05,
+    "minPictureTargetPx": 44,
     "narrationPlaysVerified": 0,
     "sharedReadingVerified": 6,
     "coverInteractiveReady": true,
@@ -40,6 +44,9 @@
     "spreadCountVerified": 6,
     "wordGamesVerified": 6,
     "quizVerified": true,
+    "renderer": "No WebGL",
+    "scenePartsVerified": 12,
+    "pullTabsVerified": 6,
     "pictureGamesVerified": 6,
     "minPictureTargetPx": 44,
     "narrationPlaysVerified": 0,
@@ -61,8 +68,9 @@
       "metrics": {
         "level": 1,
         "spreadCount": 6,
-        "bilingualPassages": 6,
-        "pinyinSyllables": 40,
+        "englishPassages": 6,
+        "paperPieces": 12,
+        "pullTabs": 6,
         "wordButtons": 27,
         "textOnlyWords": 1,
         "englishNarrationPages": 0,
@@ -79,7 +87,8 @@
       "warnings": [],
       "metrics": {
         "decodedCovers": 1,
-        "decodedIllustrations": 6
+        "decodedIllustrations": 6,
+        "foregroundOutlines": 6
       }
     },
     "popup-motion-director": {
@@ -117,7 +126,7 @@
       "metrics": {
         "spreadCount": 6,
         "browserViewports": 2,
-        "verifiedAssets": 13
+        "verifiedAssets": 12
       }
     }
   }

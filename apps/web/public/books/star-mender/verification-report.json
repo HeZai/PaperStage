@@ -2,10 +2,11 @@
   "schemaVersion": "1.0.0",
   "slug": "star-mender",
   "bookId": "star-mender",
-  "verifiedAt": "2026-12-26T11:05:10.342Z",
+  "verifiedAt": "2026-12-29T22:17:44.675Z",
   "passed": true,
-  "browser": "Chromium 156.0.8078.79",
-  "bookSha256": "bb8f04c3b7a6eb673690da82e22fdf9866ea77fc4e9f3212f5e799e2c92ee442",
+  "browser": "Chromium 159.0.8154.58",
+  "bookSha256": "966f79f82cbcd04aeb20958cbd66de48f9ea5d54a35e369036b46383a48684e3",
+  "serviceWorkerSha256": "cf40c35f6ef66a103a6dfae6e5baa3477ea615d532a87e5f8fe56fc1b3b8455d",
   "ipadLandscapeCheck": {
     "viewport": {
       "width": 1180,
@@ -15,8 +16,11 @@
     "spreadCountVerified": 9,
     "wordGamesVerified": 9,
     "quizVerified": true,
+    "renderer": "No WebGL",
+    "scenePartsVerified": 18,
+    "pullTabsVerified": 9,
     "pictureGamesVerified": 9,
-    "minPictureTargetPx": 45.69,
+    "minPictureTargetPx": 44,
     "narrationPlaysVerified": 9,
     "sharedReadingVerified": 0,
     "coverInteractiveReady": true,
@@ -40,13 +44,16 @@
     "spreadCountVerified": 9,
     "wordGamesVerified": 9,
     "quizVerified": true,
+    "renderer": "No WebGL",
+    "scenePartsVerified": 18,
+    "pullTabsVerified": 9,
     "pictureGamesVerified": 9,
     "minPictureTargetPx": 44,
     "narrationPlaysVerified": 9,
     "sharedReadingVerified": 0,
     "coverInteractiveReady": true,
     "minTouchTargetPx": 44,
-    "maxDocumentHeightPx": 1015,
+    "maxDocumentHeightPx": 1018,
     "safeAreaCompliant": true,
     "clipsVerified": 148,
     "durationMs": 154176,
@@ -61,8 +68,9 @@
       "metrics": {
         "level": 5,
         "spreadCount": 9,
-        "bilingualPassages": 9,
-        "pinyinSyllables": 377,
+        "englishPassages": 9,
+        "paperPieces": 18,
+        "pullTabs": 9,
         "wordButtons": 271,
         "textOnlyWords": 12,
         "englishNarrationPages": 9,
@@ -79,7 +87,8 @@
       "warnings": [],
       "metrics": {
         "decodedCovers": 1,
-        "decodedIllustrations": 9
+        "decodedIllustrations": 9,
+        "foregroundOutlines": 9
       }
     },
     "popup-motion-director": {
@@ -117,7 +126,7 @@
       "metrics": {
         "spreadCount": 9,
         "browserViewports": 2,
-        "verifiedAssets": 27
+        "verifiedAssets": 26
       }
     }
   }
