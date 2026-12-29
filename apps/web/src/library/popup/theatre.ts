@@ -62,10 +62,12 @@ export class Theatre {
     host.append(canvas);
   }
 
-  private resize(draw: boolean) {
+  private resize(draw: boolean, moving = false) {
     const w = this.host.clientWidth, h = this.host.clientHeight;
     if (!w || !h || this.stopped) return;
-    const limit = this.software ? 225000 : 1600000;
+    // Keep the fine print sharp at rest. Reduce fill work during motion
+    // on software drivers, without changing the canvas or the camera.
+    const limit = this.software ? (moving ? 120000 : 225000) : 1600000;
     const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(limit / (w * h)));
     const canvas = this.renderer.domElement;
     if (canvas.width === Math.floor(w * ratio) && canvas.height === Math.floor(h * ratio)) return;
@@ -128,7 +130,7 @@ export class Theatre {
       this.accents!.update(reduced || opening < 0 ? 0 : progress);
       const view = this.raised ? 'pop-up' : 'close-up';
       const c = this.raised ? this.book!.camera : this.camera;
-      this.resize(true);
+      this.resize(true, !reduced && (opening < 800 || live || held));
       this.renderer.render(this.scene, c);
       if (this.raised && opening >= 0) {
         // Project the attachment points too. The hint and the keyboard focus

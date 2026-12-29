@@ -211,6 +211,9 @@ test('cancelled pulls, rapid replays and the visible opening after a turn @regre
   await expectPrint(page, 'ready');
   const host = page.locator(scene);
   const original = await page.locator(canvas).elementHandle();
+  const pixels = () => page.locator(canvas).evaluate((el: HTMLCanvasElement) => el.width * el.height);
+  const restingPixels = await pixels();
+  expect(restingPixels).toBeGreaterThan(120000);
   await expect(host).toHaveAttribute('data-view', 'pop-up');
   const forward = async () => {
     await click('.next-page');
@@ -221,6 +224,7 @@ test('cancelled pulls, rapid replays and the visible opening after a turn @regre
   // the binding. Then the incoming scene folds up in the same GL context.
   await page.clock.fastForward(75);
   await expectPrint(page, 'opening', 2);
+  expect(await pixels()).toBeLessThanOrEqual(120000);
   const folded = await sample();
   // The DOM already contains the new story, but its paper is still folded.
   await click(subject);
@@ -231,10 +235,16 @@ test('cancelled pulls, rapid replays and the visible opening after a turn @regre
   await page.locator('.scene-partner').click();
   await expect(page.locator(field)).not.toHaveAttribute('data-action', /.+/);
   await expect(page.locator('.turn-surface')).toBeHidden();
+  // Space activates a button on release, which may be after the fold.
+  await tab.focus();
+  await page.keyboard.down('Space');
   await page.clock.fastForward(365);
   const rising = await sample();
   await page.clock.fastForward(450);
   await expectPrint(page, 'ready', 2);
+  await page.keyboard.up('Space');
+  expect(await page.locator(field).getAttribute('data-state')).toBe('new');
+  expect(await pixels()).toBeGreaterThan(120000);
   const opened = await sample();
   const difference = (a: number[], b: number[]) => a.reduce((sum, g, i) => sum + Math.abs(g - b[i]!), 0);
   expect(difference(folded, curl)).toBeGreaterThan(9000);
@@ -248,6 +258,7 @@ test('cancelled pulls, rapid replays and the visible opening after a turn @regre
   await page.clock.fastForward(920);
   await expectPrint(page, 'ready');
   await expect(page.locator(subject)).toHaveAttribute('aria-pressed', 'true');
+  expect(await pixels()).toBe(restingPixels);
   await click('.switch-view');
   await page.clock.fastForward(1050);
   await expect(host).toHaveAttribute('data-view', 'close-up');
@@ -306,15 +317,21 @@ test('an undecoded page holds the last pop-up without accepting taps on the old 
   await page.locator('.scene-partner').press('Enter');
   await expect(page.locator(field)).not.toHaveAttribute('data-action', /.+/);
   await expect(page.locator(field)).toHaveAttribute('data-state', 'new');
+  const button = (await page.locator(subject).boundingBox())!;
+  await page.mouse.move(button.x + button.width / 2, button.y + button.height / 2);
+  await page.mouse.down();
   release();
   await expectPrint(page, 'ready', 2);
+  await page.mouse.up();
+  expect(await page.locator(field).getAttribute('data-state')).toBe('new');
+  await expect(page.locator(field)).not.toHaveAttribute('data-action', /.+/);
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowLeft');
   await expectPrint(page, 'ready', 3);
   expect(await initial!.evaluate((old) => old === document.querySelector('.scene-host canvas'))).toBe(true);
   await expect(page.locator('.find-count')).toHaveText('0 / 6');
-  await page.locator(subject).click();
+  await page.locator(subject).press('Space');
   await expect(page.locator(field)).toHaveAttribute('data-state', 'success');
 });
 

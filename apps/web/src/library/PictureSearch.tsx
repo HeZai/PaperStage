@@ -48,6 +48,9 @@ export function PictureSearch({ spread, challenge, onGraphics, cover }: Props) {
   const engine = useRef<Theatre | undefined>(undefined);
   const [ready, setReady] = useState(false);
   const [raised, setRaised] = useState(true);
+  // A click can arrive long after a finger or the space bar went down.
+  // Only the visible print that received the press may act on release.
+  const press = useRef({ picture: false, space: false });
   const dragged = useRef(false);
   const drag = useRef<{ id: number; start: number; amount: number } | null>(null);
   const main = useMemo(() => grip(clue.cut), [clue]);
@@ -96,6 +99,7 @@ export function PictureSearch({ spread, challenge, onGraphics, cover }: Props) {
     setMissing(false);
     setState(found ? 'success' : 'new');
     setAction(undefined);
+    press.current = { picture: false, space: false };
     // A turn can finish while the tab still owns the pointer. Ignore the
     // trailing click on the next print until a new pointer press begins.
     if (drag.current) dragged.current = true;
@@ -143,7 +147,7 @@ export function PictureSearch({ spread, challenge, onGraphics, cover }: Props) {
   }
 
   function touch(e: MouseEvent<HTMLDivElement>) {
-    if (engine.current?.turning) return;
+    if (engine.current?.turning || (e.detail && !press.current.picture)) return;
     const button = (e.target as Element).closest('button');
     if (e.detail === 0 && button) {
       play(button.classList.contains('find-target') ? 'main' : 'partner');
@@ -182,9 +186,17 @@ export function PictureSearch({ spread, challenge, onGraphics, cover }: Props) {
   }
 
   return <div className="picture-page" data-raised={raised && ready && !missing}>
-    <div className="art-frame">
+    <div className="art-frame"
+      onKeyDown={(e) => {
+        if (e.key === ' ' && !e.repeat) press.current.space = !engine.current?.turning;
+      }}
+      onKeyUp={(e) => {
+        if (e.key === ' ' && !press.current.space &&
+            (e.target as Element).matches('.find-target, .scene-partner, .pull-tab')) e.preventDefault();
+      }}>
       <div ref={field} className="page-art find-field" data-state={state} data-action={action}
         hidden={missing} onClick={touch}
+        onPointerDown={(e) => { if (e.isPrimary) press.current.picture = !engine.current?.turning }}
         onPointerMove={(e) => {
           if (e.pointerType !== 'mouse') return;
           const r = e.currentTarget.getBoundingClientRect();

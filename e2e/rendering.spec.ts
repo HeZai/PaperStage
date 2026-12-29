@@ -180,6 +180,7 @@ test.describe('Projection and residency', () => {
     await expect(page.locator('.stars')).toHaveText('1');
     await next(page).click();
     await expect(surface).toHaveAttribute('data-scene', bundled.manifest.spreads[1]!.id);
+    await surface.locator('img').evaluate((el: HTMLImageElement) => el.decode());
     await hasArtwork(page);
   });
   test('@regression context loss preserves the current page, sound settings and progress', async ({

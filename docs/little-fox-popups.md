@@ -45,7 +45,7 @@ Three examples of how the same mechanisms tell different stories follow.
 ## Runtime
 
 - [PictureSearch](../apps/web/src/library/PictureSearch.tsx) owns one context per open book, pointer capture, the original image, the keyboard buttons, hints and zoom.
-- [Theatre](../apps/web/src/library/popup/theatre.ts) handles projection, picking and frame scheduling. The software budget is 225,000 pixels. The accelerated budget is 1,600,000 pixels. It requests no frames while hidden. Idle motion fades away on hardware and stays off on software.
+- [Theatre](../apps/web/src/library/popup/theatre.ts) handles projection, picking and frame scheduling. On software drivers, the buffer uses up to 120,000 pixels during a turn or action and returns to 225,000 at rest. Hardware acceleration keeps the 1,600,000-pixel limit throughout. The renderer requests no frames while hidden. Idle motion fades away on hardware and stays off on software.
 - [PopUp](../apps/web/src/library/popup/popUp.ts) reuses the bound [volume](../apps/web/src/engine/paper/volume.ts). Its panel rises from the crease. Each sheet uses the incoming scan’s aspect ratio.
 - [Paper](../apps/web/src/library/popup/paper.ts), [motion](../apps/web/src/library/popup/motion.ts) and [accents](../apps/web/src/library/popup/accents.ts) assemble the three cut pieces, apply rigid motion and draw one batch of small paper accents. The library shares 17 motion types and 19 effects across 360 individual compositions.
 
