@@ -13,6 +13,7 @@ import {
 import { assertEnglishPage, checkVolume, observePlayer } from './book-checks.mjs';
 import { checkJourney, checkRecovery } from './reader-journey.mjs';
 import { expectedFile } from './release-fixture.mjs';
+import { loadDocument, offlineFiles, offlineRoute, offlineUrl } from './offline-fixture.mjs';
 
 const { values } = parseArgs({ options: {
   sample: { type: 'string' }, report: { type: 'boolean' }, offline: { type: 'string' }, journey: { type: 'boolean' },
@@ -34,34 +35,10 @@ if (!BOOKS_BASE && !values.offline && !existsSync(join(dist, 'index.html'))) thr
 const serviceWorkerSha256 = values.report ? releaseHash() : undefined;
 const filesChecked = new Set();
 const offlineBytes = values.offline ? readFileSync(values.offline) : null;
-const bundled = new Map();
-if (offlineBytes) {
-  // Match the actual shipped bytes to the source before the network-disabled run.
-  const tag = Buffer.from('<script type="application/octet-stream" id="resource:');
-  let start = 0;
-  while ((start = offlineBytes.indexOf(tag, start)) !== -1) {
-    start += tag.length;
-    const end = offlineBytes.indexOf('">', start);
-    const next = offlineBytes.indexOf('</script>', end + 2);
-    assert.ok(end > start && next > end);
-    const path = offlineBytes.toString('utf8', start, end);
-    assert.ok(!bundled.has(path), 'Duplicate bundled resource ' + path);
-    bundled.set(path, offlineBytes.subarray(end + 2, next));
-    start = next + 9;
-  }
-}
+const bundled = offlineBytes && offlineFiles(offlineBytes);
 function checkAsset(path) {
   if (filesChecked.has(path)) return;
-  if (values.offline) {
-    const resource = bundled.get(path);
-    assert.ok(resource, 'Missing offline resource ' + path);
-    const original = expectedFile(path);
-    if (path.endsWith('.json')) {
-      assert.ok(resource.equals(original), 'Stale offline manifest ' + path);
-    } else {
-      assert.ok(Buffer.from(resource.toString('ascii'), 'base64').equals(original), 'Stale offline media ' + path);
-    }
-  }
+  if (bundled) assert.ok(bundled(path).equals(expectedFile(path)), 'Stale offline file ' + path);
   if (!BOOKS_BASE && !values.offline) {
     assert.ok(expectedFile(path).equals(readFileSync(join(dist, path))), 'Stale build: ' + path);
   }
@@ -108,7 +85,7 @@ try {
     root: join(root, 'apps/web'), configFile: false,
     preview: { host: '127.0.0.1', port: 4173, strictPort: true },
   });
-  const base = values.offline ? 'https://books.invalid/index.html' : BOOKS_BASE || server.resolvedUrls.local[0];
+  const base = values.offline ? offlineUrl : BOOKS_BASE || server.resolvedUrls.local[0];
   let sound;
   if (values.offline && (!values.sample || values.journey)) {
     const { checkSound } = await import('./sound-regression.mjs');
@@ -119,7 +96,7 @@ try {
     const requests = [];
     try {
       await offlineRoute(context, base, requests);
-      sound = await checkSound(page, (reload) => loadDocument(page, base, reload));
+      sound = await checkSound(page, (reload) => loadDocument(page, base, offlineBytes, reload));
       assert.deepEqual(requests, []);
       console.log('PASS · offline music, effects, English speech and quiet page turns');
     } finally {
@@ -142,7 +119,7 @@ try {
     page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text().slice(0, 300)) });
     page.on('response', (r) => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url().slice(0, 120)) });
     await page.addInitScript(observePlayer);
-    const loadPage = (reload = false) => loadDocument(page, base, reload);
+    const loadPage = (reload = false) => loadDocument(page, base, offlineBytes, reload);
     let name = 'shelf';
     try {
       await loadPage();
@@ -197,36 +174,6 @@ try {
 } finally {
   await browser.close();
   if (server) await server.close();
-}
-
-async function offlineRoute(context, base, errors) {
-  // Reserve a stable origin for local storage. No page content or other resource
-  // is fetched by this browser. Each navigation starts with an empty document.
-  await context.route('**/*', (route) => {
-    const request = route.request();
-    if (request.isNavigationRequest() && request.url().split('#')[0] === base) {
-      return route.fulfill({ body: '<!doctype html>', contentType: 'text/html; charset=utf-8' });
-    }
-    errors.push('Offline dependency ' + request.url().slice(0, 100));
-    return route.abort();
-  });
-}
-
-async function loadDocument(page, base, reload = false) {
-  const options = { waitUntil: 'domcontentloaded', timeout: 120_000 };
-  if (reload) await page.reload(options);
-  else await page.goto(base, options);
-  if (!offlineBytes) return;
-  // The 100+ MiB file is too large for a single Chromium protocol message.
-  // Stream the unchanged UTF-8 document to the HTML parser in smaller pieces.
-  await page.evaluate(() => { document.open() });
-  const decoder = new TextDecoder('utf-8', { fatal: true });
-  const step = 2 ** 21;
-  for (let i = 0; i < offlineBytes.length; i += step) {
-    const text = decoder.decode(offlineBytes.subarray(i, i + step), { stream: true });
-    await page.evaluate((part) => { document.write(part) }, text);
-  }
-  await page.evaluate((tail) => { document.write(tail); document.close() }, decoder.decode());
 }
 
 async function checkShelf(page) {

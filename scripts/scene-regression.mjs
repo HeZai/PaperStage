@@ -1,6 +1,7 @@
 /** Render the released Three.js prints in Chromium. Capture the actual GL
  * buffer at a fixed point on each spring, independently of machine speed. */
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
@@ -10,11 +11,23 @@ import { chromium } from 'playwright';
 import { PNG } from 'pngjs';
 import { executablePath, files, json, root } from './pwa-fixture.mjs';
 import { checkedBook } from './release-fixture.mjs';
+import { loadDocument, offlineFiles, offlineRoute, offlineUrl } from './offline-fixture.mjs';
+import { verifyImage } from './book-checks.mjs';
 import { bookHash } from './verification-reports.mjs';
 import { grip } from '../apps/web/src/library/discovery.ts';
 
-const { values } = parseArgs({ options: { sample: { type: 'string' }, update: { type: 'boolean' } } });
+const { values } = parseArgs({ options: {
+  sample: { type: 'string' }, update: { type: 'boolean' }, offline: { type: 'string' },
+} });
+assert.ok(!values.offline || !values.update, 'Only the web edition can generate new reference sheets');
+const standalone = values.offline;
+const documentBytes = standalone && readFileSync(standalone);
+const releaseFile = documentBytes ? offlineFiles(documentBytes) : (path) => files.get(path).body;
+const edition = documentBytes
+  ? { offlineSha256: createHash('sha256').update(documentBytes).digest('hex') }
+  : { serviceWorkerSha256: files.get('/sw.js').sha256 };
 const sample = values.sample?.split(',');
+assert.ok(releaseFile('/books/index.json').equals(files.get('/books/index.json').body), 'Stale catalog');
 const books = json('/books/index.json').books.filter(({ slug }) => !sample || sample.includes(slug));
 assert.equal(books.length, sample?.length ?? 50, 'Unknown or repeated slug');
 const output = join(root, 'dist');
@@ -59,7 +72,7 @@ function observe() {
 const browser = await chromium.launch({ executablePath, args: [
   '--disable-dev-shm-usage', '--disable-gpu-compositing', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
 ] });
-const page = await browser.newPage(env);
+const page = await browser.newPage({ ...env, offline: !!standalone });
 page.setDefaultTimeout(60000);
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
@@ -175,7 +188,7 @@ function compare(actual, expected, label) {
 }
 
 async function exercise({ slug, spreadCount }) {
-  const book = checkedBook(files.get('/books/' + slug + '/book.json').body, slug);
+  const book = checkedBook(releaseFile('/books/' + slug + '/book.json'), slug);
   const path = join(references, slug + '.png');
   const sheet = new PNG({ width: 6 * width, height: spreadCount * height });
   const expected = values.update ? null : PNG.sync.read(readFileSync(path));
@@ -201,11 +214,8 @@ async function exercise({ slug, spreadCount }) {
     const label = slug + '-' + (i + 1);
     try {
       if (i) await click('.next-page');
-      const src = await page.locator('.spread[data-page="' + (i + 1) + '"] .find-field img').evaluate(async (img) => {
-        await img.decode();
-        return img.getAttribute('src');
-      });
-      assert.equal(src, spread.sceneLayers[0].asset.src);
+      const image = page.locator('.spread[data-page="' + (i + 1) + '"] .find-field img');
+      assert.ok(await image.evaluate(verifyImage, spread.sceneLayers[0].asset.src), 'Missing page painting');
       const pairs = [];
       const drift = [];
       for (const view of ['pop-up', 'close-up']) {
@@ -253,15 +263,17 @@ async function exercise({ slug, spreadCount }) {
   assert.ok(await page.evaluate(() => window.probe.gl.isContextLost()), 'Unreleased context ' + slug);
   assert.deepEqual(errors, []);
   if (values.update) writeFileSync(path, PNG.sync.write(sheet));
-  return { slug, pages, driver, bookSha256: bookHash(book, (p) => files.get(p).body) };
+  return { slug, pages, driver, bookSha256: bookHash(book, releaseFile) };
 }
 
 try {
-  server.listen(0, '127.0.0.1');
-  await once(server, 'listening');
-  const url = 'http://127.0.0.1:' + server.address().port;
+  if (!standalone) {
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+  }
   await page.addInitScript(observe);
-  await page.goto(url);
+  if (standalone) await offlineRoute(page.context(), offlineUrl, errors);
+  await loadDocument(page, standalone ? offlineUrl : 'http://127.0.0.1:' + server.address().port, documentBytes);
   await page.locator('.books-grid').waitFor();
   await page.evaluate(() => document.fonts.ready);
   const epoch = new Date('2026-01-01T00:00:00Z');
@@ -275,15 +287,17 @@ try {
   const pages = results.flatMap((book) => book.pages);
   if (!sample) assert.equal(pages.length, 360);
   if (!sample && !values.update) {
-    writeFileSync(join(output, 'scene-checks.json'), JSON.stringify({
+    writeFileSync(join(output, standalone ? 'scene-offline-checks.json' : 'scene-checks.json'), JSON.stringify({
       browser: 'Chromium ' + browser.version(), verifiedAt: new Date().toISOString(),
-      serviceWorkerSha256: files.get('/sw.js').sha256, viewport: env.viewport, results,
+      ...edition, viewport: env.viewport, results,
       pages: pages.length, frames: pages.length * 6, interactions: pages.length * 4,
     }, null, 2) + '\n');
   }
   console.log(values.update ? 'Captured' : 'Matched', pages.length * 6, 'WebGL reference frames');
 } finally {
   await browser.close();
-  server.closeAllConnections();
-  server.close();
+  if (server.listening) {
+    server.closeAllConnections();
+    server.close();
+  }
 }

@@ -15,6 +15,10 @@ import {
   test,
 } from './library.ts';
 
+// Keep the trace, but leave the software compositor free to draw the book
+// while the continuous reading test measures actual animation frames.
+test.use({ trace: { mode: 'retain-on-failure', screenshots: false } });
+
 async function measure(page: Page) {
   const detail = await stage(page).evaluate((stage) => ({ ...stage.dataset }));
   expect(detail.renderer).toBe('webgl');

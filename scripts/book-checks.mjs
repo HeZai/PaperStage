@@ -191,7 +191,7 @@ export async function assertEnglishPage(page) {
 }
 
 /** Check source identity even when a standalone document uses object URLs. */
-async function verifyImage(image, expectedPath) {
+export async function verifyImage(image, expectedPath) {
   await image.decode();
   const src = image.getAttribute('src');
   if (src.startsWith('blob:')) {

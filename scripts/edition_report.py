@@ -279,6 +279,10 @@ def verify_app(folder, standalone, books):
     assert scenes['serviceWorkerSha256'] == worker and scenes['browser'] == pwa['browser'], 'Stale scene checks'
     dates.append(scenes['verifiedAt'])
     verify_scenes(scenes, ready)
+    offline_scenes = json_file(folder / 'scene-offline-checks.json')
+    assert offline_scenes['offlineSha256'] == standalone['sha256'] and offline_scenes['browser'] == standalone['browser']
+    dates.append(offline_scenes['verifiedAt'])
+    verify_scenes(offline_scenes, ready)
     turns = 0
     for i, row in enumerate(library['results'], 1):
         source = ready[row['slug']]

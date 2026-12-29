@@ -59,6 +59,10 @@ For an intentional art change, regenerate and review only the affected books. Th
 npm run test:scenes -- --sample=the-last-ferry --update
 npm run test:scenes -- --sample=the-last-ferry
 npm run test:scenes
+npm run build:offline
+npm run test:scenes -- --offline=dist/offline/index.html
 ```
+
+The offline checks feed the standalone HTML directly to an offline Chromium parser on an empty origin, so they also run on machines with local file navigation disabled. The scene test verifies the original image blobs and compares the same poses with the web references. Its report includes the digest of the standalone file. The separate live timing test in `e2e/prints.spec.ts` samples animation frame callbacks without the fixed clock or trace screenshots.
 
 The geometry tests in [popup.test.ts](../apps/web/src/library/__tests__/popup.test.ts) also follow both grips through 49 phases, two actions and five camera positions per page. The [two-viewport reading checks](regression.md) deliberately exercise the no-WebGL path. Other suites cover interrupted turns, software rendering, reduced motion, chapter navigation, audio, installation and offline use. See [the full list](../README.md#build-and-verify).

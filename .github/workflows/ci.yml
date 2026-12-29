@@ -43,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [pwa, web, offline, interactions, scenes, stage, stage-level-1]
+        suite: [pwa, web, offline, interactions, scenes, scenes-offline, stage, stage-level-1]
     env:
       CHROMIUM_PATH: /usr/bin/google-chrome
     steps:
@@ -57,15 +57,9 @@ jobs:
       - name: Compare the resting and moving WebGL prints of all 50 books
         if: matrix.suite == 'scenes'
         run: npm run test:scenes
-      - name: Save scene checks and any changed frames
-        if: always() && matrix.suite == 'scenes'
-        uses: actions/upload-artifact@v4
-        with:
-          name: library-scenes
-          path: |
-            dist/scene-checks.json
-            dist/scene-failures/
-          retention-days: 7
+      - name: Compare the standalone pop-ups to the same WebGL frames without network access
+        if: matrix.suite == 'scenes-offline'
+        run: npm run build:offline && npm run test:scenes -- --offline=dist/offline/index.html
       - name: Verify 3D page turns, offline cold starts and interrupted updates
         if: matrix.suite == 'pwa'
         run: |
@@ -75,7 +69,7 @@ jobs:
           npm run test:three:library
       - name: Check the shelf and every book on tablet and phone
         if: matrix.suite == 'web'
-        run: npm run test:shelf && npm run test:books
+        run: npm run test:shelf && npm run test:books -- --report
       - name: Verify all 50 books without network access
         if: matrix.suite == 'offline'
         run: |
@@ -90,6 +84,17 @@ jobs:
           npm run test:landscape
           npm run test:autoplay
           npm run test:keyboard
+      - name: Archive browser reports and any changed frames
+        if: (success() && !startsWith(matrix.suite, 'stage')) || (failure() && startsWith(matrix.suite, 'scenes'))
+        uses: actions/upload-artifact@v4
+        with:
+          name: library-${{ matrix.suite }}
+          path: |
+            dist/*-checks.json
+            dist/offline/offline-checks.json
+            dist/scene-failures/
+            ${{ matrix.suite == 'web' && 'apps/web/public/books/*/verification-report.json' || '' }}
+          retention-days: 7
       - name: Verify pop-up scenes, gestures, narration and graphics fallback
         if: matrix.suite == 'stage'
         env:
