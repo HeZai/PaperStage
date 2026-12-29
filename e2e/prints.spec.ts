@@ -266,16 +266,22 @@ test('cancelled pulls, rapid replays and the visible opening after a turn @regre
   expect(difference(rest, close)).toBeGreaterThan(9000);
   // With the clock paused, a layout change must leave the old buffer intact.
   const width = await page.locator(canvas).evaluate((el: HTMLCanvasElement) => el.width);
-  await page.setViewportSize({ width: 932, height: 730 });
-  await host.evaluate((el) => new Promise<void>((done) => {
-    const observer = new ResizeObserver(() => { observer.disconnect(); done() });
-    observer.observe(el);
-  }));
+  // The virtual clock cannot flush the browser's native resize event. A
+  // resize still in the queue would cancel the next close-up turn.
+  const resize = async (width: number, height: number) => {
+    await page.setViewportSize({ width, height });
+    await host.evaluate((el) => new Promise<void>((done) => {
+      const observer = new ResizeObserver(() => { observer.disconnect(); done() });
+      observer.observe(el);
+    }));
+  };
+  await resize(932, 730);
   expect(difference(close, await sample())).toBe(0);
   await page.clock.fastForward(34);
   expect(await page.locator(canvas).evaluate((el: HTMLCanvasElement) => el.width)).toBeLessThan(width);
-  await page.setViewportSize({ width: 1180, height: 820 });
+  await resize(1180, 820);
   await page.clock.fastForward(34);
+  expect(await page.locator(canvas).evaluate((el: HTMLCanvasElement) => el.width)).toBe(width);
   expect(await original!.evaluate((old) => old === document.querySelector('.scene-host canvas'))).toBe(true);
   await click('.next-page');
   await page.locator(field + ' img').evaluate((img: HTMLImageElement) => img.decode());
@@ -290,6 +296,19 @@ test('cancelled pulls, rapid replays and the visible opening after a turn @regre
   await expectPrint(page, 'opening', 2);
   await page.clock.fastForward(950);
   await expectPrint(page, 'ready', 2);
+
+  // A real resize during the turn must retire the old sheet and leave
+  // the incoming picture visible at the new size.
+  await click('.previous-page');
+  await page.locator(field + ' img').evaluate((img: HTMLImageElement) => img.decode());
+  await expect(sheet).toBeVisible();
+  await resize(932, 730);
+  await expect(sheet).toBeHidden();
+  await expect(sheet).toHaveAttribute('width', '0');
+  await page.clock.fastForward(1100);
+  await expectPrint(page, 'ready');
+  await expect(host).toHaveAttribute('data-view', 'close-up');
+  expect(await pixels()).toBeGreaterThan(0);
 });
 
 test('an undecoded page holds the last pop-up without accepting taps on the old print @regression', async ({ page }) => {
