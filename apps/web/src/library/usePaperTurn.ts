@@ -2,13 +2,14 @@ import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { createThreeTurn, type ThreeTurn } from './threeTurn.ts';
 import { captureLeaves, turnPainter, type Leaves } from './turnSurface.ts';
 
-function enabled() {
-  return !document.hidden && !matchMedia('(prefers-reduced-motion: reduce), (max-height: 580px)').matches;
+function enabled(book: HTMLElement) {
+  // Raised books turn their own leaves on the same 3D volume.
+  return !book.querySelector('.picture-page[data-raised=true]') && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce), (max-height: 580px)').matches;
 }
 
 /** A short-lived visual layer. A second turn, interruption or media query
  * change discards it immediately, with no timers left to advance the book. */
-export function usePaperTurn(index: number, total: number, setIndex: (value: number) => void) {
+export function usePaperTurn(index: number, total: number, setIndex: (value: number) => void, accelerated: boolean) {
   const book = useRef<HTMLElement>(null);
   const layer = useRef<HTMLCanvasElement>(null);
   const renderer = useRef<ThreeTurn | null | undefined>(undefined);
@@ -16,8 +17,8 @@ export function usePaperTurn(index: number, total: number, setIndex: (value: num
     // Warm up shaders in spare time on two-page layouts. An immediate turn
     // still initialises synchronously, including browsers without idle callbacks.
     const idle = window.requestIdleCallback?.(() => {
-      if (renderer.current === undefined && enabled() && book.current && getComputedStyle(book.current).display === 'grid') {
-        renderer.current = createThreeTurn() ?? null;
+      if (renderer.current === undefined && book.current && enabled(book.current) && getComputedStyle(book.current).display === 'grid') {
+        renderer.current = createThreeTurn(accelerated) ?? null;
       }
     });
     return () => {
@@ -25,26 +26,26 @@ export function usePaperTurn(index: number, total: number, setIndex: (value: num
       renderer.current?.dispose();
       renderer.current = undefined;
     };
-  }, []);
+  }, [accelerated]);
   const pending = useRef<{ from: Leaves; backwards: boolean } | null>(null);
 
   const turn = useCallback((next: number) => {
     pending.current = null;
-    if (next !== index && next < total && book.current && enabled()) {
-      const from = captureLeaves(book.current);
+    if (next !== index && next < total && book.current && enabled(book.current)) {
+      const from = captureLeaves(book.current, accelerated);
       if (from) pending.current = { from, backwards: next < index };
     }
     setIndex(next);
-  }, [index, total, setIndex]);
+  }, [index, total, setIndex, accelerated]);
 
   useLayoutEffect(() => {
     const canvas = layer.current;
     const old = pending.current;
     pending.current = null;
-    if (!canvas || !old || !book.current || !enabled()) return;
-    const to = captureLeaves(book.current);
+    if (!canvas || !old || !book.current || !enabled(book.current)) return;
+    const to = captureLeaves(book.current, accelerated);
     if (!to || Math.abs(to.height - old.from.height) > to.height * .25) return;
-    if (renderer.current === undefined) renderer.current = createThreeTurn() ?? null;
+    if (renderer.current === undefined) renderer.current = createThreeTurn(accelerated) ?? null;
     const gpu = renderer.current;
     const paint = turnPainter(canvas, old.from, to, old.backwards, gpu ?? undefined);
     if (!paint) return;
@@ -79,7 +80,7 @@ export function usePaperTurn(index: number, total: number, setIndex: (value: num
     start = performance.now();
     frame = requestAnimationFrame(tick);
     return cancel;
-  }, [index]);
+  }, [index, accelerated]);
 
   return { book, layer, turn };
 }

@@ -2,6 +2,7 @@ import { expect, type Page } from '@playwright/test';
 import { PNG } from 'pngjs';
 import { comparePicture } from './picture.ts';
 import {
+  breakPaperShader,
   bundled,
   current,
   doTask,
@@ -14,6 +15,10 @@ import {
   stage,
   test,
 } from './library.ts';
+
+// Keep the trace, but leave the software compositor free to draw the book
+// while the continuous reading test measures actual animation frames.
+test.use({ trace: { mode: 'retain-on-failure', screenshots: false } });
 
 async function measure(page: Page) {
   const detail = await stage(page).evaluate((stage) => ({ ...stage.dataset }));
@@ -159,6 +164,23 @@ test.describe('Projection and residency', () => {
       await next(page).click();
     }
     await visiblePicture('cover');
+    await hasArtwork(page);
+  });
+  test('@regression a shader failure leaves the cover, task and next page usable', async ({ page }) => {
+    await breakPaperShader(page);
+    await page.goto('/stage/');
+    const surface = stage(page);
+    await expect(surface).toHaveAttribute('data-renderer', 'static', { timeout: 30_000 });
+    await expect(surface.locator('canvas')).toHaveCount(0);
+    await expect(page.getByRole('complementary', { name: 'Graphics settings' })).toContainText('picture mode');
+    await expect(surface.locator('img')).toHaveAttribute('src', '/stage/stills/cover.webp');
+    await page.getByTestId('open-book-button').click();
+    const first = bundled.manifest.spreads[0]!;
+    await surface.getByRole('button', { name: first.interactiveTask!.promptText }).click();
+    await expect(page.locator('.stars')).toHaveText('1');
+    await next(page).click();
+    await expect(surface).toHaveAttribute('data-scene', bundled.manifest.spreads[1]!.id);
+    await surface.locator('img').evaluate((el: HTMLImageElement) => el.decode());
     await hasArtwork(page);
   });
   test('@regression context loss preserves the current page, sound settings and progress', async ({

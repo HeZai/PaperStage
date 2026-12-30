@@ -1,27 +1,10 @@
 /* The shelf stays the same height while the local library fills. */
-.shelf-header nav:has(.offline-button) { gap: clamp(19px, 2.25vw, 38px); }
 .shelf-header nav .offline-button[aria-expanded=true],
 .shelf-header nav .offline-button[data-state=ready] svg { color: #147764; }
 .saving-meter { position: absolute; bottom: 4px; left: 10%; height: 3px; width: 80%; background: #e6eee6; border-radius: 5px; }
 .saving-meter i { display: block; background: #16a083; height: 100%; border-radius: inherit; }
 .offline-button:is([data-state=error],[data-state=quota]) .saving-meter { background: #efb560; }
 .saved-only { padding: 12px 17px; margin-top: 16px; background: #edf6ed; color: #145c50; font-size: 14px; border-radius: 14px; }
-@media(max-width:1080px) {
-  .shelf-header nav:has(.offline-button) { gap: 15px; }
-}
-@media(max-width:940px) {
-  .shelf-header nav:has(.offline-button) { gap: 12px; }
-}
-@media(max-width:780px) {
-  .shelf-header nav:has(.offline-button) { gap: 2px; }
-}
-@media(max-width:468px) {
-  .shelf-header nav:has(.offline-button) > :is(a,button) svg:not(.ink-line) { display: none; }
-  .shelf-header nav:has(.offline-button) button.offline-button > svg:not(.ink-line) { display: block; width: 16px; }
-}
-@media(max-width:336px) {
-  .shelf-header nav:has(.offline-button) button.offline-button > svg:not(.ink-line) { display: none; }
-}
 body:has(.offline-dialog[open]) { overflow: hidden; }
 .offline-dialog {
   position: fixed;
@@ -52,10 +35,10 @@ body:has(.offline-dialog[open]) { overflow: hidden; }
 .offline-heading, .edition-check { justify-content: space-between; }
 .offline-heading { margin-bottom: 13px; }
 .offline-close { width: 44px; border-radius: 50%; margin-right: -9px; }
-.offline-heading h2 { font-size: 22px; font-weight: 750; }
+.offline-heading h2 { font: 400 22px/1.2 var(--library-title); }
 .saving-box { background: #edf6ed; border-radius: 17px; padding: 19px; color: #145c50; }
 .saving-title { gap: 14px; }
-.saving-title img { width: clamp(40px, 12vw, 54px); }
+.saving-title img { width: clamp(40px, 12vw, 54px); height: auto; }
 .offline-content h3 { font-size: 17px; line-height: 1.5; font-weight: 750; }
 .offline-content p { font-size: 14px; color: #45675e; margin: 6px 0 0; }
 .saving-title p { font-size: 13px; font-variant-numeric: tabular-nums; margin-top: 2px; }

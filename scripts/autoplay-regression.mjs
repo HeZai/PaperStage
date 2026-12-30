@@ -19,8 +19,9 @@ const web = join(root, 'apps/web');
 const books = editions().filter(({ story }) => !selected || selected.includes(story.slug)).map((volume) => {
   const book = assembleEdition(volume, readVoiceIndex(volume));
   const folder = join('books', book.id);
-  for (const file of ['voice.mp3', 'cover.webp', ...book.spreads.map((s) => s.id + '.webp')]) {
-    const path = join(folder, file);
+  const images = book.spreads.map((s) => s.sceneLayers[0].asset.src);
+  assert.ok(images.includes(book.cover.coverArt.src));
+  for (const path of [join(folder, 'voice.mp3'), ...images]) {
     assert.ok(readFileSync(join(web, 'public', path)).equals(readFileSync(join(web, 'dist', path))), 'Stale build: ' + path);
   }
   assert.deepEqual(checkedBook(readFileSync(join(web, 'dist', folder, 'book.json')), book.id), book);
@@ -35,7 +36,7 @@ const viewports = [
 const results = [];
 let server;
 const executablePath = process.env.CHROMIUM_PATH || ['/usr/bin/chromium', '/usr/bin/google-chrome'].find(existsSync);
-const browser = await chromium.launch({ executablePath, args: ['--disable-dev-shm-usage'] });
+const browser = await chromium.launch({ executablePath, args: ['--disable-dev-shm-usage', '--disable-webgl', '--disable-gpu-compositing'] });
 
 function observeReading() {
   const measure = window.measure;
@@ -48,7 +49,8 @@ function observeReading() {
     const n = Number(spread.dataset.page);
     let row = pages.at(-1);
     if (!row || row.page !== n) {
-      row = { page: n, image: false, highlighted: false, error: false, at: Math.round(performance.now()) };
+      row = { page: n, text: spread.querySelector('.english p').textContent,
+        prompt: spread.querySelector('.find-message').textContent, image: false, highlighted: false, error: false, at: Math.round(performance.now()) };
       pages.push(row);
       const image = spread.querySelector('.page-art img');
       image.decode().then(() => { row.image = image.naturalWidth > 0 && image.isConnected }, () => { row.error = true });
@@ -69,7 +71,7 @@ function observeReading() {
     const now = Math.round(performance.now());
     return {
       pages: pages.map((p, i) => ({
-        page: p.page, ms: (pages[i + 1]?.at ?? now) - p.at, image: p.image && !p.error, highlighted: p.highlighted,
+        page: p.page, text: p.text, prompt: p.prompt, ms: (pages[i + 1]?.at ?? now) - p.at, image: p.image && !p.error, highlighted: p.highlighted,
         obscured: !!p.obscured,
       })),
       calls, remaining: measure.playing.size, finished: now - pages[0].at,
@@ -79,7 +81,7 @@ function observeReading() {
 }
 
 async function readAll(viewport, queue, url) {
-  const page = await browser.newPage({ viewport, locale: 'zh-CN', hasTouch: true, isMobile: true });
+  const page = await browser.newPage({ viewport, locale: 'zh-CN', hasTouch: true, isMobile: true, serviceWorkers: 'block' });
   const errors = [];
   page.setDefaultTimeout(30000);
   page.on('pageerror', (e) => errors.push(e.message));
@@ -94,7 +96,7 @@ async function readAll(viewport, queue, url) {
         await page.locator('.shelf-search input').fill(book.title);
         await page.locator('#book-' + book.id).tap();
         await page.locator('.spread[data-page="1"]').waitFor();
-        assert.equal(await page.locator('.reader-bar select').inputValue(), 'both');
+        assert.equal(await page.locator('ruby, rt, .chinese, [lang|=zh]').count(), 0);
         assert.equal(await page.evaluate(() => document.visibilityState), 'visible');
         await page.evaluate(observeReading);
         await page.locator('.play-book').tap();
@@ -110,6 +112,8 @@ async function readAll(viewport, queue, url) {
           if (narration) audio.push([narration.startMs, narration.durationMs, 'running']);
           const row = data.pages[spread.index];
           assert.ok(row.image && row.page === spread.index + 1, JSON.stringify(row));
+          assert.equal(row.text, spread.sentences[0].text);
+          assert.equal(row.prompt, book.guide.discoveries[spread.index].question);
           assert.equal(row.highlighted, !!narration, 'Highlight mismatch on page ' + row.page);
           assert.equal(row.obscured, false, 'Highlight obscured on page ' + row.page);
           assert.ok(row.ms >= spread.autoPlayTimeline.totalDurationMs - 300, 'Page advanced too early ' + row.page);

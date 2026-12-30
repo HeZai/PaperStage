@@ -16,6 +16,7 @@ const sample = values.sample?.split(',');
 const catalog = json('/books/index.json').books;
 assert.equal(catalog.length, 50);
 assert.equal(new Set(catalog.map((b) => b.slug)).size, 50);
+assert.ok(![...files.keys()].some((p) => p.endsWith('/cover.webp')), 'A legacy jacket was shipped');
 const books = catalog.filter((b) => !sample || sample.includes(b.slug)).map(({ slug, spreadCount }) => {
   const book = checkedBook(files.get('/books/' + slug + '/book.json').body, slug);
   assert.equal(book.id, slug);
@@ -50,6 +51,8 @@ async function checkManifest(page) {
   assert.equal(href, new URL('/manifest.webmanifest', page.url()).href);
   assert.deepEqual(await page.evaluate(async (url) => (await fetch(url)).json(), href), manifest);
   assert.ok(manifest.name || manifest.short_name);
+  assert.match(manifest.lang, /^en(?:-|$)/);
+  assert.doesNotMatch(JSON.stringify(manifest), /\p{Script=Han}/u);
   assert.ok(['standalone', 'fullscreen', 'minimal-ui'].includes(manifest.display));
   assert.ok(manifest.start_url, 'Missing start URL');
   const start = new URL(manifest.start_url, href);
@@ -117,14 +120,12 @@ async function inspectSpread(el) {
   const image = el.querySelector('.page-art img');
   await image.decode();
   if (!image.naturalWidth || !image.clientWidth) throw Error('Missing illustration');
-  const text = el.querySelector('.chinese p').cloneNode(true);
-  const syllables = [...text.querySelectorAll('rt')].map((rt) => {
-    rt.remove();
-    return rt.textContent;
-  });
+  if (el.querySelector('ruby, rt, .chinese, [lang|=zh]') || /\p{Script=Han}/u.test(el.textContent)) {
+    throw Error('Unexpected non-English spread');
+  }
   return {
-    image: image.getAttribute('src'), chinese: text.textContent, syllables,
-    english: [...el.querySelectorAll('.read-word')].map((word) => word.textContent).join(' '),
+    image: image.getAttribute('src'), english: el.querySelector('.english p').textContent,
+    prompt: el.querySelector('.find-message').textContent,
   };
 }
 
@@ -132,12 +133,12 @@ async function readBook(page, { book, bookSha256 }, reload) {
   const slug = book.id;
   const open = page.locator('#book-' + slug);
   await open.scrollIntoViewIfNeeded();
-  await open.locator('img').evaluate((img) => img.decode());
+  const jacket = await open.locator('img').evaluate(async (img) => { await img.decode(); return img.getAttribute('src') });
+  assert.equal(jacket, book.cover.coverArt.src);
+  assert.ok(book.spreads.some((s) => s.sceneLayers[0].asset.src === jacket));
   await open.click();
   const reader = page.locator('.reader[data-book="' + slug + '"]');
   await reader.waitFor();
-  const pinyin = reader.locator('.pinyin-toggle');
-  if (await pinyin.getAttribute('aria-pressed') !== 'true') await pinyin.click();
   const voice = '/books/' + slug + '/voice.mp3';
   const banks = wordBankPaths(book);
   const narrated = book.spreads.some((s) => s.sentences[0].audioTrackId);
@@ -154,9 +155,28 @@ async function readBook(page, { book, bookSha256 }, reload) {
       assert.ok(response?.fromServiceWorker(), 'Deep link did not reload from the service worker');
     }
     const line = spread.sentences[0];
+    const clue = book.guide.discoveries[spread.index];
     assert.deepEqual(await article.evaluate(inspectSpread), {
-      image: spread.sceneLayers[0].asset.src, chinese: line.translation, syllables: line.pinyin, english: line.text,
+      image: spread.sceneLayers[0].asset.src, english: line.text, prompt: clue.question,
     }, slug + ' page ' + number);
+    // A decoded image alone can hide a missing lazy renderer in an offline installation.
+    await article.locator('.scene-host[data-scene="' + spread.id + '"] canvas').waitFor();
+    if (number === 1) {
+      assert.equal(await reader.getAttribute('data-graphics'), 'software');
+      await reader.locator('.graphics-note').waitFor();
+      if (reload) {
+        const driver = await article.locator('.scene-host canvas').evaluate((canvas) => {
+          const gl = canvas.getContext('webgl2');
+          if (!gl || gl.isContextLost()) throw Error('WebGL unavailable on the active canvas');
+          const debug = gl.getExtension('WEBGL_debug_renderer_info');
+          return gl.getParameter(debug?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER);
+        });
+        console.log('Offline WebGL renderer ·', driver);
+      }
+      await article.locator('.find-target').tap();
+      await article.locator('.find-field[data-state=success]').waitFor();
+      assert.equal(await article.locator('.find-message').textContent(), clue.feedback);
+    }
     const tracks = new Map(spread.audioTracks.map((t) => [t.id, t]));
     const playWord = (index) => checkSpeech(page, article.locator('.read-word').nth(index),
       tracks.get(line.words[index].audioTrackId));
@@ -188,8 +208,8 @@ async function readBook(page, { book, bookSha256 }, reload) {
   const cover = await reader.locator('.quiz-cover img').evaluate(async (img) => { await img.decode(); return img.getAttribute('src') });
   assert.equal(cover, book.cover.coverArt.src);
   await reader.locator('.quiz-actions .primary-action').click();
-  assert.equal(await open.locator('.volume-status').textContent(), '已读完');
-  return { slug, pages, bookSha256, speech, sharedSpeech, quizVerified: true };
+  assert.equal(await open.locator('.volume-status').textContent(), 'Finished');
+  return { slug, pages, bookSha256, speech, sharedSpeech, quizVerified: true, scenes: pages, discoveryVerified: true };
 }
 
 const profile = mkdtempSync(join(tmpdir(), 'paperstage-pwa-'));
@@ -197,8 +217,11 @@ const errors = [];
 const served = new Set();
 let context;
 async function openBrowser(origin, offline) {
+  // The library must draw real WebGL frames offline. Keep CSS compositing
+  // off SwiftShader so a headless runner only emulates the 3D scene.
   context = await chromium.launchPersistentContext(profile, {
-    executablePath, args: ['--disable-dev-shm-usage'], serviceWorkers: 'allow', offline,
+    executablePath, args: ['--disable-dev-shm-usage', '--disable-gpu-compositing', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+    serviceWorkers: 'allow', offline,
     viewport: { width: 1024, height: 768 }, locale: 'zh-CN', hasTouch: true, reducedMotion: 'reduce',
   });
   context.on('request', (request) => {
@@ -269,13 +292,13 @@ try {
     try {
       const result = await readBook(page, item, !results.length);
       assert.deepEqual(errors, []);
-      const paths = ['book.json', 'cover.webp', ...item.book.spreads.map((s) => s.id + '.webp')];
-      for (const name of paths) assert.ok(served.has('/books/' + result.slug + '/' + name), 'Missing SW response ' + name);
+      const paths = ['/books/' + result.slug + '/book.json', ...item.book.spreads.map((s) => s.sceneLayers[0].asset.src)];
+      for (const path of paths) assert.ok(served.has(path), 'Missing SW response ' + path);
       for (const clip of [result.speech, result.sharedSpeech].filter(Boolean)) {
         assert.ok(served.has(clip.src), 'Missing SW response ' + clip.src);
       }
       results.push(result);
-      console.log('PASS ·', result.slug, '·', result.pages, 'pages, speech and quiz');
+      console.log('PASS ·', result.slug, '·', result.scenes, 'offline scenes, discovery, speech and quiz');
     } catch (error) {
       throw Error(item.book.id + ' · ' + error.message, { cause: error });
     }

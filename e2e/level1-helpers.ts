@@ -549,6 +549,9 @@ function assertManifestContract(manifest: BookManifest, spec: Level1BookTestSpec
  * Phase 2B 每个 `e2e/books/<slug>.spec.ts` 仅需调用本函数即可获得一致门禁。
  */
 export function registerLevel1BookTests(spec: Level1BookTestSpec) {
+  // Continuous trace screenshots skew software frame times. Keep the
+  // explicit reference frames and the normal failure screenshots.
+  test.use({ trace: 'off' });
   const expectedSpreads = spec.expectedSpreadCount ?? 6;
 
   test.describe(`Level-1 3D Pop-Up Book — ${spec.slug}`, () => {

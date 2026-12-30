@@ -4,33 +4,8 @@ import { useReaderStore } from '../../store/useReaderStore.ts';
 import { Theatre, type SceneChange, type PageStatus } from './theatre.ts';
 import type { WebGLDisplay } from './webgl.ts';
 
-export type Graphics = 'accelerated' | 'software' | 'static';
-
-/** Some browsers hide the renderer name. A successful strict context request
- * is the best available signal on those devices. Never require the extension. */
-function getGraphics() {
-  let canvas = document.createElement('canvas');
-  const opts = { alpha: true, powerPreference: 'high-performance' as const };
-  const fast = canvas.getContext('webgl2', { ...opts, antialias: true, failIfMajorPerformanceCaveat: true });
-  let gl = fast ?? canvas.getContext('webgl2', { ...opts, antialias: false });
-  if (!gl || gl.isContextLost()) return;
-  const debug = gl.getExtension('WEBGL_debug_renderer_info');
-  const name = gl.getParameter(debug?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER);
-  const software =
-    !fast || /SwiftShader|llvmpipe|softpipe|Software Rasterizer|Basic Render Driver|\bWARP\b/i.test(name);
-  // An explicitly allowed software driver can pass the caveat test. Avoid
-  // multisampling every pixel in that case. Context attributes are immutable.
-  if (software && gl.getContextAttributes()?.antialias) {
-    const plain = document.createElement('canvas');
-    const context = plain.getContext('webgl2', { ...opts, antialias: false });
-    if (context) {
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
-      canvas = plain;
-      gl = context;
-    }
-  }
-  return { canvas, gl, software };
-}
+import { getGraphics, type Graphics } from '../graphics.ts';
+export type { Graphics } from '../graphics.ts';
 
 export function mountBook(
   stage: HTMLDivElement,
@@ -47,6 +22,7 @@ export function mountBook(
     last = 0;
   let software = false,
     animateUntil = 0;
+  let resized = false;
   let observer: ResizeObserver | undefined;
   let unsubscribe: (() => void) | undefined;
 
@@ -67,6 +43,12 @@ export function mountBook(
       if (!ready) {
         last = 0;
         return;
+      }
+      // Changing the buffer clears it. Keep the previous picture in place
+      // until both the layout and the next frame are ready to paint.
+      if (resized) {
+        display.resize(theatre.width, theatre.height);
+        resized = false;
       }
       const stats = display.render(theatre);
       for (const [key, n] of Object.entries(stats)) {
@@ -95,7 +77,7 @@ export function mountBook(
     const { clientWidth: w, clientHeight: h } = stage;
     if (!w || !h || !theatre || !display) return;
     theatre.resize(w, h);
-    display.resize(w, h);
+    resized = true;
     schedule();
   }
   function resetClock() {

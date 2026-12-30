@@ -1,0 +1,100 @@
+{
+  "blurb": "One lamp, two fingers and a bare wall. Tonight a rabbit is coming to play!",
+  "cover": 2,
+  "quiz": {
+    "question": "Which way do you move your hand to make the rabbit bigger?",
+    "choices": [
+      "Closer to the wall",
+      "Under the quilt",
+      "Closer to the lamp"
+    ],
+    "answer": 2,
+    "explanation": "Between the lamp and the wall, a hand closer to the lamp makes a bigger shadow."
+  },
+  "pages": [
+    {
+      "question": "Light up the flowered lamp.",
+      "hint": "Find the orange flowers beside her hand.",
+      "feedback": "Click! There’s a bright spot on the wall.",
+      "gloss": "something you switch on to give light",
+      "motion": "pulse",
+      "cut": [663, 476, 701, 367, 746, 244, 772, 230, 817, 223, 879, 232, 893, 244, 960, 471, 955, 490, 931, 499, 851, 506, 845, 541, 800, 543, 794, 503, 712, 501, 670, 492],
+      "partner": "rise",
+      "partnerLabel": "Raise the girl’s hand to the lamp cord.",
+      "layer": [630, 610, 668, 578, 693, 548, 720, 534, 750, 538, 767, 559, 777, 566, 774, 582, 760, 587, 758, 622, 743, 636, 727, 633, 698, 647, 660, 664, 632, 687],
+      "foreground": [0, 766, 52, 754, 109, 756, 176, 777, 221, 803, 287, 842, 337, 845, 382, 856, 416, 872, 465, 877, 504, 893, 554, 898, 589, 923, 634, 958, 672, 1000, 0, 1000],
+      "effect": "light",
+      "at": [822, 378]
+    },
+    {
+      "question": "Make the rabbit hop.",
+      "hint": "Find two long ears on the wall.",
+      "feedback": "Hop, hop! Her fingers make the ears.",
+      "gloss": "a small animal with long ears and a short tail",
+      "motion": "hop",
+      "cut": [636, 332, 653, 290, 684, 258, 705, 246, 705, 169, 715, 100, 736, 60, 755, 56, 762, 88, 746, 183, 788, 100, 826, 56, 843, 60, 850, 100, 820, 183, 781, 255, 803, 297, 817, 320, 870, 353, 914, 408, 948, 480, 957, 566, 972, 587, 962, 622, 870, 631, 767, 647, 748, 638, 762, 594, 734, 478, 708, 464, 663, 487, 648, 480, 656, 445, 682, 418, 718, 399, 703, 381, 649, 367],
+      "partner": "nod",
+      "partnerLabel": "Tip the two fingers forward.",
+      "layer": [468, 589, 494, 531, 522, 471, 534, 387, 549, 357, 560, 367, 556, 425, 587, 371, 603, 367, 610, 390, 575, 473, 599, 485, 606, 531, 630, 536, 644, 561, 636, 582, 582, 610, 582, 689, 520, 673, 513, 643],
+      "foreground": [465, 1000, 480, 963, 539, 916, 604, 882, 646, 872, 699, 865, 765, 872, 812, 879, 867, 898, 917, 926, 946, 949, 1000, 958, 1000, 1000],
+      "effect": "star",
+      "at": [817, 622]
+    },
+    {
+      "question": "Bring big Rabbit to life!",
+      "hint": "Look for a nose and ears as tall as the wall.",
+      "feedback": "So big! Those ears reach right out of the picture.",
+      "gloss": "large in size",
+      "motion": "breathe",
+      "cut": [463, 380, 478, 317, 530, 259, 563, 231, 589, 118, 620, 46, 655, 0, 729, 0, 679, 125, 653, 194, 715, 111, 831, 0, 876, 0, 881, 53, 838, 141, 782, 215, 705, 280, 739, 363, 822, 394, 914, 458, 971, 539, 1000, 600, 1000, 1000, 480, 1000, 549, 900, 606, 866, 620, 817, 613, 604, 556, 600, 465, 646, 413, 725, 370, 900, 332, 817, 364, 674, 380, 616, 437, 567, 485, 546, 485, 523, 565, 454, 487, 433],
+      "partner": "pulse",
+      "partnerLabel": "Make the flowered lampshade pop out.",
+      "layer": [0, 729, 47, 583, 67, 553, 130, 546, 195, 551, 242, 565, 301, 731, 356, 944, 352, 972, 180, 979, 169, 1000, 105, 1000, 105, 977, 0, 970],
+      "foreground": [0, 164, 43, 146, 104, 144, 143, 132, 195, 148, 242, 181, 276, 231, 299, 294, 275, 271, 254, 245, 250, 301, 237, 377, 209, 424, 159, 481, 121, 523, 59, 556, 36, 600, 0, 699],
+      "effect": "spark",
+      "at": [594, 424]
+    },
+    {
+      "question": "Make tiny Rabbit twitch.",
+      "hint": "Find the little shadow beside her fingertips.",
+      "feedback": "A little wiggle. A little rabbit!",
+      "gloss": "very small",
+      "motion": "twirl",
+      "cut": [661, 506, 680, 474, 712, 439, 714, 388, 726, 329, 745, 295, 761, 290, 770, 319, 756, 391, 785, 332, 808, 298, 833, 300, 835, 337, 808, 404, 782, 457, 803, 503, 851, 543, 881, 599, 888, 649, 880, 696, 865, 715, 734, 715, 713, 705, 709, 681, 728, 659, 743, 662, 736, 633, 706, 635, 692, 622, 701, 588, 725, 566, 680, 546, 665, 534],
+      "partner": "flutter",
+      "partnerLabel": "Wiggle the girl’s fingers.",
+      "layer": [436, 705, 488, 636, 489, 574, 501, 518, 529, 471, 549, 372, 584, 298, 597, 293, 611, 304, 605, 341, 588, 413, 625, 340, 654, 298, 668, 303, 674, 322, 645, 405, 623, 470, 649, 484, 659, 514, 653, 532, 666, 564, 684, 579, 691, 601, 681, 623, 644, 649, 601, 694, 569, 710, 523, 804, 495, 753],
+      "foreground": [0, 750, 32, 593, 32, 551, 55, 514, 93, 503, 119, 513, 135, 535, 137, 567, 177, 601, 213, 657, 238, 728, 234, 821, 212, 883, 186, 918, 185, 942, 133, 970, 89, 986, 96, 966, 41, 986, 52, 971, 18, 974, 23, 958, 0, 909],
+      "effect": "wind",
+      "at": [804, 394]
+    },
+    {
+      "question": "Where was the bright light?",
+      "hint": "Find the lamp beside the little hand.",
+      "feedback": "Click! The lamp is off. Only the moon shines now.",
+      "gloss": "a word for asking about a place",
+      "motion": "swing",
+      "cut": [435, 568, 508, 350, 542, 339, 591, 336, 625, 343, 634, 353, 691, 571, 687, 585, 661, 592, 601, 587, 599, 636, 603, 766, 653, 805, 649, 842, 598, 854, 518, 852, 511, 810, 527, 789, 563, 775, 563, 633, 558, 587, 470, 585, 437, 580],
+      "partner": "pulse",
+      "partnerLabel": "Bring the moon closer to the window.",
+      "layer": [164, 46, 171, 26, 181, 12, 204, 5, 225, 14, 238, 30, 244, 58, 237, 84, 223, 97, 204, 107, 183, 102, 169, 84, 164, 65],
+      "foreground": [0, 916, 57, 910, 136, 884, 178, 870, 238, 865, 295, 877, 349, 893, 406, 930, 437, 961, 494, 963, 532, 974, 606, 979, 646, 1000, 0, 1000],
+      "effect": "star",
+      "at": [200, 60]
+    },
+    {
+      "question": "Tuck the quilt up for bedtime.",
+      "hint": "Find the soft blue cover with little leaves.",
+      "feedback": "Snug and warm, with bunny ears just peeking out.",
+      "gloss": "a thick, cozy cover for a bed",
+      "motion": "rise",
+      "cut": [0, 838, 90, 791, 159, 766, 282, 694, 399, 638, 508, 587, 573, 587, 708, 636, 798, 613, 915, 578, 1000, 601, 1000, 1000, 0, 1000],
+      "partner": "breathe",
+      "partnerLabel": "Help the sleeping girl take a gentle breath.",
+      "layer": [21, 383, 48, 278, 126, 188, 214, 160, 244, 186, 276, 88, 361, 19, 435, 0, 565, 0, 630, 44, 686, 146, 736, 118, 820, 151, 862, 237, 872, 318, 770, 355, 751, 450, 686, 522, 622, 594, 563, 580, 487, 578, 442, 557, 377, 452, 316, 422, 259, 427, 197, 487, 136, 543, 90, 522, 59, 432],
+      "foreground": [655, 568, 687, 534, 713, 513, 732, 513, 734, 524, 727, 545, 743, 548, 767, 550, 772, 568, 758, 587, 724, 603, 731, 626, 701, 626, 646, 608, 622, 601],
+      "effect": "heart",
+      "at": [637, 527]
+    }
+  ]
+}

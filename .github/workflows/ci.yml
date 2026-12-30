@@ -43,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [pwa, web, offline, interactions, stage]
+        suite: [pwa, web, offline, interactions, scenes, scenes-offline, stage, stage-level-1]
     env:
       CHROMIUM_PATH: /usr/bin/google-chrome
     steps:
@@ -52,14 +52,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Ensure Chinese text renders in Chrome
-        run: |
-          if [ -z "$(fc-list :lang=zh)" ]; then
-            sudo apt-get update
-            sudo apt-get install --no-install-recommends -y fonts-noto-cjk
-          fi
       - name: Build the web edition
         run: npm ci && npm run build
+      - name: Compare the resting and moving WebGL prints of all 50 books
+        if: matrix.suite == 'scenes'
+        run: npm run test:scenes
+      - name: Compare the standalone pop-ups to the same WebGL frames without network access
+        if: matrix.suite == 'scenes-offline'
+        run: npm run build:offline && npm run test:scenes -- --offline=dist/offline/index.html
       - name: Verify 3D page turns, offline cold starts and interrupted updates
         if: matrix.suite == 'pwa'
         run: |
@@ -69,7 +69,7 @@ jobs:
           npm run test:three:library
       - name: Check the shelf and every book on tablet and phone
         if: matrix.suite == 'web'
-        run: npm run test:shelf && npm run test:books
+        run: npm run test:shelf && npm run test:books -- --report
       - name: Verify all 50 books without network access
         if: matrix.suite == 'offline'
         run: |
@@ -78,16 +78,37 @@ jobs:
           npm run test:books -- --offline=dist/offline/index.html
       - name: Check every word, sound controls and landscape reading
         if: matrix.suite == 'interactions'
-        run: npm run test:words && npm run test:sound && npm run test:landscape
+        run: |
+          npm run test:words
+          npm run test:sound
+          npm run test:landscape
+          npm run test:autoplay
+          npm run test:keyboard
+      - name: Archive browser reports and any changed frames
+        if: (success() && !startsWith(matrix.suite, 'stage')) || (failure() && startsWith(matrix.suite, 'scenes'))
+        uses: actions/upload-artifact@v4
+        with:
+          name: library-${{ matrix.suite }}
+          path: |
+            dist/*-checks.json
+            dist/offline/offline-checks.json
+            dist/scene-failures/
+            ${{ matrix.suite == 'web' && 'apps/web/public/books/*/verification-report.json' || '' }}
+          retention-days: 7
       - name: Verify pop-up scenes, gestures, narration and graphics fallback
         if: matrix.suite == 'stage'
         env:
           PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
-        run: npx playwright test
+        run: npx playwright test --grep-invert 'Level-1 3D Pop-Up Book'
+      - name: Verify ten additional voiced pop-up editions
+        if: matrix.suite == 'stage-level-1'
+        env:
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: npx playwright test e2e/books/
       - name: Save pop-up failure traces
-        if: failure() && matrix.suite == 'stage'
+        if: failure() && startsWith(matrix.suite, 'stage')
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-results
+          name: playwright-results-${{ matrix.suite }}
           path: test-results/
           retention-days: 7

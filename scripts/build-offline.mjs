@@ -45,7 +45,6 @@ assert.equal(scripts.length, 1, 'The offline app must be a single classic script
 const styles = output.find((r) => r.fileName.endsWith('.css'));
 assert.ok(styles);
 const css = styles.source.toString()
-  .replaceAll('/fonts/story-title.woff', uri('fonts/story-title.woff', 'font/woff'))
   .replaceAll('/library/topics.webp', uri('library/topics.webp'));
 const header = readFileSync(join(web, 'index.html'), 'utf8').split('<script type="module"')[0]
   .replace(/<link rel="preload".*?>/, '')
@@ -59,7 +58,7 @@ for (const [path, data] of resources) {
   appendFileSync(temp, '<script type="application/octet-stream" id="resource:' + path + '">' + body + '</script>\n');
 }
 const notices = readFileSync(join(root, 'THIRD_PARTY_NOTICES.txt'), 'utf8');
-assert.ok(notices.includes(publicFile('fonts/ZCOOLKuaiLe-OFL.txt').toString('utf8').trim()));
+assert.ok(css.includes('data:font/woff2') && notices.includes('Nunito'));
 appendFileSync(temp, '<!--\n' + notices.replaceAll('--', '—') + '\n-->\n');
 appendFileSync(temp, '<script>\n' + scripts[0].code.replace(/<\/script/gi, '<\\/script') + '\n</script></body></html>\n');
 renameSync(temp, file);

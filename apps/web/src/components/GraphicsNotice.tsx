@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Info, X } from 'lucide-react';
-import type { Graphics } from '../engine/paper/display.ts';
+import type { Graphics } from '../engine/graphics.ts';
+import './graphics.css';
 
 export function GraphicsNotice({ mode }: { mode: Graphics }) {
   const [closed, setClosed] = useState(false);

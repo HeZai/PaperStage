@@ -2,7 +2,9 @@ import { expect } from '@playwright/test';
 import { bundled, current, enter, load, mode, part, stage, test, touch } from './library.ts';
 import { picture } from './picture.ts';
 
-test.use({ reducedMotion: 'reduce' });
+// Avoid capturing a second, continuous video stream while stepping every frame.
+test.use({ reducedMotion: 'reduce', trace: 'off' });
+test.describe.configure({ timeout: 180_000 });
 
 // Leave network, worker, canvas and user events untouched. Advance the native
 // reader's animation and narration callbacks with Playwright's clock so every
@@ -63,15 +65,23 @@ for (const { index, beats } of poses) {
     }
     await page.mouse.move(-5, -5);
     await page.clock.pauseAt(new Date('2025-01-02T00:00:00Z'));
-    await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.evaluate(
-      () =>
-        new Promise<void>((resolve) => {
-          const q = matchMedia('(prefers-reduced-motion: reduce)');
-          if (!q.matches) resolve();
-          else q.addEventListener('change', () => resolve(), { once: true });
-        }),
-    );
+    // 必须在 emulateMedia 之前挂载监听：emulateMedia 会同步更新 matches，但异步派发 change 事件；
+    // 按标准派发顺序，后创建的 MediaQueryList 收到 change 时，Theatre 自身的 resetClock() 必然已执行并排入首帧 rAF。
+    const reducedMotion = await page.evaluateHandle(() => {
+      const q = matchMedia('(prefers-reduced-motion: reduce)');
+      const done = !q.matches
+        ? Promise.resolve()
+        : new Promise<void>((resolve) => {
+            q.addEventListener('change', () => resolve(), { once: true });
+          });
+      return { q, done };
+    });
+    try {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await reducedMotion.evaluate(({ done }) => done);
+    } finally {
+      await reducedMotion.dispose();
+    }
     await page.clock.runFor(32);
     if (index < 0) {
       await touch(page, part(page, 'pip'));

@@ -28,23 +28,23 @@ describe('library discovery', () => {
   it('finds each book in its level and topic independently and combined', () => {
     for (const b of catalog) {
       const { topic, level } = b.summary;
-      for (const filters of [{ topic }, { level }, { topic, level, query: b.title }, { query: b.subtitle }]) {
+      for (const filters of [{ topic }, { level }, { topic, level, query: b.title }, { query: b.title.toUpperCase() }]) {
         expect(ids(search(filters))).toContain(b.slug);
       }
     }
     expect(READING_LEVELS.map((_, index) => search({ level: index + 1 }).length)).toEqual([10, 10, 10, 10, 10]);
     expect(TOPICS.map((topic) => search({ topic }).length).reduce((sum, n) => sum + n, 0)).toEqual(50);
-    expect(ageRange(1)).toBe('2–3 岁');
-    expect(ageRange(5)).toBe('10–12 岁');
+    expect(ageRange(1)).toBe('Ages 2–3');
+    expect(ageRange(5)).toBe('Ages 10–12');
   });
 
   it('normalizes punctuation, whitespace, full-width English and combined vocabulary terms', () => {
-    expect(ids(search({ query: '　 ＢＯＷＬ  小熊 ' }))).toContain(book.id);
-    expect(ids(search({ query: '叶子小船出发' }))).toContain('leaf-boat-ahoy');
+    expect(ids(search({ query: '　 ＢＯＷＬ  Bear ' }))).toContain(book.id);
+    expect(ids(search({ query: 'leafboat' }))).toContain('leaf-boat-ahoy');
     expect(ids(search({ query: 'MOON dark' }))).toContain(book.id);
-    expect(search({ query: '这本书还没写出来' })).toHaveLength(0);
+    expect(search({ query: 'never-ever-was-written' })).toHaveLength(0);
     expect(search({ query: '  ' })).toHaveLength(50);
-    expect(search({ query: '一二年级' })).toHaveLength(10);
+    expect(search({ query: 'Beginning readers' })).toHaveLength(10);
   });
 
   it('does not mutate the source order while sorting and filtering', () => {
@@ -54,56 +54,26 @@ describe('library discovery', () => {
     expect(search({ sort: 'shortest' })[29]!.spreadCount).toBe(6);
     expect(search({ sort: 'shortest' })[30]!.spreadCount).toBe(9);
     const titles = search({ sort: 'title' });
-    const spellings = titles.map((b) => b.summary.titlePinyin);
-    expect(spellings).toEqual([...spellings].sort());
-    expect(ids(titles).indexOf('the-longest-picture')).toBeLessThan(ids(titles).indexOf('the-last-ferry'));
+    const spellings = titles.map((b) => b.title);
+    expect(spellings).toEqual([...spellings].sort((a,b) => a.localeCompare(b, 'en')));
+    expect(ids(titles).indexOf('the-longest-picture')).toBeGreaterThan(ids(titles).indexOf('the-last-ferry'));
     expect(ids(catalog)).toEqual(before);
   });
 
-  it('matches individual ages, grades and both accented and joined title pinyin', () => {
-    for (const [index, { min, max }] of READING_LEVELS.entries()) {
-      const books = ids(search({ level: index + 1 }));
-      for (let age = min; age <= max; age++) {
-        expect(ids(search({ query: age + '岁' }))).toEqual(books);
-      }
-    }
-    for (const [i, grade] of [...'一二三四五六'].entries()) {
-      const books = ids(search({ level: Math.floor(i / 2) + 3 }));
-      expect(ids(search({ query: grade + '年级' }))).toEqual(books);
-      expect(ids(search({ query: '小学' + (i + 1) + '年级' }))).toEqual(books);
-    }
-    expect(ids(search({ query: '三岁 xiǎo xióng' }))).toContain(book.id);
-    expect(ids(search({ query: 'xiaoxiongjieyueliang' }))).toEqual([book.id]);
-    expect(search({ query: 'chángwéijīn' })[0]?.title).toBe('外婆的长围巾');
-    expect(search({ query: 'fānqiédelǚxíng' })[0]?.title).toBe('番茄的旅行');
-  });
-
-  it('accepts copied age labels, everyday age expressions and grade groups', () => {
+  it('finds ages, grades, reading groups and age labels', () => {
     for (const [i, { min, max, label }] of READING_LEVELS.entries()) {
       const books = ids(search({ level: i + 1 }));
-      const queries = [ageRange(i + 1), min + ' - ' + max + ' 岁', min + '岁到' + max + '岁',
-        String(min), max + ' 岁', min + ' 岁 ' + max + '岁'];
-      if (i >= 2) queries.push('小学' + label, '小学' + '低中高'[i - 2] + '年级');
-      for (const query of queries) expect(ids(search({ query })), query).toEqual(books);
+      for (const query of [ageRange(i + 1), min + ' - ' + max, String(min), 'Age ' + max, label])
+        expect(ids(search({ query })), query).toEqual(books);
+      if (i >= 2) for (const grade of [i * 2 - 3, i * 2 - 2])
+        expect(ids(search({ query: 'Grade ' + grade }))).toEqual(books);
     }
-    for (const query of ['两岁', '２　岁', '2岁', '两 岁', '2–3 岁', '2 岁 3岁']) {
-      expect(ids(search({ query })), query).toEqual(ids(search({ level: 1 })));
-    }
-    expect(ids(search({ query: '学龄前' }))).toEqual(ids(search({ level: 2 })));
-    expect(ids(search({ query: '小学一、二年级' }))).toEqual(ids(search({ level: 3 })));
-    expect(ids(search({ query: '1 年级' }))).toEqual(ids(search({ query: '一年级' })));
-    expect(search({ query: '小学生' })).toHaveLength(30);
-    expect(search({ query: '23岁' })).toHaveLength(0);
-    expect(search({ query: '2 岁 4岁' })).toHaveLength(0);
   });
 
-  it('finds every reading level intersecting an age or grade range', () => {
+  it('finds every level intersecting a range without expanding large numbers', () => {
     const cases: [string, number[]][] = [
-      ['10-11岁', [5]], ['11–12 岁', [5]], ['两岁到三岁', [1]],
-      ['3 岁 - 4 岁', [1, 2]], ['５～８岁', [2, 3, 4]], ['九至十一岁', [4, 5]],
-      ['1-2年级', [3]], ['3-4年级', [4]], ['5-6年级', [5]], ['小学一至二年级', [3]],
-      ['小学 2 至 3 年级', [3, 4]], ['小学二年级到小学五年级', [3, 4, 5]],
-      ['三年级 — 五年级', [4, 5]], ['6-4岁', []], ['3岁至5年级', []], ['13-18岁', []],
+      ['10-11', [5]], ['Ages 11–12', [5]], ['2 to 3', [1]], ['3 - 4', [1, 2]], ['５～８', [2, 3, 4]],
+      ['Grades 1-2', [3]], ['Grades 2–4', [3, 4]], ['grade 5', [5]], ['6-4', []], ['13-18', []], ['12–999999', [5]],
     ];
     for (const [query, levels] of cases) {
       const expected = search({}).filter((b) => levels.includes(b.summary.level));
@@ -111,39 +81,16 @@ describe('library discovery', () => {
     }
   });
 
-  it('keeps separate filters conjunctive even when one term is a range', () => {
-    expect(ids(search({ query: '3 - 7 岁 XXJ 友情 bowl' }))).toEqual([book.id]);
-    expect(ids(search({ query: '小学1-4年级 8岁' }))).toEqual(ids(search({ level: 4 })));
-    expect(ids(search({ query: '6至10岁', topic: '自然科学', level: 3 })))
-      .toEqual(ids(search({ topic: '自然科学', level: 3 })));
-    expect(search({ query: '1-2年级 3-4年级' })).toHaveLength(0);
-    expect(search({ query: '2 岁 4 岁' })).toHaveLength(0);
-  });
-
-  it('finds titles by pinyin initials, including fragments and mixed search terms', () => {
-    for (const b of catalog) {
-      const initials = b.summary.titlePinyin.split(' ').map((s) => s[0]).join('');
-      expect(ids(search({ query: initials })), b.title).toContain(b.slug);
-    }
-    expect(ids(search({ query: 'XXJYL' }))).toEqual([book.id]);
-    expect(ids(search({ query: '２–３ 岁 XXJ 友情 bowl' }))).toEqual([book.id]);
-    expect(ids(search({ query: 'cwj' }))).toEqual(['grandmas-long-scarf']);
-    expect(ids(search({ query: '2 岁 XXJ', topic: '自然科学' }))).toEqual([]);
-    expect(ids(search({ query: 'BBTM' }))).toEqual([]); // English title initials are not Chinese pinyin.
-    expect(ids(search({ query: 'bowl' }))).toEqual([book.id, 'clay-duck']);
-  });
-
-  it('treats ü, u: and v as equivalent in pinyin', () => {
-    for (const query of ['lüxing', 'lǚxíng', 'LU:XING', 'lvxing', 'fanqiedelu:xing']) {
-      expect(ids(search({ query })), query).toEqual(['last-tomato']);
-    }
-    for (const query of ['nǚhái', 'nühai', 'nu:hai', 'NVHAI']) {
-      expect(ids(search({ query })), query).toEqual(['star-mender']);
-    }
+  it('combines English titles, words, topics and grades', () => {
+    for (const query of ['ages 2-3 friendship MOON dark', 'B E A R bowl wobbles', 'BearBorrowstheMoon'])
+      expect(ids(search({ query }))).toEqual([book.id]);
+    expect(ids(search({ query: '2 bear', topic: 'Nature' }))).toEqual([]);
+    expect(ids(search({ query: 'grade 3 dark moon' }))).not.toContain(book.id);
+    expect(ids(search({ query: 'bowl' }))).toContain(book.id);
   });
 
   it('round-trips filter links and falls back on invalid parameters', () => {
-    const selected: Filters = { topic: '人文艺术', level: 4, query: '灯 + 书#?', sort: 'oldest' };
+    const selected: Filters = { topic: 'Arts', level: 4, query: 'sun + sky#?', sort: 'oldest' };
     expect(filtersFromHash(shelfHash('favorites', selected))).toEqual(selected);
     expect(filtersFromHash('#history?topic=x&level=9&sort=toString')).toEqual(defaultFilters);
     expect(shelfHash('library', defaultFilters)).toBe('#library');
@@ -164,7 +111,7 @@ describe('library discovery', () => {
     class LegacySearchParams extends URLSearchParams {}
     Object.defineProperty(LegacySearchParams.prototype, 'size', { value: undefined });
     vi.stubGlobal('URLSearchParams', LegacySearchParams);
-    const filters: Filters = { query: '2 岁 XXJ', level: 1, topic: '友情与爱', sort: 'title' };
+    const filters: Filters = { query: '2 Bear', level: 1, topic: 'Friendship', sort: 'title' };
     expect(filtersFromHash(shelfHash('history', filters))).toEqual(filters);
     expect(shelfHash('library', defaultFilters)).toBe('#library');
   });
@@ -192,7 +139,7 @@ describe('library discovery', () => {
 
 describe('reading controls', () => {
   const page = book.spreads[0]!;
-  const plan = playbackFor(page, 'both');
+  const plan = playbackFor(page);
   const [en] = plan.clips;
   it('resumes in the middle of a clip without replaying a word or losing the next cue', () => {
     const parts = remainingClips(plan, 200);
@@ -203,22 +150,20 @@ describe('reading controls', () => {
     expect(remainingClips(plan, plan.lengthMs - 500)).toEqual([]);
   });
 
-  it('plays English in bilingual and English modes and quietly times Chinese pages', () => {
-    for (const lang of ['en', 'both'] as const) {
-      const speech = playbackFor(page, lang);
-      expect(speech.clips).toHaveLength(1);
-      expect(speech.clips[0]!.atMs).toBe(0);
-      expect(speech.clips[0]!.track.id).toBe('en1');
-      expect(speech.auto).toBe(true);
-    }
-    const silent = playbackFor(page, 'zh');
+  it('schedules the English recording and individual words on separate clocks', () => {
+    const speech = playbackFor(page);
+    expect(speech.clips).toHaveLength(1);
+    expect(speech.clips[0]!.atMs).toBe(0);
+    expect(speech.clips[0]!.track.id).toBe('en1');
+    expect(speech.auto).toBe(true);
+    const silent = playbackFor({ ...page, autoPlayTimeline: { ...page.autoPlayTimeline, cues: [] } });
     expect(silent.clips).toHaveLength(0);
     expect(silent.auto).toBe(true);
-    expect(silent.lengthMs).toBeGreaterThanOrEqual(5500);
-    const word = playbackFor(page, 'en', 'word-bunny');
+    expect(silent.lengthMs).toBe(page.autoPlayTimeline.totalDurationMs);
+    const word = playbackFor(page, 'word-bunny');
     expect(word.auto).toBe(false);
     expect(word.lengthMs).toBe(word.clips[0]!.track.durationMs);
-    expect(() => playbackFor(page, 'both', 'word-missing')).toThrow();
+    expect(() => playbackFor(page, 'word-missing')).toThrow();
   });
 
   it('keeps each text-only hint unique among three words from the same book', () => {

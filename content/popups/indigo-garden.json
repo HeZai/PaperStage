@@ -1,0 +1,100 @@
+{
+  "blurb": "Zao wants flowers on a cloth, but Grandma puts the brushes away. All they need is cotton thread and a deep blue vat.",
+  "cover": 5,
+  "quiz": {
+    "question": "How did white flowers appear on the cloth?",
+    "choices": [
+      "Grandma painted them in white.",
+      "The tight thread kept the dye out.",
+      "The wind blew the color away."
+    ],
+    "answer": 1,
+    "explanation": "The tied parts stayed white. When Zao opened the cloth, those white patches made flowers."
+  },
+  "pages": [
+    {
+      "question": "Find the ball Grandma is passing to Zao.",
+      "hint": "Look just above Grandma’s open palm.",
+      "feedback": "It’s cotton thread. How will Zao make a garden with that?",
+      "gloss": "a thin strand of cotton or another fiber",
+      "motion": "roll",
+      "cut": [492, 478, 501, 448, 520, 425, 546, 413, 575, 420, 594, 436, 608, 466, 613, 497, 606, 524, 589, 543, 573, 524, 546, 529, 515, 524, 501, 510],
+      "partner": "rise",
+      "partnerLabel": "Lift Zao’s hand to take the thread.",
+      "layer": [570, 568, 584, 566, 592, 548, 623, 557, 653, 561, 636, 536, 642, 522, 672, 538, 694, 573, 750, 657, 798, 689, 824, 724, 845, 773, 760, 777, 717, 715, 682, 652, 641, 645, 610, 636, 579, 606],
+      "foreground": [0, 835, 45, 831, 116, 831, 176, 845, 216, 863, 238, 891, 242, 921, 219, 1000, 0, 1000],
+      "effect": "spark",
+      "at": [539, 469]
+    },
+    {
+      "question": "Pull the knotted hill in the middle up a little.",
+      "hint": "Follow the loose thread to the tallest tied fold.",
+      "feedback": "One tight wrap makes the cloth stand up like a tiny hill.",
+      "gloss": "firmly, with very little room to move",
+      "motion": "rise",
+      "cut": [311, 719, 392, 682, 459, 664, 508, 638, 504, 585, 511, 561, 528, 548, 553, 548, 570, 571, 565, 606, 549, 626, 579, 673, 601, 719, 653, 754, 675, 800, 646, 833, 556, 884, 535, 865, 549, 824, 534, 787, 515, 777, 492, 791, 482, 821, 478, 872, 413, 852, 347, 870, 377, 824, 363, 789, 313, 768],
+      "partner": "left",
+      "partnerLabel": "Help Zao pull the thread to the left.",
+      "layer": [35, 684, 62, 622, 102, 573, 180, 550, 320, 501, 364, 443, 401, 415, 434, 420, 487, 448, 516, 513, 508, 538, 497, 557, 478, 555, 473, 580, 447, 582, 434, 606, 399, 613, 352, 629, 311, 629, 221, 684, 126, 731, 112, 698, 92, 698, 67, 738, 48, 742],
+      "foreground": [807, 828, 834, 819, 853, 784, 888, 761, 952, 747, 1000, 749, 1000, 1000, 983, 1000, 964, 972, 945, 965, 903, 923, 869, 905, 836, 900, 832, 842, 812, 847],
+      "effect": "wind",
+      "at": [484, 654]
+    },
+    {
+      "question": "Lift the cloth out of the indigo vat.",
+      "hint": "Find the dripping bundle between Grandma’s blue gloves.",
+      "feedback": "Drops fall back into the vat. See the deep blue near the bottom?",
+      "gloss": "the invisible mix of gases all around us",
+      "motion": "unfold",
+      "cut": [516, 623, 551, 454, 589, 440, 622, 440, 639, 389, 629, 331, 611, 296, 570, 280, 611, 266, 696, 141, 722, 123, 744, 160, 770, 313, 789, 319, 803, 347, 794, 387, 815, 537, 808, 583, 789, 604, 794, 701, 765, 720, 737, 829, 699, 875, 634, 875, 577, 845, 563, 806, 568, 757, 549, 727, 553, 676, 534, 688],
+      "partner": "nod",
+      "partnerLabel": "Make Grandma nod over the vat.",
+      "layer": [93, 188, 112, 132, 135, 83, 168, 72, 202, 21, 228, 0, 351, 0, 385, 35, 402, 118, 409, 176, 401, 245, 377, 315, 389, 347, 354, 387, 320, 336, 261, 292, 225, 262, 173, 278, 145, 245, 119, 241],
+      "foreground": [252, 1000, 266, 894, 263, 831, 275, 789, 313, 759, 370, 731, 449, 713, 496, 708, 491, 780, 423, 792, 352, 808, 316, 826, 351, 847, 394, 863, 458, 875, 558, 887, 656, 891, 739, 884, 820, 870, 891, 850, 936, 822, 926, 808, 869, 792, 800, 785, 796, 715, 853, 722, 919, 743, 967, 773, 990, 803, 995, 847, 983, 877, 998, 1000],
+      "effect": "splash",
+      "at": [641, 829]
+    },
+    {
+      "question": "Where is Grandma pointing?",
+      "hint": "Look for a pale band of thread around the middle knot.",
+      "feedback": "The thread is still tied tight. Could a flower be hiding inside?",
+      "gloss": "parts of plants that have petals and may grow into fruit",
+      "motion": "breathe",
+      "cut": [447, 431, 477, 403, 515, 410, 530, 410, 522, 389, 525, 366, 544, 352, 565, 354, 579, 375, 572, 407, 563, 426, 591, 470, 627, 507, 637, 572, 629, 653, 589, 683, 549, 644, 523, 671, 478, 697, 454, 655, 454, 609, 415, 551, 434, 514],
+      "partner": "nod",
+      "partnerLabel": "Help Grandma nod toward the knot.",
+      "layer": [727, 387, 737, 317, 727, 282, 751, 222, 734, 199, 763, 204, 772, 153, 826, 130, 888, 125, 936, 150, 976, 206, 1000, 201, 1000, 382, 953, 426, 917, 433, 884, 512, 817, 486, 769, 495, 751, 463, 756, 428],
+      "foreground": [451, 914, 459, 882, 472, 859, 449, 845, 432, 863, 446, 819, 430, 789, 447, 759, 473, 738, 494, 750, 506, 734, 504, 711, 522, 692, 551, 690, 565, 715, 580, 727, 604, 711, 630, 729, 641, 766, 623, 794, 644, 808, 636, 861, 604, 852, 625, 889, 598, 896, 613, 940, 606, 1000, 485, 1000, 475, 951, 482, 921],
+      "effect": "spark",
+      "at": [551, 424]
+    },
+    {
+      "question": "Make the largest white flower bloom.",
+      "hint": "Look low in the middle of the cloth between Zao’s hands.",
+      "feedback": "A ring of pale petals! The tied parts stayed white in the blue dye.",
+      "gloss": "a substance that changes the color of cloth",
+      "motion": "pulse",
+      "cut": [332, 664, 351, 613, 390, 603, 408, 573, 437, 566, 459, 580, 484, 573, 504, 619, 535, 631, 554, 666, 553, 701, 534, 731, 553, 770, 539, 814, 511, 814, 492, 854, 470, 868, 437, 849, 402, 847, 373, 807, 347, 800, 349, 754, 358, 722, 335, 708],
+      "partner": "flutter",
+      "partnerLabel": "Make the flower at the top right flutter.",
+      "layer": [572, 490, 589, 452, 613, 450, 625, 429, 653, 422, 677, 441, 712, 432, 725, 462, 720, 506, 731, 543, 708, 580, 684, 585, 661, 615, 637, 599, 603, 594, 584, 555, 594, 524],
+      "foreground": [748, 852, 765, 828, 800, 812, 838, 798, 896, 784, 952, 780, 1000, 782, 1000, 1000, 763, 1000, 756, 916, 743, 884],
+      "effect": "petal",
+      "at": [453, 687]
+    },
+    {
+      "question": "Send Zao’s blue garden flying.",
+      "hint": "Find the cloth streaming out behind her.",
+      "feedback": "Her flowers are riding the wind all the way across the yard!",
+      "gloss": "a place to grow flowers, vegetables or other plants",
+      "motion": "flutter",
+      "cut": [0, 343, 22, 290, 79, 258, 135, 244, 219, 244, 301, 276, 440, 355, 509, 367, 575, 325, 634, 278, 680, 265, 744, 288, 782, 320, 798, 306, 817, 325, 822, 369, 803, 399, 782, 387, 703, 427, 632, 448, 542, 543, 492, 580, 430, 580, 415, 596, 432, 613, 401, 638, 408, 654, 423, 647, 406, 671, 425, 675, 454, 652, 459, 691, 480, 682, 518, 629, 606, 571, 629, 568, 556, 689, 579, 726, 437, 805, 373, 817, 294, 761, 218, 684, 180, 696, 88, 784, 54, 821, 22, 738, 17, 696, 36, 636, 52, 381, 0, 390],
+      "partner": "hop",
+      "partnerLabel": "Give Zao a little hop as she runs.",
+      "layer": [406, 172, 432, 132, 465, 123, 503, 155, 511, 121, 537, 132, 530, 172, 561, 193, 573, 111, 620, 42, 661, 14, 713, 0, 756, 35, 784, 81, 803, 158, 789, 223, 762, 248, 753, 288, 687, 258, 648, 262, 608, 288, 599, 278, 551, 299, 504, 285, 432, 343, 418, 320, 444, 276, 396, 267, 392, 241, 420, 237, 470, 253, 489, 234, 516, 265, 568, 251, 579, 232, 525, 211, 472, 227, 428, 225, 434, 188, 459, 162],
+      "foreground": [0, 863, 14, 852, 12, 821, 26, 821, 45, 856, 54, 833, 73, 840, 67, 870, 88, 872, 100, 898, 126, 882, 123, 849, 145, 847, 149, 879, 176, 863, 183, 842, 200, 856, 212, 891, 181, 884, 171, 912, 183, 935, 166, 958, 193, 963, 199, 1000, 0, 1000],
+      "effect": "wind",
+      "at": [235, 552]
+    }
+  ]
+}

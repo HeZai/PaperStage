@@ -1,0 +1,142 @@
+{
+  "blurb": "Yun marks the swifts’ secret doorways on a sketch of an old roof. Will the birds find their way home after the building is repaired?",
+  "cover": 1,
+  "quiz": {
+    "question": "How did Yun’s blue dots help the architect?",
+    "choices": [
+      "They marked the gaps the swifts used to reach their nests.",
+      "They showed the age of each roof tile.",
+      "They traced the birds’ route to Africa."
+    ],
+    "answer": 0,
+    "explanation": "Yun had watched the birds all summer. The architect could match her marks to the plans and keep the right gaps open."
+  },
+  "pages": [
+    {
+      "question": "Send the nearest swift soaring past the eaves.",
+      "hint": "Look high above the roof for the longest pair of curved wings.",
+      "feedback": "Those long, narrow wings sweep up like the tips of two blades.",
+      "gloss": "the edges of a roof that stick out beyond the walls",
+      "motion": "glide",
+      "cut": [592, 9, 648, 14, 718, 46, 760, 94, 773, 134, 800, 134, 815, 151, 788, 189, 788, 243, 749, 334, 699, 400, 730, 283, 735, 214, 637, 251, 667, 220, 626, 234, 711, 160, 701, 114, 662, 63],
+      "partner": "flutter",
+      "partnerLabel": "Flap the wings of the swift on the left.",
+      "layer": [420, 126, 444, 126, 478, 143, 495, 189, 512, 191, 503, 214, 495, 251, 463, 280, 476, 220, 437, 229, 480, 197, 465, 157],
+      "foreground": [0, 1000, 4, 920, 19, 863, 55, 826, 83, 814, 113, 763, 163, 723, 210, 700, 253, 703, 276, 720, 293, 777, 299, 840, 295, 891, 278, 931, 280, 1000, 255, 1000, 251, 877, 242, 777, 227, 723, 183, 723, 134, 769, 98, 826, 68, 897, 62, 1000],
+      "effect": "feather",
+      "at": [735, 269]
+    },
+    {
+      "question": "Guide the swift into the dark gap.",
+      "hint": "Find the folded wings just above the long red beam.",
+      "feedback": "The bird tucks in its wings and slips through a very small doorway.",
+      "gloss": "a long, strong piece of wood or metal supporting a building",
+      "motion": "right",
+      "cut": [609, 223, 651, 203, 706, 197, 753, 206, 777, 226, 783, 251, 813, 246, 823, 257, 804, 274, 781, 309, 751, 326, 696, 371, 715, 334, 674, 354, 730, 286, 698, 260, 657, 237],
+      "partner": "nod",
+      "partnerLabel": "Tilt Yun’s telescope.",
+      "layer": [357, 500, 406, 477, 455, 449, 534, 414, 568, 406, 589, 417, 609, 446, 617, 511, 600, 551, 528, 591, 489, 603, 479, 574, 438, 594, 417, 589, 396, 626, 366, 623, 377, 554],
+      "foreground": [562, 763, 568, 740, 598, 729, 609, 706, 630, 703, 647, 717, 651, 680, 670, 674, 683, 720, 713, 717, 717, 757, 740, 757, 751, 737, 772, 746, 774, 797, 755, 811, 774, 849, 751, 837, 743, 889, 713, 874, 679, 889, 685, 926, 674, 963, 611, 966, 598, 869, 645, 866, 643, 843, 615, 820, 602, 834, 587, 797, 562, 797],
+      "effect": "wind",
+      "at": [753, 326]
+    },
+    {
+      "question": "Help Yun mark another entrance.",
+      "hint": "Find the blue pencil just below her red glasses.",
+      "feedback": "Each dot records a real visit. All summer, the birds bring insects to their young.",
+      "gloss": "small animals with six legs, such as ants and flies",
+      "motion": "nod",
+      "cut": [0, 743, 119, 734, 193, 651, 217, 649, 142, 529, 157, 514, 255, 660, 291, 677, 301, 737, 323, 814, 295, 789, 282, 766, 263, 823, 202, 840, 117, 843, 0, 897],
+      "partner": "flutter",
+      "partnerLabel": "Make the swift in Yun’s sketch flutter.",
+      "layer": [344, 774, 363, 740, 378, 734, 393, 683, 459, 634, 522, 611, 467, 671, 448, 726, 537, 746, 507, 754, 524, 780, 442, 766, 499, 811, 450, 814, 389, 797, 363, 774],
+      "foreground": [136, 1000, 121, 849, 208, 846, 280, 834, 308, 846, 342, 831, 372, 846, 431, 826, 459, 840, 510, 826, 541, 826, 577, 814, 616, 803, 643, 840, 682, 883, 724, 1000],
+      "effect": "spark",
+      "at": [321, 806]
+    },
+    {
+      "question": "Find where the teacher is pointing on the map.",
+      "hint": "Find his hand pointing to the sandy part of Africa.",
+      "feedback": "All the way from Asia! The swifts spend the winter in southern Africa.",
+      "gloss": "followed where something went over time",
+      "motion": "right",
+      "cut": [32, 497, 72, 434, 113, 431, 170, 489, 272, 537, 340, 577, 386, 643, 420, 771, 403, 783, 355, 700, 344, 737, 285, 737, 251, 691, 236, 637, 115, 617, 53, 589, 28, 554],
+      "partner": "breathe",
+      "partnerLabel": "Help Yun lean closer to the map.",
+      "layer": [690, 203, 718, 111, 769, 54, 828, 26, 892, 54, 930, 117, 936, 231, 977, 251, 998, 297, 972, 351, 917, 309, 877, 337, 841, 354, 796, 380, 741, 354, 715, 311],
+      "foreground": [0, 583, 42, 583, 62, 597, 59, 646, 51, 717, 40, 743, 93, 751, 66, 840, 32, 963, 19, 1000, 0, 1000],
+      "effect": "feather",
+      "at": [482, 823]
+    },
+    {
+      "question": "Lift the green screen on the scaffolding a little.",
+      "hint": "Look between the upright poles along the wall.",
+      "feedback": "The roof needs repairs. What will happen to the hidden doorways?",
+      "gloss": "letting water through a crack, hole or gap",
+      "motion": "rise",
+      "cut": [357, 486, 391, 460, 481, 431, 613, 397, 728, 363, 874, 329, 981, 294, 1000, 297, 1000, 654, 881, 657, 785, 660, 694, 674, 585, 677, 479, 683, 460, 777, 385, 769, 381, 689, 351, 686],
+      "partner": "nod",
+      "partnerLabel": "Make Yun nod toward the scaffolding.",
+      "layer": [0, 506, 23, 423, 91, 351, 166, 337, 206, 357, 249, 431, 266, 437, 274, 506, 257, 506, 272, 563, 255, 617, 223, 629, 194, 691, 117, 680, 91, 691, 83, 791, 23, 820, 0, 769, 23, 677, 0, 631],
+      "foreground": [277, 1000, 296, 946, 272, 894, 279, 846, 323, 831, 332, 809, 368, 823, 402, 809, 434, 840, 489, 817, 538, 840, 579, 843, 632, 823, 685, 843, 713, 837, 745, 851, 781, 840, 832, 846, 896, 871, 936, 860, 1000, 886, 1000, 1000],
+      "effect": "leaf",
+      "at": [457, 426]
+    },
+    {
+      "question": "Show the architect what the blue dots mean.",
+      "hint": "Find the drawing of the roof beside Yun’s pointing hand.",
+      "feedback": "Each dot marks a place where a swift went in or out.",
+      "gloss": "someone who designs buildings and helps plan how to build or repair them",
+      "motion": "unfold",
+      "cut": [225, 411, 265, 403, 329, 406, 493, 380, 616, 363, 677, 677, 588, 689, 546, 760, 255, 791, 240, 617, 293, 626, 318, 574, 352, 591, 365, 571, 321, 546, 280, 529, 238, 546],
+      "partner": "nod",
+      "partnerLabel": "Help the architect look down at the sketch.",
+      "layer": [667, 237, 696, 169, 741, 103, 822, 74, 896, 117, 921, 134, 943, 111, 975, 129, 1000, 186, 992, 269, 968, 303, 932, 323, 928, 431, 936, 551, 864, 460, 820, 426, 775, 451, 758, 434, 724, 409, 722, 320, 686, 306],
+      "foreground": [478, 826, 503, 800, 544, 791, 548, 766, 592, 697, 675, 691, 707, 680, 754, 706, 817, 769, 866, 774, 868, 817, 837, 820, 832, 971, 921, 966, 958, 974, 958, 1000, 444, 1000, 448, 986, 527, 986, 529, 874, 480, 871],
+      "effect": "spark",
+      "at": [465, 649]
+    },
+    {
+      "question": "Find the row of doorways the builders saved.",
+      "hint": "Look for three dark slots just under the round ends of the tiles.",
+      "feedback": "The new tiles keep the rain out. Three entrances are still open for the swifts.",
+      "gloss": "openings that let you go inside a place",
+      "motion": "pulse",
+      "cut": [346, 517, 446, 491, 582, 443, 713, 389, 820, 363, 1000, 291, 1000, 363, 879, 414, 739, 474, 609, 503, 493, 546, 344, 594],
+      "partner": "sway",
+      "partnerLabel": "Make the flowering branch sway.",
+      "layer": [0, 177, 36, 74, 68, 31, 89, 0, 151, 0, 119, 49, 121, 91, 238, 80, 251, 29, 310, 14, 318, 54, 314, 89, 289, 106, 287, 140, 331, 151, 397, 91, 425, 123, 461, 106, 497, 54, 518, 3, 565, 3, 597, 40, 582, 89, 518, 103, 448, 140, 352, 166, 433, 249, 478, 226, 456, 294, 412, 297, 403, 249, 350, 217, 301, 177, 223, 120, 146, 129, 96, 169, 62, 226],
+      "foreground": [51, 1000, 70, 949, 64, 897, 85, 803, 127, 737, 161, 660, 170, 646, 223, 643, 263, 663, 278, 703, 312, 746, 327, 800, 352, 843, 374, 920, 382, 1000],
+      "effect": "petal",
+      "at": [645, 446]
+    },
+    {
+      "question": "Find the first swift Yun hears above the willow.",
+      "hint": "Look for the largest dark wings just beyond the hanging leaves.",
+      "feedback": "After a winter away, the familiar calls are back in Yun’s lane!",
+      "gloss": "a tree that often has thin branches hanging down toward the ground",
+      "motion": "flutter",
+      "cut": [609, 26, 655, 20, 717, 43, 755, 71, 770, 109, 791, 97, 809, 111, 787, 137, 798, 180, 785, 249, 770, 300, 743, 349, 749, 180, 670, 223, 696, 189, 660, 200, 723, 129, 709, 86],
+      "partner": "sway",
+      "partnerLabel": "Give Yun’s head a gentle tilt.",
+      "layer": [104, 634, 130, 574, 194, 523, 211, 429, 285, 337, 351, 286, 434, 283, 487, 340, 500, 391, 528, 426, 517, 466, 540, 511, 526, 597, 464, 646, 451, 683, 345, 646, 285, 666, 243, 617, 166, 723, 130, 697],
+      "foreground": [36, 1000, 57, 929, 89, 877, 130, 820, 177, 794, 223, 789, 262, 751, 298, 714, 338, 686, 383, 677, 417, 686, 357, 697, 326, 720, 289, 766, 268, 823, 257, 883, 262, 1000],
+      "effect": "feather",
+      "at": [660, 269]
+    },
+    {
+      "question": "Help the swift slip back into its old home.",
+      "hint": "Look for a forked tail sticking out above the red beam.",
+      "feedback": "After thousands of miles, the swift can still use the same little doorway.",
+      "gloss": "a trip from one place to another, often over a long distance",
+      "motion": "glide",
+      "cut": [679, 374, 709, 329, 728, 289, 777, 249, 822, 237, 860, 260, 862, 300, 794, 331, 754, 369, 694, 454, 701, 383],
+      "partner": "nod",
+      "partnerLabel": "Lower Yun’s pencil to the paper.",
+      "layer": [280, 931, 289, 874, 304, 849, 327, 849, 393, 743, 420, 751, 376, 843, 412, 866, 427, 911, 414, 974, 420, 1000, 282, 1000],
+      "foreground": [671, 1000, 705, 971, 745, 980, 728, 874, 737, 829, 769, 800, 817, 820, 830, 786, 788, 754, 803, 714, 837, 700, 811, 674, 754, 700, 771, 669, 828, 643, 860, 663, 887, 594, 919, 589, 945, 569, 945, 531, 968, 514, 1000, 526, 1000, 1000],
+      "effect": "light",
+      "at": [781, 306]
+    }
+  ]
+}

@@ -27,9 +27,9 @@
 .sound-dialog::backdrop { background: #112c2d80; }
 body:has(.sound-dialog[open]) { overflow: hidden; }
 .sound-box { padding: 24px; }
-.sound-box h2 { font-weight: 740; font-size: 21px; margin: 0 0 14px; }
+.sound-box h2 { font: 400 22px/1.3 var(--library-title); margin: 0 0 14px; }
 .sound-box .close-sound { position: absolute; top: 18px; right: 17px; }
-.sound-box button[role=switch], .shelf-header nav .sound-box button[role=switch] {
+.sound-box button[role=switch] {
   width: 100%;
   border-bottom: 1px solid #eee8dc;
   padding: 15px 0;
@@ -76,6 +76,7 @@ body:has(.sound-dialog[open]) { overflow: hidden; }
 }
 .sound-box [aria-checked=true] .sound-switch { background: var(--library-green); }
 .sound-box [aria-checked=true] .sound-switch i { transform: translateX(20px); }
-.shelf-header nav .sound-box button svg { display: block !important; }
-.shelf-header nav .sound-box .close-sound { position: absolute; display: grid; padding: 0; }
-@media (max-width: 378px) { .sound-box { padding: 21px 17px; } }
+@media (max-width: 378px) {
+  .sound-box { padding: 21px 17px; }
+  .sound-box button[role=switch] { font-size: 15px; gap: 8px; }
+}

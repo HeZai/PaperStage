@@ -1,0 +1,100 @@
+{
+  "blurb": "Hello, Little Spoon! After soup and yogurt, it’s time for a bath and a shiny surprise.",
+  "cover": 1,
+  "quiz": {
+    "question": "What can I see in my clean spoon?",
+    "choices": [
+      "A pumpkin",
+      "My face",
+      "A cup"
+    ],
+    "answer": 1,
+    "explanation": "The clean spoon shines like a little mirror. There’s my smile!"
+  },
+  "pages": [
+    {
+      "question": "Help Little Spoon say hello.",
+      "hint": "Find the orange handle with a smile.",
+      "feedback": "Hello, hello! Two happy smiles!",
+      "gloss": "a tool with a little bowl on a handle, used for eating",
+      "motion": "sway",
+      "cut": [180, 510, 187, 448, 206, 404, 226, 378, 247, 367, 273, 374, 294, 406, 302, 455, 301, 513, 287, 566, 261, 603, 261, 650, 278, 666, 299, 756, 323, 854, 325, 919, 309, 942, 285, 951, 257, 944, 233, 912, 223, 852, 214, 773, 214, 687, 219, 647, 219, 613, 192, 568],
+      "partner": "flutter",
+      "partnerLabel": "Help the baby wave to Little Spoon.",
+      "layer": [321, 589, 335, 585, 375, 615, 339, 536, 347, 515, 361, 517, 390, 573, 371, 494, 375, 476, 389, 473, 425, 550, 411, 483, 420, 466, 432, 469, 458, 555, 473, 585, 501, 550, 516, 548, 523, 566, 504, 629, 489, 680, 475, 754, 449, 784, 411, 784, 387, 752, 389, 708, 380, 677, 321, 610],
+      "foreground": [326, 1000, 356, 968, 352, 916, 339, 882, 328, 826, 404, 826, 528, 826, 637, 831, 701, 833, 791, 840, 803, 868, 805, 900, 819, 949, 832, 1000],
+      "effect": "spark",
+      "at": [249, 309]
+    },
+    {
+      "question": "Scoop up the orange soup.",
+      "hint": "Tap the spoon in the big blue bowl.",
+      "feedback": "A warm spoonful of pumpkin. Yum!",
+      "gloss": "food you eat with a spoon, made with water and other ingredients",
+      "motion": "rise",
+      "cut": [387, 508, 399, 462, 449, 411, 523, 360, 611, 311, 686, 295, 713, 281, 748, 223, 756, 183, 798, 97, 853, 0, 1000, 0, 1000, 58, 896, 186, 807, 278, 791, 274, 763, 327, 746, 406, 724, 471, 686, 520, 623, 564, 516, 613, 484, 624, 437, 622, 402, 582],
+      "partner": "rock",
+      "partnerLabel": "Rock a slice of pumpkin in the soup.",
+      "layer": [69, 701, 83, 640, 104, 603, 162, 527, 181, 522, 214, 561, 235, 640, 219, 675, 180, 650, 161, 680, 138, 738, 98, 735, 78, 729],
+      "foreground": [0, 731, 54, 777, 131, 824, 192, 849, 283, 872, 364, 889, 520, 891, 634, 875, 736, 842, 798, 800, 865, 742, 910, 668, 933, 601, 943, 548, 955, 613, 948, 691, 907, 863, 829, 1000, 57, 1000, 31, 949, 0, 842],
+      "effect": "steam",
+      "at": [499, 399]
+    },
+    {
+      "question": "Lift a spoonful of yogurt.",
+      "hint": "Find the white swirl above the strawberries.",
+      "feedback": "Up it comes. So thick and creamy!",
+      "gloss": "a thick, creamy food made from milk",
+      "motion": "glide",
+      "cut": [387, 352, 396, 310, 437, 271, 470, 257, 508, 252, 556, 227, 610, 215, 656, 211, 694, 164, 705, 127, 789, 0, 981, 0, 927, 69, 843, 150, 746, 229, 734, 227, 699, 266, 682, 338, 653, 384, 603, 421, 528, 449, 504, 477, 487, 514, 442, 502, 427, 456, 418, 424, 394, 398],
+      "partner": "bounce",
+      "partnerLabel": "Bounce the strawberry on the towel.",
+      "layer": [0, 771, 26, 745, 22, 685, 54, 692, 71, 634, 83, 602, 98, 613, 98, 662, 136, 634, 121, 671, 150, 667, 183, 694, 204, 741, 219, 822, 223, 882, 212, 912, 187, 928, 112, 919, 64, 903, 26, 870, 19, 829, 0, 852],
+      "foreground": [231, 556, 263, 586, 325, 606, 397, 625, 470, 634, 535, 630, 627, 616, 710, 581, 755, 537, 755, 569, 686, 938, 636, 984, 598, 1000, 359, 1000, 311, 977, 288, 924, 244, 648],
+      "effect": "heart",
+      "at": [347, 352]
+    },
+    {
+      "question": "Dip Little Spoon in the bubbles.",
+      "hint": "Look for a little hat made of foam.",
+      "feedback": "Splish, splash! Little Spoon loves a bath.",
+      "gloss": "a wash in water",
+      "motion": "sink",
+      "cut": [309, 725, 325, 646, 361, 581, 413, 544, 494, 519, 527, 465, 518, 417, 530, 359, 544, 336, 577, 255, 601, 208, 592, 176, 604, 148, 608, 109, 636, 81, 663, 79, 674, 44, 708, 23, 744, 23, 779, 44, 781, 67, 803, 83, 815, 120, 810, 157, 791, 171, 793, 220, 777, 250, 753, 262, 670, 375, 592, 484, 573, 546, 584, 634, 541, 676, 522, 623, 478, 590, 437, 590, 394, 648],
+      "partner": "rise",
+      "partnerLabel": "Send a big bubble floating up.",
+      "layer": [207, 419, 218, 380, 240, 352, 264, 336, 295, 331, 332, 347, 356, 380, 368, 431, 361, 458, 344, 493, 320, 514, 287, 528, 256, 521, 228, 500, 214, 472],
+      "foreground": [221, 1000, 244, 910, 269, 868, 314, 875, 335, 903, 375, 854, 418, 852, 434, 810, 461, 769, 492, 755, 527, 731, 577, 729, 617, 752, 661, 794, 713, 762, 734, 718, 777, 641, 820, 611, 862, 613, 921, 560, 964, 556, 1000, 530, 1000, 1000],
+      "effect": "bubble",
+      "at": [585, 280]
+    },
+    {
+      "question": "Tap the yellow sponge to scrub.",
+      "hint": "Find the sponge by the running water.",
+      "feedback": "Scrub and rinse. Bye-bye, bubbles!",
+      "gloss": "to wash off soap with clean water",
+      "motion": "left",
+      "cut": [459, 557, 477, 501, 506, 459, 530, 415, 560, 383, 585, 383, 618, 408, 641, 441, 601, 469, 568, 508, 608, 527, 655, 550, 658, 568, 618, 575, 584, 592, 587, 643, 665, 684, 689, 708, 710, 745, 743, 775, 715, 814, 670, 840, 632, 817, 582, 712, 527, 647, 475, 613],
+      "partner": "sink",
+      "partnerLabel": "Let the water run down from the tap.",
+      "layer": [347, 109, 458, 109, 447, 172, 444, 276, 439, 304, 439, 408, 454, 480, 437, 555, 449, 580, 428, 619, 389, 615, 397, 515, 382, 427, 385, 360, 371, 262, 366, 186],
+      "foreground": [0, 1000, 0, 828, 35, 826, 55, 775, 83, 740, 131, 712, 187, 719, 221, 740, 250, 798, 273, 784, 307, 780, 337, 807, 344, 884, 328, 919, 335, 1000],
+      "effect": "splash",
+      "at": [392, 596]
+    },
+    {
+      "question": "Can you find a face in Little Spoon?",
+      "hint": "Look inside the shiny silver bowl of the spoon.",
+      "feedback": "Peekaboo! It’s your smile!",
+      "gloss": "the front of your head, with your eyes, nose and mouth",
+      "motion": "twirl",
+      "cut": [325, 566, 333, 469, 358, 364, 402, 251, 461, 151, 523, 81, 591, 28, 656, 0, 720, 0, 769, 28, 817, 88, 851, 176, 872, 281, 870, 399, 848, 527, 808, 636, 741, 731, 686, 796, 615, 847, 549, 877, 523, 916, 503, 991, 465, 940, 408, 916, 364, 910, 397, 828, 383, 780, 354, 717, 335, 643],
+      "partner": "nod",
+      "partnerLabel": "Help the baby nod at the shiny spoon.",
+      "layer": [0, 0, 311, 0, 307, 125, 282, 267, 245, 323, 219, 432, 218, 527, 233, 633, 218, 747, 181, 842, 131, 916, 52, 1000, 0, 1000],
+      "foreground": [307, 1000, 328, 970, 344, 944, 366, 916, 390, 916, 420, 923, 449, 942, 477, 963, 499, 1000],
+      "effect": "spark",
+      "at": [789, 165]
+    }
+  ]
+}

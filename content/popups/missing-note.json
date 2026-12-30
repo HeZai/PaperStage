@@ -1,0 +1,142 @@
+{
+  "blurb": "The first note of the concert has gone missing. A familiar rhythm at the piano might help Lan find her way back in.",
+  "cover": 3,
+  "quiz": {
+    "question": "How did Lan find a place to start playing again?",
+    "choices": [
+      "She asked her brother to wait while she tried again.",
+      "She listened for the beat and joined at the next phrase.",
+      "She repeated the missing note several times."
+    ],
+    "answer": 1,
+    "explanation": "The low notes in the piano part made a steady pulse. Following it helped Lan hear where the next phrase began."
+  },
+  "pages": [
+    {
+      "question": "Draw the bow across the cello.",
+      "hint": "Follow Lan’s right hand to the long thin bow.",
+      "feedback": "Even backstage she can find the opening notes with ease.",
+      "gloss": "in the area behind the stage, out of sight of the audience",
+      "motion": "right",
+      "cut": [575, 423, 611, 437, 628, 451, 637, 469, 828, 494, 826, 517, 631, 494, 605, 506, 584, 489, 590, 471, 571, 457],
+      "partner": "breathe",
+      "partnerLabel": "Help Lan take a deep breath.",
+      "layer": [505, 274, 512, 234, 524, 197, 507, 183, 520, 154, 556, 146, 590, 134, 620, 146, 643, 174, 652, 229, 637, 277, 628, 303, 618, 323, 614, 354, 588, 357, 565, 329, 541, 314, 516, 303],
+      "foreground": [0, 731, 55, 731, 102, 740, 117, 743, 134, 743, 142, 751, 144, 763, 142, 863, 140, 1000, 0, 1000],
+      "effect": "note",
+      "at": [730, 463]
+    },
+    {
+      "question": "Who dressed up for the concert?",
+      "hint": "Find the listener with round ears and a bow tie.",
+      "feedback": "A very smart bear indeed! Just the sight of him makes Lan smile.",
+      "gloss": "a large piece of fabric that can be drawn across a stage",
+      "motion": "nod",
+      "cut": [598, 723, 626, 660, 657, 623, 687, 614, 670, 589, 662, 529, 664, 509, 655, 486, 670, 451, 704, 429, 728, 437, 743, 457, 785, 457, 815, 477, 843, 460, 860, 483, 868, 526, 845, 563, 834, 611, 809, 629, 853, 671, 874, 714, 877, 740, 781, 743, 702, 749, 647, 771, 621, 777],
+      "partner": "left",
+      "partnerLabel": "Help Lan’s brother duck behind the curtain.",
+      "layer": [0, 17, 77, 0, 343, 0, 428, 89, 457, 174, 443, 254, 387, 309, 362, 340, 349, 406, 317, 437, 283, 509, 264, 517, 211, 480, 179, 486, 138, 511, 119, 440, 72, 363, 0, 323],
+      "foreground": [462, 1000, 464, 940, 502, 934, 540, 937, 574, 946, 600, 960, 632, 991, 647, 963, 668, 946, 698, 931, 755, 926, 828, 920, 889, 917, 951, 914, 1000, 920, 1000, 1000],
+      "effect": "heart",
+      "at": [806, 377]
+    },
+    {
+      "question": "Help Lan settle her racing heartbeat.",
+      "hint": "Find the musician with closed eyes, holding her cello close.",
+      "feedback": "A moment of stillness before the first notes of the piano.",
+      "gloss": "a person who plays drums",
+      "motion": "breathe",
+      "cut": [342, 323, 363, 214, 344, 209, 357, 160, 338, 117, 357, 80, 376, 69, 391, 34, 418, 40, 465, 6, 524, 0, 592, 11, 628, 74, 645, 146, 628, 246, 607, 309, 599, 389, 567, 454, 520, 471, 471, 429, 431, 406, 391, 423, 359, 389],
+      "partner": "sway",
+      "partnerLabel": "Make the pink flowers sway to the beat.",
+      "layer": [0, 334, 32, 294, 53, 289, 85, 246, 117, 266, 142, 260, 172, 289, 187, 323, 214, 334, 236, 386, 225, 437, 246, 511, 217, 500, 195, 474, 176, 526, 149, 514, 134, 549, 149, 577, 127, 660, 140, 686, 72, 700, 47, 686, 64, 660, 42, 594, 47, 554, 19, 529, 0, 554],
+      "foreground": [276, 814, 282, 763, 293, 703, 304, 677, 316, 669, 333, 666, 355, 671, 372, 683, 376, 720, 480, 660, 539, 626, 558, 609, 577, 589, 618, 586, 648, 591, 658, 603, 658, 620, 665, 637, 667, 654, 665, 674, 665, 691, 658, 711, 643, 694, 622, 700, 584, 717, 558, 723, 522, 740, 439, 803, 365, 857, 333, 871, 301, 877, 287, 869, 278, 854],
+      "effect": "light",
+      "at": [297, 457]
+    },
+    {
+      "question": "Let the bow brush the strings.",
+      "hint": "Look for the dark red stick and pale hairs crossing the cello.",
+      "feedback": "Just a scratch. Where did the big, round note go?",
+      "gloss": "a stick with stretched hair that makes a sound when drawn across strings",
+      "motion": "left",
+      "cut": [28, 657, 55, 649, 134, 677, 144, 786, 200, 817, 255, 811, 287, 791, 306, 746, 1000, 923, 1000, 991, 739, 923, 501, 880, 193, 831, 117, 794, 102, 760, 25, 734],
+      "partner": "nod",
+      "partnerLabel": "Help Lan nod toward the strings.",
+      "layer": [174, 289, 195, 186, 263, 60, 253, 0, 747, 0, 764, 89, 758, 166, 692, 283, 648, 414, 599, 486, 537, 534, 463, 497, 414, 466, 325, 431, 265, 414, 219, 343, 185, 331],
+      "foreground": [55, 1000, 85, 963, 113, 937, 119, 891, 132, 854, 161, 854, 189, 857, 204, 846, 255, 860, 304, 863, 291, 903, 287, 954, 287, 1000],
+      "effect": "dust",
+      "at": [527, 803]
+    },
+    {
+      "question": "Who has already reached the next bar?",
+      "hint": "Look past the cello to the player at the black piano.",
+      "feedback": "Her brother’s hands are moving on. Going back would put Lan further behind.",
+      "gloss": "a group of beats in a piece of music, also called a measure",
+      "motion": "right",
+      "cut": [617, 549, 636, 380, 668, 286, 706, 231, 717, 203, 740, 209, 747, 177, 734, 123, 734, 77, 760, 40, 813, 29, 864, 43, 902, 89, 913, 140, 889, 174, 872, 209, 862, 226, 832, 274, 802, 263, 809, 383, 840, 443, 909, 451, 960, 466, 987, 509, 983, 531, 921, 531, 896, 523, 813, 557, 809, 594, 834, 611, 766, 631, 681, 663, 640, 631],
+      "partner": "sink",
+      "partnerLabel": "Help Lan lower her head.",
+      "layer": [115, 317, 134, 231, 164, 169, 145, 123, 172, 106, 189, 51, 213, 57, 251, 29, 294, 23, 332, 34, 377, 71, 406, 126, 419, 214, 404, 340, 377, 409, 321, 437, 291, 471, 230, 451, 200, 423, 157, 403, 128, 371],
+      "foreground": [596, 774, 598, 729, 604, 717, 626, 714, 645, 729, 683, 740, 794, 737, 838, 740, 857, 746, 866, 760, 870, 814, 864, 877, 857, 1000, 832, 1000, 828, 877, 811, 877, 809, 1000, 787, 1000, 783, 880, 711, 883, 706, 1000, 679, 1000, 674, 886, 655, 877, 653, 983, 628, 951, 626, 854, 604, 840],
+      "effect": "note",
+      "at": [909, 369]
+    },
+    {
+      "question": "Find the hand playing the footsteps home.",
+      "hint": "Follow Lan’s gaze. Look for the hand nearest us on the piano keys.",
+      "feedback": "Low, even notes. Now Lan can hear where the beat will fall.",
+      "gloss": "regular and even, without sudden changes",
+      "motion": "bounce",
+      "cut": [563, 731, 594, 637, 618, 614, 679, 609, 732, 603, 775, 603, 822, 614, 873, 640, 907, 651, 949, 720, 949, 740, 936, 746, 900, 700, 921, 740, 917, 757, 904, 757, 879, 709, 890, 751, 879, 766, 856, 746, 843, 717, 803, 703, 766, 689, 737, 674, 626, 717],
+      "partner": "right",
+      "partnerLabel": "Help Lan lean toward the piano.",
+      "layer": [23, 320, 40, 226, 76, 120, 113, 63, 170, 23, 217, 0, 280, 0, 342, 29, 380, 74, 403, 140, 391, 203, 386, 251, 401, 286, 397, 331, 386, 383, 359, 431, 295, 443, 278, 503, 248, 537, 193, 529, 159, 486, 121, 480, 72, 469, 42, 426],
+      "foreground": [709, 743, 732, 694, 756, 726, 794, 771, 813, 791, 847, 840, 877, 894, 892, 866, 909, 846, 936, 826, 960, 820, 1000, 817, 1000, 1000, 794, 1000, 741, 906, 715, 851],
+      "effect": "note",
+      "at": [805, 523]
+    },
+    {
+      "question": "Help Lan draw out a warm note.",
+      "hint": "Follow her outstretched arm to the bow resting across the strings.",
+      "feedback": "A breath, a beat, a sweep of the bow. Lan and her brother are playing together again.",
+      "gloss": "the air you take into your lungs or let out of them",
+      "motion": "right",
+      "cut": [85, 720, 142, 734, 146, 677, 127, 643, 98, 580, 106, 526, 146, 497, 223, 480, 253, 500, 265, 560, 248, 589, 197, 600, 212, 649, 255, 709, 257, 771, 873, 946, 881, 980, 248, 820, 189, 831, 123, 800, 127, 780, 87, 760],
+      "partner": "rise",
+      "partnerLabel": "Help Lan lift her chin.",
+      "layer": [240, 394, 255, 326, 308, 186, 291, 143, 297, 103, 321, 89, 340, 43, 372, 51, 403, 17, 439, 0, 518, 0, 561, 31, 601, 106, 633, 220, 620, 314, 603, 397, 571, 443, 533, 454, 493, 434, 465, 403, 420, 429, 350, 414],
+      "foreground": [887, 1000, 883, 960, 877, 917, 877, 874, 885, 846, 896, 834, 907, 837, 913, 809, 921, 780, 930, 754, 955, 714, 977, 697, 1000, 680, 1000, 1000],
+      "effect": "note",
+      "at": [786, 403]
+    },
+    {
+      "question": "Take a bow with the listener in the third row.",
+      "hint": "Find the guest with furry ears and a red bow tie.",
+      "feedback": "The bear bows, the room fills with clapping and Lan beams at her brother.",
+      "gloss": "the sound of people clapping to show how much they liked something",
+      "motion": "nod",
+      "cut": [153, 903, 185, 851, 230, 806, 243, 780, 221, 726, 202, 700, 202, 660, 223, 623, 251, 611, 279, 626, 343, 617, 385, 646, 419, 651, 434, 686, 428, 717, 404, 754, 394, 806, 447, 863, 447, 891, 396, 897, 353, 926, 313, 846, 289, 831, 270, 860, 287, 920, 268, 1000, 211, 1000, 213, 937, 179, 957, 157, 937],
+      "partner": "sway",
+      "partnerLabel": "Make her brother sway to the music.",
+      "layer": [523, 91, 534, 43, 560, 0, 715, 0, 734, 51, 721, 103, 704, 177, 734, 226, 706, 291, 694, 346, 640, 263, 617, 220, 589, 197, 574, 154, 545, 140],
+      "foreground": [781, 894, 785, 877, 798, 871, 806, 886, 791, 840, 791, 823, 802, 817, 815, 829, 809, 809, 819, 803, 836, 814, 843, 806, 851, 817, 857, 789, 868, 763, 883, 734, 906, 717, 932, 703, 962, 706, 983, 714, 1000, 731, 1000, 1000, 813, 1000],
+      "effect": "confetti",
+      "at": [474, 280]
+    },
+    {
+      "question": "Find the whistle that starts another round of music.",
+      "hint": "Look through the doorway for a little gold pot with a curved handle.",
+      "feedback": "There’s Lan’s note! Her brother hurries back for one more duet.",
+      "gloss": "a pot with a spout for heating water",
+      "motion": "rock",
+      "cut": [467, 346, 478, 343, 493, 357, 499, 346, 501, 309, 510, 289, 531, 277, 554, 283, 575, 294, 575, 343, 584, 366, 590, 426, 603, 437, 588, 451, 471, 451, 484, 426, 484, 391],
+      "partner": "left",
+      "partnerLabel": "Help her brother hurry over to Lan.",
+      "layer": [654, 263, 667, 214, 692, 171, 737, 154, 715, 103, 711, 60, 739, 20, 781, 0, 839, 0, 873, 31, 894, 83, 875, 149, 858, 166, 932, 194, 955, 249, 966, 320, 960, 449, 945, 520, 915, 526, 911, 563, 883, 571, 879, 637, 943, 726, 941, 797, 875, 820, 856, 717, 828, 646, 856, 771, 839, 849, 728, 857, 737, 751, 722, 703, 732, 643, 715, 560, 726, 506, 688, 500, 671, 349],
+      "foreground": [607, 1000, 616, 937, 635, 900, 665, 880, 715, 869, 809, 863, 822, 906, 839, 929, 858, 934, 862, 889, 915, 891, 951, 894, 1000, 894, 1000, 1000],
+      "effect": "steam",
+      "at": [493, 283]
+    }
+  ]
+}

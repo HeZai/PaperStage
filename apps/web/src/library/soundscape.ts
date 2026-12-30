@@ -34,8 +34,8 @@ for (const id of Object.keys(scores) as Score[]) {
   for (const slug of scores[id]) bookScores.set(slug, id);
 }
 const topicScores = new Map<string, Score>([
-  ['自然科学', 'garden'], ['奇幻想象', 'sky'], ['情绪成长', 'moonlight'], ['生活认知', 'workshop'],
-  ['探索冒险', 'harbor'], ['友情与爱', 'moonlight'], ['人文艺术', 'workshop'],
+  ['Nature', 'garden'], ['Fantasy', 'sky'], ['Feelings', 'moonlight'], ['Everyday life', 'workshop'],
+  ['Adventure', 'harbor'], ['Friendship', 'moonlight'], ['Arts', 'workshop'],
 ]);
 
 export function chooseScore(slug = '', topic = ''): Score {

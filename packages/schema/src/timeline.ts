@@ -26,8 +26,6 @@ export type WordTimestamp = z.infer<typeof WordTimestampSchema>;
 export const SentenceSpecSchema = z.object({
   id: z.string().min(1),
   text: z.string().min(1),
-  translation: z.string().optional(),
-  pinyin: z.array(z.string().min(1)).optional(),
   audioTrackId: z.string().min(1).optional(),
   words: z.array(WordTimestampSchema).min(1),
 });

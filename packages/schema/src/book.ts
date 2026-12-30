@@ -3,7 +3,7 @@ import { wordKey } from './word.ts';
 import { z } from 'zod';
 import { AssetRefSchema, ColorHexSchema, ReadingModeSchema } from './common.ts';
 import { SpreadSpecSchema, type SpreadSpec } from './spread.ts';
-import { SentenceSpecSchema, type AudioTrackSpec } from './timeline.ts';
+import { type AudioTrackSpec } from './timeline.ts';
 
 /** A bank is shared by spelling, never by page narration. Keep the release allowlist identical. */
 export function isLibraryAudioTrack(slug: string, track: Pick<AudioTrackSpec, 'id' | 'role' | 'src'>): boolean {
@@ -146,7 +146,11 @@ export const BookManifestSchema = z
     const issue = (path: (string | number)[], message: string) =>
       ctx.addIssue({ code: z.ZodIssueCode.custom, path, message });
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(book.id)) issue(['id'], 'Invalid library slug');
-    if (book.cover.coverArt?.src !== '/books/' + book.id + '/cover.webp') {
+    if (book.locale !== 'en-US' || /\p{Script=Han}/u.test(JSON.stringify(book))) {
+      issue(['locale'], 'The library edition must be in English');
+    }
+    if (!book.cover.coverArt || !book.spreads.some((page) =>
+      page.sceneLayers[0]?.asset?.src === book.cover.coverArt!.src)) {
       issue(['cover'], 'A library book requires its own cover illustration');
     }
     if (book.guide.discoveries.length !== book.spreads.length) {
@@ -180,10 +184,6 @@ export const BookManifestSchema = z
         hotspot.linkedMechanismId !== page.mechanisms[0].id ||
         (hotspot.audioTrackId && tracks.get(hotspot.audioTrackId)?.role !== 'word-pronunciation')) {
         pageIssue('The vocabulary, task, card and pronunciation must match');
-      }
-      if (!line.translation || !line.pinyin?.length ||
-        line.pinyin.length !== line.translation.match(/\p{Script=Han}/gu)?.length) {
-        pageIssue('Pinyin and Chinese text must have the same number of syllables and characters');
       }
       const english = tracks.get('en' + (page.index + 1));
       const durationMs = english?.durationMs ?? page.autoPlayTimeline.totalDurationMs;
@@ -220,14 +220,8 @@ export const BookManifestSchema = z
 
 export type BookManifest = z.infer<typeof BookManifestSchema>;
 
-// Stage imports drop annotations from older exports. The general parser must
-// keep bilingual captions, timestamps and audio IDs for the guided library.
-const stageSpread = SpreadSpecSchema.extend({
-  sentences: z.array(SentenceSpecSchema.omit({ translation: true, pinyin: true })).min(1),
-});
-export const StageManifestSchema = z.object({
-  spreads: z.array(stageSpread),
-}).passthrough().pipe(BookManifestSchema);
+// All editions drop obsolete translation and pronunciation annotations on import.
+export const StageManifestSchema = BookManifestSchema;
 
 /**
  * Validates and returns a strongly-typed BookManifest.

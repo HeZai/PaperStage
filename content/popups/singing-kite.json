@@ -1,0 +1,142 @@
+{
+  "blurb": "A single kite can carry a whole orchestra of whistles. Can Tong hear the high, clear voice of his own little gourd in the crowd?",
+  "cover": 3,
+  "quiz": {
+    "question": "How did Tong learn to recognize his little whistle in the chorus?",
+    "choices": [
+      "He listened to it alone, then with a deeper whistle.",
+      "He moved it to the outside edge of the kite.",
+      "He waited for a day with no wind."
+    ],
+    "answer": 0,
+    "explanation": "Hearing the little whistle by itself and then with a bigger one helped Tong pick out its high voice in the hum."
+  },
+  "pages": [
+    {
+      "question": "Follow the hum to the biggest kite.",
+      "hint": "Look above the stone bridge for a bright red flower riding the wind.",
+      "feedback": "The kite’s long tails stream behind it. Spring has come to the riverbank.",
+      "gloss": "a low sound that continues at the same pitch for a while",
+      "motion": "glide",
+      "cut": [571, 251, 597, 223, 626, 209, 667, 171, 624, 189, 590, 209, 599, 191, 669, 163, 684, 140, 665, 140, 656, 103, 690, 66, 728, 60, 752, 83, 754, 117, 730, 143, 701, 143, 669, 194, 611, 234, 588, 240],
+      "partner": "rise",
+      "partnerLabel": "Help Tong sit up in the grass.",
+      "layer": [0, 780, 34, 720, 102, 629, 134, 611, 76, 600, 51, 557, 36, 503, 47, 460, 30, 423, 59, 406, 74, 349, 140, 306, 170, 257, 223, 257, 257, 234, 287, 269, 327, 274, 376, 346, 380, 420, 401, 489, 397, 543, 418, 563, 423, 603, 406, 637, 435, 709, 456, 766, 490, 834, 473, 911, 386, 949, 270, 971, 195, 954, 70, 911, 0, 886],
+      "foreground": [478, 1000, 484, 963, 505, 946, 484, 940, 497, 920, 514, 906, 531, 917, 533, 940, 548, 951, 558, 840, 535, 826, 522, 797, 527, 769, 541, 749, 565, 734, 586, 746, 605, 763, 609, 791, 603, 814, 584, 829, 567, 834, 561, 911, 588, 877, 569, 940, 601, 909, 586, 974, 622, 940, 652, 900, 665, 840, 641, 817, 645, 794, 673, 774, 705, 780, 730, 800, 724, 820, 688, 837, 671, 886, 669, 934, 692, 894, 684, 969, 711, 940, 703, 1000],
+      "effect": "wind",
+      "at": [654, 191]
+    },
+    {
+      "question": "Lift the six-sided kite with the team.",
+      "hint": "Find the giant peony surrounded by blue and gold.",
+      "feedback": "Up goes the painted frame, carrying rows of little gourd whistles.",
+      "gloss": "small instruments that sound when air flows through or over them",
+      "motion": "rise",
+      "cut": [157, 260, 174, 234, 215, 217, 353, 57, 351, 31, 381, 9, 406, 29, 617, 0, 655, 0, 864, 131, 894, 126, 915, 149, 913, 183, 981, 334, 1000, 349, 1000, 406, 977, 391, 977, 477, 945, 477, 936, 454, 830, 569, 817, 583, 591, 526, 566, 571, 521, 569, 543, 517, 515, 517, 526, 474, 504, 457, 477, 506, 336, 514, 230, 311, 223, 346, 200, 363, 174, 349, 168, 306, 183, 271],
+      "partner": "sway",
+      "partnerLabel": "Make the man in the straw hat sway.",
+      "layer": [0, 637, 26, 603, 60, 583, 106, 571, 130, 583, 134, 620, 113, 649, 123, 689, 126, 737, 106, 760, 132, 769, 160, 711, 196, 691, 206, 717, 179, 783, 189, 889, 172, 911, 179, 1000, 0, 1000],
+      "foreground": [400, 1000, 406, 951, 419, 900, 445, 849, 472, 797, 500, 766, 500, 726, 509, 657, 530, 589, 547, 577, 574, 580, 581, 614, 547, 749, 536, 803, 600, 706, 636, 660, 685, 594, 723, 563, 702, 614, 664, 657, 623, 703, 600, 780, 568, 834, 536, 877, 530, 1000, 474, 1000, 491, 829, 466, 857, 460, 911, 449, 943, 445, 1000],
+      "effect": "wind",
+      "at": [379, 240]
+    },
+    {
+      "question": "Find Tong’s little whistle beside the peony.",
+      "hint": "Look for a golden globe with a dark round hole near Tong’s hand.",
+      "feedback": "There it is on its red cord, ready for the first breath of wind.",
+      "gloss": "a design of lines, shapes or colors used to decorate something",
+      "motion": "twirl",
+      "cut": [418, 683, 427, 646, 439, 634, 459, 626, 478, 629, 493, 637, 503, 657, 505, 691, 495, 711, 478, 729, 452, 731, 431, 720, 420, 709],
+      "partner": "nod",
+      "partnerLabel": "Help Tong nod at the little whistle.",
+      "layer": [244, 303, 240, 260, 255, 234, 246, 206, 282, 197, 299, 154, 342, 134, 384, 117, 435, 120, 461, 140, 471, 171, 501, 191, 518, 246, 527, 314, 514, 377, 488, 411, 473, 463, 439, 506, 391, 529, 344, 523, 308, 477, 285, 411, 257, 383],
+      "foreground": [0, 760, 19, 766, 36, 789, 47, 806, 72, 794, 98, 803, 123, 823, 130, 843, 142, 826, 168, 817, 191, 823, 210, 831, 225, 854, 231, 894, 221, 946, 200, 974, 161, 983, 132, 977, 115, 960, 102, 991, 93, 1000, 0, 1000],
+      "effect": "note",
+      "at": [507, 591]
+    },
+    {
+      "question": "Catch the breeze with the peony kite.",
+      "hint": "Follow the fine line above Tong to the six little gourds.",
+      "feedback": "Every whistle has joined in. It’s hard to hear one high voice in that chorus.",
+      "gloss": "a wind light enough to feel gentle on your skin",
+      "motion": "rock",
+      "cut": [493, 114, 518, 91, 594, 20, 605, 0, 754, 0, 830, 83, 847, 86, 851, 109, 843, 123, 866, 223, 877, 240, 866, 246, 868, 271, 851, 291, 832, 277, 841, 249, 762, 309, 754, 346, 737, 354, 724, 337, 730, 314, 741, 306, 580, 251, 575, 283, 558, 291, 544, 274, 556, 243, 529, 166, 512, 177, 490, 163, 495, 134, 507, 120],
+      "partner": "nod",
+      "partnerLabel": "Help Tong lean in to listen.",
+      "layer": [15, 869, 36, 800, 102, 723, 68, 700, 45, 637, 42, 589, 62, 580, 68, 526, 98, 506, 100, 469, 138, 437, 163, 443, 185, 414, 219, 406, 238, 414, 240, 440, 270, 449, 285, 489, 278, 514, 308, 531, 310, 577, 327, 620, 321, 649, 285, 680, 268, 703, 301, 734, 329, 806, 338, 951, 299, 1000, 45, 1000, 23, 931],
+      "foreground": [346, 1000, 357, 943, 340, 926, 346, 906, 374, 903, 391, 917, 384, 934, 369, 940, 361, 991, 399, 960, 425, 966, 418, 983, 435, 989, 446, 931, 429, 917, 427, 886, 442, 869, 456, 863, 478, 880, 480, 903, 471, 926, 454, 931, 448, 1000],
+      "effect": "wind",
+      "at": [446, 243]
+    },
+    {
+      "question": "Check the little whistle’s opening.",
+      "hint": "Find the round hole in the gourd just below Tong’s nose.",
+      "feedback": "A thin, clear call. The whistle works, and its red cord is still tied tight.",
+      "gloss": "a hole or gap that lets something pass through",
+      "motion": "pulse",
+      "cut": [449, 634, 457, 603, 477, 571, 500, 554, 523, 549, 557, 557, 581, 580, 598, 620, 600, 654, 591, 689, 572, 711, 543, 726, 526, 720, 515, 734, 479, 717, 455, 686],
+      "partner": "rise",
+      "partnerLabel": "Help Tong lift his head from the kite.",
+      "layer": [130, 0, 583, 0, 647, 17, 672, 0, 734, 0, 694, 40, 743, 94, 770, 157, 732, 151, 749, 217, 730, 254, 717, 251, 681, 331, 630, 389, 587, 511, 549, 546, 502, 546, 464, 583, 419, 591, 370, 557, 317, 491, 274, 374, 232, 360, 202, 300, 196, 251, 168, 211, 170, 140, 143, 114, 166, 111, 128, 37],
+      "foreground": [440, 1000, 432, 969, 438, 934, 464, 914, 521, 909, 506, 891, 532, 871, 596, 860, 557, 814, 562, 783, 589, 766, 626, 757, 600, 731, 621, 703, 655, 703, 683, 729, 700, 734, 728, 723, 740, 751, 719, 774, 732, 806, 770, 843, 755, 866, 717, 869, 791, 894, 830, 943, 855, 1000],
+      "effect": "note",
+      "at": [600, 537]
+    },
+    {
+      "question": "Who is yawning in the sky above Tong?",
+      "hint": "Look up at the big brown face above Tong.",
+      "feedback": "Mom’s large gourd gives a deep note. Tong’s is as high as a bird’s call.",
+      "gloss": "opened the mouth wide and took a long breath, often from feeling tired",
+      "motion": "breathe",
+      "cut": [531, 354, 569, 303, 603, 297, 603, 217, 635, 154, 677, 111, 718, 57, 760, 29, 803, 17, 851, 17, 900, 43, 941, 103, 975, 94, 1000, 126, 1000, 177, 977, 209, 992, 291, 977, 351, 938, 374, 885, 420, 854, 409, 798, 409, 735, 431, 682, 474, 641, 460, 626, 420, 573, 394, 531, 400],
+      "partner": "flutter",
+      "partnerLabel": "Make the little bird flutter.",
+      "layer": [238, 46, 246, 23, 285, 63, 350, 100, 369, 77, 393, 54, 425, 54, 439, 77, 454, 83, 439, 97, 450, 111, 431, 114, 431, 140, 486, 123, 461, 166, 433, 189, 399, 206, 382, 229, 355, 234, 338, 217, 257, 257, 242, 246, 276, 231, 229, 234, 282, 211, 314, 186, 276, 151],
+      "foreground": [599, 746, 607, 720, 622, 697, 656, 677, 673, 663, 701, 660, 724, 671, 737, 703, 749, 737, 760, 806, 783, 891, 728, 957, 713, 866, 694, 811, 688, 766, 669, 757, 660, 791, 641, 857, 622, 974, 580, 911, 592, 820, 601, 803],
+      "effect": "note",
+      "at": [499, 271]
+    },
+    {
+      "question": "Follow the silver thread of sound.",
+      "hint": "Find the bright, winding line in the blue sky just above Tong.",
+      "feedback": "The high note stands out clearly against the deep hum. Tong can follow it now.",
+      "gloss": "a single thin length of something, such as thread or hair",
+      "motion": "sway",
+      "cut": [486, 234, 548, 246, 588, 226, 622, 154, 660, 106, 705, 74, 747, 57, 800, 49, 849, 63, 894, 89, 932, 123, 989, 120, 1000, 117, 1000, 149, 955, 166, 866, 140, 800, 111, 760, 100, 709, 109, 656, 143, 628, 209, 594, 260, 561, 271, 522, 251, 486, 254],
+      "partner": "glide",
+      "partnerLabel": "Send the fluffy dandelion drifting.",
+      "layer": [688, 731, 690, 686, 715, 643, 752, 620, 788, 629, 830, 671, 837, 717, 828, 760, 803, 794, 775, 797, 741, 786, 707, 769],
+      "foreground": [754, 1000, 779, 946, 815, 914, 826, 880, 796, 854, 798, 823, 824, 803, 849, 806, 881, 823, 887, 846, 862, 871, 845, 877, 834, 914, 851, 891, 837, 960, 824, 989, 858, 977, 885, 926, 877, 971, 902, 946, 894, 931, 909, 906, 934, 894, 964, 900, 981, 929, 975, 960, 941, 977, 936, 1000],
+      "effect": "spark",
+      "at": [854, 109]
+    },
+    {
+      "question": "Help Tong listen for his own whistle.",
+      "hint": "Find the boy in red, resting his chin in his hands.",
+      "feedback": "There it is. Even among all those low notes, Tong knows his little whistle.",
+      "gloss": "surrounded by people or things in a group",
+      "motion": "nod",
+      "cut": [0, 446, 28, 386, 57, 366, 64, 323, 96, 300, 115, 309, 147, 271, 177, 257, 194, 274, 226, 257, 247, 289, 287, 297, 304, 331, 330, 371, 338, 429, 326, 454, 353, 514, 349, 549, 374, 571, 368, 634, 353, 651, 368, 691, 319, 817, 268, 786, 219, 749, 206, 689, 153, 654, 121, 620, 64, 646, 23, 626, 0, 591],
+      "partner": "rock",
+      "partnerLabel": "Rock the kite in the breeze.",
+      "layer": [706, 77, 721, 54, 762, 6, 828, 0, 870, 31, 881, 80, 889, 106, 883, 123, 868, 114, 832, 140, 828, 157, 815, 154, 809, 134, 760, 123, 747, 143, 734, 134, 738, 117],
+      "foreground": [0, 1000, 0, 874, 13, 920, 19, 903, 38, 914, 49, 863, 45, 909, 64, 891, 85, 903, 102, 929, 104, 949, 91, 971, 72, 983, 85, 994, 115, 960, 113, 994, 153, 980, 181, 951, 168, 1000],
+      "effect": "note",
+      "at": [634, 317]
+    },
+    {
+      "question": "Which kite is highest in the sunset sky?",
+      "hint": "Look above the golden sun for the peony kite with long red tails.",
+      "feedback": "One deep voice, then another. Next winter Tong wants to make a big whistle!",
+      "gloss": "the cold season between autumn and spring",
+      "motion": "glide",
+      "cut": [628, 129, 660, 100, 690, 94, 715, 66, 711, 49, 741, 17, 773, 0, 809, 23, 824, 63, 809, 71, 792, 91, 769, 94, 743, 143, 675, 186, 701, 163, 735, 140, 758, 86, 726, 83, 690, 109, 662, 106],
+      "partner": "pulse",
+      "partnerLabel": "Make the setting sun glow.",
+      "layer": [616, 354, 620, 337, 633, 320, 652, 311, 669, 317, 684, 331, 692, 354, 690, 380, 677, 391, 662, 403, 645, 400, 628, 397, 618, 380],
+      "foreground": [667, 840, 688, 866, 694, 823, 707, 846, 709, 809, 728, 837, 743, 826, 752, 854, 766, 806, 775, 837, 781, 786, 798, 843, 811, 817, 830, 777, 847, 774, 834, 826, 851, 811, 841, 854, 866, 831, 862, 871, 873, 897, 883, 871, 902, 900, 917, 840, 926, 874, 915, 917, 947, 891, 968, 897, 955, 871, 975, 863, 992, 889, 985, 917, 1000, 911, 1000, 1000, 790, 1000, 756, 960, 732, 946, 684, 914, 658, 897, 628, 886, 641, 869, 665, 874],
+      "effect": "wind",
+      "at": [569, 220]
+    }
+  ]
+}

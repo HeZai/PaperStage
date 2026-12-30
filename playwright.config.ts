@@ -23,7 +23,7 @@ export default defineConfig({
     baseURL,
     viewport: { width: 1080, height: 740 },
     deviceScaleFactor: 1,
-    launchOptions: { executablePath, args: ['--enable-unsafe-swiftshader'] },
+    launchOptions: { executablePath, args: ['--enable-unsafe-swiftshader', '--disable-gpu-compositing'] },
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
   },

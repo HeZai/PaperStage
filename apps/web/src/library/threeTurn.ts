@@ -1,4 +1,4 @@
-// Three's public subpaths keep its renderer, materials and loaders out of the reader.
+// The page curl can run while the full scene renderer is still loading.
 import { BufferAttribute } from 'three/src/core/BufferAttribute.js';
 import { Vector3 } from 'three/src/math/Vector3.js';
 import { Matrix4 } from 'three/src/math/Matrix4.js';
@@ -130,13 +130,14 @@ void main() {
 
 export type ThreeTurn = ReturnType<typeof renderer>;
 
-export function createThreeTurn() {
+export function createThreeTurn(antialias: boolean) {
   const { deviceMemory } = navigator as Navigator & { deviceMemory?: number };
   if (navigator.hardwareConcurrency <= 2 || (deviceMemory ?? 8) <= 2) return;
   const surface = document.createElement('canvas');
+  surface.dataset.turnSheet = '';
   let gl: WebGL2RenderingContext | null = null;
   try {
-    gl = surface.getContext('webgl2', { antialias: true, powerPreference: 'low-power' });
+    gl = surface.getContext('webgl2', { antialias, powerPreference: 'low-power' });
     if (gl) return renderer(surface, gl);
   } catch {
     gl?.getExtension('WEBGL_lose_context')?.loseContext();

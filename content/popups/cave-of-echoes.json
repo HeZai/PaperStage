@@ -1,0 +1,142 @@
+{
+  "blurb": "Can Tao and Mei bring home a piece of the sea from a cave high in the mountains, without taking a thing?",
+  "cover": 9,
+  "quiz": {
+    "question": "What proves that the cave rock formed in the sea?",
+    "choices": [
+      "The echoes sound like waves.",
+      "The cave has stone icicles.",
+      "Ancient sea animals left fossils in the limestone."
+    ],
+    "answer": 2,
+    "explanation": "The rushing sound comes from an underground river. The shell fossil in the rock tells the story of an ancient sea."
+  },
+  "pages": [
+    {
+      "question": "Ask the guide for the riddle.",
+      "hint": "Look for a red helmet by the cave entrance.",
+      "feedback": "A piece of the sea, up here? Keep your eyes and ears open!",
+      "gloss": "a puzzle in the form of a question or a few clues",
+      "motion": "nod",
+      "cut": [618,463,643,443,684,451,694,414,705,417,715,474,764,489,815,523,849,446,828,446,794,391,783,326,760,306,769,269,747,240,762,197,805,200,841,180,892,177,938,200,979,289,970,351,1000,366,1000,1000,783,1000,773,971,786,854,796,763,803,651,737,611,692,537,688,517,635,494],
+      "partner": "sway",
+      "partnerLabel": "Tilt Mei’s head at the cave entrance.",
+      "layer": [32,391,62,303,96,249,136,226,193,240,223,220,248,234,259,277,253,291,268,326,253,343,257,394,270,434,255,486,217,506,189,557,140,517,81,514,57,474,42,471],
+      "foreground": [452,794,480,809,499,840,533,849,565,849,588,869,614,914,641,917,669,951,718,969,756,983,775,983,773,1000,463,1000,465,946,459,880],
+      "effect": "wind",
+      "at": [692,329]
+    },
+    {
+      "question": "Shine Tao’s light on the cave ceiling.",
+      "hint": "Find the bright circle above his white helmet.",
+      "feedback": "The pools of light catch gold on the walls as the birdsong fades.",
+      "gloss": "lights worn on the head so both hands stay free",
+      "motion": "pulse",
+      "cut": [381,477,389,406,417,363,462,329,509,317,534,306,562,300,583,326,581,363,600,383,621,417,621,457,574,420,534,411,498,411,460,446,434,506,411,549,404,603,391,574],
+      "partner": "nod",
+      "partnerLabel": "Make Mei nod beneath the hanging rocks.",
+      "layer": [138,271,166,220,206,186,262,174,313,180,313,217,336,257,345,297,330,320,345,374,317,423,270,446,255,517,219,511,206,449,164,426,136,389],
+      "foreground": [870,1000,870,609,877,580,900,551,923,523,945,480,906,440,938,457,968,471,966,506,938,543,902,583,962,629,1000,651,1000,1000],
+      "effect": "light",
+      "at": [598,194]
+    },
+    {
+      "question": "Bring back Tao’s memory of the sea.",
+      "hint": "Look for his hand cupped beside one ear.",
+      "feedback": "A low roar fills the cave. It sounds like waves breaking on the shore.",
+      "gloss": "a loud, deep, rumbling sound",
+      "motion": "rise",
+      "cut": [19,820,38,763,23,694,15,631,25,571,53,551,70,509,85,520,106,503,127,523,121,580,140,643,159,626,168,657,136,749,117,783,104,854,59,849],
+      "partner": "rock",
+      "partnerLabel": "Rock the waves in the moonlight.",
+      "layer": [461,340,512,266,597,254,656,289,720,311,800,286,887,323,1000,303,1000,494,913,449,830,431,764,443,656,420,603,400,537,403,488,386],
+      "foreground": [788,1000,803,900,828,863,856,857,881,837,907,840,924,857,938,871,983,863,1000,860,1000,1000],
+      "effect": "splash",
+      "at": [694,383]
+    },
+    {
+      "question": "Send the water tumbling over the ledge.",
+      "hint": "Watch the white lip of the waterfall below the path.",
+      "feedback": "The roar echoes from wall to wall. It’s the underground river!",
+      "gloss": "below the surface of the earth",
+      "motion": "sink",
+      "cut": [225,769,270,669,308,637,374,620,484,629,592,609,701,614,773,606,749,691,739,780,754,869,688,877,592,886,439,829,352,820,259,806,195,797],
+      "partner": "pulse",
+      "partnerLabel": "Brighten the guide’s red jacket.",
+      "layer": [423,329,433,260,459,237,454,214,469,189,493,189,499,206,486,243,501,297,505,337,486,334,478,451,452,449,450,337],
+      "foreground": [0,771,38,763,79,774,110,791,136,817,146,849,168,874,206,869,251,871,268,889,299,906,321,937,329,977,335,1000,0,1000],
+      "effect": "splash",
+      "at": [524,817]
+    },
+    {
+      "question": "Where is the guide pointing?",
+      "hint": "Follow her red sleeve to the gray rock wall.",
+      "feedback": "Past all the stone towers and spires, a plain wall holds a secret.",
+      "gloss": "the upper surface inside a room or cave",
+      "motion": "sway",
+      "cut": [700,600,751,577,798,534,849,480,868,471,900,414,957,371,964,386,932,431,938,454,887,506,902,523,889,577,849,651,781,726,740,757,719,694,704,637],
+      "partner": "pulse",
+      "partnerLabel": "Make the long stalactite gleam.",
+      "layer": [228,0,368,0,351,123,334,206,317,166,311,309,300,351,289,340,279,229,266,294,255,243,245,91],
+      "foreground": [730,1000,743,917,749,820,809,846,889,877,966,911,1000,926,1000,1000,764,1000],
+      "effect": "light",
+      "at": [928,360]
+    },
+    {
+      "question": "Trace the fan of ridges in the rock.",
+      "hint": "Look just below the lamp for lines spreading from one point.",
+      "feedback": "The ridges meet at the hinge of an ancient shell.",
+      "gloss": "a long, narrow raised line on a surface",
+      "motion": "breathe",
+      "cut": [183,497,206,400,253,303,306,237,376,163,463,123,548,89,643,89,707,117,766,151,803,200,845,297,862,409,843,517,786,614,743,663,654,711,620,794,573,866,522,871,442,829,304,843,259,829,268,763,295,703,231,654,187,611],
+      "partner": "pulse",
+      "partnerLabel": "Brighten the lamp above the fossil.",
+      "layer": [0,0,106,0,159,6,142,46,93,91,53,114,11,111,0,91],
+      "foreground": [280,1000,327,926,382,889,412,891,446,903,495,889,546,889,575,880,626,806,648,757,671,723,722,694,777,649,824,594,881,509,900,480,932,437,975,403,1000,363,1000,1000],
+      "effect": "light",
+      "at": [397,580]
+    },
+    {
+      "question": "Send the ancient sea animal swimming.",
+      "hint": "Look for the striped spiral with long arms.",
+      "feedback": "Long ago these sea animals lived above a bed of shells and sand.",
+      "gloss": "a trace or remains of a plant or animal preserved for a very long time",
+      "motion": "left",
+      "cut": [654,303,707,263,754,254,800,229,817,189,849,160,890,154,924,177,934,229,919,271,887,306,847,311,828,306,771,346,726,366,747,337,696,360,724,334,667,351,684,331,720,309,673,317],
+      "partner": "rise",
+      "partnerLabel": "Lift the big shell from the seabed.",
+      "layer": [331,826,369,757,429,711,497,683,563,686,618,709,669,751,690,820,692,874,669,897,592,911,520,966,459,940,391,929,363,877],
+      "foreground": [771,1000,743,951,737,906,764,929,781,971,790,926,766,889,758,857,788,871,775,811,790,791,811,854,817,900,839,857,826,820,824,751,834,711,849,734,856,780,870,720,892,691,907,711,879,777,858,863,860,909,900,826,915,763,936,746,928,800,953,706,975,674,970,737,955,797,924,854,902,909,960,860,987,834,1000,840,1000,874,970,900,945,946,915,971,913,1000],
+      "effect": "bubble",
+      "at": [690,271]
+    },
+    {
+      "question": "Unfold the fan on Mei’s page.",
+      "hint": "Find the drawing between the pencil tip and the book’s edge.",
+      "feedback": "Every little ridge is there, caught in pencil instead of stone.",
+      "gloss": "a book of blank pages for making drawings",
+      "motion": "unfold",
+      "cut": [434,849,447,797,481,757,513,734,568,717,602,723,645,746,672,777,694,837,687,871,636,903,581,946,534,951,491,931,468,911,438,889],
+      "partner": "nod",
+      "partnerLabel": "Tip Tao’s helmet toward the sketch.",
+      "layer": [562,220,572,157,611,91,666,49,738,37,802,66,847,131,889,214,868,240,877,294,851,254,800,260,736,286,681,309,619,334,600,300,570,280],
+      "foreground": [0,894,38,829,94,811,147,786,211,771,247,789,251,809,300,766,355,763,383,771,406,817,394,834,394,863,374,883,343,906,262,929,253,960,234,986,181,1000,0,1000],
+      "effect": "dust",
+      "at": [481,820]
+    },
+    {
+      "question": "Hold up the answer to the guide’s riddle.",
+      "hint": "Look for the spiral binding in Tao’s hand.",
+      "feedback": "The drawing comes home. The fossil stays in the cave for the next visitor.",
+      "gloss": "the way out of a place",
+      "motion": "rise",
+      "cut": [321,657,335,631,732,609,745,694,720,740,720,794,762,826,775,983,728,1000,350,1000,376,931,401,923,406,857,380,814,331,803],
+      "partner": "nod",
+      "partnerLabel": "Have the guide nod at the drawing.",
+      "layer": [713,217,741,129,728,86,737,49,771,34,813,6,877,11,941,60,994,189,987,266,958,283,943,366,907,449,875,409,809,377,766,337,747,266],
+      "foreground": [51,451,81,437,117,471,121,514,108,546,119,591,108,629,121,666,108,703,102,743,117,786,121,857,110,903,85,929,55,920,47,889,49,837,62,791,74,751,66,714,72,677,59,640,64,609,53,577,59,546,47,509],
+      "effect": "spark",
+      "at": [686,534]
+    }
+  ]
+}

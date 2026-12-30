@@ -1,0 +1,142 @@
+{
+  "blurb": "Kui can stitch any star back into the velvet sky. But what if one tiny star keeps slipping out on purpose?",
+  "cover": 1,
+  "quiz": {
+    "question": "Why does Kui trade her needle for a spool of golden thread?",
+    "choices": [
+      "She wants to make the strongest knot yet.",
+      "She wants to give the star a bath.",
+      "She understands why the star keeps jumping."
+    ],
+    "answer": 2,
+    "explanation": "After touching her own reflection, Kui finds a way for the star to reach its friend without falling in."
+  },
+  "pages": [
+    {
+      "question": "Touch the star that needs one more stitch.",
+      "hint": "Follow the silver needle to a point of gold in the upper right.",
+      "feedback": "The stitches catch the light. For a moment the star stays put.",
+      "gloss": "a cloth with a soft, thick, smooth pile",
+      "motion": "pulse",
+      "cut": [720, 97, 775, 94, 796, 46, 811, 9, 824, 14, 851, 91, 917, 100, 919, 111, 864, 166, 875, 251, 862, 249, 815, 214, 786, 223, 798, 180, 756, 226, 760, 157],
+      "partner": "breathe",
+      "partnerLabel": "Bring the crescent moon a little closer.",
+      "layer": [0, 371, 49, 269, 119, 174, 208, 100, 287, 51, 340, 34, 287, 91, 210, 177, 155, 297, 138, 394, 132, 494, 146, 597, 172, 700, 202, 763, 223, 809, 312, 791, 403, 783, 454, 797, 493, 846, 561, 854, 645, 889, 754, 863, 820, 834, 902, 771, 960, 720, 955, 743, 909, 823, 841, 946, 815, 1000, 70, 1000, 32, 940, 0, 851],
+      "foreground": [168, 620, 187, 589, 187, 574, 168, 560, 163, 531, 174, 500, 202, 489, 221, 497, 236, 523, 238, 557, 217, 580, 240, 603, 274, 626, 278, 651, 272, 654, 274, 757, 257, 777, 221, 777, 200, 723, 180, 651],
+      "effect": "spark",
+      "at": [892, 214]
+    },
+    {
+      "question": "Can you help Kui tuck the dripping star away?",
+      "hint": "Look right above the opening of the yellow pocket.",
+      "feedback": "The little star slips safely inside, trailing drops of river water.",
+      "gloss": "the sound made when something hits the water",
+      "motion": "sink",
+      "cut": [462, 594, 472, 583, 506, 574, 519, 517, 538, 497, 553, 511, 574, 554, 604, 554, 609, 569, 591, 617, 609, 669, 600, 677, 560, 669, 526, 706, 511, 700, 498, 651, 468, 623],
+      "partner": "unfold",
+      "partnerLabel": "Open Kui’s yellow pocket.",
+      "layer": [468, 680, 494, 711, 526, 720, 566, 714, 623, 691, 674, 663, 679, 677, 670, 731, 681, 809, 694, 889, 651, 920, 568, 934, 519, 926, 464, 897, 470, 780],
+      "foreground": [43, 1000, 72, 963, 123, 951, 183, 934, 138, 926, 247, 911, 351, 906, 338, 926, 389, 934, 466, 943, 540, 954, 611, 960, 749, 940, 874, 943, 934, 931, 998, 923, 1000, 1000],
+      "effect": "splash",
+      "at": [383, 809]
+    },
+    {
+      "question": "Give the newly tied star a little tug.",
+      "hint": "Look below the silver loops between Kui’s fingers.",
+      "feedback": "Even a sailor’s knot won’t keep this little star in the sky.",
+      "gloss": "a fine strand of cotton, silk or another fiber used for sewing",
+      "motion": "swing",
+      "cut": [410, 749, 427, 723, 476, 709, 544, 709, 590, 603, 607, 580, 628, 577, 650, 597, 707, 734, 794, 763, 826, 786, 826, 814, 754, 886, 737, 1000, 648, 1000, 616, 974, 575, 1000, 563, 1000, 522, 920, 461, 837, 414, 774],
+      "partner": "left",
+      "partnerLabel": "Help Kui pull the silver thread to the left.",
+      "layer": [79, 786, 178, 674, 234, 574, 280, 454, 314, 386, 357, 363, 431, 329, 473, 340, 507, 374, 531, 463, 520, 483, 507, 480, 507, 511, 482, 534, 480, 557, 467, 574, 463, 609, 423, 640, 397, 634, 367, 686, 289, 751, 195, 903, 108, 986, 89, 906],
+      "foreground": [236, 1000, 263, 949, 297, 906, 325, 866, 363, 843, 410, 834, 446, 854, 484, 883, 510, 920, 522, 969, 544, 1000],
+      "effect": "light",
+      "at": [601, 546]
+    },
+    {
+      "question": "What has the star been hiding under its point?",
+      "hint": "Look for two silver blades just above the violet clouds.",
+      "feedback": "Snip! No wonder all those careful stitches came loose.",
+      "gloss": "a cutting tool with two blades that meet when you squeeze the handles",
+      "motion": "twirl",
+      "cut": [556, 457, 611, 486, 582, 417, 597, 429, 637, 500, 648, 511, 675, 511, 692, 526, 701, 554, 690, 554, 679, 523, 660, 526, 671, 554, 667, 577, 654, 594, 637, 591, 620, 577, 618, 557, 626, 523, 586, 491],
+      "partner": "rise",
+      "partnerLabel": "Help Kui peek over the purple cloud.",
+      "layer": [0, 191, 45, 97, 113, 43, 189, 9, 312, 3, 391, 37, 450, 109, 490, 189, 512, 274, 501, 334, 456, 417, 456, 480, 444, 514, 478, 540, 493, 589, 480, 620, 433, 603, 418, 577, 359, 551, 268, 543, 208, 574, 170, 571, 157, 531, 121, 523, 104, 486, 42, 449, 0, 423],
+      "foreground": [119, 1000, 197, 934, 227, 877, 282, 834, 333, 826, 380, 797, 414, 814, 454, 829, 510, 794, 546, 791, 575, 820, 603, 883, 631, 909, 665, 894, 701, 917, 756, 900, 807, 900, 839, 866, 875, 866, 915, 826, 949, 820, 970, 837, 1000, 823, 1000, 1000],
+      "effect": "spark",
+      "at": [552, 377]
+    },
+    {
+      "question": "Help the little star point out its friend.",
+      "hint": "Look for the golden arm hanging over the side of the boat.",
+      "feedback": "One point reaches down. Another shines right back up through the water.",
+      "gloss": "showed where something was by aiming a finger or another body part",
+      "motion": "nod",
+      "cut": [485, 366, 487, 337, 519, 306, 515, 246, 519, 220, 545, 217, 589, 237, 645, 191, 660, 191, 666, 206, 662, 289, 698, 337, 694, 357, 643, 374, 653, 474, 645, 494, 632, 489, 577, 386, 551, 377, 519, 371],
+      "partner": "rise",
+      "partnerLabel": "Lift the star’s reflection toward the boat.",
+      "layer": [581, 751, 613, 737, 632, 737, 647, 700, 662, 723, 668, 737, 709, 743, 696, 760, 677, 777, 679, 820, 651, 800, 615, 820, 626, 769],
+      "foreground": [0, 469, 155, 446, 251, 431, 306, 429, 338, 414, 355, 431, 332, 477, 300, 543, 285, 609, 283, 677, 234, 689, 153, 706, 0, 717],
+      "effect": "ripple",
+      "at": [660, 674]
+    },
+    {
+      "question": "Touch the girl beneath the boat.",
+      "hint": "Look near the bottom. Whose hair and coat appear upside down?",
+      "feedback": "Another needle, another yellow coat. The river is copying Kui!",
+      "gloss": "an image you see in a mirror, on water or on another shiny surface",
+      "motion": "sway",
+      "cut": [191, 586, 287, 563, 433, 563, 516, 577, 488, 611, 444, 629, 450, 643, 510, 674, 535, 697, 535, 726, 567, 811, 584, 869, 614, 903, 611, 934, 592, 951, 554, 931, 548, 889, 497, 769, 480, 769, 463, 751, 439, 737, 418, 754, 463, 789, 484, 823, 473, 886, 442, 946, 384, 991, 325, 983, 274, 940, 246, 880, 240, 791, 206, 783, 174, 763, 159, 697, 200, 726, 231, 751, 240, 737, 212, 631, 178, 611],
+      "partner": "rise",
+      "partnerLabel": "Help Kui reach a little higher.",
+      "layer": [180, 449, 197, 397, 229, 331, 212, 300, 225, 260, 187, 306, 151, 329, 166, 257, 195, 223, 242, 223, 244, 157, 265, 69, 325, 6, 416, 0, 448, 29, 471, 91, 488, 154, 482, 186, 444, 214, 427, 251, 448, 263, 484, 223, 503, 217, 550, 97, 554, 60, 580, 37, 611, 49, 618, 69, 597, 97, 582, 134, 539, 271, 548, 300, 516, 331, 446, 383, 471, 471, 361, 494, 253, 477],
+      "foreground": [622, 1000, 679, 963, 803, 926, 870, 886, 862, 874, 817, 851, 815, 814, 777, 806, 758, 771, 728, 774, 684, 743, 752, 709, 788, 691, 834, 703, 890, 743, 926, 734, 962, 766, 1000, 746, 1000, 1000],
+      "effect": "ripple",
+      "at": [310, 543]
+    },
+    {
+      "question": "Lower Kui’s fingertip to meet the other one.",
+      "hint": "Look just below her yellow cuff for the glowing rings.",
+      "feedback": "Two fingertips meet. Now Kui knows just how the little star feels.",
+      "gloss": "the top or outside layer of something",
+      "motion": "sink",
+      "cut": [221, 414, 229, 366, 268, 314, 314, 300, 363, 311, 410, 354, 465, 406, 505, 463, 539, 509, 561, 557, 580, 634, 561, 631, 524, 560, 516, 583, 495, 586, 476, 577, 452, 569, 444, 529, 425, 491, 420, 474, 359, 460, 289, 434],
+      "partner": "rise",
+      "partnerLabel": "Raise the fingertip in the water.",
+      "layer": [255, 854, 282, 814, 312, 797, 374, 763, 418, 751, 433, 711, 465, 694, 480, 674, 516, 666, 524, 703, 563, 640, 582, 640, 548, 720, 503, 751, 454, 797, 384, 854, 323, 911, 276, 926, 253, 897],
+      "foreground": [367, 1000, 382, 960, 410, 926, 437, 871, 465, 814, 501, 786, 520, 783, 550, 794, 590, 826, 624, 874, 643, 903, 669, 937, 682, 986, 682, 1000],
+      "effect": "ripple",
+      "at": [569, 634]
+    },
+    {
+      "question": "Give the star a push on its golden swing.",
+      "hint": "Find the smiling star just above the river.",
+      "feedback": "One golden point brushes another. No splash this time!",
+      "gloss": "a seat hanging from ropes or chains that can move back and forth",
+      "motion": "swing",
+      "cut": [200, 477, 206, 449, 226, 349, 240, 303, 236, 280, 247, 260, 260, 257, 326, 0, 336, 0, 270, 260, 279, 274, 326, 291, 385, 234, 413, 231, 421, 263, 419, 351, 453, 389, 468, 380, 536, 0, 549, 0, 477, 377, 491, 400, 483, 429, 470, 440, 453, 431, 445, 463, 404, 486, 385, 600, 368, 606, 291, 506, 226, 494],
+      "partner": "sway",
+      "partnerLabel": "Make the upside-down star sway.",
+      "layer": [374, 654, 387, 651, 391, 763, 430, 783, 487, 834, 434, 871, 421, 1000, 372, 1000, 317, 931, 230, 949, 260, 877, 194, 780, 291, 754, 332, 706],
+      "foreground": [523, 1000, 579, 974, 655, 980, 713, 949, 798, 954, 836, 931, 874, 943, 896, 917, 930, 909, 915, 869, 951, 851, 932, 837, 972, 806, 1000, 794, 1000, 1000],
+      "effect": "light",
+      "at": [355, 634]
+    },
+    {
+      "question": "Send the star a little higher over the river.",
+      "hint": "Look up between the clouds for two fine lines of gold.",
+      "feedback": "Higher it goes, leaving a glimmer around the bend for Kui to follow.",
+      "gloss": "a place where a road or river curves",
+      "motion": "glide",
+      "cut": [682, 203, 707, 200, 722, 180, 732, 186, 741, 203, 764, 203, 766, 211, 745, 234, 737, 266, 711, 249, 682, 260, 692, 231],
+      "partner": "rock",
+      "partnerLabel": "Rock Kui’s moon boat.",
+      "layer": [68, 631, 74, 620, 102, 674, 136, 714, 136, 677, 153, 663, 153, 634, 170, 634, 174, 654, 189, 674, 189, 734, 206, 726, 227, 654, 206, 660, 210, 620, 225, 606, 214, 574, 223, 534, 246, 506, 280, 491, 306, 511, 323, 551, 310, 586, 299, 600, 321, 614, 333, 654, 333, 700, 420, 677, 423, 691, 403, 760, 369, 806, 321, 834, 236, 851, 155, 854, 106, 814, 81, 763, 70, 697],
+      "foreground": [546, 1000, 565, 951, 590, 937, 597, 903, 641, 874, 684, 837, 720, 857, 730, 900, 764, 929, 781, 883, 813, 854, 847, 854, 873, 817, 907, 831, 949, 854, 972, 883, 1000, 863, 1000, 1000],
+      "effect": "star",
+      "at": [643, 257]
+    }
+  ]
+}

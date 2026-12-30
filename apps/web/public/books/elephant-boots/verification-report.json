@@ -2,10 +2,11 @@
   "schemaVersion": "1.0.0",
   "slug": "elephant-boots",
   "bookId": "elephant-boots",
-  "verifiedAt": "2026-12-26T11:05:10.342Z",
+  "verifiedAt": "2026-12-29T23:36:00.244Z",
   "passed": true,
-  "browser": "Chromium 156.0.8078.79",
-  "bookSha256": "50221a9e8e70d75a5753bfff8ac454ad67fa956216c41995d6b081000efc5ed4",
+  "browser": "Chromium 159.0.8154.58",
+  "bookSha256": "9b2afe276f6dcc868d9791b656929d4bcad7a12d2eeb4425923d07cad298a5cc",
+  "serviceWorkerSha256": "4a138cd4431f34464928eaa7ff89744c0c9a9da4f957cc5053ffae6006b0ca66",
   "ipadLandscapeCheck": {
     "viewport": {
       "width": 1180,
@@ -15,8 +16,11 @@
     "spreadCountVerified": 6,
     "wordGamesVerified": 6,
     "quizVerified": true,
+    "renderer": "No WebGL",
+    "scenePartsVerified": 12,
+    "pullTabsVerified": 6,
     "pictureGamesVerified": 6,
-    "minPictureTargetPx": 84.88,
+    "minPictureTargetPx": 44,
     "narrationPlaysVerified": 6,
     "sharedReadingVerified": 0,
     "coverInteractiveReady": true,
@@ -40,8 +44,11 @@
     "spreadCountVerified": 6,
     "wordGamesVerified": 6,
     "quizVerified": true,
+    "renderer": "No WebGL",
+    "scenePartsVerified": 12,
+    "pullTabsVerified": 6,
     "pictureGamesVerified": 6,
-    "minPictureTargetPx": 49.77,
+    "minPictureTargetPx": 44,
     "narrationPlaysVerified": 6,
     "sharedReadingVerified": 0,
     "coverInteractiveReady": true,
@@ -61,8 +68,9 @@
       "metrics": {
         "level": 1,
         "spreadCount": 6,
-        "bilingualPassages": 6,
-        "pinyinSyllables": 45,
+        "englishPassages": 6,
+        "paperPieces": 12,
+        "pullTabs": 6,
         "wordButtons": 31,
         "textOnlyWords": 0,
         "englishNarrationPages": 6,
@@ -79,7 +87,8 @@
       "warnings": [],
       "metrics": {
         "decodedCovers": 1,
-        "decodedIllustrations": 6
+        "decodedIllustrations": 6,
+        "foregroundOutlines": 6
       }
     },
     "popup-motion-director": {
@@ -117,7 +126,7 @@
       "metrics": {
         "spreadCount": 6,
         "browserViewports": 2,
-        "verifiedAssets": 16
+        "verifiedAssets": 15
       }
     }
   }

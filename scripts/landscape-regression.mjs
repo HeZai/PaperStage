@@ -19,7 +19,7 @@ const samples = ['bear-borrows-the-moon', 'reef-clock', 'grumpy-little-train']
 
 // Measure in place. Locator.click()/tap() can scroll a hidden control into view
 // and mask the very regression this test should catch.
-async function measure({ width, height, translation, label, shared }) {
+async function measure({ width, height, text, label, shared }) {
   const get = (s) => document.querySelector(s);
   const fail = (reason) => { throw Error(reason + ' at scrollY=' + scrollY); };
   const image = get('.page-art img');
@@ -51,16 +51,15 @@ async function measure({ width, height, translation, label, shared }) {
     return center(el);
   }
   const play = get('.play-book');
-  if (play.textContent !== label || play.ariaPressed !== String(label.startsWith('暂停'))) {
+  if (play.textContent !== label || play.ariaPressed !== String(label === 'Pause')) {
     fail('Expected ' + label + ', got ' + play.textContent);
   }
-  if (window.measure.calls.length || get('.audio-error')) fail('Unexpected speech during silent reading');
+  if (get('.audio-error')) fail('Audio playback failed');
   if (!!get('.reading-invite') !== shared) fail('Shared reading invitation mismatch');
-  const chinese = get('.chinese p');
-  const copy = chinese.cloneNode(true);
-  copy.querySelectorAll('rt').forEach((rt) => rt.remove());
-  if (copy.textContent !== translation) fail('Page text mismatch');
-  const first = chinese.querySelector('ruby');
+  if (!!get('.line-audio') === shared) fail('Narration control mismatch');
+  const passage = get('.english p');
+  if (passage.textContent !== text) fail('Page text mismatch');
+  const first = passage.querySelector('.read-word');
   const start = first.getBoundingClientRect();
   if (start.top < top - .5 || start.bottom > footer.top + .5) {
     fail('Opening text ' + [start.top, start.bottom] + ' outside reading area ' + [top, footer.top]);
@@ -69,7 +68,7 @@ async function measure({ width, height, translation, label, shared }) {
   if (width > height) center(get('.page-art'));
   const end = get('.story-text').getBoundingClientRect().bottom;
   if (end - (doc.scrollHeight - height - scrollY) > footer.top + 1) fail('Footer covers end of story');
-  const last = get('.chinese ruby:last-of-type').getBoundingClientRect();
+  const last = passage.querySelector('.read-word:last-child').getBoundingClientRect();
   return {
     play: control('.play-book'), next: control('.next-page'),
     back: get('.previous-page').disabled ? null : control('.previous-page'),
@@ -80,6 +79,9 @@ async function measure({ width, height, translation, label, shared }) {
 async function exercise(browser, base, width, height, full = false) {
   const page = await browser.newPage({
     viewport: { width, height }, isMobile: true, hasTouch: true, locale: 'zh-CN', reducedMotion: 'reduce',
+    // The installation is verified separately. Keep repeated phone rotations
+    // from re-downloading the full offline library in each isolated context.
+    serviceWorkers: 'block',
   });
   const errors = [];
   const size = width + '×' + height;
@@ -87,52 +89,64 @@ async function exercise(browser, base, width, height, full = false) {
   let checked = 0;
   let followed = 0;
   let turns = 0;
+  let spoken = 0;
+  let shared = 0;
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('response', (r) => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url()) });
   await page.addInitScript(observePlayer);
   await page.addInitScript(() => {
-    localStorage.setItem('paperstage.library.v1', JSON.stringify({ language: 'zh', pinyin: true, effects: false }));
+    localStorage.setItem('paperstage.library.v1', JSON.stringify({ effects: false }));
   });
   const tap = (point) => page.touchscreen.tap(...point);
   const timer = page.locator('.play-book');
-  async function inspect(book, n, label = '自动翻页') {
-    context = size + ' ' + book.id + ' p' + n + ' ' + label;
+  async function inspect(book, n, active = false) {
     const line = book.spreads[n - 1].sentences[0];
+    const label = active ? 'Pause' : line.audioTrackId ? 'Read aloud' : 'Auto turn';
+    context = size + ' ' + book.id + ' p' + n + ' ' + label;
     await page.locator('.reader[data-book="' + book.id + '"] .spread[data-page="' + n + '"]').waitFor({ timeout: 15000 });
-    return page.evaluate(measure, { width, height, translation: line.translation, label, shared: !line.audioTrackId });
+    if (active) {
+      if (line.audioTrackId) {
+        await page.locator('.read-word[aria-pressed=true], .plain-word[data-active=true]').first().waitFor();
+        spoken++;
+      } else shared++;
+    }
+    return page.evaluate(measure, { width, height, text: line.text, label, shared: !line.audioTrackId });
   }
   async function pause(point) {
     await tap(point);
     await page.locator('.play-book[aria-pressed=false]').waitFor({ timeout: 2000 });
-    assert.equal(await timer.textContent(), '继续翻页');
+    assert.equal(await timer.textContent(), 'Resume');
+    assert.equal(await page.evaluate(() => window.measure.playing.size), 0);
   }
   try {
     const selection = full ? books : samples;
     await page.goto(base + '#read/' + selection[0].id, { waitUntil: 'domcontentloaded' });
     for (const [i, book] of selection.entries()) {
       await page.evaluate((id) => { location.hash = 'read/' + id }, book.id);
+      await page.locator('.reader[data-book="' + book.id + '"] .spread').waitFor();
+      await page.locator('.graphics-close').tap();
       const count = full ? book.spreads.length : 2;
       for (let n = 1; n <= count; n++) {
         const initial = await inspect(book, n);
         await tap(initial.play);
-        let active = await inspect(book, n, '暂停翻页');
-        // Let the real timer advance twice with no gesture or locator scrolling.
+        let active = await inspect(book, n, true);
+        // Let the real audio clock advance twice with no gesture or locator scrolling.
         if (full && book === samples[0] && n === 1) {
           for (const next of [2, 3]) {
-            active = await inspect(book, next, '暂停翻页');
+            active = await inspect(book, next, true);
             turns++;
           }
           await pause(active.play);
           await tap(active.back);
           await tap((await inspect(book, 2)).back);
           await tap((await inspect(book, 1)).play);
-          active = await inspect(book, 1, '暂停翻页');
+          active = await inspect(book, 1, true);
         }
         // On a long page check the closing line *before* the next turn,
         // without a manual scroll. Short stories are fully visible already.
         if (active.continues && !followed) {
           await page.waitForFunction(({ number, start }) => {
-            const last = document.querySelector('.chinese ruby:last-of-type');
+            const last = document.querySelector('.english .read-word:last-child');
             if (!last || document.querySelector('.spread')?.dataset.page !== String(number)) throw Error('Turned before the last line');
             const r = last.getBoundingClientRect();
             const footer = document.querySelector('.reading-footer').getBoundingClientRect();
@@ -148,28 +162,17 @@ async function exercise(browser, base, width, height, full = false) {
       if (full && (i + 1) % 10 === 0) {
         console.log(size + ' · ' + (i + 1) + '/' + selection.length + ' books · ' + checked + ' pages');
       }
-      if (!full) {
-        // The same bilingual control must use narration only when it exists.
-        await page.locator('.reader-bar select').selectOption('both');
-        const voiced = !!book.spreads[count - 1].sentences[0].audioTrackId;
-        assert.equal(await timer.textContent(), voiced ? '自动朗读' : '自动翻页');
-        assert.equal(await page.locator('.line-audio').count(), Number(voiced));
-        if (!voiced) {
-          await tap((await inspect(book, count)).play);
-          await pause((await inspect(book, count, '暂停翻页')).play);
-        }
-        await page.locator('.reader-bar select').selectOption('zh');
-      }
     }
     assert.deepEqual(errors, []);
-    assert.equal(await page.evaluate(() => window.measure.calls.length), 0);
+    assert.equal(await page.evaluate(() => window.measure.calls.length), spoken);
+    assert.equal(shared, full ? 6 : 2);
     if (full) {
       assert.equal(checked, 360);
       assert.equal(turns, 2);
     }
     console.log('PASS · ' + size + ' · ' + selection.length + ' books · ' + checked +
       ' timed pages · ' + turns + ' automatic turns · ' + followed + ' long passages followed');
-    return { viewport: { width, height }, books: selection.length, pages: checked, turns, followed };
+    return { viewport: { width, height }, books: selection.length, pages: checked, turns, followed, spoken, shared };
   } catch (e) {
     throw new Error(context + ' · ' + e.message, { cause: e });
   } finally {
@@ -180,21 +183,23 @@ async function exercise(browser, base, width, height, full = false) {
 const { BOOKS_BASE, CHROMIUM_PATH } = process.env;
 if (!BOOKS_BASE && !existsSync(join(web, 'dist/index.html'))) throw Error('Build apps/web or set BOOKS_BASE');
 const executablePath = CHROMIUM_PATH || ['/usr/bin/chromium', '/usr/bin/google-chrome'].find(existsSync);
-const browser = await chromium.launch({ executablePath, args: ['--disable-dev-shm-usage'] });
+const browser = await chromium.launch({ executablePath, args: ['--disable-dev-shm-usage', '--disable-webgl', '--disable-gpu-compositing'] });
 let server;
 try {
   if (!BOOKS_BASE) server = await preview({ root: web, configFile: false,
     preview: { host: '127.0.0.1', port: 4175, strictPort: true } });
   const base = BOOKS_BASE || server.resolvedUrls.local[0];
   const scroll = await checkManualScroll(browser, base);
-  const results = [await exercise(browser, base, 667, 375, true)];
-  for (const [w, h] of [[568, 320], [844, 390], [390, 844], [320, 640]]) {
-    results.push(await exercise(browser, base, w, h));
-  }
+  // Exercise the tightest layouts first, before the full-library pass.
   // Mobile browser toolbars can leave much less space than the screen height.
   const short = await exercise(browser, base, 568, 240);
   assert.ok(short.followed, 'The short viewport must exercise a passage spanning more than one screen');
+  const results = [];
+  for (const [w, h] of [[568, 320], [844, 390], [390, 844], [320, 640]]) {
+    results.push(await exercise(browser, base, w, h));
+  }
   results.push(short);
+  results.unshift(await exercise(browser, base, 667, 375, true));
   if (!BOOKS_BASE) {
     mkdirSync(out, { recursive: true });
     const report = { browser: 'Chromium ' + browser.version(), verifiedAt: new Date().toISOString(), results, scroll };

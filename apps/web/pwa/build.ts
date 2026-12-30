@@ -23,7 +23,7 @@ export function pwaRelease(): Plugin {
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png', sizes: '180x180' } },
         { tag: 'meta', attrs: { name: 'mobile-web-app-capable', content: 'yes' } },
         { tag: 'meta', attrs: { name: 'apple-mobile-web-app-capable', content: 'yes' } },
-        { tag: 'meta', attrs: { name: 'apple-mobile-web-app-title', content: '小狐绘本' } },
+        { tag: 'meta', attrs: { name: 'apple-mobile-web-app-title', content: 'Little Fox' } },
       ];
     },
     async generateBundle() {
@@ -50,7 +50,7 @@ export function pwaRelease(): Plugin {
       const books = catalog.books.map(({ slug }: { slug: string }) => {
         const prefix = '/books/' + slug + '/';
         const book: BookManifest = JSON.parse(read(prefix + 'book.json').toString('utf8'));
-        const paths = new Set([prefix + 'book.json', prefix + 'cover.webp']);
+        const paths = new Set([prefix + 'book.json', book.cover.coverArt!.src]);
         for (const page of book.spreads) {
           for (const { asset } of page.sceneLayers) if (asset) paths.add(asset.src);
           for (const { src } of page.audioTracks) paths.add(src);

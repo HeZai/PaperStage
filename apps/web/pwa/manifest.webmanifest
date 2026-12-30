@@ -1,9 +1,9 @@
 {
   "id": "/",
-  "name": "小狐绘本馆",
-  "short_name": "小狐绘本",
-  "description": "50 本原创中英双语绘本，分龄选书、看图找一找、英文点读，保存后可以离线阅读。",
-  "lang": "zh-CN",
+  "name": "Little Fox Library",
+  "short_name": "Little Fox",
+  "description": "Explore 50 pop-up stories, play with the pictures and read along, even offline.",
+  "lang": "en-US",
   "dir": "ltr",
   "start_url": "/",
   "scope": "/",
@@ -17,7 +17,7 @@
     { "src": "/icons/fox-maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "继续阅读", "url": "/#history" },
-    { "name": "我的收藏", "url": "/#favorites" }
+    { "name": "Continue reading", "url": "/#history" },
+    { "name": "Favorites", "url": "/#favorites" }
   ]
 }

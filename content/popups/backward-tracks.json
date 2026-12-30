@@ -1,0 +1,142 @@
+{
+  "blurb": "Andy is sure he knows which way the hare went. Then a pair of ears pops up at the wrong end of the trail.",
+  "cover": 6,
+  "quiz": {
+    "question": "How can Andy tell which way a hopping hare went?",
+    "choices": [
+      "Check which side of the small prints the big prints are on.",
+      "Find the prints closest to the stream.",
+      "Look for the deepest snow."
+    ],
+    "answer": 0,
+    "explanation": "The hare’s big back feet swing past its front feet. The long prints point the way to the next hop."
+  },
+  "pages": [
+    {
+      "question": "Follow the ranger’s pointing mitten.",
+      "hint": "Look for a green glove above the first set of prints.",
+      "feedback": "A line of tracks leads away between the birches.",
+      "gloss": "marks left by a person or an animal as it moves",
+      "motion": "nod",
+      "cut": [323,506,344,454,391,431,435,446,467,469,488,534,516,571,544,720,537,749,522,743,493,671,476,697,439,697,414,666,397,603,338,571,316,540],
+      "partner": "breathe",
+      "partnerLabel": "Bring Andy a little closer to the tracks.",
+      "layer": [0,334,51,260,100,254,119,206,138,154,193,137,265,166,327,211,361,277,374,340,342,369,329,440,295,486,270,509,200,531,212,571,259,609,291,686,276,734,255,749,268,826,206,943,155,1000,0,1000],
+      "foreground": [675,1000,722,957,783,929,837,897,862,897,870,877,841,863,822,883,805,911,805,871,832,849,803,831,781,860,777,829,796,806,824,834,862,860,864,794,841,760,870,771,879,723,830,663,875,694,900,560,892,700,896,771,917,740,941,691,1000,617,1000,1000],
+      "effect": "snow",
+      "at": [611,789]
+    },
+    {
+      "question": "Find the big pair of prints.",
+      "hint": "Look for two long hollows beyond Andy’s blue mittens.",
+      "feedback": "One hop left two long prints and two round ones.",
+      "gloss": "a fast animal like a rabbit, with long ears and strong back legs",
+      "motion": "pulse",
+      "cut": [623,691,636,637,677,557,715,517,743,517,753,551,730,611,755,583,802,537,832,529,855,543,857,589,834,651,779,729,740,771,709,774,713,717,736,657,702,660,672,703,647,729,628,726],
+      "partner": "nod",
+      "partnerLabel": "Make Andy nod at the prints.",
+      "layer": [223,189,249,66,257,0,553,0,596,43,606,151,626,160,596,211,611,229,579,289,540,331,526,389,462,437,400,429,351,371,291,300,243,243],
+      "foreground": [0,654,28,643,89,609,147,606,162,654,179,706,223,720,264,749,281,800,274,846,255,871,198,894,145,883,91,869,32,817,0,769],
+      "effect": "light",
+      "at": [706,591]
+    },
+    {
+      "question": "Trace the stream through the snow.",
+      "hint": "Look beyond Andy’s pointing finger for a blue ribbon.",
+      "feedback": "The water runs downhill. Andy thinks the hare went that way too.",
+      "gloss": "a narrow flow of water, smaller than a river",
+      "motion": "glide",
+      "cut": [631,360,690,320,715,269,694,249,669,231,781,206,851,183,839,240,783,266,745,306,796,329,885,340,913,389,1000,417,1000,563,934,571,921,611,1000,657,1000,711,915,657,828,606,739,551,807,529,851,480,809,431,720,383],
+      "partner": "right",
+      "partnerLabel": "Stretch Andy’s arm toward the stream.",
+      "layer": [503,534,577,489,633,471,728,454,741,471,728,503,713,511,726,551,699,580,656,569,631,623,584,660,539,709,473,743,473,643,484,589,467,540],
+      "foreground": [486,1000,486,857,544,877,601,897,648,923,699,989,747,980,777,894,747,857,699,829,728,786,745,809,769,866,781,803,769,743,796,763,809,689,817,774,794,891,849,820,834,871,879,857,909,789,919,854,975,794,996,783,1000,1000],
+      "effect": "ripple",
+      "at": [881,494]
+    },
+    {
+      "question": "What just popped up behind Andy?",
+      "hint": "Check the snowy ridge for two black tips.",
+      "feedback": "Long ears on the hill! The hare went the other way.",
+      "gloss": "a raised area of land, smaller than a mountain",
+      "motion": "rise",
+      "cut": [722,197,726,143,739,120,754,117,775,154,786,214,803,163,828,120,849,117,858,157,847,214,832,274,788,291,739,303],
+      "partner": "sway",
+      "partnerLabel": "Tilt Andy’s head from side to side.",
+      "layer": [0,60,57,9,161,3,246,23,321,86,374,160,389,260,425,306,389,360,357,446,363,534,342,623,301,669,257,654,176,597,79,557,0,520],
+      "foreground": [395,866,420,834,454,817,505,811,539,826,590,823,641,834,671,840,730,851,800,877,851,903,919,1000,420,1000,416,963],
+      "effect": "snow",
+      "at": [792,334]
+    },
+    {
+      "question": "Make the ranger show you a hare’s hop.",
+      "hint": "Find the two green mittens stretched out together.",
+      "feedback": "The mittens swing forward. Did the hare really go backward?",
+      "gloss": "toward the back, opposite to the way you face",
+      "motion": "swing",
+      "cut": [215,266,230,183,262,140,323,131,374,194,413,311,432,326,487,311,549,240,611,194,660,183,704,209,745,257,774,329,768,374,743,377,709,351,664,311,643,317,600,354,632,414,649,491,643,537,613,549,583,526,545,463,515,443,494,463,379,497,309,506,274,483,255,417,245,314],
+      "partner": "nod",
+      "partnerLabel": "Have Andy nod at the ranger’s mittens.",
+      "layer": [0,289,26,223,91,211,166,246,211,297,219,334,236,360,213,431,223,469,189,534,181,560,111,514,77,474,0,429],
+      "foreground": [0,569,28,529,60,531,87,571,91,617,115,589,151,583,185,606,202,654,200,703,185,734,209,806,196,874,160,940,89,1000,0,1000],
+      "effect": "snow",
+      "at": [719,451]
+    },
+    {
+      "question": "Swing the big back feet forward.",
+      "hint": "Look for two long feet trailing through the air.",
+      "feedback": "The front feet are down already. Now the back feet swing past them!",
+      "gloss": "to move in a curve, like a clock’s pendulum",
+      "motion": "swing",
+      "cut": [193,583,210,517,253,417,289,371,342,366,291,320,297,286,333,257,382,197,420,171,478,166,531,177,527,257,516,354,484,437,433,463,363,471,333,534,274,614,246,629,234,611,202,620],
+      "partner": "glide",
+      "partnerLabel": "Help the hare glide forward over the snow.",
+      "layer": [535,183,580,200,660,257,709,269,707,240,675,180,652,74,665,51,701,71,709,49,737,57,766,120,779,231,817,277,847,340,849,394,826,411,771,429,730,520,732,557,769,611,830,637,817,657,743,657,696,666,669,643,588,531,529,500,488,451,524,357,535,260],
+      "foreground": [0,814,100,777,197,746,253,757,342,774,414,774,516,800,597,771,677,797,756,843,830,820,902,797,1000,803,1000,1000,0,1000],
+      "effect": "snow",
+      "at": [197,640]
+    },
+    {
+      "question": "Follow the long prints up the hill.",
+      "hint": "Find the pair of big prints closest to Andy’s face.",
+      "feedback": "The long prints land ahead. The hare bounds uphill!",
+      "gloss": "in front, in the direction of travel",
+      "motion": "rise",
+      "cut": [448,731,452,703,476,669,495,660,510,671,503,703,527,669,552,660,563,680,550,714,522,757,499,766,495,726,471,754,452,754],
+      "partner": "hop",
+      "partnerLabel": "Make the hare hop uphill.",
+      "layer": [722,266,732,209,726,183,732,140,754,114,790,106,769,57,762,20,773,14,794,31,820,77,839,80,851,120,839,151,826,197,807,234,805,269,788,266,788,226,775,234,762,291,745,294,739,286,722,286],
+      "foreground": [633,1000,688,963,728,923,760,931,756,894,730,863,686,883,682,837,705,820,741,837,732,783,758,797,788,863,800,826,788,774,832,737,883,697,930,674,945,637,972,626,1000,614,1000,1000],
+      "effect": "snow",
+      "at": [639,409]
+    },
+    {
+      "question": "Find the snowball that is nibbling a twig.",
+      "hint": "Look between the branches for a dark eye.",
+      "feedback": "Those long ears give it away. The hare is having a snack!",
+      "gloss": "a small, thin branch",
+      "motion": "nod",
+      "cut": [221,509,236,414,281,351,353,309,421,283,474,289,519,311,472,209,443,97,449,57,489,63,534,109,523,46,540,29,583,60,615,149,634,266,679,291,721,369,732,437,711,491,681,537,651,691,604,774,543,794,455,763,372,800,302,777,234,743],
+      "partner": "sway",
+      "partnerLabel": "Set the bare branches swaying.",
+      "layer": [743,929,762,840,800,731,828,609,847,489,860,340,864,226,849,117,838,0,857,0,881,160,889,289,917,200,932,63,964,0,953,120,934,237,898,334,921,346,1000,263,1000,306,943,346,896,420,864,554,836,686,915,586,1000,514,1000,583,930,623,847,720,819,811,774,943],
+      "foreground": [0,646,40,646,81,669,117,703,143,766,134,831,83,817,106,866,147,906,204,791,255,829,302,800,334,806,372,906,460,851,521,857,640,889,704,920,738,986,826,1000,0,1000],
+      "effect": "snow",
+      "at": [694,603]
+    },
+    {
+      "question": "Can you make a hop like Andy’s?",
+      "hint": "Find the two orange boots high above the snow.",
+      "feedback": "A crooked trail, one enormous hop, and two very happy hikers!",
+      "gloss": "bending first one way and then another",
+      "motion": "hop",
+      "cut": [255,100,253,46,285,0,382,0,427,43,459,71,452,123,437,149,446,206,469,249,454,283,476,354,467,403,442,437,391,429,408,491,425,537,414,600,325,703,325,789,301,814,265,789,253,729,263,669,240,674,259,763,261,800,240,811,202,791,172,720,191,654,185,583,140,543,125,454,138,357,130,294,163,211,191,186,204,131],
+      "partner": "sway",
+      "partnerLabel": "Give the ranger’s head a playful tilt.",
+      "layer": [673,26,720,0,851,0,885,40,894,91,868,134,847,146,813,140,800,186,762,226,730,203,703,166,690,126,690,83],
+      "foreground": [0,783,68,806,117,809,187,837,246,829,325,857,399,871,448,886,529,897,556,894,601,940,626,986,626,1000,0,1000],
+      "effect": "snow",
+      "at": [340,857]
+    }
+  ]
+}

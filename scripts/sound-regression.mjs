@@ -11,11 +11,11 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const web = join(root, 'apps/web');
 const viewport = { width: 320, height: 640 };
 const scores = {
-  sky: ['cloud-bakery', '云端来信'],
-  harbor: ['whale-takes-a-breath', '风帆与信'],
-  garden: ['snail-shortcut', '叶子上的清晨'],
-  moonlight: ['bear-borrows-the-moon', '月亮碗'],
-  workshop: ['grumpy-little-train', '小巷工作室'],
+  sky: ['cloud-bakery', 'A Letter from the Clouds'],
+  harbor: ['whale-takes-a-breath', 'Sails and Letters'],
+  garden: ['snail-shortcut', 'Morning on a Leaf'],
+  moonlight: ['bear-borrows-the-moon', 'Moon in a Bowl'],
+  workshop: ['grumpy-little-train', 'The Lane Workshop'],
 };
 const effects = ['open', 'page', 'back', 'heart', 'finish', 'success'];
 const soundFiles = [...Object.keys(scores), ...effects].map((id) => id + '.mp3').sort();
@@ -161,41 +161,36 @@ async function checkDucking(page) {
   return { ...speech, before, during: await during.jsonValue(), after };
 }
 
-async function checkTimedTurn(page, language) {
-  const shared = language === 'both';
+async function checkTimedTurn(page) {
   const slug = await page.locator('.reader').getAttribute('data-book');
   const manifest = '/books/' + slug + '/book.json';
   const first = await page.evaluate((path) => {
     const node = document.getElementById('resource:' + path);
     return node && JSON.parse(node.textContent).spreads[0];
   }, manifest) ?? JSON.parse(readFileSync(join(web, 'dist', manifest), 'utf8')).spreads[0];
-  // Chinese mode should skip an available English voice, while a shared page
-  // must respect its own declared reading time even in bilingual mode.
-  assert.equal(!!first.sentences[0].audioTrackId, !shared);
-  const expectedMs = shared ? first.autoPlayTimeline.totalDurationMs :
-    Math.max(5500, 2000 + first.sentences[0].pinyin.length * 310);
+  // A shared-reading page follows its declared reading time without speech.
+  assert.equal(first.sentences[0].audioTrackId, undefined);
+  const expectedMs = first.autoPlayTimeline.totalDurationMs;
   assert.ok(expectedMs >= 1000);
   const play = page.locator('.play-book');
-  await page.locator('.reader-bar select').selectOption(language);
-  assert.equal(await play.textContent(), '自动翻页');
+  assert.equal(await play.textContent(), 'Auto turn');
   const checkPage = async () => {
     assert.equal(await page.locator('.line-audio').count(), 0);
-    assert.equal(await page.locator('.english').count(), shared ? 1 : 0);
-    assert.equal(await page.locator('.reading-invite').count(), shared ? 1 : 0);
-    await page.locator('.chinese p').waitFor();
+    assert.equal(await page.locator('.reading-invite').count(), 1);
+    await page.locator('.english p').waitFor();
   };
   await checkPage();
   const start = await page.evaluate(() => ({
     at: performance.now(), speech: window.measure.calls.length, sounds: window.measure.sounds.length,
   }));
   await play.click();
-  assert.equal(await play.textContent(), '暂停翻页');
+  assert.equal(await play.textContent(), 'Pause');
   await page.locator('.spread[data-page="2"]').waitFor({ timeout: 60_000 });
   const elapsedMs = await page.evaluate((at) => Math.round(performance.now() - at), start.at);
   await page.waitForFunction((n) => window.measure.sounds.length > n, start.sounds);
   await checkPage();
   await play.click();
-  assert.equal(await play.textContent(), '继续翻页');
+  assert.equal(await play.textContent(), 'Resume');
   const result = await page.evaluate(({ speech, sounds }) => ({
     speechStarts: window.measure.calls.length - speech,
     effects: window.measure.sounds.slice(sounds).map((s) => s.id), speaking: window.measure.playing.size,
@@ -204,7 +199,7 @@ async function checkTimedTurn(page, language) {
   assert.deepEqual(result.effects, ['page']);
   assert.equal(result.speechStarts, 0);
   assert.equal(result.speaking, 0);
-  return { slug, language, expectedMs, elapsedMs, ...result };
+  return { slug, language: 'en', expectedMs, elapsedMs, ...result };
 }
 
 /** Pass a fresh Playwright page and a loader that navigates, then reloads with
@@ -218,8 +213,8 @@ export async function checkSound(page, loadPage) {
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text().slice(0, 300)) });
   page.on('response', (r) => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url().slice(0, 120)) });
   const shelf = page.locator('.books-grid');
-  const music = page.getByRole('switch', { name: '背景音乐' });
-  const cues = page.getByRole('switch', { name: '互动音效' });
+  const music = page.getByRole('switch', { name: 'Background music' });
+  const cues = page.getByRole('switch', { name: 'Sound effects' });
   const count = () => page.evaluate(() => window.measure.sounds.length);
   const proof = { viewport, scores: {}, effects: {}, controls: {} };
 
@@ -316,13 +311,15 @@ export async function checkSound(page, loadPage) {
   const muted = await count();
   await openBook('harbor', false);
   await page.locator('.reader-favorite').click();
+  await page.locator('.pull-tab').click();
+  await page.locator('.find-field[data-state=success]').waitFor();
   await page.locator('.next-page').click();
   await page.locator('.spread[data-page="2"]').waitFor();
   await page.locator('.previous-page').click();
   await page.locator('.spread[data-page="1"]').waitFor();
   // Exercise the other two cues while muted as well: completion and quiz success.
   for (let n = 1; n <= 6; n++) await page.locator('.next-page').click();
-  await page.locator('.quiz-options button').filter({ hasText: '换口气' }).click();
+  await page.locator('.quiz-options button').filter({ hasText: 'To take a breath' }).click();
   await page.locator('.quiz-options .answer-right').waitFor();
   await page.locator('.quiz-restart').click();
   await page.locator('.spread[data-page="1"]').waitFor();
@@ -343,19 +340,28 @@ export async function checkSound(page, loadPage) {
   await clickFor(page.locator('.next-page'), 'page');
   await clickFor(page.locator('.previous-page'), 'back');
   proof.narration = await checkDucking(page);
-  proof.chinese = await checkTimedTurn(page, 'zh');
-  await page.locator('.reader-bar select').selectOption('both');
-  for (let n = 3; n <= 6; n++) {
+  // Opening the paper mechanism must stop the current narration without
+  // muting background music or playing a second voice.
+  await page.locator('.english .line-audio').click();
+  await page.waitForFunction(() => window.measure.playing.size === 1);
+  const narrationStarts = await page.evaluate(() => window.measure.calls.length);
+  await clickFor(page.locator('.find-target'), 'success');
+  await page.locator('.find-field[data-state=success]').waitFor();
+  assert.equal(await page.evaluate(() => window.measure.playing.size), 0);
+  assert.equal(await page.evaluate(() => window.measure.calls.length), narrationStarts);
+  await score('moonlight');
+  proof.discovery = { stoppedNarration: true, musicKeptPlaying: true };
+  for (let n = 2; n <= 6; n++) {
     await page.locator('.next-page').click();
     await page.locator('.spread[data-page="' + n + '"]').waitFor();
   }
   await clickFor(page.locator('.next-page'), 'finish');
-  await clickFor(page.locator('.quiz-options button').filter({ hasText: '一碗水' }), 'success');
+  await clickFor(page.locator('.quiz-options button').filter({ hasText: 'In a bowl of water' }), 'success');
   await page.locator('.quiz-options .answer-right').waitFor();
   await returnToShelf();
 
   await openBook('workshop');
-  proof.sharedReading = await checkTimedTurn(page, 'both');
+  proof.sharedReading = await checkTimedTurn(page);
   const calls = await page.evaluate(() => window.measure.calls.length);
   await page.locator('button.read-word').first().click();
   await page.waitForFunction((n) => window.measure.calls.length === n + 1, calls);
@@ -370,7 +376,7 @@ export async function checkSound(page, loadPage) {
 async function main() {
   const port = Number(process.env.SOUND_PORT || 4178);
   const executablePath = process.env.CHROMIUM_PATH || ['/usr/bin/chromium', '/usr/bin/google-chrome'].find(existsSync);
-  const browser = await chromium.launch({ executablePath, args: ['--disable-dev-shm-usage'] });
+  const browser = await chromium.launch({ executablePath, args: ['--disable-dev-shm-usage', '--disable-webgl', '--disable-gpu-compositing'] });
   let server;
   try {
     server = await preview({ root: web, configFile: false, preview: { host: '127.0.0.1', port, strictPort: true } });
@@ -382,7 +388,7 @@ async function main() {
     writeFileSync(join(root, 'dist/sound-checks.json'), JSON.stringify({
       browser: 'Chromium ' + browser.version(), verifiedAt: new Date().toISOString(), ...proof,
     }, null, 2) + '\n');
-    console.log('PASS · 5 scores, 6 effects, sound preferences, narration ducking and two silent page turns');
+    console.log('PASS · 5 scores, 6 effects, sound preferences, narration ducking, discovery and shared reading');
   } finally {
     await browser.close();
     await server?.close();

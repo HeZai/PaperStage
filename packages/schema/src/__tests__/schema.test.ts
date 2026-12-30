@@ -171,7 +171,7 @@ describe('@paperstage/schema', () => {
     expect(manifest.spreads[0]?.mechanisms[0]?.type).toBe('v-fold');
   });
 
-  it('preserves the original theatre timing and audio IDs alongside translated text', () => {
+  it('keeps theatre timing and audio IDs while dropping obsolete annotations', () => {
     const source = createValidManifest();
     const stage = source.spreads[0]!;
     Object.assign(stage.sentences[0]!, {
@@ -179,7 +179,9 @@ describe('@paperstage/schema', () => {
       audioTrackId: stage.audioTracks[0]!.id,
     });
     const spread = parseBookManifest(source).spreads[0]!;
-    expect(spread.sentences).toEqual(stage.sentences);
+    expect(spread.sentences[0]!.audioTrackId).toBe(stage.audioTracks[0]!.id);
+    expect(spread.sentences[0]).not.toHaveProperty('translation');
+    expect(spread.sentences[0]).not.toHaveProperty('pinyin');
     expect(spread.audioTracks).toEqual(stage.audioTracks);
     expect(spread.autoPlayTimeline).toEqual(stage.autoPlayTimeline);
   });

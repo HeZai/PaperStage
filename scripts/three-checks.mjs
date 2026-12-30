@@ -7,6 +7,8 @@ export function observe(mode) {
   const get = canvas.getContext;
   canvas.getContext = function (type, ...args) {
     if (type !== 'webgl2') return get.call(this, type, ...args);
+    // Keep the pop-up compositor independent of the sheet renderer.
+    if (!this.hasAttribute('data-turn-sheet')) return null;
     qa.contexts++;
     if (mode === 'blocked') return null;
     return qa.gl = get.call(this, type, ...args);

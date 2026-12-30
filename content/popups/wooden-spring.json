@@ -1,0 +1,142 @@
+{
+  "blurb": "One poem, two springs and only one little block for printing the word. How can a young printer finish a stack of bookmarks before story hour?",
+  "cover": 1,
+  "quiz": {
+    "question": "How did one spring block do the work of two?",
+    "choices": [
+      "Grandpa carved the back of the block too.",
+      "They printed one line, moved the block and printed the next.",
+      "They folded each bookmark in half to print it."
+    ],
+    "answer": 1,
+    "explanation": "Movable type can be rearranged. A corner guide kept each sheet in place when the block moved to the second line."
+  },
+  "pages": [
+    {
+      "question": "Raise the blank bookmark to the light.",
+      "hint": "Look between the two faces for a pale strip with a small hole.",
+      "feedback": "There’s room for two lines of verse on this little slip of paper.",
+      "gloss": "a strip slipped between the pages of a book to mark your place",
+      "motion": "rise",
+      "cut": [503, 614, 524, 417, 563, 423, 594, 429, 582, 537, 567, 680, 541, 691, 533, 671, 541, 640, 524, 620],
+      "partner": "glide",
+      "partnerLabel": "Send the higher swallow gliding.",
+      "layer": [586, 89, 614, 83, 656, 103, 669, 89, 667, 111, 654, 123, 645, 154, 628, 180, 633, 140, 643, 117, 611, 137, 586, 149, 616, 120, 635, 111],
+      "foreground": [682, 1000, 686, 963, 696, 931, 718, 911, 732, 900, 760, 894, 792, 900, 822, 911, 843, 931, 856, 954, 860, 989, 858, 1000],
+      "effect": "wind",
+      "at": [588, 249]
+    },
+    {
+      "question": "Find the block beneath the pointing finger.",
+      "hint": "Look for a worn square of wood in the front half of the box.",
+      "feedback": "The shape stands above the wood so only its highest parts touch the paper.",
+      "gloss": "sticking up above the rest of a surface",
+      "motion": "rise",
+      "cut": [413, 777, 445, 769, 457, 780, 466, 766, 483, 771, 491, 794, 489, 820, 453, 826, 421, 826, 415, 803],
+      "partner": "nod",
+      "partnerLabel": "Tip her finger toward the block.",
+      "layer": [66, 600, 104, 540, 153, 523, 249, 526, 345, 520, 379, 546, 415, 606, 443, 677, 460, 751, 451, 769, 434, 766, 394, 694, 383, 720, 368, 737, 326, 729, 298, 751, 255, 763, 230, 737, 206, 726, 166, 700, 68, 714],
+      "foreground": [647, 903, 704, 894, 740, 900, 811, 871, 864, 857, 930, 843, 1000, 831, 1000, 1000, 711, 1000],
+      "effect": "light",
+      "at": [409, 786]
+    },
+    {
+      "question": "How many spring blocks are in her hand?",
+      "hint": "Look for the little cube on her open palm.",
+      "feedback": "Just one. With guests at the gate, a second carving would take too long.",
+      "gloss": "to cut a shape or design into wood, stone or another material",
+      "motion": "twirl",
+      "cut": [488, 657, 512, 643, 527, 640, 558, 651, 561, 683, 556, 726, 539, 740, 510, 731, 486, 734],
+      "partner": "left",
+      "partnerLabel": "Guide the guest with the basket to the left.",
+      "layer": [749, 663, 766, 574, 786, 514, 824, 471, 837, 463, 813, 431, 830, 374, 854, 357, 890, 360, 913, 406, 907, 451, 877, 466, 913, 494, 949, 577, 947, 651, 941, 683, 947, 731, 930, 829, 911, 837, 907, 940, 881, 1000, 845, 1000, 824, 937, 798, 954, 786, 789, 760, 766, 756, 723, 764, 680],
+      "foreground": [0, 906, 28, 903, 59, 906, 102, 906, 134, 911, 140, 917, 136, 951, 134, 1000, 0, 1000],
+      "effect": "petal",
+      "at": [730, 177]
+    },
+    {
+      "question": "Help Grandpa put the block back in its box.",
+      "hint": "Look below his thumb for a little wooden cube.",
+      "feedback": "If a block can move back into its box, why can’t it move to the next line?",
+      "gloss": "a single thin, flat piece of paper or another material",
+      "motion": "sink",
+      "cut": [796, 751, 811, 743, 830, 734, 849, 734, 873, 746, 870, 806, 841, 831, 822, 829, 796, 820],
+      "partner": "breathe",
+      "partnerLabel": "Bring the smiling girl a little closer.",
+      "layer": [0, 429, 0, 317, 38, 226, 100, 137, 191, 86, 306, 63, 363, 83, 420, 134, 452, 234, 452, 297, 465, 346, 456, 414, 480, 423, 493, 471, 471, 511, 429, 563, 463, 717, 452, 797, 410, 851, 382, 800, 372, 657, 374, 551, 357, 551, 344, 691, 323, 766, 263, 706, 280, 609, 225, 540, 187, 566, 117, 563, 89, 511, 36, 500],
+      "foreground": [193, 1000, 193, 943, 323, 909, 363, 920, 393, 917, 446, 929, 463, 900, 490, 900, 522, 911, 522, 900, 558, 883, 592, 891, 597, 949, 677, 980, 694, 1000],
+      "effect": "spark",
+      "at": [529, 274]
+    },
+    {
+      "question": "Roll a fresh coat of ink over the blocks.",
+      "hint": "Find the black cylinder under Grandpa’s hands.",
+      "feedback": "The raised faces take the ink. The low wooden strips below them stay clear.",
+      "gloss": "colored liquid or paste used for writing, drawing or printing",
+      "motion": "roll",
+      "cut": [140, 789, 202, 771, 366, 760, 489, 754, 511, 780, 513, 846, 500, 880, 434, 894, 209, 917, 179, 909, 168, 834, 145, 826],
+      "partner": "sway",
+      "partnerLabel": "Make the wooden brush sway.",
+      "layer": [706, 500, 721, 497, 745, 569, 751, 609, 770, 657, 800, 674, 817, 706, 840, 794, 787, 806, 726, 817, 717, 746, 711, 714, 738, 643, 738, 617],
+      "foreground": [806, 854, 806, 840, 815, 826, 834, 814, 860, 806, 909, 800, 955, 800, 970, 803, 1000, 811, 1000, 1000, 864, 1000, 847, 989, 834, 971, 821, 943, 811, 894],
+      "effect": "dust",
+      "at": [449, 911]
+    },
+    {
+      "question": "Tip the first proof toward the light.",
+      "hint": "Find the strip with three blurry patches of ink.",
+      "feedback": "The two lines have run together. The paper slipped between printings.",
+      "gloss": "a stack of things placed one on top of another",
+      "motion": "rock",
+      "cut": [577, 646, 590, 423, 622, 126, 705, 134, 709, 163, 735, 157, 762, 206, 749, 440, 737, 717, 656, 711, 645, 686, 639, 654],
+      "partner": "nod",
+      "partnerLabel": "Help the girl nod at the smudged print.",
+      "layer": [0, 420, 21, 297, 53, 197, 113, 109, 210, 40, 331, 0, 452, 29, 529, 103, 582, 197, 594, 323, 584, 451, 573, 631, 501, 663, 452, 717, 448, 769, 365, 769, 316, 709, 265, 680, 236, 737, 140, 760, 68, 863, 96, 743, 155, 677, 51, 634, 0, 583],
+      "foreground": [694, 1000, 682, 909, 660, 840, 662, 766, 679, 757, 692, 754, 701, 797, 722, 840, 737, 866, 760, 883, 796, 889, 832, 877, 887, 851, 932, 857, 975, 871, 1000, 863, 1000, 1000],
+      "effect": "dust",
+      "at": [739, 580]
+    },
+    {
+      "question": "Find the two strips that make an L.",
+      "hint": "Find the gold strips held flat inside the heavy frame.",
+      "feedback": "Two straight edges make one snug seat for every sheet of paper.",
+      "gloss": "the point where two sides or edges meet",
+      "motion": "left",
+      "cut": [439, 491, 497, 480, 550, 769, 656, 740, 665, 743, 682, 783, 732, 774, 756, 757, 775, 783, 495, 860, 495, 843, 516, 846, 522, 809, 497, 706, 473, 657, 450, 617],
+      "partner": "sink",
+      "partnerLabel": "Press the strip down with the hand on the right.",
+      "layer": [650, 520, 669, 397, 722, 257, 758, 151, 800, 106, 845, 111, 898, 143, 894, 203, 845, 331, 875, 471, 868, 574, 851, 626, 828, 651, 800, 697, 760, 726, 722, 769, 686, 771, 673, 731, 650, 723, 656, 671],
+      "foreground": [497, 874, 626, 843, 684, 834, 790, 803, 896, 771, 1000, 749, 1000, 863, 834, 903, 732, 926, 624, 951, 520, 980],
+      "effect": "spark",
+      "at": [552, 769]
+    },
+    {
+      "question": "Lift the finished bookmark.",
+      "hint": "Find the long strip held high by the window, its back facing us.",
+      "feedback": "On the other side the lines sit just far enough apart. Room for a swallow to fly!",
+      "gloss": "an open space between two things",
+      "motion": "rise",
+      "cut": [491, 611, 506, 446, 532, 174, 572, 174, 589, 183, 628, 177, 619, 291, 611, 406, 598, 651, 547, 654, 538, 623],
+      "partner": "right",
+      "partnerLabel": "Send the swallow flying to the right.",
+      "layer": [796, 126, 849, 111, 830, 83, 813, 60, 830, 49, 860, 66, 889, 100, 919, 109, 911, 126, 883, 140, 857, 169, 815, 183, 857, 137, 821, 129],
+      "foreground": [800, 703, 806, 689, 830, 680, 864, 671, 896, 669, 947, 669, 987, 543, 996, 543, 1000, 546, 1000, 577, 972, 671, 1000, 674, 1000, 846, 991, 857, 964, 871, 932, 877, 883, 869, 855, 857, 830, 817, 813, 769],
+      "effect": "feather",
+      "at": [751, 257]
+    },
+    {
+      "question": "Put the little spring block away.",
+      "hint": "Find the square piece beneath the girl’s fingertips.",
+      "feedback": "Back to the box for a short nap. Another poet already needs it!",
+      "gloss": "to take something with permission and give it back later",
+      "motion": "sink",
+      "cut": [348, 886, 363, 869, 374, 869, 389, 877, 401, 857, 406, 831, 420, 834, 452, 866, 450, 940, 397, 966, 348, 940],
+      "partner": "right",
+      "partnerLabel": "Help the boy with a bookmark follow his friends.",
+      "layer": [586, 449, 590, 409, 611, 371, 641, 351, 614, 314, 609, 263, 624, 220, 671, 194, 713, 200, 739, 231, 747, 286, 732, 337, 701, 363, 718, 414, 730, 380, 771, 389, 754, 471, 762, 500, 722, 551, 718, 617, 739, 654, 718, 683, 713, 760, 639, 740, 620, 677, 586, 654, 601, 577, 575, 574, 535, 540, 539, 460, 561, 400],
+      "foreground": [467, 1000, 469, 969, 552, 946, 561, 911, 592, 900, 628, 911, 633, 923, 662, 911, 665, 897, 692, 886, 726, 894, 728, 911, 792, 894, 856, 877, 902, 863, 968, 871, 1000, 883, 1000, 1000],
+      "effect": "petal",
+      "at": [826, 174]
+    }
+  ]
+}

@@ -1,24 +1,26 @@
 // After npm run build, or --offline=dist/offline/index.html after build:offline.
 // Set THREE_SCREENSHOTS to retain the test frames.
 import assert from 'node:assert/strict';
-import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
+import { loadDocument, offlineRoute, offlineUrl } from './offline-fixture.mjs';
 import { faceError, observe } from './three-checks.mjs';
 
 const root = fileURLToPath(new URL('../apps/web', import.meta.url));
 const { values } = parseArgs({ options: { offline: { type: 'string' } } });
+const offlineBytes = values.offline && readFileSync(values.offline);
 const { CHROMIUM_PATH, THREE_SCREENSHOTS } = process.env;
 if (THREE_SCREENSHOTS) mkdirSync(THREE_SCREENSHOTS, { recursive: true });
 const executablePath = CHROMIUM_PATH || ['/usr/bin/chromium', '/usr/bin/google-chrome'].find(existsSync);
 
 async function exercise(browser, url, mode) {
   const page = await browser.newPage({
-    offline: !!values.offline, viewport: { width: 1180, height: 820 }, locale: 'zh-CN', reducedMotion: 'no-preference', serviceWorkers: 'block',
+    offline: !!values.offline, viewport: { width: 1180, height: 820 }, locale: 'en-US', reducedMotion: 'no-preference', serviceWorkers: 'block',
   });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -54,25 +56,8 @@ async function exercise(browser, url, mode) {
       'Expected an upright ' + (index ? 'picture' : 'text') + ' texture. Errors ' + errors);
   };
   try {
-    if (values.offline) {
-      // Match book-regression on Chromium installs that block file: navigation.
-      // Feed the release HTML verbatim, without remote dependencies or a server.
-      await page.route('**/*', (route) => {
-        if (route.request().url() === url && route.request().isNavigationRequest()) {
-          return route.fulfill({ body: '<!doctype html>', contentType: 'text/html; charset=utf-8' });
-        }
-        errors.push('Offline request to ' + route.request().url().slice(0, 120));
-        return route.abort();
-      });
-      await page.goto(url);
-      await page.evaluate(() => { document.open() });
-      for await (const part of createReadStream(values.offline, { encoding: 'utf8', highWaterMark: 2 ** 21 })) {
-        await page.evaluate((chunk) => document.write(chunk), part);
-      }
-      await page.evaluate(() => document.close());
-    } else {
-      await page.goto(url);
-    }
+    if (offlineBytes) await offlineRoute(page.context(), url, errors);
+    await loadDocument(page, url, offlineBytes);
     await page.locator('#book-bear-borrows-the-moon').evaluate((e) => e.click());
     await page.locator('.spread[data-page="1"] .page-art img').evaluate((img) => img.decode());
     await page.clock.install({ time: new Date('2026-01-01T12:00:00Z') });
@@ -149,20 +134,20 @@ async function exercise(browser, url, mode) {
 }
 
 const browser = await chromium.launch({
-  executablePath, args: ['--disable-dev-shm-usage', '--enable-unsafe-swiftshader'],
+  executablePath, args: ['--disable-dev-shm-usage', '--enable-unsafe-swiftshader', '--disable-gpu-compositing'],
 });
 let server;
 try {
   if (!values.offline) {
     server = await preview({ root, configFile: false, preview: { host: '127.0.0.1', port: 4205, strictPort: true } });
   }
-  const url = server ? server.resolvedUrls.local[0] : 'https://books.invalid/index.html';
+  const url = server ? server.resolvedUrls.local[0] : offlineUrl;
   const results = [];
   for (const mode of ['three', 'blocked', 'limited']) results.push(await exercise(browser, url, mode));
   const target = values.offline || join(root, 'dist/sw.js');
   const proof = {
     verifiedAt: new Date().toISOString(), browser: 'Chromium ' + browser.version(), results,
-    sha256: createHash('sha256').update(readFileSync(target)).digest('hex'),
+    sha256: createHash('sha256').update(offlineBytes ?? readFileSync(target)).digest('hex'),
     edition: values.offline ? 'offline' : 'web',
   };
   const folder = join(root, '../../dist');

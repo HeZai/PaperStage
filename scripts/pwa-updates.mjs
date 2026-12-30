@@ -189,7 +189,7 @@ async function testFirstVisit(context, page, origin) {
   await page.locator('.install-action').click();
   assert.equal(await page.evaluate(() => window.promptCalled), true);
   await page.evaluate(() => window.dispatchEvent(new Event('appinstalled')));
-  await page.locator('.install-box').getByText('已在主屏幕打开').waitFor();
+  await page.locator('.install-box').getByText('Opened from Home Screen').waitFor();
   await page.mouse.click(2, 2);
   await page.locator('.offline-dialog').waitFor({ state: 'detached' });
   report.installEvents = 'simulated';
@@ -276,7 +276,7 @@ async function testUpdate(context, page, tab, origin) {
   const check = page.locator('.edition-check button');
   version = 'bad';
   await check.click();
-  await page.locator('.saving-box').getByText(/新版尚未存好/).waitFor({ timeout });
+  await page.locator('.saving-box').getByText('The update could not be saved.').waitFor({ timeout });
   assert.equal(await page.evaluate(async () => !!(await navigator.serviceWorker.ready).waiting), false);
   assert.equal(await matchPage(tab), original.body.toString());
   assert.equal(await keyCount(page), files.size - 1);
@@ -284,7 +284,7 @@ async function testUpdate(context, page, tab, origin) {
   console.log('PASS · corrupt upgrade rejected, saved version still active');
   version = 'good';
   await check.click();
-  await page.locator('.saving-box').getByText(/新版已备好/).waitFor({ timeout });
+  await page.locator('.saving-box').getByText('An update is ready.').waitFor({ timeout });
   assert.ok(await page.evaluate(async () => !!(await navigator.serviceWorker.ready).waiting));
   assert.equal(await matchPage(tab), original.body.toString(), 'Waiting version changed an open book');
   assert.equal(await keyCount(page), files.size);
@@ -333,7 +333,7 @@ async function testPausedUpdate(origin) {
   const start = log.length;
   version = 'good';
   await page.evaluate(async () => { await (await navigator.serviceWorker.ready).update() });
-  await page.locator('.saving-box').getByText(/新版已备好/).waitFor({ timeout });
+  await page.locator('.saving-box').getByText('An update is ready.').waitFor({ timeout });
   assert.equal(await keyCount(page), keys + 1, 'Update downloaded more than the changed index');
   assert.equal(await matchPage(page), original.body.toString());
   assert.equal(await page.locator('.offline-control').count(), 0);
@@ -379,7 +379,7 @@ async function testQuota(origin) {
   const first = await keyCount(page);
   assert.ok(first > 0 && first < files.size - 1);
   await open(page);
-  await page.getByText('设备空间不足').waitFor();
+  await page.getByText('Not enough storage').waitFor();
   await cdp.send('Storage.overrideQuotaForOrigin', { origin });
   await adjust(page);
   await states(page, 'ready');
@@ -434,7 +434,7 @@ async function testSlowOpen(origin) {
         await Promise.race([pendingOpen.request.promise, new Promise((_, reject) => {
           timer = setTimeout(() => reject(Error('Missing held request: ' + key)), 20000);
         })]);
-        await page.locator('.library-state[role="status"]').getByRole('button', { name: '返回书架' }).click();
+        await page.locator('.library-state[role="status"]').getByRole('button', { name: 'Back to library' }).click();
         await page.locator('.books-grid').waitFor();
       } finally {
         clearTimeout(timer);
@@ -472,7 +472,7 @@ async function testLocalInstall(origin) {
   await states(page, 'paused');
   assert.equal(await count(page), 0);
   await open(page);
-  await page.getByRole('button', { name: '继续保存' }).waitFor();
+  await page.getByRole('button', { name: 'Resume saving' }).waitFor();
   assert.equal(await page.locator('.volume').count(), 50);
   await adjust(page);
   await states(page, 'ready');
@@ -496,12 +496,12 @@ async function testChunkFailure(origin) {
     blockedChunk = ext;
     await page.goto(origin);
     await page.locator('#book-' + slug).click();
-    const alert = page.getByRole('alert').filter({ hasText: '阅读器暂时没加载好' });
+    const alert = page.getByRole('alert').filter({ hasText: 'The reader could not load.' });
     await alert.waitFor();
     assert.equal(await alert.getByRole('link').getAttribute('href'), '#library');
     assert.ok(interrupted.length > saved);
     blockedChunk = undefined;
-    await alert.getByRole('button', { name: '重新加载' }).click();
+    await alert.getByRole('button', { name: 'Reload' }).click();
     await page.locator('.reader .page-art img').first().evaluate((img) => img.decode());
     assert.equal(new URL(page.url()).hash, '#read/' + slug);
     await context.close();

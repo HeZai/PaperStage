@@ -1,0 +1,142 @@
+{
+  "blurb": "Only one tomato is left at the market. May follows its journey all the way back to a little yellow flower.",
+  "cover": 2,
+  "quiz": {
+    "question": "Why does Auntie carry tomatoes in a shallow crate?",
+    "choices": [
+      "To protect the bottom ones from bruises",
+      "To make every tomato round",
+      "To turn green tomatoes red overnight"
+    ],
+    "answer": 0,
+    "explanation": "A shallow crate holds only a few layers. That keeps the weight of the top tomatoes from bruising the ones below."
+  },
+  "pages": [
+    {
+      "question": "Who is left in the last crate?",
+      "hint": "Look below the pile of baskets for two red cheeks.",
+      "feedback": "One big cheek and one little cheek. Nobody picked this one.",
+      "gloss": "a place where people buy and sell things, often from stalls",
+      "motion": "bounce",
+      "cut": [533,897,539,854,563,823,594,814,586,780,616,794,624,771,645,780,643,809,658,797,669,814,692,817,713,826,728,857,724,903,711,940,682,954,648,949,624,957,550,960],
+      "partner": "rise",
+      "partnerLabel": "Lift the top basket off the stack.",
+      "layer": [467,503,473,434,510,386,571,349,628,334,690,354,737,397,728,443,707,449,679,514,688,543,735,557,720,597,609,586,520,594,482,586,476,546],
+      "foreground": [0,666,30,640,66,674,104,669,127,720,174,760,221,789,257,834,280,911,255,903,270,1000,0,1000],
+      "effect": "spark",
+      "at": [652,740]
+    },
+    {
+      "question": "Tip the tomato to compare its cheeks.",
+      "hint": "Find the shiny tomato in May’s hands.",
+      "feedback": "One side is round and full. The other is much smaller.",
+      "gloss": "shaped like a circle or a ball",
+      "motion": "rock",
+      "cut": [591,631,604,569,634,514,683,480,730,489,711,440,740,454,751,480,760,449,791,440,819,463,817,520,849,503,857,520,894,529,913,563,915,617,896,686,879,683,851,717,821,691,787,703,757,697,700,737,649,740,630,723,651,694,649,660,598,660],
+      "partner": "nod",
+      "partnerLabel": "Make May nod at the tomato.",
+      "layer": [28,186,36,69,83,0,500,0,594,74,638,194,643,320,626,406,598,506,564,583,519,640,430,637,353,600,277,543,213,534,134,414,104,403,81,326,96,263],
+      "foreground": [368,1000,426,874,466,806,519,757,572,711,598,734,640,754,717,749,753,740,800,749,804,771,783,820,751,851,674,857,600,834,574,894,545,1000],
+      "effect": "light",
+      "at": [760,546]
+    },
+    {
+      "question": "Drive over the stone arch with Auntie.",
+      "hint": "Look for the green truck beside the tall bamboo.",
+      "feedback": "Across the stream and through the bamboo, back to the farm.",
+      "gloss": "a structure that lets people cross a river, road or gap",
+      "motion": "right",
+      "cut": [214,601,218,482,239,481,220,410,245,357,270,325,310,319,355,351,393,332,415,354,424,301,434,272,470,255,553,237,644,244,707,264,724,292,774,449,797,470,805,532,804,572,813,575,813,583,692,569,523,587,415,603,334,638,274,657,272,633,232,628,226,601],
+      "partner": "sway",
+      "partnerLabel": "Set the little farmhouse swaying.",
+      "layer": [232,224,254,186,362,173,385,223,377,224,377,256,334,266,316,260,300,260,264,264,244,252,244,223],
+      "foreground": [0,755,35,736,56,740,83,724,115,718,161,694,234,679,273,665,319,655,370,638,431,619,496,606,570,593,641,579,697,577,767,587,822,593,910,606,962,595,1000,556,1000,1000,814,1000,791,928,752,857,700,798,631,747,589,745,532,764,471,816,435,864,407,912,371,923,357,942,317,1000,0,1000],
+      "effect": "leaf",
+      "at": [825,364]
+    },
+    {
+      "question": "Find the little green stars on the fruit.",
+      "hint": "Tap the cluster of young tomatoes hanging under the flowers.",
+      "feedback": "Pointed sepals make a star where each stem meets the fruit.",
+      "gloss": "a building with clear walls or a clear roof for growing plants",
+      "motion": "swing",
+      "cut": [552,660,582,651,569,617,614,629,626,591,616,577,637,557,650,529,699,471,726,471,792,431,839,440,868,463,866,489,820,466,809,497,822,520,837,511,839,546,854,586,841,634,792,651,754,614,720,643,743,680,743,729,720,754,682,743,669,686,684,663,671,651,654,680,648,723,609,731,584,703,592,671],
+      "partner": "twirl",
+      "partnerLabel": "Twirl the taller yellow flower.",
+      "layer": [709,240,749,254,771,206,781,251,826,251,792,294,811,340,769,317,747,366,739,309,696,343,724,289],
+      "foreground": [567,1000,584,929,609,863,652,811,682,806,658,846,682,840,718,820,741,774,771,771,794,786,841,757,847,780,828,803,868,834,868,854,894,837,936,831,968,829,1000,806,1000,1000],
+      "effect": "light",
+      "at": [732,534]
+    },
+    {
+      "question": "Let a little sun reach the red tomato.",
+      "hint": "Look beside the wooden stake, just above a yellow tomato.",
+      "feedback": "Green, yellow, red. The fruit ripens a little at a time.",
+      "gloss": "to grow ready to eat",
+      "motion": "pulse",
+      "cut": [481,569,498,503,517,497,519,460,540,480,553,431,566,454,594,446,628,457,649,500,657,549,643,594,615,629,570,640,534,620,511,597,483,597],
+      "partner": "flutter",
+      "partnerLabel": "Make the leaf over May’s head flutter.",
+      "layer": [621,177,643,163,709,149,770,200,798,243,851,249,919,291,953,354,909,334,853,331,877,417,874,480,828,406,789,369,760,291,694,314,677,263,655,320,636,266],
+      "foreground": [0,740,23,700,15,666,47,651,94,669,115,623,164,614,189,654,230,666,272,686,296,640,336,583,362,571,317,689,309,766,311,831,296,920,298,1000,0,1000],
+      "effect": "leaf",
+      "at": [657,403]
+    },
+    {
+      "question": "Lift the crate to check its depth.",
+      "hint": "Find the wooden box between Auntie and May.",
+      "feedback": "Just a few layers. The tomatoes at the bottom can ride safely.",
+      "gloss": "with only a short distance from top to bottom",
+      "motion": "rise",
+      "cut": [96,714,125,720,136,649,350,626,633,606,648,654,665,694,682,674,737,723,739,751,764,737,762,880,136,949,106,889,104,809],
+      "partner": "nod",
+      "partnerLabel": "Help May nod over the crate.",
+      "layer": [671,480,688,400,735,323,781,274,783,217,815,189,864,197,907,186,943,223,953,294,932,323,955,386,938,454,907,497,902,566,860,631,813,660,762,617,711,586,696,523],
+      "foreground": [741,709,766,694,783,694,824,720,870,766,921,823,930,720,1000,689,1000,1000,790,1000,790,877,807,817,781,783,764,757,769,729,747,734],
+      "effect": "dust",
+      "at": [401,794]
+    },
+    {
+      "question": "Roll the tomato over to inspect the skin.",
+      "hint": "Look for the glossy curve under May’s fingertip.",
+      "feedback": "Smooth all the way around. Not even one bruise from the journey.",
+      "gloss": "even to the touch, with no rough spots",
+      "motion": "roll",
+      "cut": [529,700,561,654,556,620,535,617,558,566,599,517,643,491,669,497,658,469,699,483,715,503,741,486,777,506,775,554,826,577,851,640,849,711,815,789,754,749,735,771,737,800,696,811,682,851,650,866,605,837,556,786],
+      "partner": "breathe",
+      "partnerLabel": "Bring May closer for a sniff.",
+      "layer": [0,334,0,0,516,0,575,91,603,223,597,377,567,463,531,571,495,614,408,626,333,611,257,546,178,526,96,454,40,397],
+      "foreground": [246,1000,285,923,312,854,327,780,363,709,408,651,459,629,499,629,520,640,478,674,435,700,495,703,524,737,514,757,529,780,518,809,522,840,501,874,454,911,406,1000],
+      "effect": "light",
+      "at": [643,574]
+    },
+    {
+      "question": "Open the two halves like a book.",
+      "hint": "Tap the half with the green stem.",
+      "feedback": "Two little hearts, one inside each cheek!",
+      "gloss": "cuts something into pieces with a knife",
+      "motion": "left",
+      "cut": [215,720,221,649,251,609,306,597,315,560,338,586,360,566,364,594,387,563,426,551,472,549,509,566,530,620,534,660,519,731,498,797,451,857,404,883,343,874,283,851,240,817],
+      "partner": "right",
+      "partnerLabel": "Slide the smaller tomato half to the right.",
+      "layer": [523,740,540,643,568,603,598,583,626,583,651,546,702,526,745,549,768,591,777,643,768,714,747,783,696,831,638,857,589,863,545,817],
+      "foreground": [632,1000,700,943,853,874,894,857,940,829,1000,803,1000,903,921,946,855,957,781,1000],
+      "effect": "heart",
+      "at": [528,517]
+    },
+    {
+      "question": "Can you find the tomato with bear ears?",
+      "hint": "Look near the back of the basket for two small red bumps.",
+      "feedback": "A pair of round ears on a red face. Just what the customer wanted!",
+      "gloss": "someone who buys something from a shop or stall",
+      "motion": "hop",
+      "cut": [486,700,503,643,478,606,482,571,507,549,535,554,550,591,594,600,609,577,641,566,667,597,665,643,645,663,639,723,614,743,575,734,546,760,522,746,486,740],
+      "partner": "nod",
+      "partnerLabel": "Have the shopper nod at May.",
+      "layer": [567,231,569,149,601,86,633,20,682,0,890,0,919,34,960,11,1000,23,1000,200,941,223,870,226,813,314,820,426,771,431,743,437,699,374,658,329,639,280,605,289],
+      "foreground": [142,817,178,794,231,774,297,794,355,760,395,751,442,777,476,769,531,811,569,757,635,769,662,751,713,703,762,714,805,777,822,871,796,1000,140,1000,127,937],
+      "effect": "spark",
+      "at": [575,537]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "blurb": "The bees have gone home just as the moonflowers open. Lin stays up late to find out who takes the night shift.",
+  "cover": 4,
+  "quiz": {
+    "question": "How can a hawk moth help pollinate a moonflower?",
+    "choices": [
+      "It turns nectar into seeds.",
+      "It blows petals from one flower to another.",
+      "Pollen on its head brushes against another flower’s stigma."
+    ],
+    "answer": 2,
+    "explanation": "As the moth reaches in for nectar, pollen sticks to its furry head. Some may rub off on the next flower."
+  },
+  "pages": [
+    {
+      "question": "Send the last bee home for the night.",
+      "hint": "Look for a striped visitor high in the purple sky.",
+      "feedback": "The bee flies off just as the first moonflower opens.",
+      "gloss": "an outdoor platform with a railing, above ground level",
+      "motion": "glide",
+      "cut": [851,143,877,140,890,154,879,131,892,129,907,151,911,163,926,154,930,186,913,194,902,223,875,217,858,211,873,177,854,163],
+      "partner": "unfold",
+      "partnerLabel": "Open the white flower by the railing.",
+      "layer": [777,746,796,700,828,663,860,657,877,677,868,714,883,754,900,783,896,797,860,774,830,794,803,809,783,797],
+      "foreground": [0,929,47,917,134,920,185,940,195,946,270,920,265,834,282,826,352,823,399,831,408,834,403,863,461,851,565,877,675,860,756,857,870,851,879,903,520,1000,0,1000],
+      "effect": "wind",
+      "at": [845,240]
+    },
+    {
+      "question": "Open the lowest white umbrella.",
+      "hint": "Look for the big moonflower at the bottom of the vine.",
+      "feedback": "The petals spread. A sweet scent slips in past the curtain.",
+      "gloss": "floated gently on the air",
+      "motion": "unfold",
+      "cut": [296,691,313,609,364,543,406,534,451,500,500,509,532,526,583,551,621,611,636,671,628,731,598,783,555,786,491,843,468,851,426,960,411,954,421,834,377,811,353,777,336,723],
+      "partner": "swing",
+      "partnerLabel": "Make the curtain swing in the breeze.",
+      "layer": [0,0,330,0,289,149,238,280,181,386,138,529,113,649,100,754,79,837,53,874,0,903],
+      "foreground": [121,769,143,729,179,717,211,731,223,754,236,731,272,717,302,717,330,743,338,789,332,831,321,869,302,897,257,940,236,969,226,1000,217,1000,194,934,151,889,128,843,119,800],
+      "effect": "petal",
+      "at": [260,466]
+    },
+    {
+      "question": "Move Lin’s stool closer to the flower.",
+      "hint": "Her hands are resting on a wooden seat.",
+      "feedback": "Lin leans in. Who will carry those grains of pollen now?",
+      "gloss": "tiny grains made by a flower that help it produce seeds",
+      "motion": "right",
+      "cut": [187,786,236,709,329,717,369,734,427,737,480,714,529,731,529,774,499,783,529,1000,488,1000,478,954,452,971,452,1000,410,1000,412,969,365,969,369,1000,304,1000,308,971,244,969,238,1000,191,1000,221,789],
+      "partner": "breathe",
+      "partnerLabel": "Bring the moonflower closer.",
+      "layer": [654,509,667,454,673,354,703,300,713,251,756,189,809,171,856,174,887,240,896,283,866,329,860,374,949,503,962,543,951,557,877,509,820,489,790,534,781,574,730,574,705,600,673,560],
+      "foreground": [643,1000,648,963,671,911,709,883,739,886,758,926,777,917,762,846,754,769,762,671,792,617,841,591,870,597,898,646,928,623,958,634,968,669,958,746,934,791,881,823,826,866,805,931,813,1000],
+      "effect": "dust",
+      "at": [773,411]
+    },
+    {
+      "question": "Make the little shadow hover in the moonlight.",
+      "hint": "Look between Lin and the moonflower closest to the moon.",
+      "feedback": "The little shadow hangs in the air, wings beating fast.",
+      "gloss": "stayed in one place in the air",
+      "motion": "flutter",
+      "cut": [548,351,582,317,650,280,660,251,641,240,594,246,631,234,665,243,690,229,722,206,741,203,720,217,692,243,692,280,711,314,699,314,682,297,684,354,677,406,665,440,650,400,643,354,620,377,586,369],
+      "partner": "pulse",
+      "partnerLabel": "Make the full moon glow.",
+      "layer": [363,80,376,37,401,14,427,9,452,20,473,46,484,83,478,117,459,151,431,166,401,160,380,140,365,109],
+      "foreground": [616,1000,624,951,633,889,654,817,684,769,732,706,758,691,786,700,841,689,887,706,870,734,868,783,839,840,837,886,892,966,913,1000,883,1000,851,983,794,963,728,989,692,977,671,994],
+      "effect": "firefly",
+      "at": [597,437]
+    },
+    {
+      "question": "Help the moth reach the flower with its long tube.",
+      "hint": "Follow the curved line from the moth’s head.",
+      "feedback": "The tube unfurls like a tiny drinking straw.",
+      "gloss": "a long, narrow, hollow shape",
+      "motion": "right",
+      "cut": [0,320,60,294,138,289,77,231,30,123,15,43,70,40,170,83,277,163,411,303,457,283,528,314,511,266,430,200,391,146,440,189,513,240,543,311,568,326,594,371,655,386,730,426,768,469,809,543,819,574,794,534,760,474,709,431,647,394,594,386,562,437,532,454,479,514,451,517,428,574,398,591,319,697,377,603,355,626,245,686,157,737,177,611,228,509,174,517,74,417,0,349],
+      "partner": "sway",
+      "partnerLabel": "Set the leaf below the moth swaying.",
+      "layer": [57,1000,94,897,138,814,181,771,253,757,334,766,406,714,462,680,500,680,460,751,481,774,462,820,421,869,389,874,413,1000,377,1000,330,923,281,897,223,911,164,1000],
+      "foreground": [509,1000,496,940,502,886,532,843,579,817,640,800,743,783,811,757,860,729,915,646,951,551,968,483,1000,406,1000,997,964,960,904,911,815,874,757,874,734,900,721,1000],
+      "effect": "spark",
+      "at": [830,609]
+    },
+    {
+      "question": "Dip the moth’s head toward the nectar.",
+      "hint": "Look for its round black eye beside the yellow grains.",
+      "feedback": "A sip of nectar for the moth, a dusting of pollen on its head.",
+      "gloss": "sweet liquid made by flowers",
+      "motion": "nod",
+      "cut": [38,194,98,183,170,186,130,66,132,11,193,26,295,86,376,183,446,306,486,303,531,334,471,246,456,194,499,263,522,277,486,169,497,160,535,286,552,346,582,377,586,411,650,477,671,517,635,471,577,423,552,443,507,449,433,517,376,609,393,546,348,566,259,626,214,671,225,597,253,517,306,431,210,437,123,351,64,271],
+      "partner": "sway",
+      "partnerLabel": "Sway the dark leaf on the left.",
+      "layer": [0,840,25,734,76,691,146,663,202,677,246,717,263,789,251,840,287,860,333,854,361,880,340,934,310,963,255,1000,0,1000],
+      "foreground": [569,1000,601,909,654,794,696,760,726,771,745,806,741,851,773,823,813,811,843,829,885,883,913,806,947,774,972,757,1000,783,1000,811,955,823,898,897,854,951,830,1000],
+      "effect": "dust",
+      "at": [556,340]
+    },
+    {
+      "question": "Brush a little pollen onto the next flower.",
+      "hint": "Tap the fuzzy head under all those pale yellow grains.",
+      "feedback": "Some grains may stick to the stigma as the moth feeds.",
+      "gloss": "the part of a flower that catches pollen",
+      "motion": "breathe",
+      "cut": [0,57,91,86,193,154,327,274,446,429,507,417,569,429,607,469,584,414,486,326,437,243,499,320,597,423,618,460,662,531,673,609,699,680,660,623,614,649,660,706,603,677,575,646,550,711,565,817,544,806,533,711,493,729,431,823,363,877,437,783,378,771,285,869,350,763,240,829,132,863,66,874,98,763,149,674,223,609,161,606,89,566,59,454,0,377,0,286,81,300,28,223],
+      "partner": "pulse",
+      "partnerLabel": "Make the golden pollen gleam.",
+      "layer": [669,526,679,509,665,480,677,474,671,431,686,423,699,431,703,471,715,497,707,434,718,411,735,411,752,426,743,474,749,509,760,471,783,440,796,480,769,523,775,617,788,697,773,723,745,729,715,746,703,666],
+      "foreground": [178,1000,253,980,348,974,378,986,439,983,507,909,622,811,696,766,788,726,834,640,890,606,947,603,1000,623,1000,894,960,891,924,929,892,1000],
+      "effect": "dust",
+      "at": [679,491]
+    },
+    {
+      "question": "Where will the seeds grow?",
+      "hint": "Follow Grandma’s finger to the green swelling under the flower.",
+      "feedback": "After pollination, seeds can begin to grow inside that little pocket.",
+      "gloss": "tiny cases that contain the beginnings of new plants",
+      "motion": "pulse",
+      "cut": [755,594,781,597,806,629,817,594,817,563,830,580,838,554,862,620,877,577,896,569,879,623,879,657,868,691,849,714,857,751,881,800,866,806,843,751,830,709,811,689,791,640],
+      "partner": "rise",
+      "partnerLabel": "Lift Grandma’s pointing finger.",
+      "layer": [332,1000,351,889,366,837,457,786,568,697,674,674,779,660,798,666,802,689,781,714,679,751,719,786,696,837,674,874,630,920,560,914,483,926,387,1000],
+      "foreground": [596,1000,609,963,640,914,687,886,730,883,779,943,806,903,857,889,881,900,909,871,930,917,936,1000],
+      "effect": "seed",
+      "at": [845,674]
+    },
+    {
+      "question": "Bring Lin’s drawing to life.",
+      "hint": "Find the paper wings just below the pencil.",
+      "feedback": "Here comes the night mail, with a special delivery of pollen!",
+      "gloss": "the parts of an insect or bird that let it fly",
+      "motion": "flutter",
+      "cut": [399,883,433,857,501,814,554,800,565,780,577,783,597,754,586,789,635,760,682,740,724,743,707,786,667,817,635,840,643,894,609,877,580,837,569,883,524,891,480,886,431,894],
+      "partner": "nod",
+      "partnerLabel": "Help Lin nod over her drawing.",
+      "layer": [280,223,301,143,346,86,376,43,412,23,450,0,599,0,643,29,686,120,720,217,726,297,694,354,677,431,643,471,605,449,550,494,507,497,461,471,427,423,410,380,350,377,314,329],
+      "foreground": [0,817,19,800,25,751,45,737,6,631,15,626,62,737,45,634,53,631,83,729,108,723,115,611,125,634,127,729,161,737,185,754,172,949,153,977,98,991,62,983,36,963,30,940,0,926],
+      "effect": "spark",
+      "at": [690,746]
+    }
+  ]
+}

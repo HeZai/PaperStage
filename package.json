@@ -2,7 +2,7 @@
   "name": "paperstage",
   "version": "0.1.0",
   "private": true,
-  "description": "小狐绘本 · PaperStage bilingual picture books for children aged 2–12",
+  "description": "Little Fox Library · Interactive English pop-up books for ages 2–12",
   "workspaces": [
     "packages/*",
     "apps/*"
@@ -26,14 +26,15 @@
     "test:pwa": "node scripts/pwa-regression.mjs",
     "test:pwa:worker": "node scripts/pwa-worker.test.mjs",
     "test:pwa:updates": "node scripts/pwa-updates.mjs",
+    "test:scenes": "node scripts/scene-regression.mjs",
     "test:three": "node scripts/three-regression.mjs",
     "test:three:library": "node scripts/three-library.mjs",
     "test:size": "node scripts/size-report.mjs",
     "build:offline": "node scripts/build-offline.mjs",
     "build:stage:offline": "node apps/web/scripts/offline.mjs",
     "test:e2e": "npm run build && playwright test",
-    "test:regression": "npm test && npm run build && playwright test --grep @regression",
-    "test:all": "npm run typecheck && npm test && npm run test:pwa:worker && npm run test:e2e && npm run test:size"
+    "test:regression": "npm test && npm run build && playwright test --grep @regression && npm run test:scenes",
+    "test:all": "npm run typecheck && npm test && npm run test:pwa:worker && npm run test:e2e && npm run test:size && npm run test:scenes && npm run test:books"
   },
   "engines": {
     "node": "^22.18.0 || >=24.0.0"
